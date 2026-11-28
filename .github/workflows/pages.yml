@@ -30,7 +30,7 @@ jobs:
       - name: Gegenlese-Listen gehören nicht auf die Seite
         run: rm -rf dist/texte
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v3   # v3 wie in GitHubs Vorlage: v5 lädt ein Paket hoch, das deploy-pages nicht findet
         with:
           path: dist
       - id: deployment
