@@ -1,0 +1,48 @@
+{
+  "id": "e1",
+  "file": "e1_rechengeld.html",
+  "title": "Rechengeld",
+  "subtitle": "Geld zählen, legen, tauschen, einkaufen, Rückgeld und Kommaschreibweise",
+  "klassen": [1, 2, 3],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover", "money"],
+  "modes": [
+    {"id": "wieviel", "title": "Wie viel Geld?", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "lege", "title": "Lege den Betrag", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tauschen", "title": "Tauschen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "reicht", "title": "Reicht das Geld?", "phase": 2, "ab": "II", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "einkaufen", "title": "Einkaufen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rueckgeld", "title": "Rückgeld", "phase": 1, "ab": "II", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "komma", "title": "Komma-Werkstatt", "phase": 4, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kaufladen", "title": "Kaufladen", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schaetzen", "title": "Preise schätzen", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Geld-Forscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Euro bis 20", "zr": 20},
+    {"id": 2, "title": "Cent bis 100", "zr": 100},
+    {"id": 3, "title": "Euro und Cent bis 100 €", "zr": 100},
+    {"id": 4, "title": "Kommaschreibweise", "zr": 100},
+    {"id": 5, "title": "Rechnen mit Kommazahlen", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "MUENZE_ANZAHL": "zählt die Stücke statt ihrer Werte",
+    "EURO_CENT": "Euro und Cent vermischt oder vertauscht",
+    "KOMMA_NULL": "Null nach dem Komma falsch (3,5 € = 3,05 €)",
+    "RUECKGELD_SUMME": "addiert Preis und Geld, statt zu ergänzen"
+  },
+  "competences": [
+    {"id": "betrag", "title": "Geldbeträge bestimmen und legen", "modes": ["wieviel", "lege", "tauschen"],
+     "hefte": {"standard": ["K1-16 S. ?", "K2 „Geld“ S. ?"], "F": ["K1-16F S. ?"]}},
+    {"id": "einkaufen", "title": "Einkaufen und Rückgeld", "modes": ["reicht", "einkaufen", "rueckgeld", "kaufladen"],
+     "hefte": {"standard": ["K1-17 S. ?", "K2 „Geld“ S. ?", "K3-28 S. ?"], "F": ["K1-17F S. ?"]}},
+    {"id": "komma", "title": "Kommaschreibweise bei Geld", "modes": ["komma"],
+     "hefte": {"standard": ["K3-27 S. ?", "K3-29 S. ?"], "F": ["K3-27F S. ?"]}},
+    {"id": "schaetzen", "title": "Preise schätzen (Stützpunktwissen)", "modes": ["schaetzen"],
+     "hefte": {"standard": ["K2 „Geld“ S. ?"], "F": ["K2F „Geld“ S. ?"]}},
+    {"id": "forschen", "title": "Möglichkeiten systematisch finden (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Geld“ S. ?"], "F": []}}
+  ]
+}

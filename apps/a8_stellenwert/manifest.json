@@ -1,0 +1,51 @@
+{
+  "id": "a8",
+  "file": "a8_stellenwert.html",
+  "title": "Stellenwert",
+  "subtitle": "Bündeln, Stellentafel, Zehner und Einer, Hunderter",
+  "klassen": [1, 2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "placevalue"],
+  "modes": [
+    {"id": "frei", "title": "Legen und Schreiben", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "buendeln", "title": "Bündel-Werkstatt", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "material", "title": "Zahl in Material", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geheim", "title": "Geheimschrift", "phase": 4, "ab": "I-II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "arten", "title": "Verschiedene Darstellungen", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "verschieben", "title": "Plättchen verschieben", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "mal10", "title": "Mal 10 und durch 10", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "laden", "title": "Tausch-Laden", "phase": 1, "ab": "I", "free": true, "partner": true, "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Plättchen-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Bis 20: Zehner und Einer", "zr": 20},
+    {"id": 2, "title": "Bis 100", "zr": 100},
+    {"id": 3, "title": "Bis 1000: Hunderter, Zehner, Einer", "zr": 1000},
+    {"id": 4, "title": "Nullstellen und Entbündeln", "zr": 1000}
+  ],
+  "settings": {"farben": "gruen-rot-blau"},
+  "settingsInfo": {
+    "farben": {"label": "Stellenwertfarben H / Z / E", "options": [["gruen-rot-blau", "grün / rot / blau"], ["blau-rot-gruen", "blau / rot / grün"], ["gelb-rot-blau", "gelb / rot / blau"], ["grau", "einfarbig grau (nur Buchstaben)"]]}
+  },
+  "errorCodes": {
+    "NULL_FEHLT": "Nullstelle vergessen (402 → 42)",
+    "STELLE_VERTAUSCHT": "Stellenwerte vertauscht",
+    "NICHT_GEBUENDELT": "nicht gebündelt (3 Z 17 E → 317)",
+    "ZAEHLT_WUERFEL": "legt oder zählt Einer einzeln statt Zehner zu nutzen",
+    "Z±1": "um eins daneben",
+    "Z±10": "um einen Zehner daneben"
+  },
+  "competences": [
+    {"id": "buendeln", "title": "Bündeln und Entbündeln: 10 Einer = 1 Zehner, 10 Zehner = 1 Hunderter", "modes": ["buendeln"],
+     "hefte": {"standard": ["K1-3 S. ?", "K2 „Zehnerzahlen und Bündeln“ S. ?", "K3-2 S. ?"], "F": ["K1-3F S. ?", "K3-2F S. ?"]}},
+    {"id": "darstellen", "title": "Zahlen mit Material und in der Stellentafel darstellen", "modes": ["material", "arten"],
+     "hefte": {"standard": ["K1-4 S. ?", "K2 „Zahlen bis 100“ S. ?", "K3-2 S. ?"], "F": ["K1-4F S. ?", "K3-2F S. ?"]}},
+    {"id": "schreibweise", "title": "Stellenwert-Schreibweise lesen (Geheimschrift, Nullstellen)", "modes": ["geheim"],
+     "hefte": {"standard": ["K3-2 S. ?"], "F": ["K3-2F S. ?"]}},
+    {"id": "veraendern", "title": "Plättchen verschieben, mal 10 und durch 10", "modes": ["verschieben", "mal10"],
+     "hefte": {"standard": ["K3-14 S. ?", "K3-15 S. ?"], "F": ["K3-14F S. ?"]}},
+    {"id": "forschen", "title": "Stellentafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-2 S. ?"], "F": []}}
+  ]
+}

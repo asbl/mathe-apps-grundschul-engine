@@ -1,0 +1,44 @@
+/* Stellenwertmaterial und Stellentafel */
+.pv-comp{ width:100%; line-height:1.2; --pv-u:1.25px; user-select:none; -webkit-user-select:none; }
+.pv-comp.pv-ze{ --pv-u:1.5px; }
+.pv-body{ position:relative; display:grid; grid-template-columns:auto auto minmax(8rem,1fr); grid-template-areas:"h h h" "z e t"; gap:.4rem; align-items:start; justify-content:center; }
+.pv-ze .pv-body{ grid-template-areas:"z e t"; }
+.pv-view-material .pv-body{ grid-template-columns:auto auto; grid-template-areas:"h h" "z e"; }
+.pv-view-material.pv-ze .pv-body{ grid-template-areas:"z e"; }
+.pv-view-table .pv-body{ grid-template-columns:minmax(0,1fr); grid-template-areas:"t"; }
+.pv-mat{ display:contents; }
+.pv-zone{ display:flex; flex-direction:column; align-items:center; gap:.15rem; min-width:6.6rem; border:.12rem solid #9aa2a8; border-radius:.6rem; background:#fff; overflow:hidden; }
+.pv-zone-h{ grid-area:h; justify-self:start; } .pv-zone-z{ grid-area:z; } .pv-zone-e{ grid-area:e; }
+.pv-tab{ grid-area:t; align-self:stretch; min-width:0; max-width:17rem; justify-self:start; width:100%; }
+.pv-view-table .pv-tab{ max-width:34rem; justify-self:center; }
+.pv-view-table .pv-head{ gap:.2rem; padding:.1rem; }
+.pv-head{ align-self:stretch; display:flex; align-items:center; justify-content:center; gap:.45rem; padding:.1rem .2rem; color:#fff; font-weight:700; font-size:1.1rem; text-shadow:0 0 .15rem rgba(0,0,0,.6); }
+.pv-head .pv-btn{ text-shadow:none; color:var(--ink); min-height:48px; }
+.pv-head .pv-count{ min-width:1.4em; text-align:center; font-size:1.3rem; }
+.pv-pic{ display:grid; place-items:start center; width:100%; min-height:48px; padding:.3rem; border:0; background:transparent; }
+.pv-svg{ max-width:100%; height:auto; }
+.pv-dots{ width:100%; max-width:9rem; }
+.pv-view-table .pv-dots{ max-width:11rem; }
+.pv-view-table .pv-cell{ min-height:8rem; }
+.pv-pm,.pv-ex{ display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem; padding:.2rem .2rem 0; }
+.pv-ex:empty{ display:none; }
+.pv-btn{ min-width:48px; min-height:48px; padding:0 .4rem; border:.1rem solid #9aa2a8; border-bottom-width:.22rem; border-radius:.55rem; background:#fff; font-size:1.45rem; font-weight:700; line-height:1; }
+.pv-ex .pv-btn{ font-size:1rem; }
+.pv-btn:disabled{ opacity:.35; }
+.pv-btn.is-ready:not(:disabled){ border-color:var(--accent-d); box-shadow:0 0 0 .14rem var(--star); }
+.pv-table{ display:flex; height:100%; min-height:8rem; border:.14rem solid #5d6165; border-radius:.6rem; background:#fff; overflow:hidden; }
+.pv-col{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; min-width:0; }
+.pv-col + .pv-col{ border-left:.1rem solid #5d6165; }
+.pv-cell{ flex:1; display:grid; place-items:start center; width:100%; min-height:5rem; padding:.3rem; border:0; background:#fff; touch-action:none; }
+.pv-zone.is-hl,.pv-col.is-hl{ box-shadow:inset 0 0 0 .2rem var(--hint); }
+.pv-zone.pop .pv-svg,.pv-col.pop .pv-svg{ animation:pv-pop .2s ease-out; }
+.pv-zone.is-merge .pv-svg,.pv-col.is-merge .pv-svg{ animation:pv-merge .38s ease-in forwards; }
+.pv-ghost{ position:fixed; z-index:80; width:2rem; height:2rem; border-radius:50%; border:2px solid rgba(0,0,0,.5); transform:translate(-50%,-50%); pointer-events:none; }
+@keyframes pv-pop{ from{ transform:scale(.9); } }
+@keyframes pv-merge{ to{ transform:scale(.6); opacity:.3; } }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+/* Hunderterfeld ist breit: „Wechseln“ steht neben der Kopfzeile und spart eine Zeile Höhe */
+.pv-zone-h{ flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:0; }
+.pv-zone-h .pv-head{ flex:1 1 auto; align-self:auto; }
+.pv-zone-h .pv-ex{ flex:0 0 auto; align-items:center; padding:.1rem .25rem; }
+.pv-zone-h .pv-pic{ flex:1 1 100%; }

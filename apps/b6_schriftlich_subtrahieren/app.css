@@ -1,0 +1,70 @@
+/* B6 Schriftliche Subtraktion – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.b6-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .6rem; }
+.b6-zone:empty{ display:none; }
+.b6-mat{ width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.8rem 1.2rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.b6-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.b6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.b6-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.b6-info{ min-height:3.2rem; margin:0; font-weight:700; max-width:17rem; }
+.b6-side{ display:flex; flex-direction:column; align-items:center; gap:.5rem; flex:1 1 14rem; min-width:0; max-width:19rem; }
+.b6-mat:has(.b6-side){ flex-wrap:nowrap; align-items:flex-start; }
+.b6-tools{ display:flex; justify-content:center; }
+.b6-step{ min-height:3rem; min-width:11rem; }
+.b6-saybox{ flex:1 1 100%; display:flex; align-items:center; justify-content:center; gap:.6rem; }
+.b6-saybox[hidden]{ display:none; }
+.b6-say{ margin:0; padding:.4rem .8rem; border-radius:.7rem; background:#fff; border:.14rem solid var(--line); font-weight:700; }
+
+/* Material: Plättchen einer Spalte */
+.b6-material{ display:flex; flex-direction:column; gap:.35rem; min-width:12rem; max-width:19rem; width:100%; min-height:7rem; padding:.5rem .6rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; }
+.b6-material[hidden]{ display:none; }
+.b6-mhead{ font-weight:700; }
+.b6-prow{ display:flex; flex-wrap:wrap; align-items:center; gap:.18rem; min-height:1.5rem; }
+.b6-plate{ width:1.25rem; height:1.25rem; border-radius:50%; border:.09rem solid rgba(0,0,0,.55); }
+.b6-plate.b6-gap{ margin-right:.5rem; }
+.b6-c0{ background:#3f72af; } .b6-c1{ background:#d0312d; } .b6-c2{ background:#3f9a5a; } .b6-c3{ background:#8a9299; }
+.b6-plate.is-new{ box-shadow:0 0 0 .14rem #f2b705; }
+.b6-plate.is-gone{ background:transparent; border-style:dashed; opacity:.75; }
+.b6-bundle{ padding:.2rem .3rem; border:.14rem dashed #5d6165; border-radius:.6rem; background:#fff8dc; }
+.b6-arrow{ margin-left:.4rem; font-weight:700; white-space:nowrap; }
+
+/* Probe: Urteil */
+.b6-verdicts{ flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.b6-verdict{ min-height:3rem; padding:.2rem 1rem; font-weight:700; }
+.b6-verdict.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.choices .choice{ text-align:left; }
+
+/* Ziffernkarten und Aufgabenkarten (Forscher) */
+.b6-digits{ display:flex; gap:.5rem; }
+.b6-dcard{ display:grid; place-items:center; width:3.2rem; height:4.2rem; border:.16rem solid var(--accent-d); border-radius:.6rem; background:#fff; font-size:2.2rem; font-weight:700; }
+.b6-cards{ display:grid; grid-template-columns:repeat(2, minmax(9rem, 1fr)); gap:.7rem; }
+.b6-card{ min-height:3.6rem; font-size:1.5rem; font-weight:700; white-space:nowrap; }
+.b6-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+
+/* Differenz-Duell */
+.tool-box.b6-duell{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.7rem; padding:.6rem; }
+.b6-dtop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.b6-dtop .prompt{ flex:1 1 18rem; margin:0; }
+.b6-digit{ display:grid; place-items:center; width:3.6rem; height:4.4rem; border:.18rem solid var(--accent-d); border-radius:.6rem; background:#fff; font-size:2.6rem; font-weight:700; }
+.b6-digit:empty{ border-style:dashed; border-color:var(--line); }
+.b6-draw{ min-height:3rem; }
+.b6-boards{ display:flex; flex-wrap:wrap; justify-content:center; gap:1rem 2.5rem; }
+.b6-board{ display:flex; flex-direction:column; gap:.3rem; padding:.6rem .8rem; border:.16rem solid var(--line); border-radius:.8rem; background:#fff; }
+.b6-board.is-turn{ border-color:var(--accent-d); background:var(--accent-soft); }
+.b6-bhead{ font-weight:700; text-align:center; }
+.b6-zrow{ display:flex; gap:.3rem; align-items:center; }
+.b6-zsign{ width:1.6rem; font-size:1.8rem; font-weight:700; text-align:center; }
+.b6-zcell{ width:3.4rem; height:3.4rem; padding:0; font-size:2rem; font-weight:700; }
+.b6-zcell.is-set{ background:#fff; opacity:1; color:var(--ink); }
+.b6-zline{ height:.24rem; border-radius:.2rem; background:#2f3437; }
+.b6-zsum{ min-height:1.8rem; font-weight:700; font-size:1.4rem; text-align:right; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .b6-mat{ padding:.1rem; gap:.4rem .8rem; }
+  .b6-mat:has(.b6-side){ flex-wrap:wrap; align-items:center; }
+  .b6-side{ flex:1 1 100%; max-width:none; }
+  .b6-mat .sc{ --sc-cell:48px; }
+  .b6-info{ min-height:1.6rem; max-width:none; }
+  .b6-material{ min-height:4rem; }
+  .b6-term{ font-size:1.7rem; }
+}

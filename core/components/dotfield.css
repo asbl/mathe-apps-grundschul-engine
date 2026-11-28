@@ -1,0 +1,10 @@
+/* Hunderterpunktfeld mit Malwinkel */
+.df{ width:100%; display:flex; justify-content:center; user-select:none; -webkit-user-select:none; line-height:1; }
+.df-box{ position:relative; width:min(100%, var(--df-w, 26rem)); border-radius:.8rem; }
+.df-svg{ display:block; width:100%; height:auto; touch-action:none; border-radius:.8rem; }
+.df-svg:focus{ outline:none; }
+.df-svg:focus-visible{ box-shadow:0 0 0 .22rem var(--focus); }
+.df:not(.is-static) .df-svg{ cursor:pointer; }
+.df-turn .df-svg{ animation:df-turn .4s ease-out; }
+@keyframes df-turn{ from{ transform:rotate(-90deg) scale(.85); opacity:.5; } }
+@media (prefers-reduced-motion: reduce){ .df-turn .df-svg{ animation:none; } }

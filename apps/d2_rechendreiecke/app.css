@@ -1,0 +1,65 @@
+/* D2 Rechendreiecke – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.d2-zone{ flex:1 1 100%; }
+.d2-zone:empty{ display:none; }
+.d2-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.d2-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.d2-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+
+/* Dreieck: Fläche 300 × 250 Einheiten, unten Platz für die Außenzahl */
+.d2-tri{ --d2-w:24rem; position:relative; width:var(--d2-w); height:calc(var(--d2-w) * 250 / 300 + 4.2rem); max-width:100%; flex:0 0 auto; }
+.d2-svg{ position:absolute; left:0; top:0; width:100%; height:calc(var(--d2-w) * 250 / 300); }
+.d2-in{ stroke:#22262a; stroke-width:2.5; stroke-linejoin:round; }
+.d2-ta{ fill:#fff3c9; } .d2-tb{ fill:#dbeaf9; } .d2-tc{ fill:#dff3df; }
+.d2-frame{ fill:none; stroke:#22262a; stroke-width:4; stroke-linejoin:round; }
+.d2-cell{ position:absolute; transform:translate(-50%, -50%); display:grid; place-items:center; min-width:4.4rem; min-height:3.4rem; font-size:1.8rem; font-weight:700; }
+.d2-a{ left:50%; top:calc(var(--d2-w) * 95 / 300); }
+.d2-b{ left:29%; top:calc(var(--d2-w) * 204 / 300); }
+.d2-c{ left:71%; top:calc(var(--d2-w) * 204 / 300); }
+.d2-ab{ left:11.5%; top:calc(var(--d2-w) * 112 / 300); }
+.d2-ac{ left:88.5%; top:calc(var(--d2-w) * 112 / 300); }
+.d2-bc{ left:50%; top:calc(var(--d2-w) * 250 / 300 + 2.2rem); }
+.d2-outer{ border:.16rem solid #22262a; border-radius:.6rem; background:#fff; }
+.d2-outer.is-open, .d2-outer:has(.d2-pick), .d2-outer:has(.d2-edit){ border-color:transparent; background:transparent; }
+.d2-cell .slot{ min-width:4.2rem; }
+.d2-cell.is-unknown{ color:#6b7278; }
+.d2-cell.is-change .d2-val{ display:inline-flex; align-items:center; gap:.3rem; }
+.d2-plus{ padding:.05rem .4rem; border-radius:.6rem; background:var(--accent-d, #1d5fa8); color:#fff; font-size:1.2rem; }
+.d2-cell.is-near{ box-shadow:0 0 0 .22rem var(--hint, #d9822b); border-radius:.6rem; }
+.d2-cell.is-new{ box-shadow:0 0 0 .24rem var(--ok, #2f8f4e); border-radius:.6rem; background:var(--okbg, #e6f4ea); }
+.d2-pick, .d2-edit{ min-width:4.2rem; min-height:3.2rem; padding:0 .3rem; font-size:1.7rem; font-weight:700; }
+.d2-pick.is-sel, .d2-edit.is-active, .d2-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.d2-edit.is-bad, .d2-cell.is-bad{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.d2-cell.is-fixed{ color:#22262a; }
+.d2-inner.is-fixed .d2-val{ text-decoration:underline; text-decoration-thickness:.1em; text-underline-offset:.2em; }
+.d2-dots{ display:grid; grid-template-columns:repeat(3, auto); gap:.2rem; place-items:center; min-width:1.4rem; min-height:1.4rem; }
+.d2-dot{ width:1.25rem; height:1.25rem; border-radius:50%; background:#d0312d; border:.09rem solid rgba(0,0,0,.55); }
+
+.d2-rule{ margin:0; font-weight:700; color:#4a5258; text-align:center; }
+
+/* Karten (Forscher) */
+.d2-cards{ display:grid; grid-template-columns:repeat(2, minmax(9rem, 1fr)); gap:.6rem; }
+.d2-card{ min-height:3.4rem; font-size:1.6rem; font-weight:700; white-space:nowrap; }
+.choices .choice{ text-align:left; }
+
+/* Dreieck-Tausch */
+.tool-box.d2-free{ align-items:flex-start; justify-content:center; gap:1rem 1.6rem; padding:.6rem; flex-wrap:wrap; }
+.d2-left{ flex:1 1 22rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; min-width:0; }
+.d2-left .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.d2-host .d2-tri{ --d2-w:17rem; }
+.d2-btns{ display:flex; gap:.6rem; }
+.d2-go, .d2-load{ min-height:3rem; min-width:9rem; }
+.d2-code{ margin:0; min-height:1.4rem; font-weight:700; }
+.d2-coderow{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.d2-codein{ min-height:3rem; width:13rem; padding:.2rem .6rem; border:.14rem solid #8a9399; border-radius:.5rem; font:inherit; }
+.d2-entry{ flex:0 0 auto; width:min(100%, 21rem); }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .d2-mat{ padding:.1rem; }
+  .d2-tri{ --d2-w:17rem; }
+  .d2-rule{ display:none; }
+  .d2-mat{ gap:.2rem; }
+  .tool-box.d2-free{ flex-wrap:nowrap; flex-direction:column; align-items:center; overflow:auto; }
+  .d2-left{ flex:0 0 auto; width:100%; }
+  .d2-host .d2-tri{ --d2-w:16rem; }
+}

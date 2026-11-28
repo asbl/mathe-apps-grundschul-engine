@@ -1,0 +1,49 @@
+{
+  "id": "a7",
+  "file": "a7_hundertertafel.html",
+  "title": "Hundertertafel",
+  "subtitle": "Hundertertafel, Ausschnitte, Pfeilwege, Tausenderbuch",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "hundredchart"],
+  "modes": [
+    {"id": "erkunden", "title": "Erkunden", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fuellen", "title": "Leere Tafel füllen", "phase": 2, "ab": "I", "levels": [1, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ausschnitt", "title": "Ausschnitte", "phase": 2, "ab": "I-II", "levels": [4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "puzzle", "title": "Puzzle", "phase": 2, "ab": "II", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "pfeile", "title": "Pfeilwege", "phase": 2, "ab": "II", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Zahlenrätsel", "phase": 4, "ab": "II", "levels": [2, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Muster färben", "phase": 1, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "versteckt", "title": "Zahl versteckt", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Tafel-Forscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Tafel bis 20", "zr": 20},
+    {"id": 2, "title": "Hundertertafel mit Zahlen", "zr": 100},
+    {"id": 3, "title": "Leere Hundertertafel", "zr": 100},
+    {"id": 4, "title": "Ausschnitte", "zr": 100},
+    {"id": 5, "title": "Tausenderbuch", "zr": 1000}
+  ],
+  "settings": {"null": false},
+  "settingsInfo": {
+    "null": {"label": "Tafel von 0 bis 99 (sonst 1 bis 100)"}
+  },
+  "errorCodes": {
+    "ZEILE_SPALTE": "Zeile und Spalte verwechselt (±1 und ±10)",
+    "DREHER": "Zahlendreher (47 → 74)",
+    "ZEHNER_ENDE": "Fehler am Zeilenende (39 → 40 → 41)",
+    "Z±1": "um eins daneben",
+    "Z±10": "um einen Zehner daneben"
+  },
+  "competences": [
+    {"id": "ort", "title": "Zahlen in der Hundertertafel und im Tausenderbuch finden", "modes": ["fuellen", "puzzle"],
+     "hefte": {"standard": ["K2 „Hundertertafel“ S. ?", "K3-3 S. ?"], "F": ["K2F „Hundertertafel“ S. ?", "K3-3F S. ?"]}},
+    {"id": "nachbar", "title": "Nachbarschaften nutzen: ±1 und ±10 (Ausschnitte, Pfeilwege)", "modes": ["ausschnitt", "pfeile"],
+     "hefte": {"standard": ["K2 „Wiederholung“ S. ?", "K3-3 S. ?"], "F": ["K2F „Wiederholung“ S. ?"]}},
+    {"id": "muster", "title": "Zahleigenschaften und Muster in der Tafel", "modes": ["raetsel", "muster"],
+     "hefte": {"standard": ["K2 „Wiederholung“ S. ?"], "F": ["K2F „Wiederholung“ S. ?"]}},
+    {"id": "forschen", "title": "Tafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+  ]
+}

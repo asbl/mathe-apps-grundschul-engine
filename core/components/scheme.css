@@ -1,0 +1,32 @@
+/* Rechenschema auf Karopapier */
+.sc{ --sc-cell:52px; display:inline-flex; flex-direction:column; align-items:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.sc-wrap{ position:relative; padding:calc(var(--sc-cell) / 2); border:.14rem solid #9aa2a8; border-radius:.6rem; background-color:#fff;
+  background-image:linear-gradient(#cfe0f1 1px, transparent 1px), linear-gradient(90deg, #cfe0f1 1px, transparent 1px); background-size:calc(var(--sc-cell) / 2) calc(var(--sc-cell) / 2); background-position:-1px -1px; }
+.sc-grid{ display:flex; flex-direction:column; }
+.sc-row{ display:flex; align-items:stretch; }
+.sc-sign{ width:var(--sc-cell); height:var(--sc-cell); display:grid; place-items:center; font-size:calc(var(--sc-cell) * .62); font-weight:700; }
+.sc-cell{ position:relative; width:var(--sc-cell); height:var(--sc-cell); display:grid; place-items:center; padding:0; margin:0; border:0; border-radius:.35rem; background:transparent; color:var(--ink); font:inherit; font-weight:700; font-size:calc(var(--sc-cell) * .66); }
+.sc-cell.is-col{ background:rgba(255,226,122,.45); }
+button.sc-cell{ cursor:pointer; }
+.sc-cell.is-open{ box-shadow:inset 0 0 0 .12rem #9aa2a8; background:rgba(255,255,255,.9); }
+.sc-cell.is-open.is-col{ background:#fff6cf; }
+.sc-cell.is-active{ box-shadow:inset 0 0 0 .22rem var(--accent-d); background:#fff; }
+.sc-cell.is-ok{ box-shadow:inset 0 0 0 .2rem var(--ok); background:var(--okbg); }
+.sc-cell.is-again{ box-shadow:inset 0 0 0 .2rem var(--hint); background:var(--hintbg); }
+.sc-cell:focus{ outline:none; }
+.sc-cell:focus-visible{ outline:.2rem solid var(--focus); outline-offset:-.2rem; }
+/* Übertrag: eigene kleine Ziffer (die Tippfläche bleibt groß) */
+.sc-carry .sc-digit{ display:grid; place-items:center; width:52%; height:52%; font-size:max(20px, calc(var(--sc-cell) * .4)); color:#b3261e; border-radius:.2rem; }
+.sc-carry.is-open{ box-shadow:none; background:transparent; }
+.sc-carry.is-open .sc-digit{ box-shadow:inset 0 0 0 .1rem #9aa2a8; background:rgba(255,255,255,.9); }
+.sc-carry.is-active{ box-shadow:none; background:transparent; }
+.sc-carry.is-active .sc-digit{ box-shadow:inset 0 0 0 .2rem var(--accent-d); background:#fff; }
+.sc-comma{ width:calc(var(--sc-cell) * .3); display:grid; place-items:end center; padding-bottom:calc(var(--sc-cell) * .12); font-size:calc(var(--sc-cell) * .66); font-weight:700; }
+.sc-line{ height:.26rem; margin:.1rem 0; border-radius:.2rem; background:#2f3437; }
+/* Wechselzeile (Abziehen mit Entbündeln): kleine Zahlen über dem Minuenden, die alte Ziffer ist durchgestrichen */
+.sc-ex .sc-digit{ display:grid; place-items:center; min-width:62%; height:58%; padding:0 .1rem; font-size:max(20px, calc(var(--sc-cell) * .4)); color:#5b2a86; border-radius:.2rem; }
+.sc-ex.is-open{ box-shadow:none; background:transparent; }
+.sc-ex.is-open .sc-digit{ box-shadow:inset 0 0 0 .1rem #9aa2a8; background:rgba(255,255,255,.9); }
+.sc-ex.is-active{ box-shadow:none; background:transparent; }
+.sc-ex.is-active .sc-digit{ box-shadow:inset 0 0 0 .2rem var(--accent-d); background:#fff; }
+.sc-num.is-struck .sc-digit{ color:#6b7278; text-decoration:line-through; text-decoration-thickness:.09em; }

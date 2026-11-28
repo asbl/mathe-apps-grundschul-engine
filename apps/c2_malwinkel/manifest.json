@@ -1,0 +1,48 @@
+{
+  "id": "c2",
+  "file": "c2_malwinkel.html",
+  "title": "Malwinkel",
+  "subtitle": "Einmaleins am Punktefeld: Kernaufgaben, Zerlegen, Nachbaraufgaben",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "dotfield"],
+  "modes": [
+    {"id": "erkunden", "title": "Malwinkel erkunden", "phase": 1, "ab": "I", "free": true, "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeige", "title": "Zeige die Aufgabe", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "siehst", "title": "Welche Aufgabe siehst du?", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kern", "title": "Kernaufgaben finden", "phase": 2, "ab": "I", "levels": [3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zerlegen", "title": "Zerlegen", "phase": 2, "ab": "II", "levels": [3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachbar", "title": "Nachbaraufgaben", "phase": 2, "ab": "I-II", "levels": [3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "augenzu", "title": "Augen zu", "phase": 3, "ab": "II", "levels": [4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "reihe", "title": "Blitz-Reihe", "phase": 4, "ab": "I", "levels": [1, 3, 4, 5, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Malwinkel-Duell", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Malforscher", "ab": "III", "levels": [6], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Reihen mit 2, 5 und 10", "zr": 100},
+    {"id": 2, "title": "Quadrataufgaben", "zr": 100},
+    {"id": 3, "title": "Reihen mit 4 und 8", "zr": 100},
+    {"id": 4, "title": "Reihen mit 3 und 6", "zr": 100},
+    {"id": 5, "title": "Reihen mit 9 und 7", "zr": 100},
+    {"id": 6, "title": "Gemischt", "zr": 100},
+    {"id": 7, "title": "Mit Zehnerzahlen (3 · 40)", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NACHBAR_FALSCH": "Nachbaraufgabe mit dem falschen Faktor (6 · 7 = 5 · 7 + 6)",
+    "REIHE_VERSPRUNG": "in der Reihe um einen Schritt verrutscht",
+    "ADDIERT_FAKTOREN": "Faktoren addiert (6 · 7 = 13)",
+    "ZERL_FALSCH": "Zerlegung passt nicht zur Aufgabe"
+  },
+  "competences": [
+    {"id": "feld", "title": "Malaufgaben am Punktefeld zeigen und ablesen", "modes": ["zeige", "siehst"],
+     "hefte": {"standard": ["K2 „Einmaleins: Punktefelder“ S. ?", "K3-11 S. ?"], "F": ["K2F „Einmaleins: Punktefelder“ S. ?"]}},
+    {"id": "ableiten", "title": "Schwere Aufgaben aus Kernaufgaben ableiten (Zerlegen, Nachbaraufgaben)", "modes": ["kern", "zerlegen", "nachbar", "augenzu"],
+     "hefte": {"standard": ["K2 „Einmaleins: schwere aus leichten Aufgaben“ S. ?", "K3-11 S. ?"], "F": ["K2F „Einmaleins: Nachbaraufgaben“ S. ?"]}},
+    {"id": "reihen", "title": "Einmaleinsreihen über Kernaufgaben", "modes": ["reihe"],
+     "hefte": {"standard": ["K2 „Einmaleins: Reihen“ S. ?"], "F": ["K2F „Einmaleins: Reihen“ S. ?"]}},
+    {"id": "forschen", "title": "Muster im Einmaleins untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["Fuchs K2-4 S. ?"], "F": []}}
+  ]
+}

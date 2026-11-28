@@ -1,0 +1,51 @@
+{
+  "id": "c3",
+  "file": "c3_einmaleins.html",
+  "title": "Einmaleins-Tafel",
+  "subtitle": "Blitzrechnen mit Kartei, Umkehraufgaben, Tafel-Puzzle",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "dotfield", "multable"],
+  "modes": [
+    {"id": "tafel", "title": "Meine Tafel", "phase": 1, "ab": "I", "free": true, "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "blitz", "title": "Tägliche Blitzrunde", "phase": 4, "ab": "I", "size": 10, "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "reihe", "title": "Reihe üben", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umkehr", "title": "Umkehraufgaben", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "puzzle", "title": "Tafel-Puzzle", "phase": 2, "ab": "II", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bingo", "title": "Bingo", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rennen", "title": "Einmaleins-Rennen", "phase": 4, "ab": "I", "free": true, "partner": true, "timed": true, "levels": [5], "profiles": ["S", "Fuchs"]},
+    {"id": "detektiv", "title": "Zahlen-Detektiv", "phase": 4, "ab": "II", "levels": [3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Tafel-Muster", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Reihen mit 2, 5 und 10", "zr": 100},
+    {"id": 2, "title": "Dazu die Quadrataufgaben", "zr": 100},
+    {"id": 3, "title": "Dazu die Reihen mit 4 und 8", "zr": 100},
+    {"id": 4, "title": "Dazu die Reihen mit 3 und 6", "zr": 100},
+    {"id": 5, "title": "Dazu die Reihen mit 9 und 7", "zr": 100},
+    {"id": 6, "title": "Geteilt", "zr": 100}
+  ],
+  "settings": {"zeit": 4, "zeitF": false, "tausch": true, "rennen": false},
+  "settingsInfo": {
+    "zeit": {"label": "Blitz-Zeit in Sekunden (schneller = eine Karte weiter)", "min": 2, "max": 10},
+    "zeitF": {"label": "Zeitgrenze auch im F-Profil (sonst zählt dort nur richtig oder falsch)"},
+    "tausch": {"label": "Tauschaufgaben gemeinsam färben und einordnen (6 · 7 und 7 · 6)"},
+    "rennen": {"label": "Einmaleins-Rennen freischalten (Zeitspiel zu zweit)"}
+  },
+  "errorCodes": {
+    "REIHE_VERWECHSELT": "Ergebnis aus der Nachbarreihe oder einen Schritt daneben",
+    "ZAEHLT_REIHE": "braucht lange: sagt vermutlich die Reihe auf",
+    "UMKEHR_FALSCH": "Umkehraufgabe: Zahlen der Aufgabe statt des fehlenden Faktors"
+  },
+  "competences": [
+    {"id": "auswendig", "title": "Einmaleinssätze auswendig (Blitzrechnen)", "modes": ["blitz", "reihe"],
+     "hefte": {"standard": ["K2 „Einmaleins-Tafel“ S. 3", "K3-11 S. ?"], "F": ["K2F „Einmaleins-Tafel“ S. ?"]}},
+    {"id": "umkehr", "title": "Umkehraufgaben und Geteilt", "modes": ["umkehr"],
+     "hefte": {"standard": ["K3-12 S. ?"], "F": ["K3-12F S. ?"]}},
+    {"id": "struktur", "title": "Aufbau der Einmaleins-Tafel nutzen", "modes": ["puzzle", "detektiv"],
+     "hefte": {"standard": ["K2 „Einmaleins-Tafel“ S. ?"], "F": []}},
+    {"id": "forschen", "title": "Muster in der Tafel untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-11 S. ?"], "F": []}}
+  ]
+}

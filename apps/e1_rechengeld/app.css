@@ -1,0 +1,48 @@
+/* E1 Rechengeld – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.e1-zone{ flex:1 1 100%; }
+.e1-zone:empty{ display:none; }
+.e1-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.e1-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.e1-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.e1-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
+.e1-mat .slots{ align-items:center; }
+.e1-mat .slot-row{ justify-content:center; }
+.e1-mat .mo-tray{ min-height:6.2rem; }
+.e1-col{ display:flex; flex-direction:column; align-items:center; gap:.3rem; width:100%; }
+.e1-head{ font-weight:700; }
+.e1-list{ list-style:none; margin:0; padding:.4rem .7rem; border:.14rem solid var(--line); border-radius:.6rem; background:#fffdf0; display:flex; flex-direction:column; gap:.2rem; min-width:15rem; }
+.e1-list li{ display:flex; justify-content:space-between; gap:1.2rem; font-size:1.3rem; font-weight:700; }
+.e1-list.e1-row{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.3rem 1.4rem; min-width:0; }
+.e1-list.e1-row li{ gap:.5rem; }
+.e1-price{ color:var(--accent-d); white-space:nowrap; }
+.e1-table{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.e1-tag{ display:flex; flex-direction:column; align-items:center; min-width:6.4rem; padding:.2rem .7rem; border:.14rem solid var(--line); border-radius:.6rem; background:#fff; }
+.e1-taglabel{ font-weight:700; color:#5d6165; }
+.e1-tagval{ font-size:1.5rem; font-weight:700; white-space:nowrap; }
+.e1-cards{ display:grid; grid-template-columns:repeat(2, minmax(10rem, 1fr)); gap:.6rem; }
+.e1-card{ min-height:3.4rem; font-size:1.3rem; font-weight:700; }
+.e1-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.e1-coins{ display:flex; gap:.6rem; }
+.e1-keep{ min-height:3rem; min-width:8rem; }
+.e1-kept{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.3rem .5rem; }
+.e1-chip{ padding:.1rem .6rem; border:.12rem solid var(--line); border-radius:.6rem; background:#fff; font-weight:700; white-space:nowrap; }
+.e1-note{ min-height:1.6rem; margin:0; font-weight:700; color:#8a4b00; text-align:center; }
+.choices .choice{ text-align:left; }
+
+/* Kaufladen */
+.tool-box.e1-shop{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.6rem; padding:.6rem; }
+.e1-shoptop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.e1-shoptop .prompt{ flex:1 1 18rem; margin:0; }
+.e1-go{ min-height:3rem; min-width:10rem; }
+.e1-shophost{ display:flex; justify-content:center; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .e1-mat{ padding:.1rem; gap:.3rem; }
+  .e1-term{ font-size:1.6rem; }
+  .e1-mat .mo-tray{ min-height:4rem; padding:.3rem; }
+  .e1-mat .mo{ gap:.3rem; }
+  .e1-mat .mo-purse{ padding:.25rem .3rem; gap:.25rem; }
+  .e1-list li{ font-size:1.25rem; }
+  .e1-cards{ grid-template-columns:1fr 1fr; }
+}

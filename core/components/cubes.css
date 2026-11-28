@@ -1,0 +1,12 @@
+/* Würfelgebäude im Schrägbild */
+.cu{ --cu-w:20rem; display:flex; flex-direction:column; align-items:center; gap:.4rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.cu-face{ position:relative; width:min(100%, var(--cu-w)); border-radius:.6rem; }
+.cu-svg{ display:block; width:100%; height:auto; max-height:var(--cu-h, none); touch-action:manipulation; }
+.cu:not(.is-static) .cu-cell, .cu:not(.is-static) .cu-top, .cu:not(.is-static) .cu-side{ cursor:pointer; }
+.cu-bar{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.cu-bar[hidden]{ display:none; }
+.cu-btn{ min-height:3rem; padding:.2rem .8rem; }
+.cu-btn[aria-pressed="true"]{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .18rem var(--accent-d); }
+.cu-small{ --cu-w:10rem; }
+.cu-cell:focus{ outline:none; }
+.cu-cell:focus-visible{ outline:none; stroke:var(--accent-d, #1d5fa8); stroke-width:4; }

@@ -1,0 +1,92 @@
+/* D3 Entdeckerpäckchen – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.d3-zone{ flex:1 1 100%; }
+.d3-zone:empty{ display:none; }
+.d3-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.d3-mat.d3-wide{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; }
+.d3-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.d3-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+
+/* Karteikarte */
+.d3-card{ display:flex; flex-direction:column; gap:.25rem; padding:.6rem .9rem; border:.16rem solid #b7a26a; border-radius:.8rem; background:#fff8e3; box-shadow:.22rem .22rem 0 #e6d9b0; }
+.d3-line{ display:grid; grid-template-columns:4.4rem 1.6rem 4.4rem 1.6rem 4.6rem; align-items:center; justify-items:center; min-height:3rem; padding:0 .4rem; font-size:1.7rem; font-weight:700; border-radius:.5rem; }
+button.d3-line{ background:#fff; }
+.d3-line.is-sel, .d3-dir.is-sel, .d3-amt.is-sel, .d3-pair.is-sel, .d3-opbtn.is-sel, .d3-gcell.is-active{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.d3-num{ white-space:nowrap; }
+.d3-num .slot, .d3-gcell{ min-width:4.2rem; min-height:3rem; }
+.d3-gcell{ padding:0 .3rem; font-size:1.6rem; font-weight:700; }
+.d3-op{ color:#4a5258; }
+.d3-term{ padding:.35rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.d3-term.is-new, .d3-bead.is-new{ border-color:var(--ok, #2f8f4e); background:var(--okbg, #e6f4ea); }
+.d3-after[hidden]{ display:none; }
+.d3-note{ margin:0; font-weight:700; text-align:center; min-height:1.4rem; flex:1 1 100%; }
+
+/* Regel beschreiben */
+.d3-rules{ display:flex; flex-direction:column; gap:.4rem; width:16.5rem; flex:0 0 auto; }
+.d3-wide .d3-line{ min-height:2rem; font-size:1.3rem; grid-template-columns:3rem 1.1rem 3rem 1.1rem 3.2rem; padding:0 .2rem; }
+.d3-wide .d3-card{ padding:.4rem .6rem; gap:.1rem; }
+.d3-mat.d3-wide{ flex-wrap:nowrap; }
+.d3-mat.d3-wide:has(.d3-editor){ flex-direction:column; }
+.d3-rule{ display:flex; flex-direction:column; gap:.25rem; padding:.3rem .5rem; border-radius:.6rem; background:#fff; border:.12rem solid var(--line); }
+.d3-who{ font-weight:700; }
+.d3-dirs, .d3-amts{ display:flex; align-items:center; gap:.3rem; }
+.d3-dir{ flex:1 1 0; min-width:0; min-height:3rem; padding:.1rem .2rem; font-weight:700; }
+.d3-amt{ flex:1 1 0; min-width:48px; min-height:3rem; padding:0 .1rem; font-weight:700; }
+.d3-by{ font-weight:700; }
+
+/* Editor */
+.d3-editor{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.d3-steppers{ display:flex; flex-direction:column; gap:.2rem; }
+.d3-stepper{ display:grid; grid-template-columns:10.5rem 3rem 4rem 3rem; align-items:center; gap:.3rem; }
+.d3-slabel{ font-weight:700; line-height:1.15; }
+.d3-sbtn{ min-width:3rem; min-height:3rem; padding:0; font-size:1.5rem; font-weight:700; }
+.d3-sval{ text-align:center; font-size:1.5rem; font-weight:700; }
+.d3-edcard.is-out .d3-card{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+
+/* Zahlenkette */
+.d3-beads{ display:flex; align-items:center; justify-content:center; gap:.9rem; }
+.d3-bead{ position:relative; display:grid; place-items:center; min-width:4.4rem; height:4.4rem; padding:0 .3rem; border-radius:2.2rem; border:.16rem solid #22262a; background:#dbeaf9; font-size:1.8rem; font-weight:700; }
+.d3-bead + .d3-bead::before{ content:""; position:absolute; left:-1.05rem; top:50%; width:.9rem; border-top:.16rem solid #22262a; }
+.d3-bead.is-goal{ background:#fff3c9; }
+.d3-bead.is-open{ background:#fff; border-style:dashed; }
+
+/* Rechenzug */
+.d3-train{ display:flex; align-items:flex-end; justify-content:center; gap:.3rem; flex-wrap:wrap; }
+.d3-loco, .d3-station, .d3-wagon{ display:grid; place-items:center; min-width:5rem; min-height:4.2rem; padding:.2rem .6rem; border:.16rem solid #22262a; font-weight:700; }
+.d3-loco{ border-radius:1.4rem .5rem .3rem .3rem; background:#f2a23a; }
+.d3-wagon{ border-radius:.4rem; background:#dbeaf9; font-size:1.7rem; border-bottom-width:.5rem; }
+.d3-station{ border-radius:.4rem; background:#dff3df; margin-left:.6rem; }
+.d3-lab{ font-size:1rem; }
+.d3-big{ font-size:1.9rem; }
+
+/* Karten (Forscher) */
+.d3-pairs{ display:grid; grid-template-columns:repeat(3, minmax(6rem, 1fr)); gap:.6rem; }
+.d3-pair{ min-height:3.4rem; font-size:1.6rem; font-weight:700; white-space:nowrap; }
+.choices .choice{ text-align:left; }
+
+/* Muster-Raten */
+.tool-box.d3-free{ align-items:flex-start; justify-content:center; gap:1rem 1.6rem; padding:.6rem; flex-wrap:wrap; }
+.d3-left{ flex:1 1 24rem; display:flex; flex-direction:column; align-items:center; gap:.45rem; min-width:0; }
+.d3-left .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.d3-rmid{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.d3-ops{ display:flex; gap:.5rem; }
+.d3-opbtn, .d3-go, .d3-load{ min-height:3rem; min-width:9rem; }
+.d3-code{ margin:0; min-height:1.4rem; font-weight:700; }
+.d3-coderow{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.d3-codein{ min-height:3rem; width:13rem; padding:.2rem .6rem; border:.14rem solid #8a9399; border-radius:.5rem; font:inherit; }
+.d3-entry{ flex:0 0 auto; width:min(100%, 21rem); }
+.d3-free .d3-editor{ flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.4rem 1.2rem; }
+.d3-free .d3-edcard .d3-line{ min-height:2rem; font-size:1.3rem; grid-template-columns:3rem 1.1rem 3rem 1.1rem 3.2rem; }
+.d3-free .d3-edcard .d3-card{ padding:.4rem .6rem; gap:.1rem; }
+.d3-entry[hidden]{ display:none; }
+.d3-free .d3-line{ min-height:2.6rem; font-size:1.45rem; grid-template-columns:3.8rem 1.4rem 3.8rem 1.4rem 4rem; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .d3-mat{ padding:.1rem; gap:.3rem; }
+  .d3-line{ min-height:2.6rem; font-size:1.45rem; grid-template-columns:3.8rem 1.4rem 3.8rem 1.4rem 4rem; }
+  .d3-term{ font-size:1.7rem; }
+  .d3-bead{ min-width:3.6rem; height:3.6rem; font-size:1.5rem; }
+  .tool-box.d3-free{ flex-wrap:nowrap; flex-direction:column; align-items:center; overflow:auto; }
+  .d3-left{ flex:0 0 auto; width:100%; }
+}

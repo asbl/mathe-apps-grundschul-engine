@@ -1,0 +1,12 @@
+/* Rechenstrich */
+.ol{ width:100%; display:flex; justify-content:center; user-select:none; -webkit-user-select:none; line-height:1; }
+.ol-pic{ position:relative; width:min(100%, calc(var(--ol-w, 300) * 1px)); touch-action:none; }
+.ol-draw .ol-pic{ cursor:crosshair; }
+.ol-svg{ display:block; width:100%; height:auto; }
+.ol-num,.ol-slot{ position:absolute; transform:translate(-50%,-50%); font-size:1.35rem; font-weight:700; white-space:nowrap; }
+.ol-num{ padding:.1rem .25rem; color:var(--ink); }
+.ol-num.ol-size{ color:#24507f; } .ol-num.ol-size.ol-minus{ color:#9a3412; }
+.ol-slot{ min-width:58px; height:48px; padding:0 .25rem; border:.14rem solid #5d6165; border-radius:.55rem; background:#fff; font-family:inherit; color:var(--ink); }
+.ol-slot.ol-size{ border-color:#3f72af; } .ol-slot.ol-size.ol-minus{ border-color:#c2410c; }
+.ol-slot.is-active{ border-color:var(--accent-d); box-shadow:0 0 0 .18rem var(--star); z-index:2; }
+.ol-slot:disabled{ background:#f3f6f9; opacity:1; color:var(--ink); }

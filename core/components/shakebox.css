@@ -1,0 +1,8 @@
+/* Schüttelbox */
+.sb{ width:100%; max-width:26rem; }
+.sb-svg{ display:block; width:100%; height:auto; }
+.sb.is-shaking .sb-svg{ animation:sb-shake .42s linear; }
+.sb.sb-pop .sb-dot{ animation:sb-in .25s ease-out; }
+@keyframes sb-shake{ 0%,100%{ transform:translateX(0) rotate(0); } 15%{ transform:translateX(-4%) rotate(-3deg); } 35%{ transform:translateX(4%) rotate(3deg); } 55%{ transform:translateX(-3%) rotate(-2deg); } 75%{ transform:translateX(3%) rotate(2deg); } }
+@keyframes sb-in{ from{ opacity:.2; } }
+@media (prefers-reduced-motion: reduce){ .sb.is-shaking .sb-svg{ animation:none; opacity:.6; } }

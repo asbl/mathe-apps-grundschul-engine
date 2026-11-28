@@ -1,0 +1,45 @@
+{
+  "id": "e6",
+  "file": "e6_sachaufgaben.html",
+  "title": "Sachaufgaben-Werkstatt",
+  "subtitle": "Verstehen, wichtige Angaben finden, Frage klären, rechnen, antworten",
+  "klassen": [1, 2, 3],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "zuordnen", "title": "Bild – Text – Aufgabe", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wichtig", "title": "Was ist wichtig?", "phase": 2, "ab": "II", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "frage", "title": "Welche Frage passt?", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fra", "title": "Frage – Rechnung – Antwort", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zwei", "title": "Zwei Rechenschritte", "phase": 4, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "skizze", "title": "Skizze hilft", "phase": 2, "ab": "II", "levels": [2, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kapitaen", "title": "Kapitänsaufgaben", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "erfinden", "title": "Rechengeschichte erfinden", "phase": 2, "ab": "III", "levels": [2], "profiles": ["S", "Fuchs"]},
+    {"id": "fermi", "title": "Schätz-Forscher", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Bildgeschichten bis 20", "zr": 20},
+    {"id": 2, "title": "Text bis 100, eine Rechnung", "zr": 100},
+    {"id": 3, "title": "Zwei Rechnungen", "zr": 100},
+    {"id": 4, "title": "Infotafeln und Tabellen", "zr": 100},
+    {"id": 5, "title": "Bis 1000 mit Größen", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "SCHLUESSELWORT": "Rechenart nur nach dem Signalwort gewählt („weniger“ bei einer Plusaufgabe)",
+    "ALLE_ZAHLEN": "alle Zahlen verrechnet oder markiert, auch die unwichtigen",
+    "ANTWORT_FEHLT": "nur ein Zwischenergebnis genannt, die Frage ist noch nicht beantwortet",
+    "EINHEIT_FEHLT": "Einheit im Antwortsatz fehlt oder ist falsch"
+  },
+  "competences": [
+    {"id": "verstehen", "title": "Situation, Angaben und Frage verstehen", "modes": ["zuordnen", "wichtig", "frage", "kapitaen", "skizze"],
+     "hefte": {"standard": ["K1-20 S. ?", "K2 „Sachaufgaben“ S. ?"], "F": ["K1-20F S. ?", "K2F „Sachaufgaben“ S. ?"]}},
+    {"id": "loesen", "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)", "modes": ["fra", "zwei"],
+     "hefte": {"standard": ["K2 „Sachaufgaben“ S. ?", "K3-10 S. ?", "K3-19 S. ?"], "F": ["K2F „Sachaufgaben“ S. ?"]}},
+    {"id": "erfinden", "title": "Rechengeschichten erfinden", "modes": ["erfinden"],
+     "hefte": {"standard": ["K1-20 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Schätzen mit Annahmen (Forscher)", "modes": ["fermi"],
+     "hefte": {"standard": ["K3-34 S. ?"], "F": []}}
+  ]
+}

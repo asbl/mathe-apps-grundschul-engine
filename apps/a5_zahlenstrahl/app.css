@@ -1,0 +1,31 @@
+/* A5 Zahlenstrahl */
+.a5-line{ width:100%; padding:.2rem .3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a5-line.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a5-line.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+/* Höhe des Strahls begrenzen: auf breiten Bildschirmen bleibt Platz für Aufgabe, Eule und Eingabe */
+.a5-line .nl-svg{ max-height:32vh; }
+.round.has-pad .a5-line .nl-svg{ max-height:20vh; }
+.a5-has-clues .a5-clues{ flex:0 1 20rem; }
+.a5-zone{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem 1rem; }
+.a5-zone:empty{ display:none; }
+.a5-term{ font-size:1.8rem; font-weight:700; white-space:nowrap; }
+.a5-clues{ margin:0; padding:.4rem .8rem .4rem 2rem; border-radius:.7rem; background:var(--accent-soft); font-size:1.15rem; line-height:1.4; align-self:center; }
+.stage{ overflow:auto; gap:.3rem; }
+
+/* Erkunden und Zahlen-Versteck */
+.tool-box.a5-free{ flex-direction:column; align-items:stretch; justify-content:center; gap:.6rem; }
+.a5-bar{ display:flex; flex-wrap:wrap; justify-content:center; gap:.45rem; min-height:2.8rem; }
+.a5-bar .btn.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+.a5-note{ text-align:center; color:var(--mute); }
+.a5-say{ text-align:center; min-height:2.6rem; }
+.a5-list{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem .5rem; min-height:2rem; }
+.a5-a{ color:var(--ink); }
+
+@media (min-aspect-ratio: 1/1) and (min-width: 761px){
+  .round.is-wide .entry.a5-has-clues{ flex-wrap:nowrap; }
+  .round.is-wide .entry.a5-has-clues .numpad{ width:auto; flex:1 1 24rem; max-width:31rem; }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

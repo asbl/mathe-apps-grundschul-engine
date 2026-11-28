@@ -1,0 +1,75 @@
+/* F1 Würfelbauwerke – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.f1-zone{ flex:1 1 100%; }
+.f1-zone:empty{ display:none; }
+.f1-mat{ width:100%; display:flex; flex-wrap:nowrap; align-items:flex-start; justify-content:center; gap:.6rem 1rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.f1-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f1-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f1-panel{ display:flex; flex-direction:column; align-items:center; gap:.3rem; flex:0 1 auto; min-width:0; }
+.f1-label{ font-weight:700; color:#5d6165; }
+.f1-host{ display:flex; justify-content:center; width:100%; }
+.f1-mat .f1-host{ width:var(--f1-w, 17rem); max-width:100%; }
+.f1-mat .f1-host:has(.cu-small){ --f1-w:12.5rem; }
+.f1-mat .cu, .f1-free .cu{ --cu-h:min(21rem, 42vmin); width:100%; }
+.f1-cards{ flex:0 1 auto; min-width:0; }
+.f1-mat .cu{ --cu-w:17rem; }
+.f1-mat .cu-small{ --cu-w:12.5rem; }
+.f1-state{ margin:0; font-weight:700; font-size:1.2rem; }
+
+/* Bauplan */
+.f1-planbox{ display:flex; flex-direction:column; align-items:center; gap:.15rem; }
+.f1-plan{ display:grid; grid-template-columns:repeat(var(--f1-n, 3), 3.2rem); gap:2px; padding:3px; border-radius:.4rem; background:#2f3437; }
+.f1-cell{ display:grid; place-items:center; width:3.2rem; height:3.2rem; min-width:48px; min-height:48px; padding:0; border:0; border-radius:.15rem; background:#fff; color:var(--ink); font:inherit; font-size:1.6rem; font-weight:700; }
+button.f1-cell{ cursor:pointer; }
+.f1-cell.is-on{ background:#fbe3bd; }
+.f1-plansmall{ grid-template-columns:repeat(var(--f1-n, 3), 2.1rem); }
+.f1-plansmall .f1-cell{ width:2.1rem; height:2.1rem; min-width:0; min-height:0; font-size:1.25rem; }
+.f1-front{ font-weight:700; color:#5d6165; }
+
+/* Ansicht als Schattenbild */
+.f1-shadow{ display:flex; align-items:flex-end; gap:0; padding:.4rem .5rem; border-bottom:.22rem solid #2f3437; }
+.f1-shcol{ display:flex; flex-direction:column; }
+.f1-sq{ width:2.2rem; height:2.2rem; }
+.f1-sq.is-on{ background:#4a5258; outline:.08rem solid #22262a; }
+.f1-shsmall .f1-sq{ width:1.5rem; height:1.5rem; }
+
+/* Karten */
+.f1-cards{ display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:.6rem; }
+.f1-card{ padding:.5rem .6rem; min-width:5.4rem; min-height:5rem; display:grid; place-items:center; }
+.f1-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .22rem var(--accent-d); }
+.f1-six{ display:grid; grid-template-columns:repeat(3, auto); }
+.choices .choice{ text-align:left; }
+
+/* Frei bauen und Bau-Diktat */
+.tool-box.f1-free{ align-items:flex-start; justify-content:center; gap:1rem; padding:.6rem; flex-wrap:wrap; }
+.f1-freeleft{ flex:1 1 20rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+.f1-freeleft .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.f1-dtop .prompt{ margin:0; }
+.f1-freeleft .cu{ --cu-w:24rem; --cu-h:min(22rem, 40vmin); }
+.f1-side{ flex:0 1 17rem; display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:.5rem 1.2rem; }
+.f1-side .f1-state{ flex:1 1 100%; text-align:center; }
+.f1-side .f1-panel:first-of-type{ flex:1 1 100%; }
+.f1-side .f1-xray{ flex:0 0 auto; }
+.f1-xray{ min-height:3rem; }
+.f1-xray[aria-pressed="true"]{ border-color:var(--accent-d); background:var(--accent-soft); }
+.f1-dtop{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.f1-dtop .prompt{ flex:1 1 18rem; }
+.f1-go{ min-height:3rem; min-width:9rem; }
+.f1-drow{ flex:1 1 100%; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:1rem 2rem; }
+.f1-drow .cu{ --cu-w:18rem; }
+.f1-drow .cu-small{ --cu-w:14rem; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .tool-box.f1-free{ flex-wrap:nowrap; align-items:center; justify-content:flex-start; overflow:auto; }
+  .f1-freeleft, .f1-dtop, .f1-drow{ flex:0 0 auto; width:100%; }
+  .f1-side{ flex:0 0 auto; width:100%; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:.6rem 1.2rem; }
+  .f1-side .f1-state{ flex:1 1 100%; text-align:center; }
+  .f1-side .f1-panel:first-of-type{ flex:0 0 auto; }
+  .f1-freeleft .cu{ --cu-h:min(19rem, 34vmin); }
+  .f1-mat{ padding:.1rem; gap:.3rem .6rem; }
+  .f1-mat .cu{ --cu-h:min(19rem, 36vmin); }
+  .f1-mat .f1-host{ --f1-w:14rem; }
+  .f1-mat .f1-host:has(.cu-small){ --f1-w:10rem; }
+  .f1-sq{ width:1.8rem; height:1.8rem; }
+  .f1-freeleft .cu{ --cu-w:19rem; }
+}

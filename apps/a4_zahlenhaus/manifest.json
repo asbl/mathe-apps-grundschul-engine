@@ -1,0 +1,49 @@
+{
+  "id": "a4",
+  "file": "a4_zahlenhaus.html",
+  "title": "Zahlenhaus",
+  "subtitle": "Zahlen zerlegen, Schüttelbox, Zehnerfreunde",
+  "klassen": [1, 2],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "tokenfield", "numberhouse", "shakebox"],
+  "modes": [
+    {"id": "schuetteln", "title": "Schütteln und eintragen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "haus", "title": "Haus vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "versteckt", "title": "Versteckte Plättchen", "phase": 3, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ordnen", "title": "Ordnen", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "falsch", "title": "Falsches Fenster", "phase": 4, "ab": "II", "levels": [1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "blitz", "title": "Zehnerfreunde-Blitz", "phase": 4, "ab": "I", "timed": true, "levels": [3, 5], "profiles": ["S", "Fuchs"]},
+    {"id": "raetsel", "title": "Hausnummer-Rätsel", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Zerlegungsforscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Hauszahlen 2 bis 5", "zr": 5},
+    {"id": 2, "title": "Hauszahlen 6 bis 10", "zr": 10},
+    {"id": 3, "title": "Zehnerfreunde", "zr": 10},
+    {"id": 4, "title": "Bis 20 mit der 10", "zr": 20},
+    {"id": 5, "title": "Zwanzigerfreunde", "zr": 20}
+  ],
+  "settings": {"tausch": "eigene", "feld": false},
+  "settingsInfo": {
+    "tausch": {"label": "Tauschzerlegungen (3 | 4 und 4 | 3) zählen als", "options": [["eigene", "eigene Zerlegung"], ["gleich", "gleiche Zerlegung"]]},
+    "feld": {"label": "Plättchenfeld von Anfang an zeigen (sonst erst als Hilfe)"}
+  },
+  "errorCodes": {
+    "TEIL_GANZES": "Teile ergeben nicht die Hauszahl",
+    "DOPPELT": "doppelte Zerlegung nicht erkannt oder noch einmal eingetragen",
+    "UNVOLLST": "System der Zerlegungen nicht erkannt",
+    "ZEHNERFREUND": "Zehnerfreund (bzw. Zwanzigerfreund) nicht sicher",
+    "Z±1": "um eins daneben"
+  },
+  "competences": [
+    {"id": "zerlegen", "title": "Zahlen bis 10 zerlegen (Teil-Ganzes)", "modes": ["schuetteln", "haus", "versteckt"],
+     "hefte": {"standard": ["K1-1 S. ?", "K1-10 S. ?"], "F": ["K1-1F S. ?", "K1-10F S. ?"]}},
+    {"id": "system", "title": "Zerlegungen ordnen und prüfen", "modes": ["ordnen", "falsch"],
+     "hefte": {"standard": ["K1-10 S. ?"], "F": ["K1-10F S. ?"]}},
+    {"id": "freunde", "title": "Zehnerfreunde und Zwanzigerfreunde auswendig", "modes": ["blitz"],
+     "hefte": {"standard": ["K1-14 S. ?"], "F": ["K1-14F S. ?"]}},
+    {"id": "forschen", "title": "Zerlegungen untersuchen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K1-10 S. ?"], "F": []}}
+  ]
+}

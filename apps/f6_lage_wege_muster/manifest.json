@@ -1,0 +1,41 @@
+{
+  "id": "f6",
+  "file": "f6_lage_wege_muster.html",
+  "title": "Lage, Wege, Muster",
+  "subtitle": "Lagewörter, Wege im Gitterplan, Muster fortsetzen und wachsende Muster",
+  "klassen": [1, 2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "gridplan"],
+  "modes": [
+    {"id": "wo", "title": "Wo liegt …?", "phase": 2, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "lege", "title": "Lege nach Anweisung", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ziel", "title": "Wegbeschreibung lesen", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "programmieren", "title": "Weg programmieren", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kuerzester", "title": "Kürzester Weg", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Muster fortsetzen, Fehler finden", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wachsend", "title": "Wachsende Muster", "phase": 3, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schatz", "title": "Schatzsuche", "phase": 2, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Wege-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Lagewörter und kurze Wege", "zr": 20},
+    {"id": 2, "title": "Wege im Plan und Muster", "zr": 100},
+    {"id": 3, "title": "Hindernisse und wachsende Muster", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "LINKS_RECHTS": "links und rechts verwechselt",
+    "EIN_FELD_DANEBEN": "um ein Feld oder eine Stelle verzählt"
+  },
+  "competences": [
+    {"id": "lage", "title": "Lagebeziehungen beschreiben und herstellen", "modes": ["wo", "lege"],
+     "hefte": {"standard": ["K1-21 S. ?", "K2 „Lagewörter“ S. ?"], "F": ["K1-21F S. ?"]}},
+    {"id": "wege", "title": "Wege im Plan lesen, planen und beschreiben", "modes": ["ziel", "programmieren", "kuerzester", "schatz"],
+     "hefte": {"standard": ["K2 „Wege im Plan“ S. ?", "K3-23 S. ?"], "F": []}},
+    {"id": "muster", "title": "Muster erkennen, fortsetzen und in Tabellen übertragen", "modes": ["muster", "wachsend"],
+     "hefte": {"standard": ["K1-21 S. ?", "K2 „Formenfolgen“ S. ?", "K3-20 S. ?", "K3-24 S. ?"], "F": ["K1-21F S. ?"]}},
+    {"id": "forschen", "title": "Wege zählen und Muster begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["Fuchs K2-6 S. ?", "Fuchs K3-6 S. ?"], "F": []}}
+  ]
+}

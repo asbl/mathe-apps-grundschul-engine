@@ -1,0 +1,45 @@
+{
+  "id": "b7",
+  "file": "b7_rechendetektiv.html",
+  "title": "Rechendetektiv und Überschlag",
+  "subtitle": "Fehler finden, erklären, verbessern – und mit dem Überschlag prüfen",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "scheme"],
+  "modes": [
+    {"id": "stimmt", "title": "Stimmt das?", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "antippen", "title": "Fehler antippen", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "warum", "title": "Warum falsch?", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schnell", "title": "Überschlags-Schnellcheck", "phase": 4, "ab": "II", "timed": true, "levels": [1, 2], "profiles": ["S", "Fuchs"]},
+    {"id": "ueberschlag", "title": "Überschlag rechnen", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fallen", "title": "Fallen stellen", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Fehler-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "bis 100, in Schritten gerechnet", "zr": 100},
+    {"id": 2, "title": "bis 1000, in Schritten gerechnet", "zr": 1000},
+    {"id": 3, "title": "schriftlich plus und minus", "zr": 1000},
+    {"id": 4, "title": "Mal und Geteilt", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "F_ZEHNER": "Fehlertyp „Zehner vergessen“ nicht erkannt",
+    "F_UEBERTRAG": "Fehlertyp „Übertrag vergessen“ nicht erkannt",
+    "F_HERUM": "Fehlertyp „falsch herum abgezogen“ nicht erkannt",
+    "F_STELLE": "Fehlertyp „Stelle verschoben“ nicht erkannt",
+    "F_NULL": "Fehlertyp „Null vergessen“ nicht erkannt",
+    "F_TEIL": "Fehlertyp „nur einen Teil gerechnet“ nicht erkannt",
+    "F_RICHTIG": "richtige Rechnung für falsch gehalten",
+    "PLAUSIBEL_FALSCH": "Überschlags-Check: unmögliches Ergebnis nicht erkannt oder mögliches verworfen",
+    "UEBERSCHLAG_RUNDUNG": "beim Überschlag falsch gerundet (zum Beispiel immer abgerundet)"
+  },
+  "competences": [
+    {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["stimmt", "antippen", "warum", "fallen"],
+     "hefte": {"standard": ["K2 „Rechendetektiv“ S. ?", "K3-7 S. ?", "K3-9 S. ?"], "F": ["K2F „Rechendetektiv“ S. ?"]}},
+    {"id": "ueberschlag", "title": "Überschlagen und Ergebnisse prüfen", "modes": ["schnell", "ueberschlag"],
+     "hefte": {"standard": ["K3-29 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Fehler vorhersagen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2-2 S. ?", "K3-2 S. ?"], "F": []}}
+  ]
+}

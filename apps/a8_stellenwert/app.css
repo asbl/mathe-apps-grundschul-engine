@@ -1,0 +1,51 @@
+/* A8 Stellenwertmaterial und Stellentafel – Layout „side“: Material links, Aufgabe, Eule und Eingabe rechts */
+.prompt-row{ flex-wrap:wrap; }
+.a8-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.a8-zone:empty{ display:none; }
+.a8-mat{ width:100%; padding:.25rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a8-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a8-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a8-mat .pv-comp{ --pv-u:1.05px; }
+.a8-mat .pv-comp.pv-ze{ --pv-u:1.15px; }
+.round.has-pad .a8-mat .pv-comp{ --pv-u:.92px; }
+.a8-code{ padding:.4rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.6rem; font-weight:700; letter-spacing:.04em; }
+.a8-found{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .4rem; }
+.a8-found .tag{ color:var(--ink); font-weight:700; }
+.stage{ overflow:auto; gap:.4rem; justify-content:safe center; }
+
+/* Legen und Schreiben */
+.tool-box.a8-free{ align-items:flex-start; gap:1rem; padding:.6rem; }
+.a8-free .a8-mat{ flex:1 1 0; min-width:0; max-height:100%; overflow:auto; }
+.a8-side{ flex:0 0 16rem; max-width:100%; display:flex; flex-direction:column; gap:.6rem; }
+.a8-live{ min-height:2.4rem; font-size:1.6rem; font-weight:700; }
+.a8-word{ display:flex; align-items:center; gap:.4rem; min-height:2.6rem; font-size:1.25rem; font-weight:700; overflow-wrap:anywhere; }
+.a8-word .ibtn,.a8-zone .ibtn{ color:var(--accent-d); border:.1rem solid var(--line); background:#fff; }
+.a8-note{ min-height:1.4rem; color:var(--hint-ink); font-weight:700; }
+.a8-tools{ display:flex; flex-wrap:wrap; gap:.45rem; }
+.a8-tools .btn.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+
+/* Tausch-Laden */
+.tool-box.a8-shop{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.5rem; padding:.6rem; }
+.ld-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem 1rem; min-height:3.6rem; }
+.ld-say{ flex:1 1 16rem; }
+.ld-dice{ display:flex; gap:.4rem; min-width:7rem; min-height:3rem; }
+.ld-die{ width:3rem; height:3rem; }
+.ld-panels{ flex:1; display:grid; grid-template-columns:1fr 1fr; gap:.6rem; min-height:0; }
+.ld-panel{ padding:.3rem; border:.16rem solid var(--line); border-radius:.9rem; background:#fff; min-width:0; overflow:auto; }
+.ld-panel.is-turn{ border-color:var(--accent-d); box-shadow:0 0 0 .14rem var(--star); }
+.ld-head{ font-weight:700; font-size:1.2rem; text-align:center; }
+.ld-goal{ text-align:center; color:var(--mute); }
+.a8-shop .pv-comp{ --pv-u:.8px; }
+.a8-shop .pv-comp.pv-ze{ --pv-u:.9px; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .a8-mat .pv-comp{ --pv-u:.95px; }
+  .round.has-pad .a8-mat .pv-comp{ --pv-u:.72px; }
+  .round.has-pad .a8-mat .pv-comp.pv-ze{ --pv-u:.85px; }
+  .tool-box.a8-free{ flex-direction:column; }
+  .a8-side{ flex:0 0 auto; width:100%; }
+  .a8-free .a8-mat{ flex:0 0 auto; width:100%; }
+  .a8-shop .pv-comp{ --pv-u:.6px; }
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

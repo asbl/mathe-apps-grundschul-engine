@@ -1,0 +1,26 @@
+/* Rechengeld: schematische Münzen und Scheine */
+.mo{ display:flex; flex-direction:column; align-items:center; gap:.5rem; width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.mo-wrap{ position:relative; width:100%; max-width:34rem; }
+.mo-tray{ display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center; justify-content:center; gap:.35rem; min-height:7.4rem; padding:.6rem; border:.16rem solid #7a5b3a; border-radius:.8rem; background:#f3e6d2; }
+.mo-tray.is-empty{ background:repeating-linear-gradient(135deg, #f3e6d2 0 .8rem, #efdfc6 .8rem 1.6rem); }
+.mo-piece{ --mo-s:3.5rem; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:var(--mo-s); height:var(--mo-s); min-width:48px; min-height:48px; padding:0; margin:0; border-radius:50%; border:.14rem solid rgba(0,0,0,.6); font:inherit; font-weight:700; color:#22262a; flex:0 0 auto; }
+button.mo-piece{ cursor:pointer; }
+button.mo-piece:disabled{ opacity:.55; cursor:default; }
+.mo-piece:focus{ outline:none; }
+.mo-piece:focus-visible{ outline:.22rem solid var(--focus); outline-offset:.1rem; }
+.mo-val{ font-size:max(20px, 1.15rem); }
+.mo-unit{ font-size:max(20px, 1rem); margin-top:-.1rem; }
+.mo-copper{ background:#d98e62; }
+.mo-gold{ background:#e8c95a; --mo-s:3.7rem; }
+.mo-euro{ background:radial-gradient(circle, #e8c95a 0 56%, #c9ced3 58% 100%); --mo-s:3.9rem; }
+.mo-v200{ background:radial-gradient(circle, #c9ced3 0 56%, #e8c95a 58% 100%); --mo-s:4.1rem; }
+.mo-note{ width:5.6rem; height:3.2rem; border-radius:.35rem; flex-direction:row; gap:.25rem; align-items:baseline; padding-top:.1rem; }
+.mo-note .mo-val{ font-size:1.5rem; }
+.mo-note .mo-unit{ font-size:max(20px, 1rem); margin-top:0; }
+.mo-v500{ background:#c9cdd0; } .mo-v1000{ background:#f0a4a0; } .mo-v2000{ background:#a9c6ec; } .mo-v5000{ background:#f3bd7a; } .mo-v10000{ background:#a9d6a0; }
+.mo-piece.is-hl{ box-shadow:0 0 0 .22rem var(--hint); }
+.mo.is-swap button.mo-piece:not(:disabled){ box-shadow:0 0 0 .2rem var(--accent-d); }
+.mo-tools{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.mo-tool{ min-height:3rem; padding:.2rem .9rem; }
+.mo-tool[aria-pressed="true"]{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .18rem var(--accent-d); }
+.mo-purse{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.4rem; padding:.5rem .6rem; border:.14rem dashed var(--line); border-radius:.8rem; background:#fff; max-width:34rem; }

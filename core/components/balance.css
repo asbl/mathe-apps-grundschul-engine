@@ -1,0 +1,20 @@
+/* Balkenwaage */
+.bl{ display:flex; flex-direction:column; align-items:center; gap:.45rem; width:100%; max-width:40rem; user-select:none; -webkit-user-select:none; line-height:1.2; }
+.bl-wrap{ position:relative; width:100%; border-radius:.6rem; }
+.bl-svg{ display:block; width:100%; height:auto; max-height:46vh; }
+.bl-stand{ fill:#8d99a3; } .bl-base{ fill:#5c666e; }
+.bl-beam{ stroke:#3a4248; stroke-width:8; stroke-linecap:round; }
+.bl-pivot{ fill:#e9b949; stroke:#3a4248; stroke-width:2; }
+.bl-needle{ stroke:#c2410c; stroke-width:3; stroke-linecap:round; }
+.bl-hold{ fill:#f3d9a4; stroke:#8a6a3a; stroke-width:1.5; }
+.bl-str{ stroke:#6b747b; stroke-width:1.5; }
+.bl-pan{ fill:#cfd6db; stroke:#3a4248; stroke-width:1.5; }
+.bl-pan.is-hl{ fill:#ffe27a; }
+.bl-obj{ stroke:#22262a; stroke-width:1.5; }
+.bl-w{ fill:#b9a15a; stroke:#22262a; stroke-width:1.5; }
+.bl-txt{ font-size:15px; font-weight:700; fill:#1b1f23; pointer-events:none; }
+.bl-wt{ font-size:13.5px; }
+.bl-bar, .bl-tools{ display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; }
+.bl-bar[hidden], .bl-tools[hidden]{ display:none; }
+.bl-piece{ min-width:4.2rem; min-height:3rem; padding:0 .4rem; font-weight:700; background:#f2e6bd; }
+.bl-tool{ min-height:3rem; min-width:7rem; }

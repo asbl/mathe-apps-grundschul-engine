@@ -1,0 +1,66 @@
+/* G1 Strichliste und Diagramm – Layout „side“ */
+.g1-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; min-width:0; }
+.g1-mat.g1-two{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem; }
+.g1-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.g1-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.g1-story{ max-width:32rem; padding:.3rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.2rem; font-weight:700; line-height:1.35; }
+.g1-story p{ margin:.1rem 0; }
+.g1-mat .ch:not(.ch-mini){ --ch-r:1.35rem; }
+.g1-card .ch{ --ch-r:1.05rem; }
+.g1-table{ border-collapse:collapse; background:#fff; }
+.g1-table th, .g1-table td{ border:.1rem solid #8a9399; padding:.2rem .6rem; text-align:left; }
+.g1-table tr:first-child th{ background:#eef1f4; }
+.g1-table td.g1-n{ text-align:center; font-weight:700; min-width:2.6rem; }
+.g1-flat th, .g1-flat td{ text-align:center; padding:.15rem .5rem; }
+.g1-flat .g1-tally{ min-width:5.6rem; }
+.g1-mat.g1-compact .ch:not(.ch-mini){ --ch-r:.88rem; }
+.g1-compact .g1-stmt{ min-height:2.6rem; }
+.g1-tally{ min-width:7rem; }
+.g1-dot{ display:inline-block; width:.9rem; height:.9rem; margin-right:.4rem; border:.08rem solid #22262a; border-radius:50%; vertical-align:-.05rem; }
+
+/* Wimmelbild */
+.g1-scene{ width:100%; display:flex; justify-content:center; }
+.g1-svg{ display:block; width:100%; max-width:34rem; max-height:40vh; border:.14rem solid var(--line); border-radius:.7rem; background:#fbfcfd; }
+.g1-thing{ cursor:pointer; }
+.g1-thing.is-marked > :nth-child(2){ opacity:.45; }
+.g1-cols{ display:flex; justify-content:center; gap:.5rem; }
+.g1-colbox{ display:flex; flex-direction:column; align-items:center; gap:.15rem; min-width:7.2rem; padding:.2rem .3rem; border:.1rem solid #8a9399; border-radius:.6rem; background:#fff; }
+.g1-kind{ display:flex; align-items:center; gap:.3rem; }
+.g1-icon svg{ display:block; }
+.g1-tl{ min-height:1.9rem; display:flex; align-items:center; }
+
+/* Skalierung, Karten, Sätze */
+.g1-side{ display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.g1-steps{ display:grid; grid-template-columns:repeat(2, auto); gap:.4rem; }
+.g1-step{ min-height:3rem; min-width:8.6rem; }
+.g1-step.is-sel, .g1-card.is-sel, .g1-stmt.is-sel, .g1-topic.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.g1-pair{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:.6rem 1.6rem; }
+.g1-cards{ display:grid; grid-template-columns:repeat(2, auto); gap:.4rem; }
+.g1-card{ display:flex; flex-direction:column; align-items:center; gap:.1rem; padding:.2rem .4rem; }
+.g1-card .ch{ pointer-events:none; }
+.g1-stmts{ display:flex; flex-direction:column; gap:.3rem; max-width:22rem; }
+.g1-stmt{ display:flex; align-items:center; gap:.6rem; min-height:3rem; padding:.25rem .6rem; text-align:left; line-height:1.25; }
+.choices .choice{ text-align:left; }
+
+/* Klassen-Umfrage */
+.tool-box.g1-free{ align-items:flex-start; justify-content:center; gap:.8rem 1.4rem; padding:.5rem; flex-wrap:wrap; overflow:auto; }
+.g1-left{ flex:1 1 22rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; min-width:0; }
+.g1-left .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.g1-right{ flex:0 1 auto; display:flex; justify-content:center; }
+.g1-topics, .g1-votes, .g1-tools{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.g1-topic{ min-height:3rem; padding:0 .7rem; }
+.g1-vote{ min-height:3.4rem; min-width:8rem; font-weight:700; }
+.g1-undo, .g1-reset{ min-height:3rem; padding:0 .8rem; }
+.g1-total{ margin:0; font-weight:700; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .g1-mat{ padding:.1rem; gap:.35rem; }
+  .g1-mat .ch:not(.ch-mini){ --ch-r:1.05rem; }
+  .g1-mat .ch:not(.ch-edit):not(.ch-mini){ --ch-w:4.4rem; }
+  .g1-mat .ch-edit{ --ch-w:6.3rem; }
+  .g1-mat.g1-compact .ch:not(.ch-mini){ --ch-r:.85rem; }
+  .g1-svg{ max-height:21vh; }
+  .g1-colbox{ min-width:6.6rem; }
+  .tool-box.g1-free{ flex-direction:column; flex-wrap:nowrap; align-items:center; }
+  .g1-left, .g1-right{ flex:0 0 auto; width:100%; }
+}

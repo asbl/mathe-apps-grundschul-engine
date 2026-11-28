@@ -1,0 +1,50 @@
+{
+  "id": "b6",
+  "file": "b6_schriftlich_subtrahieren.html",
+  "title": "Schriftliche Subtraktion",
+  "subtitle": "Untereinander minus rechnen – mit dem Verfahren der Klasse",
+  "klassen": [3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "scheme"],
+  "modes": [
+    {"id": "material", "title": "Verstehen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nullen", "title": "Nullen in der ersten Zahl", "phase": 4, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "probe", "title": "Probe mit Plus", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Fehlerdetektiv", "phase": 4, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Differenz-Duell", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Zahlenforscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Jede Spalte reicht", "zr": 1000},
+    {"id": 2, "title": "Eine Spalte reicht nicht", "zr": 1000},
+    {"id": 3, "title": "Zwei Spalten reichen nicht", "zr": 1000},
+    {"id": 4, "title": "Nullen in der ersten Zahl", "zr": 1000},
+    {"id": 5, "title": "Mit Komma (Geld)", "zr": 1000}
+  ],
+  "settings": {"verfahren": ""},
+  "requiredSettings": ["verfahren"],
+  "settingsInfo": {
+    "verfahren": {"label": "Verfahren der schriftlichen Subtraktion", "help": "Die Kinder sehen nur das gewählte Verfahren. Ändern lässt es sich später im Bereich für Lehrkräfte unter „Einstellungen“.",
+      "options": [["abziehen", "Abziehen mit Entbündeln (wechseln, durchstreichen)"], ["ergaenzen", "Ergänzen mit Erweitern (Übertrag unten)"]]}
+  },
+  "errorCodes": {
+    "KLEIN_VON_GROSS": "in einer Spalte unten minus oben gerechnet (kleinere von der größeren Ziffer)",
+    "ENTBUENDELN_VERGESSEN": "Abziehen: nach dem Wechseln die Ziffer links nicht vermindert",
+    "UEBERTRAG_VERGESSEN": "Ergänzen: Übertrag nicht mitgerechnet",
+    "NULL_PROBLEM": "an einer Null in der ersten Zahl falsch gerechnet",
+    "PROBE_FALSCH": "Probe: Umkehraddition falsch gerechnet oder falsch gedeutet"
+  },
+  "competences": [
+    {"id": "verstehen", "title": "Das Verfahren verstehen (Material, Sprechweise)", "modes": ["material", "begleitet"],
+     "hefte": {"standard": ["K3-8 S. ? (Abziehen)", "K3-9 S. ? (Ergänzen)"], "F": ["K3-8F S. ?", "K3-9F S. ?"]}},
+    {"id": "verfahren", "title": "Schriftlich subtrahieren", "modes": ["selbst", "nullen", "duell"],
+     "hefte": {"standard": ["K3-8 S. ? (Abziehen)", "K3-9 S. ? (Ergänzen)"], "F": ["K3-8F S. ?", "K3-9F S. ?"]}},
+    {"id": "pruefen", "title": "Probe rechnen und Fehler finden", "modes": ["probe", "detektiv"],
+     "hefte": {"standard": ["K3-8 S. ?", "K3-9 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Zahlenmuster beim Subtrahieren (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+  ]
+}

@@ -1,0 +1,68 @@
+/* F4 Spiegeln und Symmetrie – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.f4-zone{ flex:1 1 100%; }
+.f4-zone:empty{ display:none; }
+.f4-mat{ width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.6rem 1.4rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.f4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f4-panel{ display:flex; flex-direction:column; align-items:center; gap:.4rem; min-width:0; }
+.f4-label{ font-weight:700; color:#5d6165; }
+.f4-host{ display:flex; justify-content:center; }
+.f4-state{ margin:0; font-weight:700; font-size:1.15rem; }
+.f4-mat .mg, .f4-free .mg{ --mg-s:3rem; }
+.f4-mat.f4-view .mg{ --mg-s:2.2rem; }
+.f4-mat .mg-small, .f4-free .mg-small{ --mg-s:1.15rem; }
+
+/* Achse verschieben */
+.f4-ctrl{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.f4-move{ min-width:3.4rem; min-height:3.2rem; font-size:1.4rem; padding:0; }
+.f4-turn{ min-height:3.2rem; min-width:8rem; }
+
+/* Karten */
+.f4-cards{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.6rem; min-width:0; }
+.f4-six{ display:grid; grid-template-columns:repeat(3, auto); }
+.f4-card{ padding:.5rem; display:grid; place-items:center; min-width:4.4rem; min-height:4.4rem; }
+.f4-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .22rem var(--accent-d); }
+.choices .choice{ text-align:left; }
+
+/* Faltschnitt: Papier */
+.f4-paper{ --f4-s:2.4rem; display:grid; grid-template-columns:repeat(var(--f4-cols, 4), var(--f4-s)); grid-auto-rows:var(--f4-s); position:relative; }
+.f4-p{ background:#fff3c9; border:.04rem solid #e3d08c; box-sizing:border-box; }
+.f4-hole{ background:transparent; }
+.f4-small{ --f4-s:1.2rem; outline:.1rem solid #b59f4c; background:#59616a; }
+.f4-folded{ outline:.1rem solid #b59f4c; background:#59616a; }
+.f4-cutmark .f4-hole{ background:#59616a; }
+.f4-foldwrap{ padding:.5rem; border-left:.3rem dashed #5b2a86; }
+.f4-foldwrap:has(.f4-two){ border-top:.3rem dashed #5b2a86; }
+.f4-edge{ color:#5b2a86; font-weight:700; }
+/* Faltlinien im aufgeklappten Papier */
+.f4-crease1::after, .f4-crease2::after{ content:""; position:absolute; top:0; bottom:0; left:50%; border-left:.1rem dashed #5b2a86; }
+.f4-crease2::before{ content:""; position:absolute; left:0; right:0; top:50%; border-top:.1rem dashed #5b2a86; }
+/* Aufklappen */
+.f4-sheet{ display:flex; flex-direction:column; background:#59616a; outline:.1rem solid #b59f4c; }
+.f4-sheet .f4-paper{ --f4-s:2rem; }
+.f4-row{ display:flex; }
+.f4-fx{ transform-origin:right center; transform:scaleX(-1); transition:transform 1s ease-in-out; position:relative; z-index:1; }
+.f4-fy{ transform-origin:center bottom; transform:scaleY(-1); transition:transform 1s ease-in-out; position:relative; z-index:2; }
+.f4-sheet.is-open1 .f4-fy{ transform:scaleY(1); }
+.f4-sheet.is-open2 .f4-fx{ transform:scaleX(1); }
+@media (prefers-reduced-motion: reduce){ .f4-fx, .f4-fy{ transition:none; } }
+
+/* Zauberspiegel und Spiegel-Duell */
+.tool-box.f4-free{ align-items:flex-start; justify-content:center; gap:1rem 1.6rem; padding:.6rem; flex-wrap:wrap; }
+.f4-left{ flex:1 1 26rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; min-width:0; }
+.f4-left .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.f4-right{ flex:0 1 13rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; }
+.f4-axes{ display:flex; flex-direction:column; gap:.4rem; align-self:stretch; }
+.f4-axisbtn{ min-height:3rem; }
+.f4-axisbtn[aria-pressed="true"]{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .18rem var(--accent-d); }
+.f4-go{ min-height:3rem; min-width:9rem; }
+.f4-go[hidden]{ display:none; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .f4-mat{ padding:.1rem; gap:.4rem .8rem; }
+  .tool-box.f4-free{ flex-wrap:nowrap; align-items:center; justify-content:flex-start; overflow:auto; }
+  .f4-left, .f4-right{ flex:0 0 auto; width:100%; }
+  .f4-axes{ flex-direction:row; flex-wrap:wrap; justify-content:center; }
+  .f4-axisbtn{ min-width:8rem; }
+}

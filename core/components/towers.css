@@ -1,0 +1,21 @@
+/* Steckwürfeltürme */
+.tw{ --tw-s:2rem; display:flex; justify-content:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.tw-small{ --tw-s:1.2rem; }
+.tw-wrap{ position:relative; display:flex; align-items:flex-end; gap:calc(var(--tw-s) * 1.6); padding:.4rem; border-radius:.5rem; }
+.tw-col{ display:flex; flex-direction:column; align-items:center; gap:.35rem; }
+.tw-stack{ display:flex; flex-direction:column-reverse; align-items:center; min-height:var(--tw-s); min-width:var(--tw-s); border-bottom:.2rem solid #5d6165; }
+.tw-cube{ display:block; width:var(--tw-s); height:var(--tw-s); padding:0; margin:0; box-sizing:border-box; border:.1rem solid rgba(0,0,0,.6); border-radius:.22rem; position:relative; }
+.tw-cube::after{ content:""; position:absolute; left:32%; right:32%; top:-.22rem; height:.2rem; border-radius:.15rem .15rem 0 0; background:inherit; border:.08rem solid rgba(0,0,0,.6); border-bottom:0; }
+.tw-c0{ background:#3f72af; } .tw-c1{ background:#57b06a; } .tw-c2{ background:#f2a23a; } .tw-c3{ background:#b5a2d8; }
+.tw-five{ margin-top:.28rem; }
+.tw-top{ --tw-pad:calc((max(48px, var(--tw-s)) - var(--tw-s)) / 2); display:block; box-sizing:content-box; width:var(--tw-s); height:var(--tw-s); padding:var(--tw-pad); margin:calc(-1 * var(--tw-pad)); border:0; background:transparent; cursor:pointer; font:inherit; position:relative; z-index:1; }
+.tw-cube.is-hl{ box-shadow:0 0 0 .2rem var(--hint, #d9822b); z-index:1; }
+.tw-name{ font-weight:700; }
+.tw-tools{ display:flex; gap:.35rem; }
+.tw-btn{ min-width:3rem; min-height:3rem; padding:0; font-size:1.6rem; font-weight:700; }
+/* liegende Türme: Reihen untereinander */
+.tw-row .tw-wrap{ flex-direction:column; align-items:flex-start; gap:calc(var(--tw-s) * .7); }
+.tw-row .tw-col{ flex-direction:row; align-items:center; gap:.6rem; }
+.tw-row .tw-stack{ flex-direction:row; border-bottom:0; }
+.tw-row .tw-cube::after{ left:auto; right:-.22rem; top:32%; bottom:32%; width:.2rem; height:auto; border-radius:0 .15rem .15rem 0; border:.08rem solid rgba(0,0,0,.6); border-left:0; }
+.tw-row .tw-five{ margin-top:0; margin-right:.28rem; }

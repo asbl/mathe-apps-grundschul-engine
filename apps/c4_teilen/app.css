@@ -1,0 +1,45 @@
+/* C4 Aufteilen und Verteilen – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.c4-zone{ flex:1 1 100%; }
+.c4-zone:empty{ display:none; }
+.c4-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.c4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.c4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.c4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:pre; }
+.c4-story{ max-width:26rem; margin:0; padding:.8rem 1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.5rem; line-height:1.4; }
+.c4-item{ width:1.3rem; height:1.3rem; border-radius:50%; border:.09rem solid rgba(0,0,0,.55); background:#e08a00; flex:0 0 auto; }
+.c4-item.c4-gap{ margin-right:.45rem; }
+.c4-pool{ display:flex; flex-wrap:wrap; align-content:flex-start; gap:.2rem; width:100%; max-width:27rem; min-height:3.4rem; padding:.5rem .6rem; border:.14rem dashed var(--line); border-radius:.7rem; background:#fff; }
+.c4-area{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; width:100%; min-height:5rem; }
+.c4-plate{ display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:.16rem; width:6.2rem; min-height:5rem; padding:.5rem; border:.16rem solid #5d6165; border-radius:50%; background:#fff; font:inherit; cursor:pointer; }
+.c4-plate:disabled{ cursor:default; opacity:1; }
+.c4-bag{ display:flex; flex-wrap:wrap; align-content:center; justify-content:center; gap:.16rem; width:5.6rem; min-height:4.6rem; padding:.5rem .4rem; border:.16rem solid #5d6165; border-radius:.5rem .5rem 1.4rem 1.4rem; background:#fff7e0; }
+.c4-tools{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.c4-btn{ min-height:3rem; min-width:8rem; }
+.c4-mat .slots{ align-items:center; }
+.c4-mat .slot-row{ justify-content:center; }
+.c4-dennword{ margin:0; font-weight:700; font-size:1.4rem; color:var(--accent-d); text-align:center; }
+.c4-denn{ justify-content:center; }
+
+/* Restekönig */
+.tool-box.c4-rk{ flex-direction:column; align-items:center; justify-content:flex-start; gap:.9rem; padding:.6rem; }
+.c4-rktop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; width:100%; }
+.c4-rktop .prompt{ flex:1 1 18rem; margin:0; }
+.c4-scores{ display:flex; gap:.5rem; }
+.c4-score{ padding:.2rem .8rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; white-space:nowrap; }
+.c4-score.is-turn{ border-color:var(--accent-d); background:var(--accent-soft); }
+.c4-dice{ display:flex; gap:.6rem; min-height:4.6rem; }
+.c4-die{ display:grid; place-items:center; width:4.4rem; height:4.4rem; border:.2rem solid #2f3437; border-radius:.8rem; background:#fff; font-size:2.6rem; font-weight:700; }
+.c4-divs{ display:grid; grid-template-columns:repeat(4, minmax(4.6rem, 1fr)); gap:.5rem; }
+.c4-div{ min-height:3.4rem; font-size:1.6rem; font-weight:700; }
+.c4-rkterm:empty{ visibility:hidden; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .c4-mat{ padding:.1rem; gap:.35rem; }
+  .c4-item{ width:1.1rem; height:1.1rem; }
+  .c4-plate{ width:5.2rem; min-height:4.2rem; padding:.35rem; }
+  .c4-bag{ width:4.8rem; min-height:4rem; }
+  .c4-pool{ min-height:2.6rem; padding:.3rem .4rem; }
+  .c4-story{ font-size:1.3rem; }
+  .entry .chips{ flex:1 1 60%; min-width:18rem; }      /* viele Zahlen: in Reihen statt in einer Spalte */
+}

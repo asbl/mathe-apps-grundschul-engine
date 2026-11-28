@@ -1,0 +1,144 @@
+# Lernapps Mathematik (GGS Niederkassel)
+
+Arbeitsgrundlage ist `../LERNAPPS.md`. Dieser Ordner enthält den **Kern** (Auftrag 0 aus T14), die Demo-App `z0_demo` und die Apps der Stufe 1.
+
+| App | Stand |
+|---|---|
+| `z0_demo` Zahlwörter (Demo für den Kern) | fertig |
+| `a1_plaettchenfeld` Plättchenfeld mit Blitzblick | fertig (Auftrag 1) |
+| `a2_rechenrahmen20` Zwanziger-Rechenrahmen | fertig (Auftrag 2) |
+| `a3_rechenrahmen100` Hunderter-Rechenrahmen | fertig (Auftrag 3) |
+| `a5_zahlenstrahl` Zahlenstrahl | fertig (Auftrag 4) |
+| `a8_stellenwert` Stellenwertmaterial und Stellentafel | fertig (Auftrag 5) |
+| `a4_zahlenhaus` Zahlenhaus und Schüttelbox | fertig (Auftrag 6) |
+| `a7_hundertertafel` Hundertertafel und Tausenderbuch | fertig (Auftrag 7) |
+| `b1_zehneruebergang` Zehnerübergang | fertig (Auftrag 8) |
+| `b3_rechenstrich` Rechenstrich | fertig (Auftrag 9) |
+| `c1_malaufgaben` Malaufgaben verstehen | fertig (Auftrag 10) |
+| `c2_malwinkel` Punktefeld mit Malwinkel | fertig (Auftrag 11) |
+| `c3_einmaleins` Einmaleins-Tafel und Blitzrechnen | fertig (Auftrag 12) |
+| `a6_hunderterfeld` Hunderterfeld (Stufe 2) | fertig (Auftrag 13) |
+| `b2_aufgabenwerkstatt` Aufgaben-Werkstatt (Stufe 2) | fertig (Auftrag 14) |
+| `b4_aufgabenfamilien` Aufgabenfamilien (Stufe 2) | fertig (Auftrag 15) |
+| `b5_schriftlich_addieren` Schriftliche Addition (Stufe 2) | fertig (Auftrag 16) |
+| `c4_teilen` Aufteilen und Verteilen (Stufe 2) | fertig (Auftrag 17) |
+| `c5_malkreuz` Malkreuz (Stufe 2) | fertig (Auftrag 18) |
+| `d1_zahlenmauern` Zahlenmauern (Stufe 2) | fertig (Auftrag 19) |
+| `e1_rechengeld` Rechengeld (Stufe 2) | fertig (Auftrag 20) |
+| `e2_lernuhr` Lernuhr (Stufe 2) | fertig (Auftrag 21) |
+| `e6_sachaufgaben` Sachaufgaben-Werkstatt (Stufe 2) | fertig (Auftrag 22) |
+| `f1_wuerfelbauwerke` Würfelbauwerke (Stufe 2) | fertig (Auftrag 23) |
+| `f2_wuerfelnetze` Würfelnetze (Stufe 2) | fertig (Auftrag 24) |
+| `f3_geobrett` Geobrett (Stufe 2) | fertig (Auftrag 25) |
+| `f4_spiegeln` Spiegeln und Symmetrie (Stufe 2) | fertig (Auftrag 26) |
+| `b6_schriftlich_subtrahieren` Schriftliche Subtraktion (Stufe 2) | fertig (Auftrag 27) – Verfahren wählt die Lehrkraft beim ersten Start |
+| `a9_vergleichen` Vergleichen und Ordnen (Stufe 3) | fertig (Auftrag 28) |
+| `b7_rechendetektiv` Rechendetektiv und Überschlag (Stufe 3) | fertig (Auftrag 29) |
+| `d2_rechendreiecke` Rechendreiecke (Stufe 3) | fertig (Auftrag 30) |
+| `d3_entdeckerpaeckchen` Entdeckerpäckchen, Zahlenketten, Rechenzüge (Stufe 3) | fertig (Auftrag 31) |
+| `d4_zauberquadrate` Zauberquadrate und Ziffernkarten (Stufe 3) | fertig (Auftrag 32) |
+| `e3_kalender` Kalender (Stufe 3) | fertig (Auftrag 33) |
+| `e4_laengen` Lineal und Längen (Stufe 3) | fertig (Auftrag 34) |
+| `e5_waage` Balkenwaage (Stufe 3) | fertig (Auftrag 35) |
+| `f5_legen` Legen und Auslegen (Stufe 3) | fertig (Auftrag 36) |
+| `f6_lage_wege_muster` Lage, Wege und Muster (Stufe 3) | fertig (Auftrag 37) |
+| `g1_diagramme` Strichliste und Diagramm (Stufe 3) | fertig (Auftrag 38) |
+| `g2_zufallslabor` Zufallslabor (Stufe 3) | fertig (Auftrag 39) |
+| `g3_kombinieren` Kombinier-Werkstatt (Stufe 3) | fertig (Auftrag 40) |
+Jede App wird zu **einer** HTML-Datei gebaut, die per Doppelklick offline läuft.
+
+## Bauen und testen
+
+```bash
+python3 build.py z0_demo --scorm     # dist/z0_demo.html, dist/scorm/z0_demo_scorm.zip, dist/texte/z0_demo_kindertexte.txt
+python3 build.py --all --scorm       # alle Apps
+./test.sh z0_demo --shots --webkit   # bauen + alle Tests + Bildschirmfotos (tests/screenshots/)
+```
+
+Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht:
+`PW_PATH` = Pfad zum playwright-Modul, `CHROME_PATH` = Chromium, `WEBKIT_PATH` = WebKit-Startskript (`pw_run.sh`).
+`test.sh` liest diese Pfade aus `tests/env.local.sh`, falls die Datei vorhanden ist.
+
+| Test | Aufruf | prüft |
+|---|---|---|
+| Kernlogik | `node tests/core.test.js` | Zahlwörter, Zufall, Speicher/Migration/Fallback, Profile, Export/Import, Rundenablauf, Stufenlogik, Phasenlogik, Leitner, Protokoll/Einstufung, SCORM-Stand |
+| Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Profil, Prüffunktion mit Fehlercodes |
+| Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe im Quelltext |
+| Browser | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, Layout in 4 Formaten (Helfer in `tests/e2e_lib.js`) |
+
+## Aufbau
+
+- `core/` – Kernbibliothek (T3): `base` (Namensraum `LA`, DOM-Helfer, Texte), `rng`, `speech`, `storage`, `profiles`, `log`, `engine`,
+  `feedback`, `numpad`, `inputs` (Fertig-Knopf, Aufgaben-Lücken, Mehrfachauswahl), `embed`, `scorm`, `teacher`, `shell`, dazu `core.css`, `texts.json` (gemeinsame Kindertexte), `template.html`.
+  `core/components/` – Arbeitsmittel nach der Schnittstelle T3.1, je `<name>.js` und optional `<name>.css`: bisher `tokenfield` (Plättchenfeld), `abacus` (Rechenrahmen mit 1, 2 oder 10 Stangen), `numberline` (Zahlenreihe, Zahlenstrahl, Sprungbögen, Kärtchen, Zoom) `cover` (Abdecktuch, mit `LA.Cover.flash` für den Blitzblick) sowie – mit den Apps dazugekommen – `dotfield`, `shakebox`, `numberhouse`, `hundredchart`, `placevalue`, `openline`, `groups`, `multable`, `pointfield`, `plustable`, `scheme` (Rechenschema für schriftliches Rechnen), `money` (Rechengeld), `clock` (Lernuhr), `cubes` (Würfelgebäude im Schrägbild), `net` (Würfelnetze, Faltung, Spielwürfel), `geoboard` (Geobrett), `mirrorgrid` (Kästchengitter mit Spiegelachse), `towers` (Steckwürfeltürme) `calendar` (Kalenderrechnung, Monatsblatt, Jahreskreis) `ruler` (Lineal mit Kalibrierung je Gerät) `balance` (Balkenwaage mit Gewichtsstücken) `tiles` (Legeplättchen mit Löser: Tangram, Pentominos) `gridplan` (Gitterplan mit Pfeilcode und Wegsuche) `chart` (Säulen- und Kästchendiagramm, Strichliste) `chance` (Zufallsgeräte mit fairem Zufall) und `combi` (Kombinier-Baukasten mit Sammlung, Tabelle und Baum). Jede App-README beschreibt ihre Komponente.
+- `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `README.md`.
+- `assets/` – Schrift Andika (OFL, auf benötigte Zeichen reduziert), Maskottchen (Eule grau, Eule lila, Fuchs; je 4 Zustände), Symbole.
+- `dist/` – fertige Dateien. `tests/` – Tests.
+
+## Übersichtsseite
+
+`dist/index.html` zeigt alle Apps mit Suche und Filtern (Klasse, Bereich). Jede App lässt sich von dort starten oder als HTML-Datei und als SCORM-Paket herunterladen; dazu gibt es zwei Sammel-ZIPs in `dist/pakete/`.
+
+```
+python3 build.py --all --scorm       # Apps, SCORM-Pakete, Übersichtsseite, Sammel-ZIPs
+node tests/vorschau.js               # Vorschaubilder dist/vorschau/*.jpg (braucht Playwright), danach:
+python3 build.py --index             # nur die Übersichtsseite neu schreiben
+node tests/e2e_index.js [--webkit]   # Test der Übersichtsseite
+```
+
+- Für das Internet den ganzen Ordner `dist/` hochladen (ohne `texte/`, das sind die Gegenlese-Listen). Die Seite braucht keinen Server-Code.
+- Die Vorlage steht in `core/index_template.html`. Apps mit `"index": false` im Manifest (Demo) erscheinen nicht.
+- Das Vorschaubild zeigt die erste Übungsform; im Manifest lässt es sich festlegen: `"vorschau": {"modus": "…", "stufe": 2, "seed": 3}`.
+- Per Doppelklick geöffnet (`file://`) öffnet der Browser die HTML-Datei, statt sie herunterzuladen; über eine Web-Adresse lädt er sie herunter.
+
+### Veröffentlichen über GitHub Pages
+
+Der Ordner `dist/` liegt im Repository. `.github/workflows/pages.yml` veröffentlicht ihn bei jedem Push auf `main`, der `dist/` ändert.
+Einmalig einschalten: Repository → Settings → Pages → Source „GitHub Actions“. Die Seite steht dann unter `https://<konto>.github.io/mathe_lernapps/`.
+Nach Änderungen an einer App: bauen (`python3 build.py --all --scorm`), testen, `dist/` mit committen und pushen.
+
+
+## So meldet sich eine App beim Kern
+
+```js
+LA.app = {
+  tool(box, ctx) { … },                       // optional: Werkzeugmodus (?werkzeug=1)
+  modes: {
+    <modusId>: {
+      generate(level, lp, rng) → task,         // task: { key, prompt, say?, data, answerType, solution, hints:[{stage:1,text,action},{stage:2,…}], meta:{ab, competence} }
+      check(task, answer) → { ok, errorCode? },
+      render(stage, task, ctx),                // Aufgabe im Arbeitsbereich darstellen
+      applyHint(hint, task, ctx),              // Hilfe 1 / Hilfe 2 (Lösung mit Weg) am Material zeigen
+      praise(task) → Text,                     // sachbezogenes Lob
+      variant(task, rng, lp) → task,           // Wiederholung in veränderter Form
+      example(level, lp, rng) → task,          // gelöstes Beispiel im F-Profil
+      label(task) → Text,                      // lesbare Aufgabe für die Auswertung
+      resultText(summary) → Text,              // Rückmeldung am Rundenende
+      input(el, task, submit, ctx),            // optional: eigene Eingabe statt Ziffernblock; liefert { mark, retry, solution, lock }
+      brief(answer, task) → kurz,              // optional: kurze Form der Antwort für das Protokoll
+      afterOk(task, ctx, entry),               // optional: nach richtiger Antwort (z. B. aufdecken, nachfragen)
+      free(box, ctx)                           // statt Runde: freier Modus (Manifest: "free": true), z. B. Werkzeug oder Partnerspiel
+    }
+  }
+};
+```
+
+`answerType: "number"` nutzt den Ziffernblock, `"choice"` Auswahlknöpfe (`task.choices`), alles andere `mode.input`.
+`check` darf zusätzlich `praise` (Lobtext zur konkreten Antwort) und `obs` (Beobachtungen wie `ZAEHLT`, auch bei richtiger Antwort) liefern.
+Kompetenzen, Stufen, Fehlercodes, Heftverweise und App-Einstellungen (`settings` + `settingsInfo` für die Beschriftung im Lehrkraftbereich) stehen im Manifest.
+Mit `requiredSettings` (Liste von Schlüsseln) verlangt eine App eine Pflicht-Einstellung: Solange der Wert leer ist, zeigt der Kern statt der Übungen einen Hinweis für das Kind und einen Knopf für die Lehrkraft (Rechenfrage, dann Auswahl aus `settingsInfo.<schlüssel>.options`). Beispiel: B6, Verfahren der Subtraktion.
+
+## Festlegungen im Kern (wo LERNAPPS.md Spielraum lässt)
+
+- **Sterne:** Anteil „ohne Hilfe richtig“ ≥ 90 % → 3, ≥ 70 % → 2, ≥ 40 % → 1. Einmal „Schau noch einmal genau hin“ zählt noch als ohne Hilfe.
+- **Wiederholungen** am Rundenende zählen nicht in die Sterne und nicht in die „letzten 10“ für den Stufenaufstieg.
+- **Einstufung** (sicher / teilweise sicher / Förderbedarf) aus den letzten 20 Aufgaben je Kompetenz, unter 10 Aufgaben „noch zu wenig Daten“.
+- **Hilfe-Knopf:** erstes Tippen Hilfestufe 1, zweites Tippen Lösung mit Weg (zählt als mit Hilfe).
+- **Gast-Profil** ist immer vorhanden, damit die App auch ohne angelegte Kinder sofort nutzbar ist.
+- **Lehrkraftbereich** nutzt 18 px Schrift (dichte Tabellen für Erwachsene); alle Kinderansichten ≥ 20 px.
+- **SCORM:** Anbindung nur im SCORM-Paket aktiv; der Arbeitsstand in `cmi.suspend_data` enthält Stufen, Sterne und Kompetenz-Zähler.
+- **Layout „side“** (Manifest `"layout": "side"`): Für hohes Material (Hunderter-Rahmen) steht das Material links in voller Höhe, Aufgabe, Eule und Eingabe rechts. Bei Aufgaben mit Ziffernblock oder Auswahl steht die Eule unter dem Material.
+- **Breites Layout** (`task.wide = true`): Für breites Material (Zahlenstrahl) geht der Arbeitsbereich über die ganze Breite, die Eingabe steht darunter; im Querformat steht die Anzeige des Ziffernblocks neben den Tasten.
+- **Aufgaben-Lücken mit Vorlage:** `LA.inputs.slots(…, templates)` erlaubt beliebige Zeilen wie `33 + 4 = _` oder `_ < 47 < _`.
+- **Hochformat:** Der Ziffernblock ist dort breit und flach (5 Spalten), damit das Material mehr Platz hat.
+- Laufende Runden werden beim Neuladen nicht fortgesetzt (Profile, Stufen, Sterne und Protokoll bleiben erhalten).

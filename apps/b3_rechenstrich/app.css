@@ -1,0 +1,52 @@
+/* B3 Rechenstrich */
+.prompt-row{ flex-wrap:wrap; }
+.b3-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.b3-zone:empty{ display:none; }
+.b3-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.b3-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.b3-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.b3-line,.b3-strahl{ width:100%; }
+.b3-strahl .nl-svg{ max-height:30vh; }
+.b3-bar{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.b3-term{ display:flex; align-items:center; gap:.4rem; padding:.2rem 1.1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.9rem; font-weight:700; white-space:nowrap; }
+.b3-term.b3-big{ font-size:2.3rem; padding:.4rem 1.3rem; }
+.b3-ans{ min-width:64px; height:52px; padding:0 .3rem; border:.14rem solid #5d6165; border-radius:.6rem; background:#fff; font:inherit; color:var(--ink); line-height:1; }
+.b3-ans.is-active{ border-color:var(--accent-d); box-shadow:0 0 0 .18rem var(--star); }
+.b3-ans:disabled{ background:#f3f6f9; opacity:1; color:var(--ink); }
+.b3-notes{ list-style:none; margin:0; padding:0; min-height:2.2rem; display:flex; flex-wrap:wrap; justify-content:center; gap:.2rem .5rem; font-size:1.25rem; font-weight:700; }
+.b3-notes li{ padding:.05rem .7rem; border-radius:.5rem; background:#fff; border:.1rem solid var(--line); }
+.b3-pv{ width:100%; max-width:30rem; }
+.b3-pv .pv-comp{ --pv-u:.62px; }
+.stage{ overflow:auto; justify-content:safe center; }
+
+/* Welcher Weg passt? */
+.b3-ways{ gap:.45rem; }
+.b3-way{ display:flex; align-items:center; gap:.5rem; width:100%; padding:.1rem .5rem; border:.14rem solid var(--line); border-bottom-width:.28rem; border-radius:.8rem; background:#fff; font:inherit; color:var(--ink); text-align:left; }
+.b3-way.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+.b3-way-n{ flex:none; width:2.2rem; height:2.2rem; display:grid; place-items:center; border-radius:50%; background:var(--accent-soft); font-weight:700; font-size:1.2rem; }
+.b3-way-pic{ flex:1; min-width:0; pointer-events:none; }
+.b3-way .ol-pic{ max-width:17rem; }
+.b3-way .ol-num{ font-size:1.2rem; }
+.b3-item.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+.b3-multi{ flex-direction:column; }
+
+/* Sprungkarten-Spiel */
+.tool-box.b3-cards{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.5rem; padding:.6rem; }
+.b3-ctop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.2rem; }
+.b3-ctop .prompt{ flex:1 1 16rem; }
+.b3-goal{ font-size:1.5rem; font-weight:700; padding:.1rem .8rem; border-radius:.6rem; background:var(--accent-soft); }
+.b3-panels{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.5rem; align-items:start; }
+.b3-panel{ display:flex; flex-direction:column; gap:.3rem; padding:.4rem; border:.16rem solid var(--line); border-radius:.9rem; background:#fff; }
+.b3-panel.is-turn{ border-color:var(--accent-d); box-shadow:0 0 0 .14rem var(--star); }
+.b3-phead{ font-weight:700; font-size:1.2rem; }
+.b3-panel .ol-pic{ max-width:21rem; }
+.b3-panel .ol-num{ font-size:1.2rem; }
+.b3-panel{ gap:.1rem; padding:.3rem .4rem; }
+.b3-hand{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; }
+.b3-card{ min-width:4.2rem; min-height:56px; font-size:1.4rem; border-color:#3f72af; }
+.b3-card.b3-neg{ border-color:#c2410c; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

@@ -1,0 +1,16 @@
+/* Zufallsgeräte: Kugelglas, Glücksrad, Würfel, Münze */
+.cn{ display:inline-flex; flex-direction:column; align-items:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1.15; }
+.cn-wrap{ position:relative; border-radius:.6rem; }
+.cn-fig{ display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.cn-svg{ display:block; max-width:100%; height:auto; }
+.cn-sec{ stroke:#22262a; stroke-width:2; }
+.cn:not(.is-static) .cn-sec{ cursor:pointer; }
+.cn-sec:focus-visible{ outline:none; stroke:#1c6fb8; stroke-width:6; }
+.cn-sec.is-hl, .cn-ball.is-hl{ stroke:#22262a; stroke-width:6; }
+.cn-pointer{ fill:#22262a; stroke:#fff; stroke-width:1.5; }
+.cn-glass{ fill:#eef6fb; stroke:#5c7f96; stroke-width:3; }
+.cn-ball{ stroke:#22262a; stroke-width:1.5; }
+.cn-ball.is-drawn{ stroke-width:5; }
+.cn-dice{ display:flex; gap:.6rem; justify-content:center; }
+.cn-die{ display:block; }
+.cn-faces{ display:flex; gap:.2rem; padding:.2rem .4rem; border:.1rem dashed #9aa2a8; border-radius:.5rem; background:#fff; }

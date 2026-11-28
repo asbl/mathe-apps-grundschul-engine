@@ -1,0 +1,23 @@
+/* Kästchengitter mit Spiegelachse */
+.mg{ --mg-s:3rem; display:flex; flex-direction:column; align-items:center; gap:.4rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.mg-small{ --mg-s:1.1rem; }
+.mg-wrap{ position:relative; border-radius:.3rem; }
+.mg-grid{ display:grid; grid-template-columns:repeat(var(--mg-cols, 8), var(--mg-s)); grid-auto-rows:var(--mg-s); border:.1rem solid #7b838b; background:#fff; }
+.mg-cell{ display:grid; place-items:center; width:var(--mg-s); height:var(--mg-s); margin:0; padding:0; border:.05rem solid #c3c9cf; border-radius:0; background:#fff; color:#22262a; font:inherit; box-sizing:border-box; }
+button.mg-cell{ cursor:pointer; touch-action:manipulation; }
+.mg-cell.is-fixed:not(.is-on){ background:#f4f5f7; }
+.mg:not(.is-static) .mg-cell.is-fixed:not(.is-on){ background:#eceef1; }
+.mg-cell.mg-c1, .mg-color.mg-c1{ background:#2f7fd0; }
+.mg-cell.mg-c2, .mg-color.mg-c2{ background:#f2a23a; }
+.mg-cell.mg-c3, .mg-color.mg-c3{ background:#57b06a; }
+.mg-cell.is-hl{ box-shadow:inset 0 0 0 .22rem var(--hint, #c56a00); }
+.mg-sym{ font-size:calc(var(--mg-s) * .42); color:#22262a; }
+.mg-axis{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.mg-axis line{ stroke:#5b2a86; stroke-width:.09; stroke-dasharray:.28 .16; stroke-linecap:round; }
+.mg-small .mg-axis line{ stroke-width:.16; }
+.mg-bar{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem; }
+.mg-bar[hidden]{ display:none; }
+.mg-colors{ display:flex; gap:.35rem; }
+.mg-color{ display:grid; place-items:center; width:3rem; height:3rem; min-width:48px; min-height:48px; padding:0; border-radius:.5rem; border:.2rem solid #fff; box-shadow:0 0 0 .1rem #9aa1a8; cursor:pointer; color:#22262a; font-size:1.2rem; }
+.mg-color[aria-pressed="true"]{ box-shadow:0 0 0 .26rem #22262a; }
+.mg-btn{ min-height:3rem; padding:.2rem .8rem; }

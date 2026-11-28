@@ -1,0 +1,23 @@
+/* z0_demo – Wortkarte, Wortteile, Stellentafel, Punktebild */
+.wordcard{ display:flex; align-items:center; gap:.6rem; max-width:100%; padding:.6rem 1rem .6rem 1.2rem; border:.12rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; }
+.word{ display:inline-flex; flex-wrap:wrap; align-items:flex-start; font-size:2.5rem; font-weight:700; line-height:1.15; overflow-wrap:anywhere; }
+.word .part{ display:inline-block; padding:0 .08em .05em; border-bottom:.22rem solid transparent; }
+.word .part + .part{ margin-left:.14em; }
+.word .part-E{ border-color:var(--pv-e); }
+.word .part-Z{ border-color:var(--pv-z); }
+.word .part-H{ border-color:var(--pv-h); }
+.word .part small{ display:block; font-size:1rem; font-weight:700; text-align:center; color:var(--mute); }
+.helpzone{ display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.6rem 1.2rem; min-height:4.2rem; }
+.pv{ border-collapse:separate; border-spacing:0; }
+.pv th,.pv td{ width:3rem; text-align:center; border:.1rem solid #9aa2a8; }
+.pv th{ padding:.1rem 0; font-size:1rem; color:#fff; }
+.pv td{ height:3rem; font-size:2.1rem; font-weight:700; background:#fff; }
+.pv .pv-H{ background:var(--pv-h); } .pv .pv-Z{ background:var(--pv-z); } .pv .pv-E{ background:var(--pv-e); }
+.pv th:first-child{ border-radius:.5rem 0 0 0; } .pv th:last-child{ border-radius:0 .5rem 0 0; }
+.eq{ font-size:2rem; font-weight:700; white-space:nowrap; }
+.dots{ width:100%; height:auto; }
+.helpzone > [role="img"]{ flex:0 1 auto; }
+.tool-out{ display:flex; flex-direction:column; align-items:center; gap:.8rem; flex:1; min-width:0; }
+.tool-in{ width:15rem; max-width:100%; }
+@media (max-height: 560px){ .word{ font-size:1.7rem; } .helpzone{ min-height:3rem; } }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){ .tool-in{ width:min(100%,23rem); } }

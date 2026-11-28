@@ -1,0 +1,37 @@
+/* A7 Hundertertafel und Tausenderbuch – Layout „side“: Tafel links, Aufgabe, Eule und Eingabe rechts */
+.prompt-row{ flex-wrap:wrap; }
+.a7-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.a7-zone:empty{ display:none; }
+.a7-mat{ display:flex; justify-content:center; align-items:center; gap:.6rem; max-width:100%; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a7-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a7-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a7-piece .hc{ --hc-cell:50px; }
+.a7-piece .hc-grid.hc-mask{ --hc-cell:50px; }
+.a7-piece .hc-mask .hc-cell{ font-size:max(20px,1.05rem); }
+.a7-row .hc-grid.hc-mask{ --hc-cell:50px; }
+.a7-row .hc-mask .hc-cell{ font-size:max(20px,1.05rem); }
+.stage{ overflow:auto; justify-content:safe center; }
+.round.has-pad .a7-mat .hc{ --hc-cell:48px; }
+
+/* Erkunden und Zahl versteckt */
+.tool-box.a7-free{ align-items:flex-start; justify-content:center; gap:1rem; padding:.6rem; }
+.a7-side{ flex:1 1 14rem; max-width:19rem; display:flex; flex-direction:column; gap:.6rem; }
+.a7-say{ min-height:3.4rem; }
+.a7-group{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.a7-opt.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+.a7-color{ min-width:52px; min-height:52px; padding:0; border-radius:50%; }
+.a7-color.is-sel{ box-shadow:0 0 0 .2rem var(--ink); }
+.a7-col1{ background:#ffd95a; } .a7-col2{ background:#9fd0f5; } .a7-col3{ background:#a9e0a3; } .a7-col4{ background:#f6b3c6; }
+.a7-qs .btn{ flex:1 1 100%; text-align:left; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .round.has-pad .a7-mat .hc{ --hc-cell:45px; }
+  .a7-mat{ gap:.3rem; padding:.1rem; }
+  .a7-piece .hc, .a7-piece .hc-grid.hc-mask{ --hc-cell:40px; }
+  .tool-box.a7-free{ flex-direction:column; align-items:center; }
+  .a7-side{ flex:0 0 auto; width:100%; max-width:none; }
+  .a7-say{ min-height:0; }
+  .a7-qs .btn{ flex:1 1 40%; }
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

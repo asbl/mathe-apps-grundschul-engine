@@ -1,0 +1,43 @@
+{
+  "id": "f2",
+  "file": "f2_wuerfelnetze.html",
+  "title": "Würfelnetze",
+  "subtitle": "Netze falten, ergänzen, Gegenseiten finden, Spielwürfel kippen",
+  "klassen": [2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "net"],
+  "modes": [
+    {"id": "istnetz", "title": "Ist das ein Würfelnetz?", "phase": 3, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Ergänze das Netz", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gegenueber", "title": "Gegenüber", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "spielwuerfel", "title": "Spielwürfel-Netz", "phase": 3, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kippweg", "title": "Kipp-Weg", "phase": 3, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "jagd", "title": "Netz-Jagd", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Netz-Fuchs", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Netze mit einer Vierer-Reihe", "zr": 20},
+    {"id": 2, "title": "Alle Würfelnetze", "zr": 20},
+    {"id": 3, "title": "Spielwürfel: gegenüber zusammen 7", "zr": 20},
+    {"id": 4, "title": "Würfel kippen", "zr": 20}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NETZ_UEBERLAPPT": "hält eine Figur für ein Würfelnetz, bei der sich Flächen überlappen",
+    "NETZ_NICHT_ERKANNT": "erkennt ein Würfelnetz nicht",
+    "GEGENUEBER_NACHBAR": "wählt als Gegenseite ein Nachbarfeld im Netz",
+    "AUGEN_SUMME": "Augenzahlen gegenüberliegender Flächen ergeben nicht 7",
+    "KIPPEN_RICHTUNG": "kippt den Würfel in die Gegenrichtung"
+  },
+  "competences": [
+    {"id": "netz", "title": "Würfelnetze erkennen und ergänzen", "modes": ["istnetz", "ergaenzen", "jagd"],
+     "hefte": {"standard": ["K2 „Würfelnetze“ S. ?", "K3-21 S. ?"], "F": []}},
+    {"id": "gegenueber", "title": "Gegenüberliegende Flächen im Netz finden", "modes": ["gegenueber"],
+     "hefte": {"standard": ["K2 „Würfelnetze“ S. ?", "K3-21 S. ?"], "F": []}},
+    {"id": "wuerfel", "title": "Spielwürfel: Augensumme 7 und Kippen", "modes": ["spielwuerfel", "kippweg"],
+     "hefte": {"standard": ["K3-21 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Würfelnetze untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+  ]
+}

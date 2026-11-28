@@ -1,0 +1,45 @@
+{
+  "id": "d3",
+  "file": "d3_entdeckerpaeckchen.html",
+  "title": "Entdeckerpäckchen",
+  "subtitle": "Päckchen, Zahlenketten und Rechenzüge: Muster fortsetzen, beschreiben, begründen",
+  "klassen": [1, 2, 3],
+  "leitidee": "Muster und Strukturen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "fortsetzen", "title": "Rechnen und fortsetzen", "phase": 4, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "regel", "title": "Regel beschreiben", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stoerer", "title": "Störenfried finden", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wenn", "title": "Was passiert, wenn …?", "phase": 2, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "erfinden", "title": "Päckchen erfinden", "phase": 4, "ab": "III", "levels": [2, 3], "profiles": ["S", "Fuchs"]},
+    {"id": "kette", "title": "Zahlenkette mit Zielzahl", "phase": 4, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zug", "title": "Rechenzug rückwärts", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raten", "title": "Muster-Raten", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Muster-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "bis 20", "zr": 20},
+    {"id": 2, "title": "bis 100", "zr": 100},
+    {"id": 3, "title": "bis 1000", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "RECHENFEHLER": "Ergebnis einer Päckchen-Aufgabe falsch gerechnet",
+    "MUSTER_NICHT_FORTGESETZT": "richtig gerechnet, aber das Muster nicht fortgesetzt",
+    "REGEL_RICHTUNG": "Veränderung richtig groß, aber Richtung (größer/kleiner) falsch",
+    "REGEL_ERGEBNIS": "Zahlen richtig beschrieben, Wirkung auf das Ergebnis falsch",
+    "ZUG_VORWAERTS": "Rechenzug vorwärts statt rückwärts gerechnet",
+    "KETTE_ZIEL": "Zahlenkette trifft die Zielzahl nicht"
+  },
+  "competences": [
+    {"id": "muster", "title": "Päckchen rechnen, Muster fortsetzen und Störungen finden", "modes": ["fortsetzen", "stoerer", "raten"],
+     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?", "K2 „Plus und Minus“ S. ?"], "F": ["K1-8F S. ?"]}},
+    {"id": "regel", "title": "Muster beschreiben und Wirkungen vorhersagen", "modes": ["regel", "wenn", "erfinden"],
+     "hefte": {"standard": ["K2 „Plus und Minus“ S. ?", "K2-2 S. ?"], "F": []}},
+    {"id": "ketten", "title": "Zahlenketten und Rechenzüge", "modes": ["kette", "zug"],
+     "hefte": {"standard": ["K2 „Plus und Minus“ S. ?", "K3-2 S. ?", "K3-3 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Gesetzmäßigkeiten begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2-2 S. ?", "K3-2 S. ?", "K3-3 S. ?"], "F": []}}
+  ]
+}

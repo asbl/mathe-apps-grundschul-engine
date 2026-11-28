@@ -1,0 +1,65 @@
+/* E2 Lernuhr – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.e2-zone{ flex:1 1 100%; }
+.e2-zone:empty{ display:none; }
+.e2-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.e2-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.e2-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.e2-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
+.e2-story{ max-width:24rem; margin:0; padding:.8rem 1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.6rem; line-height:1.4; }
+.e2-mat .slots{ align-items:center; }
+.e2-mat .slot-row{ justify-content:center; }
+.e2-mat .ck{ --ck-w:19rem; }
+.e2-mat.e2-compact .ck{ --ck-w:13rem; gap:.3rem; }
+.e2-mat.e2-compact .ck-digital{ font-size:1.3rem; padding:.15rem .7rem; }
+.e2-faces{ display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; }
+.e2-face{ padding:.5rem; border-radius:1rem; }
+.e2-face .ck{ --ck-w:9.5rem; width:9.5rem; }
+.e2-face.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .22rem var(--accent-d); }
+.e2-cards{ display:grid; grid-template-columns:repeat(3, minmax(7rem, 1fr)); gap:.6rem; }
+.e2-card{ min-height:3.4rem; font-size:1.4rem; font-weight:700; white-space:nowrap; }
+.e2-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.choices .choice{ text-align:left; }
+
+/* Zeitstrahl */
+.e2-linehost{ width:100%; max-width:34rem; padding:3.4rem 2.2rem 2.6rem; }
+.e2-line{ position:relative; height:1rem; }
+.e2-axis{ position:absolute; left:-1rem; right:-1rem; top:.35rem; height:.3rem; border-radius:.2rem; background:#2f3437; }
+.e2-tick{ position:absolute; top:-.2rem; width:.26rem; height:1.4rem; margin-left:-.13rem; background:#2f3437; border-radius:.1rem; }
+.e2-tick span{ position:absolute; top:1.6rem; left:50%; transform:translateX(-50%); font-weight:700; font-size:1.15rem; white-space:nowrap; }
+.e2-arc{ position:absolute; bottom:.9rem; height:2.2rem; border:.2rem solid #3f72af; border-bottom:0; border-radius:50% 50% 0 0 / 100% 100% 0 0; }
+.e2-arc span{ position:absolute; bottom:100%; left:50%; transform:translateX(-50%); margin-bottom:.15rem; font-weight:700; font-size:1.1rem; color:#274f80; white-space:nowrap; }
+
+/* Fahrplan */
+.e2-plan{ border-collapse:collapse; font-size:1.4rem; background:#fff; }
+.e2-plan th, .e2-plan td{ padding:.35rem 1rem; border:.14rem solid #2f3437; text-align:left; }
+.e2-plan th{ background:#e6eaee; }
+.e2-time{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.e2-plan tr.is-hl td{ background:#ffe9a8; }
+
+/* Uhren-Memory */
+.tool-box.e2-memory{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.6rem; padding:.6rem; }
+.e2-mtop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.e2-mtop .prompt{ flex:1 1 18rem; margin:0; }
+.e2-scores{ display:flex; gap:.5rem; }
+.e2-score{ padding:.2rem .8rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; white-space:nowrap; }
+.e2-score.is-turn{ border-color:var(--accent-d); background:var(--accent-soft); }
+.e2-mgrid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.5rem; max-width:44rem; width:100%; margin:0 auto; }
+.e2-mcard{ min-height:8.4rem; padding:.3rem; font-size:1.5rem; font-weight:700; background:#5d6165; color:#fff; white-space:nowrap; display:grid; place-items:center; }
+.e2-mcard.is-open{ background:#fff; color:var(--ink); }
+.e2-mcard.is-done{ background:var(--okbg); color:var(--ink); border-color:var(--ok); opacity:1; }
+.e2-mcard .ck{ --ck-w:7.4rem; width:7.4rem; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .e2-mat{ padding:.1rem; gap:.35rem; }
+  .e2-mat .ck{ --ck-w:13.5rem; }
+  .e2-mat.e2-compact .ck{ --ck-w:9rem; }
+  .e2-face .ck{ --ck-w:7.6rem; width:7.6rem; }
+  .e2-face{ padding:.3rem; }
+  .e2-term{ font-size:1.6rem; }
+  .e2-mgrid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .e2-mcard{ min-height:7.4rem; }
+  .e2-mcard .ck{ --ck-w:6.4rem; width:6.4rem; }
+  .e2-linehost{ padding:3rem 1.6rem 2.4rem; }
+  .e2-plan{ font-size:1.3rem; }
+}

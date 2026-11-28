@@ -1,0 +1,62 @@
+/* F6 Lage, Wege und Muster – Layout „side“ */
+.f6-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.55rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; min-width:0; }
+.f6-mat.f6-two{ flex-direction:row; flex-wrap:wrap; gap:.6rem 1.2rem; }
+.f6-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f6-scene .gp{ --gp-s:5.2rem; }
+.f6-scene .gp-item{ font-size:1rem; }
+.f6-two .gp{ --gp-s:3rem; }
+.f6-story{ max-width:32rem; padding:.4rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.15rem; line-height:1.4; }
+.f6-story p{ margin:.15rem 0; }
+.f6-seat{ padding:.1rem .8rem; border-radius:.6rem; background:#eef1f4; font-weight:700; }
+
+/* Pfeilcode und Programmierleiste */
+.f6-code, .f6-strip{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.25rem; min-height:2.9rem; }
+.f6-strip{ align-self:stretch; padding:.2rem .4rem; border:.14rem dashed #9aa2a8; border-radius:.7rem; background:#fff; }
+.f6-arrow{ display:grid; place-items:center; width:2.5rem; height:2.5rem; border:.12rem solid #22262a; border-radius:.5rem; background:#fff8e3; font-size:1.6rem; font-weight:700; line-height:1; }
+.f6-empty{ color:#5c666e; }
+.f6-keys{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.f6-key{ min-width:3.4rem; min-height:3.2rem; padding:0; font-size:1.7rem; font-weight:700; }
+.f6-del{ min-height:3.2rem; min-width:6.5rem; }
+
+/* Musterband */
+.f6-band{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; max-width:44rem; }
+.f6-tok{ display:grid; place-items:center; width:3.2rem; height:3.2rem; padding:0; border-radius:.5rem; }
+.f6-tok svg{ width:2.6rem; height:2.6rem; }
+span.f6-tok{ border:.1rem solid transparent; }
+.f6-tok.is-unit{ background:#ffe9a8; }
+.f6-tok.is-new{ border:.14rem solid var(--accent-d); background:#eaf3fc; }
+.f6-blank{ border:.16rem dashed #9aa2a8 !important; background:#fff; }
+.f6-pick.is-sel, .f6-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.f6-pal{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem; }
+
+/* Wachsende Muster */
+.f6-stages{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:.6rem 1.6rem; }
+.f6-stagebox{ display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.f6-stage svg{ display:block; max-width:100%; height:auto; }
+.f6-table{ border-collapse:collapse; background:#fff; }
+.f6-table th, .f6-table td{ border:.1rem solid #8a9399; padding:.25rem .7rem; text-align:center; font-size:1.2rem; min-width:2.6rem; }
+.f6-table th{ background:#eef1f4; text-align:left; }
+.f6-ask{ background:#ffe9a8; font-weight:700; }
+.f6-cards{ display:grid; grid-template-columns:repeat(2, auto); gap:.45rem; }
+.f6-card{ display:flex; align-items:center; gap:.5rem; min-height:3.2rem; min-width:9.5rem; padding:.2rem .6rem; }
+.f6-cardcode{ font-size:1.5rem; font-weight:700; letter-spacing:.08em; white-space:nowrap; }
+.choices .choice{ text-align:left; }
+
+/* Schatzsuche */
+.tool-box.f6-free{ align-items:center; justify-content:center; gap:.8rem 1.4rem; padding:.5rem; }
+.f6-left{ flex:0 1 auto; min-width:0; display:flex; justify-content:center; }
+.f6-right{ flex:0 1 20rem; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.f6-right .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.f6-go{ min-height:3rem; min-width:12rem; }
+.f6-go[hidden]{ display:none; }
+.f6-log{ margin:0; padding:0 0 0 1.2rem; max-height:11rem; overflow:auto; align-self:stretch; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .f6-mat{ padding:.1rem; gap:.4rem; }
+  .f6-mat .gp{ --gp-s:3rem; }
+  .f6-scene .gp{ --gp-s:4.6rem; }
+  .tool-box.f6-free{ flex-direction:column; flex-wrap:nowrap; overflow:auto; }
+  .f6-left, .f6-right{ flex:0 0 auto; width:100%; }
+  .f6-log{ max-height:6rem; }
+}

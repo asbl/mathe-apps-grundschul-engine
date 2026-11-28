@@ -1,0 +1,39 @@
+{
+  "id": "g1",
+  "file": "g1_diagramme.html",
+  "title": "Strichliste und Diagramm",
+  "subtitle": "Zählen, Strichliste, Tabelle, Kästchen- und Säulendiagramm",
+  "klassen": [1, 2, 3],
+  "leitidee": "Daten und Zufall",
+  "layout": "side",
+  "components": ["cover", "chart"],
+  "modes": [
+    {"id": "zaehlen", "title": "Zählen mit Strichliste", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "uebertragen", "title": "Strichliste – Diagramm", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "lesen", "title": "Diagramm lesen", "phase": 2, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fehler", "title": "Fehler im Diagramm finden", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "skala", "title": "Skalierung wählen", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umfrage", "title": "Klassen-Umfrage", "phase": 1, "ab": "I", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Diagramm-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Strichliste und Kästchendiagramm", "zr": 20},
+    {"id": 2, "title": "Säulendiagramm mit 2er- und 5er-Schritten", "zr": 100},
+    {"id": 3, "title": "Skalen wählen, 10er-Schritte", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "EINS_DANEBEN": "um 1 verzählt oder eine Säule um einen Schritt daneben",
+    "SKALA_SCHRITT": "Schritte der Achse nicht beachtet (Linien gezählt statt die Zahlen an der Achse gelesen)"
+  },
+  "competences": [
+    {"id": "erfassen", "title": "Daten mit Strichliste erfassen (Fünferbündel)", "modes": ["zaehlen", "umfrage"],
+     "hefte": {"standard": ["K1-20 S. ?", "K2 „Strichlisten“ S. ?"], "F": ["K1-20F S. ?"]}},
+    {"id": "darstellen", "title": "Daten in Tabelle und Diagramm darstellen", "modes": ["uebertragen", "skala"],
+     "hefte": {"standard": ["K2 „Kästchendiagramm“ S. ?", "K2 „Säulendiagramm“ S. ?", "K3-35 S. ?"], "F": []}},
+    {"id": "lesen", "title": "Diagramme lesen und prüfen", "modes": ["lesen", "fehler"],
+     "hefte": {"standard": ["K2 „Säulendiagramm“ S. ?", "K3-35 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Diagramme vergleichen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-35 S. ?"], "F": []}}
+  ]
+}

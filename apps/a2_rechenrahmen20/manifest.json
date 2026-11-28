@@ -1,0 +1,53 @@
+{
+  "id": "a2",
+  "file": "a2_rechenrahmen20.html",
+  "title": "Rechenrahmen bis 20",
+  "subtitle": "Zahlen mit einem Griff einstellen und am Rahmen rechnen",
+  "klassen": [1, 2],
+  "leitidee": "Zahlen und Operationen",
+  "components": ["cover", "abacus"],
+  "modes": [
+    {"id": "frei", "title": "Freies Schieben", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stelle", "title": "Stelle ein", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "plusminus", "title": "Plus und Minus", "phase": 1, "ab": "I", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sagmir", "title": "Sag mir, was ich tun soll", "phase": 2, "ab": "I-II", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "augenzu", "title": "Augen zu", "phase": 3, "ab": "II", "levels": [3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "doppelt", "title": "Doppelt und fast doppelt", "phase": 1, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Griff-Rätsel", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Griff-Forscher", "ab": "II-III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Bis 10, eine Stange", "zr": 10},
+    {"id": 2, "title": "Bis 20 einstellen", "zr": 20},
+    {"id": 3, "title": "Plus und Minus ohne Übergang", "zr": 20},
+    {"id": 4, "title": "Plus und Minus mit Übergang", "zr": 20},
+    {"id": 5, "title": "Nur noch im Kopf", "zr": 20}
+  ],
+  "settings": {"direction": "rtl", "colors": "rot-blau", "showGrips": true, "flashMs": 1200},
+  "settingsInfo": {
+    "direction": {"label": "Schieberichtung", "options": [["rtl", "Kugeln starten rechts, links wird gezählt"], ["ltr", "Kugeln starten links, rechts wird gezählt"]]},
+    "colors": {"label": "Farben der Kugeln", "options": [["rot-blau", "rot / blau"], ["rot-gelb", "rot / gelb"], ["blau-gelb", "blau / gelb"]]},
+    "showGrips": {"label": "Griffzähler in den Übungen anzeigen"},
+    "flashMs": {"label": "Blitzzeit in Millisekunden (500–2000):", "min": 500, "max": 2000}
+  },
+  "errorCodes": {
+    "GRIFF_EINZEL": "schiebt Kugeln einzeln (mindestens 3 Griffe mehr als nötig)",
+    "Z±1": "Zählfehler um eins",
+    "RICHTUNG": "falsche Seite gezählt",
+    "UEBERGANG_FEHLT": "Zehner nicht gefüllt, sondern über den Stangenwechsel gezählt",
+    "MINUS_PLUS": "Plus und Minus verwechselt"
+  },
+  "competences": [
+    {"id": "einstellen20", "title": "Zahlen bis 20 mit einem Griff einstellen", "modes": ["stelle"],
+     "hefte": {"standard": ["K1-3 S. ?", "K1-4 S. ?"], "F": ["K1-3F S. ?", "K1-4F S. ?"]}},
+    {"id": "ablesen20", "title": "Zahlen bis 20 am Rechenrahmen ablesen", "modes": ["wieviele"],
+     "hefte": {"standard": ["K1-4 S. ?"], "F": ["K1-4F S. ?"]}},
+    {"id": "rechnen20", "title": "Plus und Minus am Rechenrahmen, Zehnerübergang über die volle Stange", "modes": ["plusminus", "sagmir", "doppelt"],
+     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?", "K1-11 S. ?", "K1-13 S. ?"], "F": ["K1-11F S. ?", "K1-13F S. ?"]}},
+    {"id": "vorstellung20", "title": "Rechnen in der Vorstellung (Rahmen verdeckt)", "modes": ["augenzu"],
+     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?"], "F": ["K1-11F S. ?"]}},
+    {"id": "forschen", "title": "Griffe untersuchen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K1-4 S. ?"], "F": []}}
+  ]
+}

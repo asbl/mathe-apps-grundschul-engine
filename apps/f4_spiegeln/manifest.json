@@ -1,0 +1,48 @@
+{
+  "id": "f4",
+  "file": "f4_spiegeln.html",
+  "title": "Spiegeln und Symmetrie",
+  "subtitle": "Spiegelbilder im Gitter, Spiegelachsen finden, Faltschnitte",
+  "klassen": [1, 2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "mirrorgrid"],
+  "modes": [
+    {"id": "zauber", "title": "Zauberspiegel", "phase": 1, "ab": "I", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Spiegelbild ergänzen", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "symmetrisch", "title": "Spiegelachse finden", "phase": 3, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gespiegelt", "title": "Gespiegelt oder gedreht?", "phase": 3, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "faltschnitt", "title": "Faltschnitt", "phase": 3, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Spiegel-Duell", "phase": 2, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Spiegel-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Senkrechte Achse", "zr": 20},
+    {"id": 2, "title": "Waagerechte Achse, zwei Farben, ein Faltschnitt", "zr": 20},
+    {"id": 3, "title": "Schräge Achse, zwei Achsen, doppelt gefaltet", "zr": 20}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "SPIEGEL_VERSCHOBEN": "Muster verschoben (abgemalt) statt gespiegelt",
+    "SPIEGEL_ABSTAND": "Spiegelbild im falschen Abstand zur Achse",
+    "SPIEGEL_FARBE": "Form gespiegelt, aber Farben vertauscht",
+    "ACHSE_FALSCH_JA": "hält eine Linie für eine Spiegelachse, die keine ist",
+    "ACHSE_NICHT_ERKANNT": "erkennt eine Spiegelachse nicht",
+    "ACHSE_VERSCHOBEN": "Achse in der richtigen Richtung, aber an der falschen Stelle",
+    "SPIEGELN_DREHEN": "verwechselt Spiegeln und Drehen",
+    "FALTSCHNITT_KOPIERT": "Schnitt beim Aufklappen verschoben statt gespiegelt",
+    "FALTSCHNITT_EINE_LAGE": "Schnitt nur in einer Lage (Faltung nicht berücksichtigt)"
+  },
+  "competences": [
+    {"id": "spiegelbild", "title": "Spiegelbilder im Gitter erzeugen", "modes": ["zauber", "ergaenzen", "duell"],
+     "hefte": {"standard": ["K1-24 S. ?", "K2 „Symmetrie“ S. ?"], "F": ["K1-24F S. ?"]}},
+    {"id": "achsen", "title": "Spiegelachsen erkennen und finden", "modes": ["symmetrisch"],
+     "hefte": {"standard": ["K2 „Symmetrie“ S. ?", "K3-24 S. ?"], "F": ["K2F „Symmetrie“ S. ?"]}},
+    {"id": "drehen", "title": "Spiegeln und Drehen unterscheiden", "modes": ["gespiegelt"],
+     "hefte": {"standard": ["K3-20 S. ?"], "F": []}},
+    {"id": "faltschnitt", "title": "Faltschnitte vorhersagen", "modes": ["faltschnitt"],
+     "hefte": {"standard": ["K1-24 S. ?", "K3-24 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Symmetrie untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2-7 S. ?", "K3-7 S. ?"], "F": []}}
+  ]
+}

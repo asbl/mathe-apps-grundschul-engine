@@ -1,0 +1,52 @@
+{
+  "id": "e2",
+  "file": "e2_lernuhr.html",
+  "title": "Lernuhr",
+  "subtitle": "Uhr stellen und lesen, 24 Stunden, Zeitspannen, Fahrplan",
+  "klassen": [1, 2, 3],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover", "clock"],
+  "modes": [
+    {"id": "stellen", "title": "Uhr stellen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "lesen", "title": "Uhr lesen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zuordnen", "title": "Welche Uhr passt?", "phase": 2, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vornach", "title": "Vormittag oder Nachmittag?", "phase": 4, "ab": "I", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "spaeter", "title": "Später und früher", "phase": 2, "ab": "II", "levels": [3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "spanne", "title": "Zeitspannen am Zeitstrahl", "phase": 2, "ab": "II", "levels": [7, 8], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fahrplan", "title": "Fahrplan lesen", "phase": 4, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tag", "title": "Mein Tag", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "memory", "title": "Uhren-Memory", "phase": 4, "ab": "I", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Uhren-Forscher", "ab": "III", "levels": [7], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Volle Stunden", "zr": 12},
+    {"id": 2, "title": "Halbe Stunden", "zr": 12},
+    {"id": 3, "title": "Viertelstunden", "zr": 12},
+    {"id": 4, "title": "5 Minuten", "zr": 60},
+    {"id": 5, "title": "Minuten", "zr": 60},
+    {"id": 6, "title": "24 Stunden", "zr": 24},
+    {"id": 7, "title": "Zeitspannen", "zr": 1440},
+    {"id": 8, "title": "Sekunden", "zr": 1000}
+  ],
+  "settings": {"sprechweise": "nach"},
+  "settingsInfo": {
+    "sprechweise": {"label": "Sprechweise der Uhrzeit", "options": [["nach", "viertel nach zwei · halb drei · viertel vor drei"], ["ost", "viertel drei · halb drei · drei viertel drei"]]}
+  },
+  "errorCodes": {
+    "ZEIGER_VERTAUSCHT": "Stunden- und Minutenzeiger verwechselt",
+    "HALB_FALSCH": "„halb drei“ als 3:30 verstanden",
+    "STUNDE_NICHT_MITGEFUEHRT": "Stundenzeiger bleibt auf der vollen Stunde stehen",
+    "ZEITSPANNE_100": "rechnet mit 100 Minuten pro Stunde (oder 100 Sekunden pro Minute)"
+  },
+  "competences": [
+    {"id": "uhr", "title": "Uhrzeiten stellen und lesen", "modes": ["stellen", "lesen", "zuordnen", "memory"],
+     "hefte": {"standard": ["K1-19 S. ?", "K2 „Zeit“ S. ?"], "F": ["K1-19F S. ?", "K2F „Zeit“ S. ?"]}},
+    {"id": "tag", "title": "Tagesablauf und 24-Stunden-Zählung", "modes": ["vornach", "tag"],
+     "hefte": {"standard": ["K1-19 S. ?", "K2 „Zeit“ S. ?"], "F": ["K1-19F S. ?"]}},
+    {"id": "spanne", "title": "Zeitpunkte und Zeitspannen berechnen", "modes": ["spaeter", "spanne", "fahrplan"],
+     "hefte": {"standard": ["K2 „Zeit“ S. ?", "K3-30 S. ?", "K3-31 S. ?"], "F": ["K3-30F S. ?"]}},
+    {"id": "forschen", "title": "Zeiger und Fahrpläne untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-31 S. ?"], "F": []}}
+  ]
+}

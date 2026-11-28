@@ -1,0 +1,47 @@
+{
+  "id": "f1",
+  "file": "f1_wuerfelbauwerke.html",
+  "title": "Würfelbauwerke",
+  "subtitle": "Bauen, Würfel zählen, Baupläne lesen und schreiben, Ansichten",
+  "klassen": [1, 2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "cubes"],
+  "modes": [
+    {"id": "frei", "title": "Frei bauen", "phase": 1, "ab": "I", "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachbauen", "title": "Nachbauen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele Würfel?", "phase": 2, "ab": "I", "levels": [1, 2, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "planschreiben", "title": "Bauplan schreiben", "phase": 2, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachplan", "title": "Nach Bauplan bauen", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "welcherplan", "title": "Welcher Bauplan passt?", "phase": 3, "ab": "II", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ansichten", "title": "Ansichten", "phase": 3, "ab": "II", "levels": [4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "mitn", "title": "Mit n Würfeln", "phase": 1, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "diktat", "title": "Bau-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Raum-Fuchs", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Eine Reihe, nichts verdeckt", "zr": 20},
+    {"id": 2, "title": "Zwei Reihen", "zr": 20},
+    {"id": 3, "title": "Baupläne", "zr": 40},
+    {"id": 4, "title": "Ansichten", "zr": 40},
+    {"id": 5, "title": "Drehen im Kopf", "zr": 40}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "VERDECKT_VERGESSEN": "verdeckte Würfel nicht mitgezählt",
+    "BAUPLAN_GESPIEGELT": "Bauplan oder Gebäude spiegelverkehrt (links und rechts vertauscht)",
+    "ANSICHT_SEITE": "Ansicht einer anderen Seite gewählt"
+  },
+  "competences": [
+    {"id": "bauen", "title": "Würfelgebäude bauen und nachbauen", "modes": ["frei", "nachbauen", "diktat"],
+     "hefte": {"standard": ["K1-22 S. ?", "K2 „Körper, Würfelgebäude, Baupläne“ S. ?"], "F": ["K1-22F S. ?"]}},
+    {"id": "zaehlen", "title": "Würfel zählen (auch verdeckte)", "modes": ["wieviele"],
+     "hefte": {"standard": ["K1-22 S. ?", "K2 „Körper, Würfelgebäude, Baupläne“ S. ?"], "F": ["K1-22F S. ?"]}},
+    {"id": "bauplan", "title": "Baupläne lesen und schreiben", "modes": ["planschreiben", "nachplan", "welcherplan"],
+     "hefte": {"standard": ["K2 „Körper, Würfelgebäude, Baupläne“ S. ?", "K3-22 S. ?"], "F": ["K2F „Baupläne“ S. ?"]}},
+    {"id": "ansichten", "title": "Ansichten zuordnen und nutzen", "modes": ["ansichten", "mitn"],
+     "hefte": {"standard": ["K2 „Ansichten“ S. ?", "K3-22 S. ?"], "F": ["K2F „Ansichten“ S. ?"]}},
+    {"id": "forschen", "title": "Gebäude untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2-7 S. ?", "K3-7 S. ?"], "F": []}}
+  ]
+}

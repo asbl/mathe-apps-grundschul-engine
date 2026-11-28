@@ -1,0 +1,46 @@
+{
+  "id": "b4",
+  "file": "b4_aufgabenfamilien.html",
+  "title": "Aufgabenfamilien",
+  "subtitle": "Ergänzen, Unterschied, Umkehr- und Aufgabenfamilien",
+  "klassen": [1, 2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "familie", "title": "Familie vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "pfeil", "title": "Pfeilbild umkehren", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Ergänzen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "unterschied", "title": "Unterschied", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fremd", "title": "Wer gehört nicht zur Familie?", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geschichte", "title": "Rechengeschichte wählen", "phase": 2, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "quartett", "title": "Familien-Quartett", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Familien-Forscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Bis 10", "zr": 10},
+    {"id": 2, "title": "Bis 20", "zr": 20},
+    {"id": 3, "title": "Bis 100", "zr": 100},
+    {"id": 4, "title": "Bis 1000", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "UMKEHR_FALSCH": "Umkehraufgabe falsch gebildet (z. B. dieselbe Rechenrichtung noch einmal)",
+    "UNTERSCHIED_SUMME": "addiert, statt den Unterschied zu bestimmen",
+    "ERG_ALS_ZIEL": "nennt beim Ergänzen die Zielzahl statt der fehlenden Zahl",
+    "Z±1": "um eins daneben",
+    "Z±10": "um einen Zehner daneben"
+  },
+  "competences": [
+    {"id": "familie", "title": "Tausch- und Umkehraufgaben in Aufgabenfamilien", "modes": ["familie", "pfeil", "fremd", "quartett"],
+     "hefte": {"standard": ["K1-14 S. ?", "K2 „Aufgabenfamilien“ S. ?"], "F": ["K1-14F S. ?", "K2F „Aufgabenfamilien“ S. ?"]}},
+    {"id": "ergaenzen", "title": "Ergänzen", "modes": ["ergaenzen"],
+     "hefte": {"standard": ["K1-7 S. ?", "K2 „Ergänzen, Vermindern, Unterschied“ S. ?"], "F": ["K1-7F S. ?"]}},
+    {"id": "unterschied", "title": "Unterschied als Vergleich bestimmen", "modes": ["unterschied"],
+     "hefte": {"standard": ["K1-14 S. ?", "K2 „Ergänzen, Vermindern, Unterschied“ S. ?"], "F": ["K1-14F S. ?"]}},
+    {"id": "geschichte", "title": "Rechengeschichten und Aufgaben zuordnen", "modes": ["geschichte"],
+     "hefte": {"standard": ["K1-10 S. ?"], "F": ["K1-10F S. ?"]}},
+    {"id": "forschen", "title": "Aufgabenfamilien untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Aufgabenfamilien“ S. ?"], "F": []}}
+  ]
+}

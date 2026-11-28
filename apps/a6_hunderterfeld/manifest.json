@@ -1,0 +1,42 @@
+{
+  "id": "a6",
+  "file": "a6_hunderterfeld.html",
+  "title": "Hunderterfeld",
+  "subtitle": "Zahlen bis 100 als Punkte: zeigen, erfassen, ergänzen, rechnen",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "pointfield"],
+  "modes": [
+    {"id": "zeigen", "title": "Zahl zeigen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bis100", "title": "Bis 100", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rechnen", "title": "Plus und Minus im Feld", "phase": 1, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zerlegen", "title": "Zerlegungen", "phase": 2, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Punkte-Rätsel", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zehnerzahlen", "zr": 100},
+    {"id": 2, "title": "Bis 100 mit Zehnern und Einern", "zr": 100},
+    {"id": 3, "title": "Ergänzen bis 100", "zr": 100},
+    {"id": 4, "title": "Rechnen im Feld", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "ZAEHLT": "zählt oder tippt einzeln statt Zeilen zu nutzen",
+    "DREHER": "Zahlendreher (37 → 73)",
+    "STRUKT_IGN": "nutzt die Zehnerstruktur nicht",
+    "Z±1": "um eins daneben",
+    "Z±10": "um einen Zehner daneben"
+  },
+  "competences": [
+    {"id": "darstellen", "title": "Zahlen bis 100 im Hunderterfeld zeigen und erfassen", "modes": ["zeigen", "wieviele"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2F „Zahlen bis 100“ S. ?"]}},
+    {"id": "ergaenzen", "title": "Bis 100 ergänzen", "modes": ["bis100"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2F „Zahlen bis 100“ S. ?"]}},
+    {"id": "rechnen", "title": "Im Hunderterfeld rechnen und zerlegen", "modes": ["rechnen", "zerlegen"],
+     "hefte": {"standard": ["K2 „Rechnen ohne Überschreiten“ S. ?", "K2 „Rechnen mit Überschreiten“ S. ?"], "F": ["K2F „Rechnen ohne Überschreiten“ S. ?"]}},
+    {"id": "forschen", "title": "Abdeckungen untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": []}}
+  ]
+}

@@ -1,0 +1,86 @@
+/* A9 Vergleichen und Ordnen – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.a9-zone{ flex:1 1 100%; }
+.a9-zone:empty{ display:none; }
+.a9-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a9-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a9-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.a9-mat .tw{ --tw-s:2.1rem; }
+.a9-mat .tw-small{ --tw-s:1.35rem; }
+.a9-mat .tw-row.tw-small{ --tw-s:1.5rem; }
+
+/* Relationszeichen: Kärtchen mit kräftigem Strich (mindestens 28 px) */
+.a9-sign{ flex:0 0 auto; display:grid; place-items:center; width:max(7rem, 140px); height:max(7rem, 140px); padding:0; border-radius:1rem; background:#fff; border:.16rem solid var(--line); }
+span.a9-sign{ border-style:solid; }
+.a9-signsvg{ width:100%; height:100%; }
+.a9-signsvg line, .a9-signsvg polyline{ fill:none; stroke:#22262a; stroke-width:22; stroke-linecap:round; stroke-linejoin:round; }
+.a9-tooth{ fill:#fff; stroke:#22262a; stroke-width:1.5; }
+.a9-signs{ display:flex; justify-content:center; gap:.6rem; }
+.a9-signs[hidden]{ display:none; }
+.a9-compare{ display:flex; align-items:center; justify-content:center; gap:.9rem; }
+.a9-num{ font-size:3.4rem; font-weight:700; white-space:nowrap; }
+.a9-slot{ flex:0 0 auto; display:grid; place-items:center; width:max(7rem, 140px); height:max(7rem, 140px); border:.2rem dashed #9aa2a8; border-radius:1rem; }
+.a9-slot .a9-sign{ border-color:transparent; }
+.a9-box{ width:4rem; height:4rem; border:.2rem solid #22262a; border-radius:.5rem; background:#fff; }
+.a9-help{ display:flex; justify-content:center; }
+
+/* Plättchen und Paare */
+.a9-bignum{ font-size:3.4rem; font-weight:700; }
+.a9-dotbox{ min-height:5.4rem; display:grid; place-items:center; }
+.a9-dots{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.25rem; max-width:34rem; }
+.a9-dot{ width:1.5rem; height:1.5rem; border-radius:50%; background:#3f72af; border:.09rem solid rgba(0,0,0,.55); }
+.a9-dot.a9-gap{ margin-right:.7rem; }
+.a9-green .a9-dot{ background:#57b06a; }
+.a9-dots.is-paired{ gap:.4rem; align-items:flex-start; }
+.a9-pair{ display:flex; flex-direction:column; gap:.2rem; padding:.2rem; border-radius:.5rem; border:.12rem solid #9aa2a8; background:#fff; }
+.a9-pair.a9-single{ border-style:dashed; border-color:var(--hint, #d9822b); }
+.a9-dot.is-alone{ box-shadow:0 0 0 .16rem var(--hint, #d9822b); }
+.a9-pairbtn{ min-height:3rem; min-width:10rem; }
+.a9-pairbtn[hidden]{ display:none; }
+.a9-sumbox{ display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap; }
+.a9-sumpart{ display:flex; flex-direction:column; align-items:center; gap:.3rem; max-width:17rem; }
+.a9-plus, .a9-dotsline{ font-size:2.6rem; font-weight:700; }
+
+/* Warteschlange */
+.a9-queue{ display:flex; align-items:flex-end; justify-content:center; gap:.3rem; flex-wrap:nowrap; }
+.a9-door{ position:relative; width:3.2rem; height:6.4rem; margin-right:.7rem; border:.2rem solid #5a3b1c; border-bottom:0; border-radius:.5rem .5rem 0 0; background:#b98552; }
+.a9-doorknob{ position:absolute; right:.4rem; top:52%; width:.6rem; height:.6rem; border-radius:50%; background:#f2c14e; border:.08rem solid #5a3b1c; }
+.a9-kid{ display:flex; flex-direction:column; align-items:center; gap:.1rem; width:3.2rem; min-width:48px; padding:.2rem 0 .1rem; margin:0; border:.16rem solid transparent; border-radius:.7rem; background:transparent; font:inherit; color:#22262a; }
+button.a9-kid{ cursor:pointer; }
+.a9-head{ width:1.7rem; height:1.7rem; border-radius:50%; background:#f3d1b0; border:.1rem solid #22262a; }
+.a9-body{ display:grid; place-items:center; width:2.6rem; height:3.1rem; border-radius:.9rem .9rem .3rem .3rem; border:.1rem solid #22262a; font-size:1.25rem; background:var(--kid, #ccc); }
+.a9-k0{ --kid:#e2574c; } .a9-k1{ --kid:#5b9be0; } .a9-k2{ --kid:#63b96f; } .a9-k3{ --kid:#f5d547; } .a9-k4{ --kid:#b08ad6; } .a9-k5{ --kid:#f2a23a; } .a9-k6{ --kid:#a9764d; } .a9-k7{ --kid:#f4a9c4; } .a9-k8{ --kid:#b4bbc2; } .a9-k9{ --kid:#59c5c0; }
+.a9-kid.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .14rem var(--accent-d); }
+
+/* Zahlenkarten */
+.a9-pool{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.a9-eight{ display:grid; grid-template-columns:repeat(4, auto); }
+.a9-card{ min-width:4.2rem; min-height:4.6rem; font-size:2.2rem; font-weight:700; padding:0 .6rem; }
+.a9-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.a9-row{ display:flex; justify-content:center; gap:.5rem; }
+.a9-place{ display:grid; place-items:center; width:4.2rem; height:4.6rem; border:.18rem dashed #9aa2a8; border-radius:.6rem; font-size:2.2rem; font-weight:700; }
+.a9-place.is-set{ border-style:solid; border-color:#22262a; background:#fff; }
+.a9-back{ min-height:3rem; min-width:8rem; }
+.choices .choice{ text-align:left; }
+
+/* Turm-Duell */
+.tool-box.a9-duell{ flex-direction:column; align-items:center; justify-content:flex-start; gap:.6rem; padding:.6rem; }
+.a9-dtop{ align-self:stretch; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.a9-dtop .prompt{ flex:1 1 18rem; margin:0; }
+.a9-go{ min-height:3rem; min-width:10rem; }
+.a9-go[hidden]{ display:none; }
+.a9-dhost{ min-height:16rem; display:grid; place-items:end center; }
+.a9-duell .tw{ --tw-s:2.2rem; }
+.a9-duell .a9-sign{ width:max(5.6rem, 112px); height:max(5.6rem, 112px); }
+.a9-duell .a9-signsvg line, .a9-duell .a9-signsvg polyline{ stroke-width:28; }
+.a9-score{ margin:0; font-weight:700; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .a9-mat{ padding:.1rem; gap:.4rem; }
+  .a9-num, .a9-bignum{ font-size:2.6rem; }
+  .a9-mat .tw{ --tw-s:1.7rem; }
+  .a9-mat .tw-small{ --tw-s:1.1rem; }
+  .a9-mat .tw-row.tw-small{ --tw-s:1.45rem; }
+  .a9-kid{ width:3rem; }
+  .a9-dhost{ min-height:14rem; }
+}

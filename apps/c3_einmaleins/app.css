@@ -1,0 +1,59 @@
+/* C3 Einmaleins-Tafel und Blitzrechnen – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.c3-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.c3-zone:empty{ display:none; }
+.c3-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.c3-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.c3-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.c3-term{ padding:.4rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.6rem; font-weight:700; white-space:nowrap; }
+.c3-term:empty{ display:none; }
+.c3-card{ padding:.2rem 1.2rem; border:.16rem solid var(--accent-d); border-radius:.8rem; background:var(--accent-soft); font-size:2rem; font-weight:700; }
+.c3-field{ width:100%; display:flex; justify-content:center; }
+.c3-field .df{ --df-w:17rem; }
+.c3-strip{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; grid-auto-flow:column; grid-template-rows:repeat(5,auto); gap:.25rem 1rem; font-size:1.4rem; font-weight:700; }
+.c3-strip li{ padding:.15rem .7rem; border:.12rem solid var(--line); border-radius:.6rem; background:#fff; white-space:nowrap; }
+.stage{ overflow:auto; justify-content:safe center; }
+
+/* Meine Tafel */
+.tool-box.c3-free{ align-items:flex-start; justify-content:center; gap:1rem; padding:.6rem; }
+.c3-free .c3-mat{ flex:0 0 auto; width:auto; }
+.c3-side{ flex:1 1 13rem; max-width:19rem; display:flex; flex-direction:column; gap:.5rem; }
+.c3-side .c3-field .df{ --df-w:13rem; }
+.c3-info{ min-height:1.5rem; font-weight:700; color:var(--accent-d); }
+.c3-legend{ display:flex; flex-wrap:wrap; gap:.3rem .9rem; }
+.c3-leg{ display:inline-flex; align-items:center; gap:.35rem; }
+.c3-swatch{ width:1.5rem; height:1.5rem; border:.1rem solid #5d6165; border-radius:.3rem; }
+
+/* Bingo */
+.tool-box.c3-bingo{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.7rem; padding:.6rem; }
+.c3-btop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.c3-btop .prompt{ flex:1 1 16rem; }
+.c3-call{ font-size:2rem; min-width:13rem; min-height:3.4rem; }
+.c3-bcards{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; justify-items:center; }
+.c3-bcard{ display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:.5rem; border:.16rem solid var(--line); border-radius:.9rem; background:#fff; }
+.c3-phead{ font-weight:700; font-size:1.25rem; }
+.c3-bgrid{ display:grid; grid-template-columns:repeat(3, 4.6rem); gap:.4rem; }
+.c3-bcell{ min-height:4.2rem; padding:0; font-size:1.6rem; }
+.c3-bcell.is-hit{ background:var(--okbg); border-color:var(--ok); color:var(--ink); opacity:1; }
+
+/* Rennen */
+.tool-box.c3-race{ align-items:stretch; justify-content:center; gap:.8rem; padding:.6rem; }
+.c3-rside{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.5rem; border:.16rem solid var(--line); border-radius:.9rem; background:#fff; }
+.c3-rmid{ flex:0 1 15rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem; text-align:center; }
+.c3-ropts{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; width:100%; }
+.c3-ropt{ min-height:4rem; font-size:1.7rem; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .round.has-pad .c3-field .df{ --df-w:12rem; }
+  .c3-mat{ padding:0; gap:.3rem; border-width:.1rem; }
+  .c3-side .c3-field .df{ --df-w:8.5rem; }
+  .c3-side{ gap:.3rem; }
+  .tool-box.c3-free{ flex-direction:column; align-items:center; }
+  .c3-side{ flex:0 0 auto; width:100%; max-width:none; }
+  .c3-bgrid{ grid-template-columns:repeat(3, 4.2rem); }
+  .tool-box.c3-race{ flex-direction:column; }
+  .c3-rside{ flex:0 0 auto; }
+  .c3-rmid{ flex:0 0 auto; }
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

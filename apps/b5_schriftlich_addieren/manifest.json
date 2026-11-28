@@ -1,0 +1,51 @@
+{
+  "id": "b5",
+  "file": "b5_schriftlich_addieren.html",
+  "title": "Schriftliche Addition",
+  "subtitle": "Stellengerecht untereinander, Überträge verstehen, Überschlag als Kontrolle",
+  "klassen": [3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "scheme"],
+  "modes": [
+    {"id": "material", "title": "Verstehen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "untereinander", "title": "Untereinander schreiben", "phase": 4, "ab": "I", "levels": [5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ueberschlag", "title": "Überschlag zuerst", "phase": 4, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kleckse", "title": "Ziffern-Kleckse", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zielzahl", "title": "Zielzahl-Spiel", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Ziffernforscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Ohne Übertrag", "zr": 1000},
+    {"id": 2, "title": "Ein Übertrag", "zr": 1000},
+    {"id": 3, "title": "Mehrere Überträge", "zr": 10000},
+    {"id": 4, "title": "Drei Summanden", "zr": 10000},
+    {"id": 5, "title": "Mit Komma (Geld)", "zr": 1000},
+    {"id": 6, "title": "Unterschiedliche Stellenzahl", "zr": 10000}
+  ],
+  "settings": {"uebertrag": "unten"},
+  "settingsInfo": {
+    "uebertrag": {"label": "Übertrag notieren", "options": [["unten", "unter den Zahlen, über dem Strich"], ["oben", "über der ersten Zahl"]]}
+  },
+  "errorCodes": {
+    "UEBERTRAG_VERGESSEN": "Übertrag nicht mitgerechnet",
+    "UEBERTRAG_FALSCH_SPALTE": "Übertrag in einer falschen Spalte dazugerechnet",
+    "STELLEN_VERSCHOBEN": "Zahlen nicht stellengerecht untereinander geschrieben",
+    "EINS_ALS_ZEHN": "zweistellige Spaltensumme als Ganzes hingeschrieben (47 + 38 = 715)",
+    "UEBERSCHLAG_FALSCH": "Überschlag passt nicht zur Aufgabe"
+  },
+  "competences": [
+    {"id": "verstehen", "title": "Übertrag als Bündeln verstehen", "modes": ["material", "begleitet"],
+     "hefte": {"standard": ["K3-7 S. ?"], "F": ["K3-7F S. ?"]}},
+    {"id": "verfahren", "title": "Schriftlich addieren", "modes": ["selbst", "kleckse", "zielzahl"],
+     "hefte": {"standard": ["K3-7 S. ?", "K3-29 S. ?"], "F": ["K3-7F S. ?"]}},
+    {"id": "stellen", "title": "Stellengerecht untereinander schreiben", "modes": ["untereinander"],
+     "hefte": {"standard": ["K3-7 S. ?", "K3-29 S. ?"], "F": ["K3-7F S. ?"]}},
+    {"id": "ueberschlag", "title": "Mit dem Überschlag kontrollieren", "modes": ["ueberschlag"],
+     "hefte": {"standard": ["K3-7 S. ?"], "F": ["K3-7F S. ?"]}},
+    {"id": "forschen", "title": "Ziffern geschickt anordnen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+  ]
+}

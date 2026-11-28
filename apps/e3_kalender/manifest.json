@@ -1,0 +1,41 @@
+{
+  "id": "e3",
+  "file": "e3_kalender.html",
+  "title": "Kalender",
+  "subtitle": "Wochentage, Monate, Datum und Zeitspannen in Tagen",
+  "klassen": [1, 2],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover", "calendar"],
+  "modes": [
+    {"id": "ordnen", "title": "Wochentage ordnen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gestern", "title": "Gestern, heute, morgen", "phase": 4, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "monate", "title": "Monate im Jahreskreis", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "datum", "title": "Datum lesen und finden", "phase": 2, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tage", "title": "Wie viele Tage bis …?", "phase": 4, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geburtstage", "title": "Geburtstagskalender", "phase": 1, "ab": "I", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Kalender-Rätsel", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Kalender-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Wochentage und Monate", "zr": 20},
+    {"id": 2, "title": "Datum und Zeitspannen", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "TAG_RICHTUNG": "in die falsche Richtung gezählt (gestern und morgen, vor und nach verwechselt)",
+    "TAG_EINS_DANEBEN": "um einen Tag oder einen Monat verzählt",
+    "DATUM_VERTAUSCHT": "Tag und Monat vertauscht",
+    "TAGE_MITGEZAEHLT": "den Starttag mitgezählt (einen Tag zu viel)"
+  },
+  "competences": [
+    {"id": "woche", "title": "Wochentage ordnen; gestern, heute, morgen", "modes": ["ordnen", "gestern"],
+     "hefte": {"standard": ["K1-18 S. ?", "K2 „Kalender und Wochentage“ S. ?"], "F": ["K1-18F S. ?"]}},
+    {"id": "jahr", "title": "Monate und Jahreszeiten im Jahreskreis", "modes": ["monate", "geburtstage"],
+     "hefte": {"standard": ["K1-18 S. ?"], "F": ["K1-18F S. ?"]}},
+    {"id": "datum", "title": "Datum lesen, finden und Tage zählen", "modes": ["datum", "tage", "raetsel"],
+     "hefte": {"standard": ["K2 „Kalender und Wochentage“ S. ?"], "F": []}},
+    {"id": "forschen", "title": "Kalender untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Kalender und Wochentage“ S. ?"], "F": []}}
+  ]
+}

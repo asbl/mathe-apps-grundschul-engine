@@ -1,0 +1,61 @@
+{
+  "id": "a3",
+  "file": "a3_rechenrahmen100.html",
+  "title": "Rechenrahmen bis 100",
+  "subtitle": "Zehner und Einer einstellen, am Rahmen rechnen",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "abacus"],
+  "modes": [
+    {"id": "frei", "title": "Freies Schieben", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stelle", "title": "Stelle ein", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "dreher", "title": "Zahlendreher-Falle", "phase": 2, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachbar", "title": "Nachbarzehner", "phase": 2, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rechnen", "title": "Rechnen am Rahmen", "phase": 1, "ab": "I", "levels": [3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "analogie", "title": "Analogie-Leiter", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Bis zum Zehner, bis 100", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "suche", "title": "Zahlensuche", "phase": 3, "ab": "I-II", "free": true, "partner": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Gleiche Griffe", "ab": "II-III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zehnerzahlen", "zr": 100},
+    {"id": 2, "title": "Zahlen bis 100", "zr": 100},
+    {"id": 3, "title": "Plus und Minus ohne Übergang", "zr": 100},
+    {"id": 4, "title": "Plus und Minus mit Übergang", "zr": 100},
+    {"id": 5, "title": "Nur noch im Kopf", "zr": 100}
+  ],
+  "settings": {"direction": "rtl", "colors": "rot-blau", "showGrips": true, "flashMs": 1500, "zahlwort": true, "strict": true, "raum": "100"},
+  "settingsInfo": {
+    "direction": {"label": "Schieberichtung", "options": [["rtl", "Kugeln starten rechts, links wird gezählt"], ["ltr", "Kugeln starten links, rechts wird gezählt"]]},
+    "colors": {"label": "Farben der Kugeln", "options": [["rot-blau", "rot / blau"], ["rot-gelb", "rot / gelb"], ["blau-gelb", "blau / gelb"]]},
+    "showGrips": {"label": "Griffzähler in den Übungen anzeigen"},
+    "flashMs": {"label": "Blitzzeit in Millisekunden (500–2000):", "min": 500, "max": 2000},
+    "zahlwort": {"label": "Zahlwörter ansagen (Vorlesen der Zahl beim Einstellen)"},
+    "strict": {"label": "Konvention prüfen: erst volle Stangen, dann die Einer auf der nächsten Stange"},
+    "raum": {"label": "Rahmen beim freien Schieben", "options": [["100", "Hunderter-Rahmen (10 Stangen)"], ["20", "Zwanziger-Rahmen (2 Stangen)"]]}
+  },
+  "errorCodes": {
+    "DREHER": "Zahlendreher (Zehner und Einer vertauscht)",
+    "ZEHNER_ALS_EINER": "Zehner wie Einer behandelt (z. B. 40 als 4)",
+    "GRIFF_EINZEL": "schiebt Kugeln oder Stangen einzeln (mindestens 3 Griffe mehr als nötig)",
+    "UEBERGANG_FEHLT": "nicht erst die Stange gefüllt (Konvention: volle Stangen, dann Einer)",
+    "Z±1": "Zählfehler um eins",
+    "Z±10": "Fehler um einen Zehner",
+    "MINUS_PLUS": "Plus und Minus verwechselt",
+    "RICHTUNG": "falsche Seite gezählt"
+  },
+  "competences": [
+    {"id": "einstellen100", "title": "Zahlen bis 100 als Zehner und Einer einstellen", "modes": ["stelle"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?", "K3-1 S. ?"], "F": ["K2 „Zahlen bis 100“ F S. ?"]}},
+    {"id": "ablesen100", "title": "Zahlen bis 100 ablesen, Zahlendreher vermeiden", "modes": ["wieviele", "dreher"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2 „Zahlen bis 100“ F S. ?"]}},
+    {"id": "nachbarzehner", "title": "Nachbarzehner bestimmen, zum Zehner und bis 100 ergänzen", "modes": ["nachbar", "ergaenzen"],
+     "hefte": {"standard": ["K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-3 S. ?"], "F": ["K2 „Zahlenstrahl und Ordnen“ F S. ?"]}},
+    {"id": "rechnen100", "title": "Plus und Minus bis 100 am Rahmen (erst Zehner, dann Einer), Analogien nutzen", "modes": ["rechnen", "analogie"],
+     "hefte": {"standard": ["K2 „Rechnen ohne Überschreiten“ S. ?", "K2 „Rechnen mit Überschreiten“ S. ?"], "F": ["K2 „Rechnen ohne Überschreiten“ F S. ?"]}},
+    {"id": "forschen", "title": "Griffe am Hunderter-Rahmen untersuchen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": []}}
+  ]
+}

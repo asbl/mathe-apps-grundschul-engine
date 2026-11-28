@@ -1,0 +1,19 @@
+/* Gruppen: Teller/Tüten/Kisten, Perlenkette, Punktefeld */
+.gr{ --gr-u:1px; width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; user-select:none; -webkit-user-select:none; line-height:1.15; }
+.gr-pic{ position:relative; display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:.4rem .6rem; max-width:100%; min-height:3rem; }
+.gr-svg{ display:block; max-width:100%; height:auto; }
+.gr-cell{ display:flex; flex-direction:column; align-items:center; gap:.15rem; }
+.gr-box{ width:calc(140 * var(--gr-u)); border-radius:.6rem; }
+.gr-box.is-hl{ box-shadow:0 0 0 .2rem var(--hint); }
+.gr-pm,.gr-step{ display:flex; align-items:center; gap:.3rem; }
+.gr-btn{ min-width:48px; min-height:48px; padding:0; border:.1rem solid #9aa2a8; border-bottom-width:.22rem; border-radius:.55rem; background:#fff; font-size:1.5rem; font-weight:700; line-height:1; color:var(--ink); }
+.gr-btn:disabled{ opacity:.35; }
+.gr-n{ min-width:1.6em; text-align:center; font-size:1.4rem; font-weight:700; }
+.gr-ctrl{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.4rem 1.4rem; }
+.gr-ctrl:empty{ display:none; }
+.gr-step-t{ font-weight:700; }
+.gr-pool{ display:flex; align-items:center; gap:.5rem; min-height:2.4rem; padding:.2rem .7rem; border:.12rem dashed #9aa2a8; border-radius:.7rem; background:#fff; }
+.gr-pool-t{ font-weight:700; }
+.gr-turn .gr-svg{ animation:gr-turn .4s ease-out; }
+@keyframes gr-turn{ from{ transform:rotate(-90deg) scale(.8); opacity:.4; } }
+@media (prefers-reduced-motion: reduce){ .gr-turn .gr-svg{ animation:none; } }

@@ -1,0 +1,23 @@
+/* Plättchenfeld */
+.tf{ position:relative; width:100%; margin:0 auto; line-height:0; }
+.tf-svg{ width:100%; height:auto; overflow:visible; touch-action:none; -webkit-user-select:none; user-select:none; cursor:pointer; }
+.tf-svg.is-static{ cursor:default; }
+.tf-svg:focus{ outline:none; }
+.tf-frame{ fill:#e9edf0; stroke:#5d6165; stroke-width:3; }
+.tf-cell{ fill:#fff; stroke:#9aa2a8; stroke-width:2; }
+.tf-tok{ pointer-events:none; }
+.tf-tok.pop circle{ animation:tf-pop .18s ease-out; }
+.tf-tok.flip circle,.tf-svg.flip-all .tf-tok circle{ animation:tf-flip .24s ease-out; }
+.tf-tok.is-drag{ opacity:.85; }
+.tf-tok.is-out{ opacity:.35; }
+.tf-tok.is-x circle{ opacity:.5; }
+.tf-x{ stroke:#23272a; stroke-width:7; stroke-linecap:round; }
+.tf-hl{ fill:none; stroke:var(--hint); stroke-width:5; pointer-events:none; }
+.tf-hl.pulse{ animation:tf-pulse .9s ease-in-out 3; }
+.tf-cursor{ fill:none; stroke:none; pointer-events:none; }
+.tf-svg:focus-visible .tf-cursor{ stroke:var(--focus); stroke-width:4; }
+.tf-pic{ cursor:default; }
+@keyframes tf-pop{ from{ transform:scale(.6); } }
+@keyframes tf-flip{ from{ transform:scaleX(.1); } }
+@keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

@@ -1,0 +1,40 @@
+/* C1 Malaufgaben verstehen – Layout „side“: Bild links, Aufgabe, Eule und Eingabe rechts */
+.prompt-row{ flex-wrap:wrap; }
+.c1-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.c1-zone:empty{ display:none; }
+.c1-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.c1-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.c1-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.c1-mat .gr{ --gr-u:1.05px; }
+.round.has-pad .c1-mat .gr{ --gr-u:.92px; }
+.c1-mat .gr-feld,.round.has-pad .c1-mat .gr-feld{ --gr-u:1.5px; }
+.c1-mat .gr-kette,.round.has-pad .c1-mat .gr-kette{ --gr-u:1.2px; }
+.c1-mat.c1-small .gr,.c1-mat.c1-small .gr-feld{ --gr-u:.6px; }
+.c1-term{ padding:.3rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.c1-story{ max-width:28rem; padding:.7rem 1rem; border-radius:.9rem; background:#fff; border:.14rem solid var(--line); font-size:1.4rem; line-height:1.45; }
+.c1-pick{ display:flex; flex-wrap:wrap; gap:.35rem; }
+.c1-viewbtn.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .12rem var(--accent-d); }
+.c1-found{ display:inline-flex; flex-wrap:wrap; align-items:center; gap:.3rem .4rem; }
+.c1-found .tag{ color:var(--ink); font-weight:700; }
+.stage{ overflow:auto; justify-content:safe center; }
+.entry .slot-row{ flex-wrap:wrap; justify-content:center; }
+.entry .slot-op{ font-size:1.35rem; }
+
+/* Markt-Spiel */
+.tool-box.c1-market{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.6rem; padding:.6rem; }
+.c1-row{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:.6rem; align-items:start; }
+.c1-panel{ display:flex; flex-direction:column; align-items:center; gap:.4rem; min-height:12rem; padding:.4rem; border:.16rem solid var(--line); border-radius:.9rem; background:#fff; }
+.c1-panel.is-turn{ border-color:var(--accent-d); box-shadow:0 0 0 .14rem var(--star); }
+.c1-phead{ font-weight:700; font-size:1.25rem; }
+.c1-ppic{ width:100%; }
+.c1-ppic .gr{ --gr-u:.72px; }
+.c1-signs{ display:flex; flex-direction:column; gap:.4rem; align-self:center; min-width:60px; }
+.c1-sign{ min-width:60px; min-height:56px; font-size:1.8rem; }
+.c1-market .btn-primary{ align-self:center; }
+
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .round.has-pad .c1-mat .gr{ --gr-u:.8px; }
+  .c1-ppic .gr{ --gr-u:.5px; }
+  .entry{ flex-wrap:wrap; align-items:center; }
+  .entry .choices,.entry .chips{ flex:1 1 100%; }
+}

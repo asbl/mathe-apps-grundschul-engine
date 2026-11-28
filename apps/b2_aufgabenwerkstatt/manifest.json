@@ -1,0 +1,46 @@
+{
+  "id": "b2",
+  "file": "b2_aufgabenwerkstatt.html",
+  "title": "Aufgaben-Werkstatt",
+  "subtitle": "Verdoppeln, Halbieren, Nachbar- und Analogieaufgaben, 1+1-Tafel",
+  "klassen": [1, 2],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "plustable"],
+  "modes": [
+    {"id": "doppel", "title": "Verdoppeln und Halbieren", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "helfer", "title": "Welche Aufgabe hilft?", "phase": 4, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "leiter", "title": "Kleine Aufgabe hilft", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tafel", "title": "1+1-Tafel füllen", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Tafel-Muster", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "leuchtturm", "title": "Leuchtturm-Spiel", "phase": 4, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "memory", "title": "Nachbar-Memory", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "netz", "title": "Ableitungsnetz", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Bis 10", "zr": 10},
+    {"id": 2, "title": "Bis 20", "zr": 20},
+    {"id": 3, "title": "Zehnerzahlen bis 100", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "DOPPEL_FALSCH": "Verdoppeln oder Halbieren nicht sicher (z. B. nur 1 oder 2 dazu, Doppeltes statt Hälfte)",
+    "HALB_UNGERADE": "will eine ungerade Zahl gerecht halbieren",
+    "NACHBAR_RICHTUNG": "Nachbaraufgabe in die falsche Richtung gerechnet (+1 statt −1)",
+    "ANALOGIE_NICHT": "nutzt die kleine Aufgabe nicht (Analogie nicht erkannt)",
+    "Z±1": "um eins daneben",
+    "Z±10": "um einen Zehner daneben"
+  },
+  "competences": [
+    {"id": "doppel", "title": "Verdoppeln und Halbieren", "modes": ["doppel"],
+     "hefte": {"standard": ["K1-10 S. ?", "K1-12 S. ?"], "F": ["K1-10F S. ?"]}},
+    {"id": "ableiten", "title": "Aufgaben aus Kernaufgaben ableiten (Nachbaraufgaben)", "modes": ["helfer", "memory"],
+     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?", "K1-10 S. ?"], "F": ["K1-8F S. ?"]}},
+    {"id": "analogie", "title": "Analogien nutzen (kleine Aufgabe hilft)", "modes": ["leiter"],
+     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?"], "F": ["K1-9F S. ?"]}},
+    {"id": "tafel", "title": "1+1-Tafel kennen und Muster nutzen", "modes": ["tafel", "muster", "leuchtturm"],
+     "hefte": {"standard": ["K1-15 S. ?"], "F": ["K1-15F S. ?"]}},
+    {"id": "forschen", "title": "Ableitungen in der Tafel untersuchen (Forscher)", "modes": ["netz"],
+     "hefte": {"standard": ["K1-15 S. ?"], "F": []}}
+  ]
+}

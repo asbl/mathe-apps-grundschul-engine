@@ -1,0 +1,45 @@
+{
+  "id": "c4",
+  "file": "c4_teilen.html",
+  "title": "Aufteilen und Verteilen",
+  "subtitle": "Division verstehen: verteilen, aufteilen, geteilt denn mal, Rest",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "verteilen", "title": "Verteilen an Teller", "phase": 1, "ab": "I", "levels": [1, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "aufteilen", "title": "Aufteilen in Tüten", "phase": 1, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zuordnen", "title": "Aufteilen oder Verteilen?", "phase": 2, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "denmal", "title": "Geteilt, denn mal", "phase": 4, "ab": "I", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rest", "title": "Rest-Rätsel", "phase": 4, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "restekoenig", "title": "Restekönig", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Teiler-Forscher", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Verteilen auf 2 und 3", "zr": 30},
+    {"id": 2, "title": "Aufteilen", "zr": 30},
+    {"id": 3, "title": "Alle Reihen ohne Rest", "zr": 100},
+    {"id": 4, "title": "Mit Rest", "zr": 100},
+    {"id": 5, "title": "Zehnerzahlen", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "REST_ZU_GROSS": "Rest ist so groß wie der Divisor oder größer (noch eine Gruppe wäre möglich)",
+    "GRUPPEN_VS_GROESSE": "verwechselt Anzahl der Gruppen und Größe der Gruppe (Aufteilen/Verteilen)",
+    "UMKEHR_FALSCH": "Umkehraufgabe (geteilt, denn mal) falsch",
+    "Z±1": "um eins daneben"
+  },
+  "competences": [
+    {"id": "vorstellung", "title": "Aufteilen und Verteilen handelnd lösen", "modes": ["verteilen", "aufteilen"],
+     "hefte": {"standard": ["K2 „Einmaleins“ S. ?", "K3-12 S. ?"], "F": ["K2F „Einmaleins“ S. ?"]}},
+    {"id": "zuordnen", "title": "Aufteilen und Verteilen unterscheiden", "modes": ["zuordnen"],
+     "hefte": {"standard": ["K2 „Einmaleins“ S. ?"], "F": ["K2F „Einmaleins“ S. ?"]}},
+    {"id": "denmal", "title": "Geteilt, denn mal (Umkehraufgaben)", "modes": ["denmal"],
+     "hefte": {"standard": ["K3-12 S. ?", "K3-15 S. ?"], "F": ["K3-12F S. ?"]}},
+    {"id": "rest", "title": "Dividieren mit Rest", "modes": ["rest", "restekoenig"],
+     "hefte": {"standard": ["K3-13 S. ?"], "F": ["K3-13F S. ?"]}},
+    {"id": "forschen", "title": "Teiler untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-4 S. ?"], "F": []}}
+  ]
+}

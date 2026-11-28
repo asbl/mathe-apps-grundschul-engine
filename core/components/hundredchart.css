@@ -1,0 +1,32 @@
+/* Hundertertafel und Tausenderbuch */
+.hc{ --hc-cell:50px; display:inline-flex; flex-direction:column; align-items:center; gap:.35rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.hc-wrap{ position:relative; padding:3px; border:.16rem solid #2f3437; border-radius:.5rem; background:#2f3437; touch-action:pan-y; overflow:hidden; }
+.hc-grid{ display:grid; grid-template-columns:repeat(var(--hc-cols,10), var(--hc-cell)); grid-auto-rows:var(--hc-cell); gap:2px; }
+.hc-grid.hc-mask{ --hc-cell:64px; }
+.hc-wrap:has(.hc-mask){ background:transparent; border-color:transparent; }
+.hc-cell{ position:relative; display:grid; place-items:center; min-width:0; padding:0; border:0; border-radius:.2rem; background:#fff; color:var(--ink); font:inherit; font-size:max(20px,1.05rem); font-weight:700; letter-spacing:-.02em; }
+.hc-mask .hc-cell{ border:.14rem solid #2f3437; font-size:1.5rem; }
+.hc-gap{ visibility:hidden; }
+.hc-cell.hc-mid{ box-shadow:3px 0 0 #2f3437; }
+.hc-cell.hc-half{ box-shadow:0 3px 0 #2f3437; }
+.hc-cell.hc-mid.hc-half{ box-shadow:3px 0 0 #2f3437, 0 3px 0 #2f3437; }
+.hc-mask .hc-cell{ box-shadow:none; }
+.hc-cell.is-blank{ background:#f3f6f9; }
+.hc-cell.hc-c1{ background:#ffd95a; } .hc-cell.hc-c2{ background:#9fd0f5; } .hc-cell.hc-c3{ background:#a9e0a3; } .hc-cell.hc-c4{ background:#f6b3c6; }
+.hc-cell.is-path{ background:#ffe6c2; }
+.hc-cell.is-start{ outline:.2rem solid #2f3437; outline-offset:-.2rem; }
+.hc-cell.is-end{ background:#ffc56e; }
+.hc-cell[data-arrow]::after{ content:attr(data-arrow); position:absolute; right:1px; bottom:0; font-size:15px; font-weight:700; color:#8a4b00; }
+.hc-cell.is-sel{ background:var(--accent-soft); outline:.22rem solid var(--accent-d); outline-offset:-.22rem; }
+.hc-cell.is-ask{ outline:.22rem solid var(--star); outline-offset:-.22rem; color:var(--accent-d); }
+.hc-cell.is-hl{ outline:.22rem dashed var(--hint); outline-offset:-.22rem; }
+.hc-cell.is-locked,.hc-cell:disabled{ background:#aeb5bb; color:#5d6165; }
+.hc-nav{ display:flex; align-items:center; justify-content:center; gap:.6rem; }
+.hc-nav:empty{ display:none; }
+.hc-page{ min-width:56px; min-height:48px; border:.1rem solid #9aa2a8; border-bottom-width:.22rem; border-radius:.55rem; background:#fff; font-size:1.7rem; font-weight:700; line-height:1; }
+.hc-page:disabled{ opacity:.3; }
+.hc-range{ min-width:8.5rem; text-align:center; font-weight:700; font-size:1.2rem; }
+.hc-turn-next{ animation:hc-next .22s ease-out; } .hc-turn-prev{ animation:hc-prev .22s ease-out; }
+@keyframes hc-next{ from{ transform:translateX(18%); opacity:.3; } }
+@keyframes hc-prev{ from{ transform:translateX(-18%); opacity:.3; } }
+@media (prefers-reduced-motion: reduce){ .hc-turn-next,.hc-turn-prev{ animation:none; } }

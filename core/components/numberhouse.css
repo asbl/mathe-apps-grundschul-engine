@@ -1,0 +1,25 @@
+/* Zahlenhaus */
+.nh{ --nh-w:13rem; width:var(--nh-w); max-width:100%; display:flex; flex-direction:column; align-items:stretch; line-height:1.1; user-select:none; -webkit-user-select:none; }
+.nh-sortable{ --nh-w:19.5rem; }
+.nh-roof{ position:relative; width:calc(100% + 1.2rem); margin:0 -.6rem; }
+.nh-roof-svg{ display:block; width:100%; height:auto; }
+.nh-n{ position:absolute; left:0; right:0; bottom:.25rem; text-align:center; color:#fff; font-size:2rem; font-weight:700; text-shadow:0 0 .2rem rgba(0,0,0,.7); }
+.nh-body{ position:relative; display:flex; flex-direction:column; min-height:3rem; border:.18rem solid #2f3437; border-top:0; background:#f6e9c9; padding:.25rem; gap:.25rem; }
+.nh-floor,.nh-pick,.nh-grip{ display:flex; align-items:stretch; gap:.25rem; }
+.nh-floor{ border-radius:.45rem; }
+.nh-pick,.nh-grip{ flex:1; min-width:0; padding:0; border:0; background:transparent; border-radius:.45rem; }
+.nh-grip{ touch-action:none; cursor:grab; }
+.nh-win{ flex:1 1 0; display:grid; place-items:center; min-height:2.5rem; border:.14rem solid #5d6165; border-radius:.4rem; background:#fff; font-size:1.55rem; font-weight:700; }
+.nh-win.is-empty{ background:#eef3f8; border-style:dashed; }
+.nh-win.is-ask{ border-color:var(--accent-d); border-style:solid; box-shadow:inset 0 0 0 .12rem var(--star); color:var(--accent-d); }
+.nh-pick .nh-win,.nh-sortable .nh-win{ min-height:48px; }
+.nh-move{ flex:0 0 48px; min-height:48px; border:.1rem solid #9aa2a8; border-bottom-width:.2rem; border-radius:.5rem; background:#fff; font-size:1.15rem; line-height:1; }
+.nh-move:disabled{ opacity:.3; }
+.nh-floor.is-sel .nh-win{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .14rem var(--accent-d); }
+.nh-floor.is-hl{ box-shadow:0 0 0 .2rem var(--hint); }
+.nh-floor.is-ok .nh-win{ border-color:var(--ok); background:var(--okbg); }
+.nh-floor.is-again .nh-win{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.nh-floor.is-new{ animation:nh-in .25s ease-out; }
+.nh-floor.is-drag{ box-shadow:0 .2rem .6rem rgba(0,0,0,.35); position:relative; z-index:2; }
+.nh-floor.is-drag .nh-grip{ cursor:grabbing; }
+@keyframes nh-in{ from{ transform:scale(.85); opacity:.3; } }

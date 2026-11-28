@@ -1,0 +1,37 @@
+{
+  "index": false,
+  "id": "z0",
+  "file": "z0_demo.html",
+  "title": "Zahlwörter",
+  "subtitle": "Demo-App für den Kern: Zahl eintippen",
+  "klassen": [1, 2],
+  "leitidee": "Zahlen und Operationen",
+  "components": [],
+  "modes": [
+    {"id": "tippen", "title": "Zahl eintippen", "phase": 4, "ab": "I", "timed": false, "partner": false, "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zahlen bis 10", "zr": 10},
+    {"id": 2, "title": "Zahlen bis 20", "zr": 20},
+    {"id": 3, "title": "Zehnerzahlen bis 100", "zr": 100},
+    {"id": 4, "title": "Zahlen bis 100", "zr": 100}
+  ],
+  "settings": {"wortTeile": true},
+  "settingsInfo": {
+    "wortTeile": {"label": "Bei der Hilfe das Zahlwort in Teile zerlegen (sieben | und | vierzig)"}
+  },
+  "errorCodes": {
+    "DREHER": "Zahlendreher (Zehner und Einer vertauscht)",
+    "WIE_GESPROCHEN": "schreibt die Zahl, wie man sie spricht (siebenundvierzig → 740 oder 407)",
+    "ZEHNER_ALS_EINER": "Zehnerzahl als Einer geschrieben (vierzig → 4)",
+    "NACHBAR_RICHTUNG": "Vorgänger und Nachfolger vertauscht",
+    "Z±1": "Zählfehler um eins",
+    "Z±10": "Fehler um einen Zehner"
+  },
+  "competences": [
+    {"id": "zahlwort", "title": "Zahlwörter verstehen und als Zahl schreiben", "modes": ["tippen"],
+     "hefte": {"standard": ["K1-4 S. ?", "K2 „Zahlen bis 100“ S. ?"], "F": ["K1-4F S. ?"]}},
+    {"id": "zahlbeziehung", "title": "Nachbarzahlen und Stellenwerte nutzen (Forscher)", "modes": ["tippen"],
+     "hefte": {"standard": ["K2 „Zahlenstrahl und Ordnen“ S. ?"], "F": []}}
+  ]
+}

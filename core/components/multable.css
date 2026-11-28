@@ -1,0 +1,16 @@
+/* Einmaleins-Tafel */
+.mt{ --mt-cell:48px; display:inline-flex; flex-direction:column; align-items:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.mt-wrap{ position:relative; padding:3px; border:.16rem solid #2f3437; border-radius:.5rem; background:#2f3437; }
+.mt-grid{ display:grid; grid-template-columns:repeat(11, var(--mt-cell)); grid-auto-rows:var(--mt-cell); gap:2px; }
+.mt-head{ display:grid; place-items:center; background:#e6eaee; border-radius:.2rem; font-weight:700; font-size:max(20px,1.05rem); color:#2f3437; }
+.mt-corner{ background:#cfd6dc; }
+.mt-cell{ display:grid; place-items:center; min-width:0; padding:0; border:0; border-radius:.2rem; background:#fff; color:var(--ink); font:inherit; font-size:max(20px,1.05rem); font-weight:700; letter-spacing:-.02em; }
+.mt-cell.is-blank{ background:#f3f6f9; }
+.mt-cell.mt-diag{ box-shadow:inset 0 0 0 2px #c9ced3; }
+.mt-cell.mt-l1{ background:#ffe9a8; }
+.mt-cell.mt-l2{ background:#b9e3b0; }
+.mt-cell.mt-l3{ background:#3f9a5a; color:#fff; }
+.mt-cell.is-sel{ background:var(--accent-soft); outline:.22rem solid var(--accent-d); outline-offset:-.22rem; color:var(--ink); }
+.mt-cell.is-hl{ outline:.22rem dashed var(--hint); outline-offset:-.22rem; }
+.mt-cell.is-ok{ background:var(--okbg); outline:.2rem solid var(--ok); outline-offset:-.2rem; color:var(--ink); }
+.mt-cell.is-again{ background:var(--hintbg); outline:.2rem dashed var(--hint); outline-offset:-.2rem; }

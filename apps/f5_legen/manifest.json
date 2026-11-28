@@ -1,0 +1,40 @@
+{
+  "id": "f5",
+  "file": "f5_legen.html",
+  "title": "Legen und Auslegen",
+  "subtitle": "Umrisse auslegen, Flächen vergleichen, Tangram und Pentominos",
+  "klassen": [1, 2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "tiles"],
+  "modes": [
+    {"id": "umriss", "title": "Umriss auslegen", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele Plättchen?", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "groesser", "title": "Welche Fläche ist größer?", "phase": 2, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "quadrate", "title": "Quadrate in der Figur", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tangram", "title": "Tangram-Figuren", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "pentomino", "title": "Pentomino-Schachteln", "phase": 1, "ab": "III", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Lege-Duell", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Flächen-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Quadrate und Dreiecke", "zr": 20},
+    {"id": 2, "title": "Winkelsteine, Flächen, Tangram", "zr": 100},
+    {"id": 3, "title": "Tangram, Pentominos, Umfang", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NUR_EINZELNE": "nur die kleinen Quadrate gezählt, größere Quadrate übersehen",
+    "UMFANG_FLAECHE": "Umfang und Fläche verwechselt"
+  },
+  "competences": [
+    {"id": "auslegen", "title": "Umrisse mit Plättchen auslegen", "modes": ["umriss", "tangram", "pentomino", "duell"],
+     "hefte": {"standard": ["K1-23 S. ?", "K2 „Auslegen“ S. ?", "K3-23 S. ?"], "F": ["K1-23F S. ?"]}},
+    {"id": "flaeche", "title": "Flächen mit Einheitsquadraten bestimmen und vergleichen", "modes": ["wieviele", "groesser"],
+     "hefte": {"standard": ["K2 „Flächen“ S. ?", "K3-23 S. ?"], "F": []}},
+    {"id": "zaehlen", "title": "Quadrate in Figuren zählen", "modes": ["quadrate"],
+     "hefte": {"standard": ["K3-20 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["Fuchs K3-7 S. ?"], "F": []}}
+  ]
+}

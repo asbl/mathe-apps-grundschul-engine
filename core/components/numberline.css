@@ -1,0 +1,39 @@
+/* Zahlenreihe und Zahlenstrahl */
+.nl{ position:relative; width:100%; line-height:0; }
+.nl-box{ position:relative; }
+.nl-svg{ width:100%; height:auto; overflow:visible; touch-action:none; -webkit-user-select:none; user-select:none; cursor:crosshair; }
+.nl-svg.is-static{ cursor:default; }
+.nl-svg:focus{ outline:none; }
+.nl-axis{ stroke:var(--ink); stroke-width:3.5; stroke-linecap:round; }
+.nl-arrow{ fill:var(--ink); }
+.nl-tick{ stroke:var(--ink); stroke-width:2; stroke-linecap:round; }
+.nl-tick.nl-major{ stroke-width:3.5; }
+.nl-tick.nl-mid{ stroke-width:2.6; }
+.nl-num{ font-family:inherit; font-size:30px; font-weight:700; text-anchor:middle; fill:var(--ink); }
+.nl-num.nl-small{ font-size:23px; font-weight:400; }
+.nl-cell{ fill:#fff; stroke:#8a9399; stroke-width:2; }
+.nl-cell.is-five{ fill:var(--accent-soft); stroke-width:3; }
+.nl-cell.is-ten{ fill:#f8e6b8; stroke:#8a6400; stroke-width:4; }
+.nl-arc{ fill:none; stroke:var(--accent-d); stroke-width:4; stroke-linecap:round; }
+.nl-arc-hit{ fill:none; stroke:transparent; stroke-width:34; }
+.nl-arc-tip{ fill:var(--accent-d); }
+.nl-jump.is-back .nl-arc{ stroke-dasharray:10 7; }
+.nl-jump.is-preview{ opacity:.55; }
+.nl-jlabel{ font-family:inherit; font-size:26px; font-weight:700; text-anchor:middle; fill:var(--accent-d); paint-order:stroke; stroke:#fff; stroke-width:6; }
+.nl-flag line{ stroke:var(--ink); stroke-width:3; }
+.nl-flag rect{ fill:#fff; stroke:var(--ink); stroke-width:3; }
+.nl-flag text{ font-family:inherit; font-size:25px; font-weight:700; text-anchor:middle; fill:var(--ink); }
+.nl-flag.is-active rect{ stroke:var(--accent-d); stroke-width:5; fill:var(--accent-soft); }
+.nl-flag.is-ok rect{ stroke:var(--ok); fill:var(--okbg); }
+.nl-flag.is-target rect{ stroke-dasharray:7 5; }
+.nl-pointer path{ fill:var(--hint); stroke:var(--hint-ink); stroke-width:2; }
+.nl-pointer text{ font-family:inherit; font-size:30px; font-weight:700; text-anchor:middle; fill:var(--hint-ink); }
+.nl-hl{ fill:none; stroke:var(--hint); stroke-width:5; animation:tf-pulse .9s ease-in-out 3; }
+.nl-figure{ pointer-events:none; }
+.nl-cursor{ fill:none; stroke:none; pointer-events:none; }
+.nl-svg:focus-visible .nl-cursor{ stroke:var(--focus); stroke-width:4; }
+.nl-tray{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; min-height:3rem; padding-top:.3rem; line-height:1.2; }
+.nl-card{ min-width:3.2rem; min-height:2.7rem; padding:.2rem .7rem; border:.14rem solid var(--ink); border-bottom-width:.28rem; border-radius:.6rem; background:#fff; font-size:1.35rem; font-weight:700; touch-action:none; }
+.nl-card.is-active{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .16rem var(--star); }
+@keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

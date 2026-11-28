@@ -1,0 +1,47 @@
+{
+  "id": "f3",
+  "file": "f3_geobrett.html",
+  "title": "Geobrett",
+  "subtitle": "Figuren spannen, nachspannen, spiegeln und Flächen vergleichen",
+  "klassen": [1, 2, 3],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "geoboard"],
+  "modes": [
+    {"id": "frei", "title": "Frei spannen", "phase": 1, "ab": "I", "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachspannen", "title": "Nachspannen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "formen", "title": "Formen spannen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "spiegeln", "title": "Spiegeln an einer Achse", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "flaechen", "title": "Flächen vergleichen", "phase": 3, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "diktat", "title": "Geobrett-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Geobrett-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Figuren mit geraden Seiten", "zr": 20},
+    {"id": 2, "title": "Figuren mit schrägen Seiten", "zr": 20},
+    {"id": 3, "title": "Drehen, Spiegeln, Flächen", "zr": 20}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "FIGUR_OFFEN": "Figur nicht geschlossen",
+    "FIGUR_GESPIEGELT": "Figur spiegelverkehrt nachgespannt",
+    "FIGUR_GEDREHT": "Figur in falscher Drehlage",
+    "FORM_ECKEN": "falsche Zahl der Ecken",
+    "FORM_EIGENSCHAFT": "Eckenzahl stimmt, aber die Eigenschaft der Form nicht (rechte Winkel, Seitenlängen, Fläche)",
+    "SPIEGEL_VERSCHOBEN": "Figur verschoben statt gespiegelt",
+    "SPIEGEL_ABSTAND": "Spiegelbild im falschen Abstand zur Achse",
+    "FLAECHE_AUSDEHNUNG": "hält die Figur mit der größeren Ausdehnung für die größere"
+  },
+  "competences": [
+    {"id": "spannen", "title": "Figuren spannen und nachspannen", "modes": ["frei", "nachspannen", "diktat"],
+     "hefte": {"standard": ["K1-23 S. ?", "K2 „Geobrett“ S. ?"], "F": ["K1-23F S. ?"]}},
+    {"id": "formen", "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)", "modes": ["formen"],
+     "hefte": {"standard": ["K1-23 S. ?", "K2 „Geobrett“ S. ?", "K3-23 S. ?"], "F": ["K1-23F S. ?"]}},
+    {"id": "spiegeln", "title": "Figuren an einer Achse spiegeln", "modes": ["spiegeln"],
+     "hefte": {"standard": ["K2 „Geobrett“ S. ?", "K3-24 S. ?"], "F": []}},
+    {"id": "flaechen", "title": "Flächen vergleichen", "modes": ["flaechen"],
+     "hefte": {"standard": ["K3-23 S. ?", "K3-24 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Figuren am Geobrett untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-23 S. ?"], "F": []}}
+  ]
+}

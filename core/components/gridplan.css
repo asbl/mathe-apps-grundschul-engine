@@ -1,0 +1,23 @@
+/* Gitterplan */
+.gp{ --gp-s:3.3rem; display:flex; flex-direction:column; align-items:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1.15; }
+.gp-wrap{ position:relative; max-width:100%; border-radius:.5rem; }
+.gp-grid{ display:grid; gap:0; justify-content:center; }
+.gp-lab{ display:grid; place-items:center; min-width:1.6rem; height:1.7rem; font-weight:700; color:#3a4248; }
+.gp-lab.gp-row{ height:var(--gp-s); padding-right:.3rem; }
+.gp-cell{ position:relative; display:grid; place-items:center; width:var(--gp-s); height:var(--gp-s); margin:0; padding:0; border:.07rem solid #9aa5ad; background:#fbfcfd; font:inherit; color:inherit; border-radius:0; }
+button.gp-cell{ cursor:pointer; }
+button.gp-cell:focus-visible{ outline:.2rem solid var(--focus, #1c6fb8); outline-offset:-.2rem; z-index:2; }
+.gp-cell.is-block{ background:repeating-linear-gradient(45deg, #6b747b 0 .35rem, #8a9399 .35rem .7rem); }
+.gp-cell.is-trail{ background:#dcecfb; }
+.gp-cell.is-start{ box-shadow:inset 0 0 0 .16rem #1d5fa8; }
+.gp-cell.is-goal{ background:#e6f4dc; }
+.gp-cell.is-hl{ background:#ffe27a; }
+.gp-cell.is-sel{ box-shadow:inset 0 0 0 .22rem var(--accent-d, #1d5fa8); background:#eaf3fc; }
+.gp-item{ display:grid; place-items:center; max-width:96%; min-width:80%; height:74%; padding:0 .1rem; border:.1rem solid #22262a; border-radius:.5rem; font-weight:700; font-size:1rem; overflow:hidden; }
+.gp-goal{ position:absolute; inset:22%; border:.22rem solid #3c8a2e; border-radius:50%; }
+.gp-goal::after{ content:""; position:absolute; inset:28%; background:#3c8a2e; border-radius:50%; }
+.gp-fig{ position:absolute; inset:16%; border-radius:50%; background:#f08a24; border:.14rem solid #22262a; z-index:1; }
+.gp-fig::before, .gp-fig::after{ content:""; position:absolute; top:30%; width:16%; height:16%; background:#22262a; border-radius:50%; }
+.gp-fig::before{ left:24%; } .gp-fig::after{ right:24%; }
+.gp-fig.is-bump{ background:#d9822b; outline:.18rem dashed #d9822b; outline-offset:.12rem; }
+.gp-markt{ font-weight:700; font-size:1.2rem; color:#3a4248; }

@@ -1,0 +1,7 @@
+/* Hunderterfeld */
+.pf{ width:100%; display:flex; justify-content:center; user-select:none; -webkit-user-select:none; line-height:1; }
+.pf-box{ position:relative; width:min(100%, var(--pf-w, 28rem)); border-radius:.8rem; }
+.pf-svg{ display:block; width:100%; height:auto; touch-action:none; border-radius:.8rem; }
+.pf-svg:focus{ outline:none; }
+.pf-svg:focus-visible{ box-shadow:0 0 0 .22rem var(--focus); }
+.pf:not(.is-static) .pf-svg{ cursor:pointer; }

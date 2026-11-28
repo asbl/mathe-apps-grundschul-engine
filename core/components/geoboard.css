@@ -1,0 +1,26 @@
+/* Geobrett */
+.gb{ --gb-w:20rem; display:flex; flex-direction:column; align-items:center; gap:.4rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.gb-small{ --gb-w:8rem; }
+.gb-face{ position:relative; width:min(100%, var(--gb-w)); border-radius:.6rem; }
+.gb-svg{ display:block; width:100%; height:auto; max-height:var(--gb-h, none); touch-action:none; }
+.gb-peg{ fill:#3b2f1e; pointer-events:none; }
+.gb-peg.is-first{ fill:#fff; stroke:#3b2f1e; stroke-width:2.5; }
+.gb-peg.is-last{ fill:#3b2f1e; stroke:#fff; stroke-width:1.5; }
+.gb-hit{ fill:transparent; cursor:pointer; }
+.gb-hit:focus{ outline:none; }
+.gb-hit:focus-visible{ stroke:var(--accent-d, #1d5fa8); stroke-width:2.5; }
+.gb-band{ stroke-width:4; stroke-linejoin:round; stroke-linecap:round; }
+.gb:not(.is-static) polygon.gb-band:not(.gb-fixed){ cursor:pointer; }
+.gb-band.is-sel{ stroke-width:6.5; stroke-dasharray:2 7; }
+.gb-band.is-hl{ stroke-width:7; }
+.gb-fixed{ pointer-events:none; }
+.gb-rubber{ stroke-width:3; stroke-dasharray:5 5; pointer-events:none; }
+.gb-axis{ stroke:#22262a; stroke-width:2.5; stroke-dasharray:7 5; pointer-events:none; }
+.gb-small .gb-band{ stroke-width:5; }
+.gb-small .gb-peg{ r:4.5px; }
+.gb-bar{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.4rem; }
+.gb-bar[hidden]{ display:none; }
+.gb-btn{ min-height:3rem; padding:.2rem .8rem; }
+.gb-colors{ display:flex; gap:.3rem; }
+.gb-color{ width:3rem; height:3rem; min-width:48px; min-height:48px; padding:0; border-radius:50%; border:.2rem solid #fff; box-shadow:0 0 0 .1rem #9aa1a8; cursor:pointer; }
+.gb-color[aria-pressed="true"]{ box-shadow:0 0 0 .26rem #22262a; }

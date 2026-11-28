@@ -1,0 +1,27 @@
+/* A6 Hunderterfeld – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.a6-zone{ flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem; }
+.a6-zone:empty{ display:none; }
+.a6-mat{ --pf-w:26rem; width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a6-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a6-mat .pf{ --pf-w:inherit; }
+.a6-tools{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem .8rem; }
+.a6-cols{ display:flex; gap:.4rem; }
+.a6-tools .btn{ min-height:3rem; padding:.3rem .9rem; }
+.a6-col{ display:inline-flex; align-items:center; gap:.4rem; }
+.a6-col[aria-pressed="true"]{ border-color:var(--accent-d); box-shadow:0 0 0 .18rem var(--accent-d); }
+.a6-sw{ width:1.4rem; height:1.4rem; border-radius:50%; border:.1rem solid rgba(0,0,0,.55); background:#e3e7ea; }
+.a6-col1 .a6-sw{ background:#d0312d; }
+.a6-col2 .a6-sw{ background:#3f72af; }
+.a6-kept{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .5rem; }
+.a6-chip{ padding:.1rem .6rem; border:.12rem solid var(--line); border-radius:.6rem; background:#fff; font-weight:700; white-space:nowrap; }
+.a6-note{ flex:1 1 100%; min-height:1.5rem; margin:0; font-weight:700; color:var(--accent-d); }
+.a6-card{ padding:.5rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; }
+.stage{ overflow:auto; justify-content:safe center; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .a6-mat{ padding:0; gap:.5rem; flex-direction:row; justify-content:center; align-items:center; }
+  .a6-mat .pf{ width:auto; flex:0 0 auto; }
+  .a6-mat .pf-box{ width:var(--pf-w); }
+  .a6-tools, .a6-cols{ flex-direction:column; align-items:stretch; flex:0 0 auto; }
+}

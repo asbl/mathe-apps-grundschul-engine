@@ -1,0 +1,51 @@
+{
+  "id": "b3",
+  "file": "b3_rechenstrich.html",
+  "title": "Rechenstrich",
+  "subtitle": "Plus und Minus bis 100 und 1000 in Schritten",
+  "klassen": [2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "numberline", "openline", "placevalue"],
+  "modes": [
+    {"id": "strahl", "title": "Vom Zahlenstrahl zum Rechenstrich", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schritt", "title": "Schrittweise", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "meinweg", "title": "Mein Weg", "phase": 4, "ab": "II", "levels": [3, 4, 5, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "passt", "title": "Welcher Weg passt?", "phase": 2, "ab": "II", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geschickt", "title": "Geschickt rechnen", "phase": 4, "ab": "II", "levels": [8], "profiles": ["S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Ergänzen am Strich", "phase": 2, "ab": "I-II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "karten", "title": "Sprungkarten-Spiel", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Wege vergleichen", "ab": "III", "levels": [7], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zehner dazu und weg (47 + 30)", "zr": 100},
+    {"id": 2, "title": "Einer ohne Übergang (43 + 5)", "zr": 100},
+    {"id": 3, "title": "Einer mit Übergang (47 + 8)", "zr": 100},
+    {"id": 4, "title": "Zweistellig ohne Übergang (43 + 25)", "zr": 100},
+    {"id": 5, "title": "Zweistellig mit Übergang (47 + 28)", "zr": 100},
+    {"id": 6, "title": "Ergänzen (38 + _ = 75)", "zr": 100},
+    {"id": 7, "title": "Bis 1000", "zr": 1000},
+    {"id": 8, "title": "Geschickt rechnen (47 + 29)", "zr": 100}
+  ],
+  "settings": {"material": false},
+  "settingsInfo": {
+    "material": {"label": "Stellenwertmaterial neben dem Rechenstrich zeigen (Schrittweise)"}
+  },
+  "errorCodes": {
+    "SPRUNG_FALSCH": "Sprung und Zielzahl passen nicht zusammen",
+    "RICHTUNG": "falsche Richtung (Minus nach rechts, Plus nach links)",
+    "Z±10": "um einen Zehner daneben",
+    "ERG_ALS_ZIEL": "beim Ergänzen die Zielzahl statt der Sprungsumme genannt",
+    "HILFSAUFG_KORREKTUR": "Hilfsaufgabe in die falsche Richtung korrigiert (+50, dann +1 statt −1)"
+  },
+  "competences": [
+    {"id": "schritte", "title": "Schrittweise am Rechenstrich rechnen", "modes": ["strahl", "schritt"],
+     "hefte": {"standard": ["K2 „Rechenstrich“ S. ?", "K2 „Plus und Minus bis 100“ S. ?", "K3-5 S. ?"], "F": ["K2F „Rechenstrich“ S. ?", "K3-5F S. ?"]}},
+    {"id": "wege", "title": "Eigene Rechenwege zeichnen und prüfen", "modes": ["meinweg", "passt", "geschickt"],
+     "hefte": {"standard": ["K2 „Plus und Minus bis 100“ S. ?", "K3-6 S. ?"], "F": ["K3-6F S. ?"]}},
+    {"id": "ergaenzen", "title": "Ergänzen und Unterschiede bestimmen", "modes": ["ergaenzen"],
+     "hefte": {"standard": ["K2 „Plus und Minus bis 100“ S. ?"], "F": ["K2F „Plus und Minus bis 100“ S. ?"]}},
+    {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-6 S. ?"], "F": []}}
+  ]
+}

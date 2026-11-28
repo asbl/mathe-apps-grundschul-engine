@@ -1,0 +1,80 @@
+/* B4 Aufgabenfamilien – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.b4-zone{ flex:1 1 100%; }
+.b4-zone:empty{ display:none; }
+.b4-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.8rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.b4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.b4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.b4-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.b4-info{ margin:0; min-height:1.6rem; font-weight:700; font-size:1.3rem; }
+
+/* Haus */
+.b4-house{ display:flex; flex-direction:column; align-items:stretch; min-width:17rem; max-width:100%; }
+.b4-roof{ display:flex; justify-content:center; gap:1.2rem; padding:1.6rem 1rem .5rem; background:var(--accent-soft); border:.16rem solid var(--accent-d); border-bottom:0; clip-path:polygon(50% 0, 100% 62%, 100% 100%, 0 100%, 0 62%); }
+.b4-roofnum{ font-size:2rem; font-weight:700; }
+.b4-windows{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; padding:.6rem; border:.16rem solid var(--accent-d); border-top:.3rem solid var(--accent-d); border-radius:0 0 .6rem .6rem; background:#fff; }
+.b4-windows:empty{ display:none; }
+.b4-window{ display:grid; place-items:center; min-height:3.2rem; padding:.2rem .6rem; border:.14rem solid var(--line); border-radius:.5rem; background:#f6f9fc; font-size:1.5rem; font-weight:700; white-space:nowrap; }
+.b4-window.b4-open{ grid-column:1 / -1; background:#fff; border-style:dashed; padding:.3rem; }
+.b4-window .slots{ align-items:center; gap:.2rem; }
+.b4-window .slot-row{ justify-content:center; gap:.3rem; }
+
+/* Pfeilbild */
+.b4-arrowrow{ display:flex; align-items:center; gap:.4rem; }
+.b4-box{ min-width:4.2rem; padding:.4rem .6rem; border:.16rem solid var(--accent-d); border-radius:.7rem; background:#fff; font-size:2rem; font-weight:700; text-align:center; }
+.b4-arrow{ position:relative; width:8rem; height:2.6rem; }
+.b4-arrow::before{ content:""; position:absolute; left:0; right:.5rem; bottom:.5rem; height:.26rem; border-radius:.2rem; background:#2f3437; }
+.b4-arrow::after{ content:""; position:absolute; right:0; bottom:.08rem; border:.55rem solid transparent; border-left:.9rem solid #2f3437; border-right:0; }
+.b4-arrowrow.is-back .b4-arrow::before{ background:#3f72af; }
+.b4-arrowrow.is-back .b4-arrow::after{ border-left-color:#3f72af; }
+.b4-arrowlabel{ position:absolute; left:0; right:0; top:-.5rem; text-align:center; font-size:1.5rem; font-weight:700; }
+.b4-backhost{ min-height:3.6rem; display:flex; justify-content:center; }
+.b4-backhost .slot-row{ justify-content:center; }
+
+/* Streifen */
+.b4-strips{ display:flex; flex-direction:column; gap:.7rem; width:100%; max-width:36rem; }
+.b4-strip{ display:flex; align-items:center; flex-wrap:nowrap; }
+.b4-unit{ flex:0 1 1.7rem; aspect-ratio:1; min-width:0; margin-right:.12rem; border:.1rem solid rgba(0,0,0,.45); border-radius:.25rem; background:#fff; }
+.b4-unit.b4-gap{ margin-right:.5rem; }
+.b4-red .b4-unit.is-on{ background:#d0312d; }
+.b4-blue .b4-unit.is-on{ background:#3f72af; }
+.b4-unit.is-diff{ background:#ffd35c !important; border-color:#8a5a00; }
+.b4-striplabel:empty{ display:none; }
+.b4-striplabel{ margin-left:.6rem; font-weight:700; font-size:1.3rem; white-space:nowrap; }
+.b4-bar{ position:relative; height:2.6rem; border:.12rem solid rgba(0,0,0,.45); border-radius:.4rem; background:#fff; display:flex; align-items:center; }
+.b4-barfill{ position:absolute; left:0; top:0; bottom:0; border-radius:.3rem 0 0 .3rem; }
+.b4-red .b4-barfill{ background:#d0312d; }
+.b4-blue .b4-barfill{ background:#3f72af; }
+.b4-bardiff{ position:absolute; top:0; bottom:0; background:#ffd35c; outline:.12rem solid #8a5a00; }
+.b4-bar .b4-striplabel{ position:relative; margin-left:.5rem; padding:0 .4rem; border-radius:.3rem; background:rgba(255,255,255,.9); }
+.b4-ends{ display:flex; justify-content:space-between; font-weight:700; }
+
+/* Karten */
+.b4-cards{ display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; }
+.b4-cards.b4-grid{ display:grid; grid-template-columns:repeat(3, minmax(7rem, 1fr)); }
+.b4-card{ min-height:3.6rem; min-width:7rem; font-size:1.5rem; font-weight:700; white-space:nowrap; }
+.b4-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.choices .choice{ text-align:left; }
+
+/* Familien-Quartett */
+.tool-box.b4-quartett{ flex-direction:column; align-items:stretch; justify-content:flex-start; gap:.6rem; padding:.6rem; }
+.b4-qtop{ display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; }
+.b4-qtop .prompt{ flex:1 1 18rem; margin:0; }
+.b4-scores{ display:flex; gap:.5rem; }
+.b4-score{ padding:.2rem .8rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; font-weight:700; white-space:nowrap; }
+.b4-score.is-turn{ border-color:var(--accent-d); background:var(--accent-soft); }
+.b4-qgrid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:.5rem; max-width:48rem; width:100%; margin:0 auto; }
+.b4-qcard{ min-height:3.6rem; font-size:1.35rem; font-weight:700; white-space:nowrap; padding:.2rem; }
+.b4-qcard.is-taken{ visibility:hidden; }
+.b4-hands{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+.b4-hand{ display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .4rem; min-height:3rem; padding:.4rem .6rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; }
+.b4-handlabel{ font-weight:700; }
+.b4-chip{ padding:.1rem .5rem; border:.12rem solid var(--line); border-radius:.5rem; background:var(--accent-soft); font-weight:700; white-space:nowrap; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .b4-mat{ padding:.1rem; gap:.5rem; }
+  .b4-term{ font-size:1.8rem; }
+  .b4-qgrid{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .b4-hands{ grid-template-columns:1fr; }
+  .b4-roof{ padding-top:1.2rem; }
+}

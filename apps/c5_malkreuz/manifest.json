@@ -1,0 +1,45 @@
+{
+  "id": "c5",
+  "file": "c5_malkreuz.html",
+  "title": "Malkreuz",
+  "subtitle": "Halbschriftlich multiplizieren und dividieren: zerlegen, Teilaufgaben rechnen, zusammensetzen",
+  "klassen": [3],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "rechteck", "title": "Rechteck zerlegen", "phase": 1, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "malkreuz", "title": "Malkreuz füllen", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zehner", "title": "Mal 10, mal 100 und Zehnerzahlen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "teilen", "title": "Geschickt zerlegen beim Teilen", "phase": 2, "ab": "II", "levels": [4, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "notiz", "title": "Notizzettel nutzen", "phase": 4, "ab": "I", "levels": [4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kleckse", "title": "Klecksaufgaben", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wettstreit", "title": "Zerlegungs-Wettstreit", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Zerlege-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Einer mal Zehnerzahl", "zr": 1000},
+    {"id": 2, "title": "Einer mal Zehner-Einer", "zr": 1000},
+    {"id": 3, "title": "Einer mal Hunderter-Zehner-Einer", "zr": 10000},
+    {"id": 4, "title": "Zehner-Einer geteilt durch Einer, ohne Rest", "zr": 100},
+    {"id": 5, "title": "Geteilt mit Rest", "zr": 100},
+    {"id": 6, "title": "Hunderter-Zehner-Einer geteilt durch Einer", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "TEILPRODUKT_FEHLT": "ein Teilprodukt fehlt oder ist nicht gerechnet (6 · 24 = 6 · 20 + 4)",
+    "NULL_FEHLER": "Null vergessen oder zu viel (6 · 40 = 24)",
+    "ZERL_UNGESCHICKT": "Zerlegung gewählt, deren Teile sich nicht ohne Rest teilen lassen",
+    "REST_ZU_GROSS": "Rest ist so groß wie der Divisor oder größer"
+  },
+  "competences": [
+    {"id": "mal", "title": "Halbschriftlich multiplizieren (Malkreuz)", "modes": ["rechteck", "malkreuz", "kleckse"],
+     "hefte": {"standard": ["K3-16 S. ?", "K3-17 S. ?"], "F": ["K3-16F S. ?"]}},
+    {"id": "zehner", "title": "Mit 10, 100 und Zehnerzahlen multiplizieren", "modes": ["zehner"],
+     "hefte": {"standard": ["K3-14 S. ?"], "F": ["K3-14F S. ?"]}},
+    {"id": "teilen", "title": "Halbschriftlich dividieren (geschickt zerlegen)", "modes": ["teilen", "notiz", "wettstreit"],
+     "hefte": {"standard": ["K3-17 S. ?", "K3-18 S. ?"], "F": ["K3-17F S. ?"]}},
+    {"id": "forschen", "title": "Zerlegungen begründen und vergleichen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-4 S. ?"], "F": []}}
+  ]
+}

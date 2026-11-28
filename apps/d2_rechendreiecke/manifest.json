@@ -1,0 +1,41 @@
+{
+  "id": "d2",
+  "file": "d2_rechendreiecke.html",
+  "title": "Rechendreiecke",
+  "subtitle": "Innen drei Zahlen, außen die Summen der Nachbarn",
+  "klassen": [1, 2, 3],
+  "leitidee": "Muster und Strukturen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "plaettchen", "title": "Plättchen legen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "aussen", "title": "Außenzahlen berechnen", "phase": 4, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "luecken", "title": "Gemischte Lücken", "phase": 4, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nuraussen", "title": "Nur außen gegeben", "phase": 4, "ab": "III", "levels": [2, 3], "profiles": ["S", "Fuchs"]},
+    {"id": "wenn", "title": "Was passiert, wenn …?", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tausch", "title": "Dreieck-Tausch", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Dreieck-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Plättchen bis 10", "zr": 10},
+    {"id": 2, "title": "Zahlen bis 20", "zr": 20},
+    {"id": 3, "title": "Zahlen bis 100", "zr": 100},
+    {"id": 4, "title": "Zehner und Hunderter bis 1000", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "ADD_FEHLER": "Außenzahl ist nicht die Summe der beiden Nachbarn innen",
+    "ERGAENZ_FEHLER": "Innenzahl falsch ergänzt",
+    "NACHBAR_FALSCH": "Außenzahl aus den falschen Innenfeldern berechnet"
+  },
+  "competences": [
+    {"id": "rechnen", "title": "Im Rechendreieck addieren und ergänzen", "modes": ["plaettchen", "aussen", "luecken", "tausch"],
+     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+    {"id": "umkehr", "title": "Umkehraufgaben lösen (nur außen gegeben)", "modes": ["nuraussen"],
+     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+    {"id": "struktur", "title": "Veränderungen vorhersagen (Was passiert, wenn …?)", "modes": ["wenn"],
+     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Strukturen im Rechendreieck begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+  ]
+}

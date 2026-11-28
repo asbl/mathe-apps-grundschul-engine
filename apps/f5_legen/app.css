@@ -1,0 +1,40 @@
+/* F5 Legen und Auslegen – Layout „side“ */
+.f5-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; min-width:0; }
+.f5-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f5-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f5-mat .tl-svg{ max-height:64vh; }
+.f5-small .tl-svg{ max-height:36vh; max-width:22rem !important; }
+.f5-story{ max-width:32rem; padding:.4rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.2rem; line-height:1.4; }
+.f5-story p{ margin:.15rem 0; }
+.f5-pair{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:center; gap:1rem 2.4rem; }
+.f5-figbox{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.f5-fig svg{ max-width:100%; height:auto; }
+.f5-show{ min-height:3rem; min-width:9rem; }
+.f5-show[aria-pressed="true"]{ background:var(--accent-soft); border-color:var(--accent-d); }
+.f5-count{ margin:0; font-size:1.3rem; font-weight:700; }
+.f5-rule{ margin:0; }
+.f5-cards{ display:grid; grid-template-columns:repeat(3, auto); gap:.6rem; }
+.f5-card{ display:flex; flex-direction:column; align-items:center; gap:.2rem; min-width:7.4rem; min-height:6.6rem; padding:.3rem .5rem; }
+.f5-card.is-sel, .f5-pick.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.choices .choice{ text-align:left; }
+
+/* Lege-Duell */
+.tool-box.f5-free{ align-items:center; justify-content:center; gap:.8rem 1.4rem; padding:.5rem; }
+.f5-left{ flex:1 1 20rem; min-width:0; display:flex; justify-content:center; }
+.f5-host{ width:100%; max-width:26rem; }
+.f5-host .tl-svg{ max-height:62vh; }
+.f5-right{ flex:0 1 19rem; display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.f5-right .prompt{ margin:0; align-self:stretch; flex:0 0 auto; }
+.f5-picks{ display:grid; grid-template-columns:repeat(4, auto); gap:.35rem; }
+.f5-pick{ display:grid; place-items:center; width:3.6rem; height:3.6rem; padding:0; }
+.f5-put, .f5-new{ min-height:3rem; min-width:10rem; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .f5-mat{ padding:.1rem; gap:.35rem; }
+  .f5-mat .tl-svg{ max-height:44vh; }
+  .f5-small .tl-svg{ max-height:24vh; }
+  .tool-box.f5-free{ flex-direction:column; flex-wrap:nowrap; overflow:auto; }
+  .f5-left, .f5-right{ flex:0 0 auto; width:100%; }
+  .f5-host .tl-svg{ max-height:44vh; }
+  .f5-picks{ grid-template-columns:repeat(6, auto); }
+}

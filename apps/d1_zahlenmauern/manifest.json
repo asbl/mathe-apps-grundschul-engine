@@ -1,0 +1,42 @@
+{
+  "id": "d1",
+  "file": "d1_zahlenmauern.html",
+  "title": "Zahlenmauern",
+  "subtitle": "Rechnen, ergänzen und untersuchen: Was passiert, wenn …?",
+  "klassen": [1, 2, 3],
+  "leitidee": "Muster und Strukturen",
+  "layout": "side",
+  "components": ["cover"],
+  "modes": [
+    {"id": "hoch", "title": "Von unten nach oben", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "luecken", "title": "Lücken überall", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wenn", "title": "Was passiert, wenn …?", "phase": 2, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ziel", "title": "Zielzahl", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "alle", "title": "Alle Lösungen", "phase": 4, "ab": "III", "levels": [1, 2], "profiles": ["S", "Fuchs"]},
+    {"id": "bauer", "title": "Mauerbauer", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Zählzahlen", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Dreier-Mauer bis 20", "zr": 20},
+    {"id": 2, "title": "Dreier-Mauer bis 100", "zr": 100},
+    {"id": 3, "title": "Vierer-Mauer bis 100", "zr": 100},
+    {"id": 4, "title": "Vierer-Mauer bis 1000", "zr": 1000},
+    {"id": 5, "title": "Mauern mit Minus-Regel (Unterschied)", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "ADD_FEHLER": "Stein ist nicht die Summe der beiden Steine darunter",
+    "ERGAENZ_FEHLER": "Lücke in der unteren Reihe falsch ergänzt",
+    "RICHTUNG": "addiert statt ergänzt (oder umgekehrt)"
+  },
+  "competences": [
+    {"id": "rechnen", "title": "Zahlenmauern berechnen", "modes": ["hoch"],
+     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?", "K2 „Plus und Minus“ S. ?"], "F": ["K1-11F S. ?"]}},
+    {"id": "ergaenzen", "title": "Lücken in Zahlenmauern ergänzen", "modes": ["luecken", "bauer"],
+     "hefte": {"standard": ["K1-13 S. ?", "K2 „Plus und Minus“ S. ?"], "F": ["K1-13F S. ?"]}},
+    {"id": "untersuchen", "title": "Veränderungen und Zielzahlen untersuchen", "modes": ["wenn", "ziel", "alle"],
+     "hefte": {"standard": ["K2 „Plus und Minus“ S. ?"], "F": ["K2F „Plus und Minus“ S. ?"]}},
+    {"id": "forschen", "title": "Zählzahlen der Grundsteine (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}}
+  ]
+}

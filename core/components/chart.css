@@ -1,0 +1,30 @@
+/* Säulen- und Kästchendiagramm, Strichliste */
+.ch{ --ch-r:1.5rem; --ch-w:4.6rem; --ch-rows:10; display:inline-flex; flex-direction:column; align-items:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1.15; }
+.ch-wrap{ position:relative; display:flex; flex-direction:column; align-items:flex-start; padding:.4rem .5rem .2rem; border-radius:.5rem; background:#fff; }
+.ch-title{ align-self:center; font-weight:700; margin-bottom:.5rem; }
+.ch-plot, .ch-foot{ display:flex; }
+.ch-axis{ position:relative; flex:0 0 2.6rem; height:calc(var(--ch-rows) * var(--ch-r)); }
+.ch-axis-pad{ height:auto; }
+.ch-tick{ position:absolute; right:.4rem; transform:translateY(50%); font-weight:700; white-space:nowrap; }
+.ch-cols{ display:flex; height:calc(var(--ch-rows) * var(--ch-r)); border-left:.14rem solid #22262a; border-bottom:.14rem solid #22262a; box-sizing:content-box;
+  background:repeating-linear-gradient(to top, transparent 0, transparent calc(var(--ch-r) - .07rem), #b4bcc3 calc(var(--ch-r) - .07rem), #b4bcc3 var(--ch-r)); }
+.ch-col{ position:relative; width:var(--ch-w); height:100%; touch-action:none; }
+.ch:not(.is-static) .ch-col{ cursor:ns-resize; }
+.ch-bar{ position:absolute; left:16%; right:16%; bottom:0; border:.1rem solid #22262a; border-bottom:0; box-sizing:border-box; min-height:0; }
+.ch-bar[style*="height: 0"]{ border:0; }
+.ch-bar.is-over{ border-top:.3rem dashed #d9822b; }
+.ch-box .ch-bar{ background-image:repeating-linear-gradient(to top, transparent 0, transparent calc(var(--ch-r) - .1rem), #22262a calc(var(--ch-r) - .1rem), #22262a var(--ch-r)); }
+.ch-col.is-hl{ background:rgba(255, 226, 122, .55); }
+.ch-col.is-wrong .ch-bar{ outline:.2rem dashed #d9822b; outline-offset:.12rem; }
+.ch-names{ display:flex; border-left:.14rem solid transparent; }
+.ch-name{ width:var(--ch-w); display:flex; flex-direction:column; align-items:center; gap:.2rem; padding-top:.25rem; text-align:center; font-weight:700; overflow-wrap:anywhere; }
+.ch-pm{ display:flex; gap:.1rem; }
+.ch-edit{ --ch-w:6.6rem; }
+.ch-pm{ gap:.2rem; }
+.ch-btn{ min-width:3rem; width:3rem; min-height:3rem; padding:0; font-size:1.4rem; font-weight:700; }
+.ch-mini{ --ch-r:.7rem; --ch-w:2.4rem; }
+.ch-mini .ch-wrap{ padding:.2rem .3rem .1rem; }
+.ch-mini .ch-axis{ flex-basis:2rem; }
+.ch-tally{ display:inline-flex; align-items:center; }
+.ch-tally svg{ display:block; }
+.ch-tally line{ stroke:#22262a; stroke-width:2.6; stroke-linecap:round; }

@@ -1,0 +1,53 @@
+{
+  "id": "a5",
+  "file": "a5_zahlenstrahl.html",
+  "title": "Zahlenstrahl",
+  "subtitle": "Zahlenreihe bis 20, Zahlenstrahl bis 100 und 1000",
+  "klassen": [1, 2, 3],
+  "leitidee": "Zahlen und Operationen",
+  "components": ["cover", "numberline"],
+  "modes": [
+    {"id": "frei", "title": "Zahlenstrahl erkunden", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ablesen", "title": "Zahl ablesen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "setzen", "title": "Zahl setzen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nachbarn", "title": "Nachbarn", "phase": 2, "ab": "I", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ordnen", "title": "Ordnen", "phase": 1, "ab": "I", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schritte", "title": "Schritte zählen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "springen", "title": "Springen = Rechnen", "phase": 1, "ab": "I", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schaetzen", "title": "Schätzstrahl", "phase": 2, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "versteck", "title": "Zahlen-Versteck", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Welche Zahl ist gemeint?", "phase": 2, "ab": "II", "levels": [3, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Strahl-Detektiv", "ab": "II-III", "levels": [6], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zahlenreihe bis 10", "zr": 10},
+    {"id": 2, "title": "Zahlenreihe bis 20", "zr": 20},
+    {"id": 3, "title": "Strahl bis 100, Zehner beschriftet", "zr": 100},
+    {"id": 4, "title": "Strahl bis 100, nur 0, 50, 100", "zr": 100},
+    {"id": 5, "title": "Strahl bis 1000", "zr": 1000},
+    {"id": 6, "title": "Ausschnitte", "zr": 1000},
+    {"id": 7, "title": "Leerer Strahl: schätzen", "zr": 1000}
+  ],
+  "settings": {"figur": true},
+  "settingsInfo": {
+    "figur": {"label": "Figur (Eule oder Fuchs) springt bei den Hilfen über den Strahl"}
+  },
+  "errorCodes": {
+    "NACHBAR_RICHTUNG": "Vorgänger und Nachfolger vertauscht bzw. falsche Richtung",
+    "SKALA": "Skalenwert falsch gedeutet (z. B. jeder Strich = 1 statt 10)",
+    "Z±1": "um einen Strich oder um eins daneben",
+    "GROESSER_KLEINER": "größer und kleiner verwechselt, Reihenfolge falsch"
+  },
+  "competences": [
+    {"id": "lage", "title": "Zahlen am Zahlenstrahl ablesen und eintragen", "modes": ["ablesen", "setzen"],
+     "hefte": {"standard": ["K1-2 S. ?", "K1-5 S. ?", "K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-3 S. ?"], "F": ["K1-5F S. ?", "K2 „Zahlenstrahl und Ordnen“ F S. ?"]}},
+    {"id": "nachbarn", "title": "Nachbarzahlen, Nachbarzehner, Nachbarhunderter; Zahlen ordnen", "modes": ["nachbarn", "ordnen"],
+     "hefte": {"standard": ["K1-5 S. ?", "K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-4 S. ?"], "F": ["K1-5F S. ?", "K3-4F S. ?"]}},
+    {"id": "schritte", "title": "In Schritten zählen, Rechnen als Springen", "modes": ["schritte", "springen"],
+     "hefte": {"standard": ["K1-2 S. ?", "K1-5 S. ?", "K2 „Plus und Minus bis 100“ S. ?"], "F": ["K1-2F S. ?", "K2 „Plus und Minus bis 100“ F S. ?"]}},
+    {"id": "schaetzen", "title": "Zahlen am leeren Strahl schätzen, Zahlenrätsel lösen", "modes": ["schaetzen", "raetsel"],
+     "hefte": {"standard": ["K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-10 S. ?"], "F": []}},
+    {"id": "forschen", "title": "Skalen erschließen und begründen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+  ]
+}

@@ -1,0 +1,14 @@
+/* Lernuhr */
+.ck{ --ck-w:21rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.ck-face{ position:relative; width:min(100%, var(--ck-w)); border-radius:50%; }
+.ck-svg{ display:block; width:100%; height:auto; touch-action:none; border-radius:50%; }
+.ck-svg:focus{ outline:none; }
+.ck-svg:focus-visible{ box-shadow:0 0 0 .24rem var(--focus); }
+.ck:not(.is-static) .ck-svg{ cursor:pointer; }
+.ck-digital{ min-width:9rem; padding:.3rem .9rem; border:.16rem solid #2f3437; border-radius:.5rem; background:#1f2a24; color:#b6f5c1; font-size:1.7rem; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }
+.ck-digital[hidden]{ display:none; }
+.ck-bar{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem .9rem; }
+.ck-bar[hidden]{ display:none; }
+.ck-grp{ display:flex; gap:.35rem; }
+.ck-btn{ min-height:3rem; padding:.2rem .7rem; }
+.ck-small{ --ck-w:9.5rem; }

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathe-Lernapps – Übersicht</title>
+<style>
+@font-face{ font-family:"Andika"; font-weight:400; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT400__) format("woff2"); }
+@font-face{ font-family:"Andika"; font-weight:700; font-style:normal; font-display:swap; src:url(data:font/woff2;base64,__FONT700__) format("woff2"); }
+:root{
+  --ink:#2a3033; --mute:#5c656b; --paper:#fbfbf8; --card:#ffffff; --line:#d5dade; --karo:#c9dcec;
+  --go:#2f62a3; --go-d:#234b7e; --focus:#1b63c9;
+  --zahlen:#2f62a3; --muster:#7a5ea8; --groessen:#2e7d4a; --raum:#b4570c; --daten:#ae2f2b;
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:17px; -webkit-text-size-adjust:100%; scroll-padding-top:9rem; }
+body{ margin:0; font-family:"Andika","Trebuchet MS",sans-serif; line-height:1.45; color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums; }
+h1,h2,h3,p,ul{ margin:0; padding:0; }
+button,input{ font:inherit; color:inherit; }
+a{ color:inherit; }
+[hidden]{ display:none !important; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+.wrap{ max-width:86rem; margin:0 auto; padding:0 1.25rem; }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* ---------- Kopf: Rechenkästchen wie im Matheheft ---------- */
+.head{ --k:1.25rem; background-color:#fff;
+  background-image:linear-gradient(var(--karo) 1px, transparent 1px), linear-gradient(90deg, var(--karo) 1px, transparent 1px);
+  background-size:var(--k) var(--k); background-position:center top; border-bottom:2px solid var(--ink); }
+.head .wrap{ display:grid; grid-template-columns:auto 1fr; gap:calc(var(--k) * 1) calc(var(--k) * 1.2); align-items:center; padding-top:calc(var(--k) * 2); padding-bottom:calc(var(--k) * 2); }
+.owl{ width:calc(var(--k) * 5); }
+.owl svg{ display:block; width:100%; height:auto; }
+.head h1{ font-size:2.6rem; line-height:calc(var(--k) * 2.5); font-weight:700; letter-spacing:-.01em; }
+.lead{ max-width:44rem; font-size:1.06rem; line-height:var(--k); background:#fff; padding:0 .15rem; box-shadow:0 0 0 .2rem #fff; margin-top:calc(var(--k) * .5); }
+.bulk{ grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.6rem; }
+.bulk a{ display:inline-flex; align-items:center; gap:.45rem; min-height:2.6rem; padding:.3rem .9rem; background:#fff; border:2px solid var(--ink); border-radius:.4rem; text-decoration:none; font-weight:700; }
+.bulk a:hover{ background:var(--ink); color:#fff; }
+.bulk small{ font-weight:400; font-size:.85rem; opacity:.8; }
+.ico{ width:1.1em; height:1.1em; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---------- Filterleiste ---------- */
+.filters{ position:sticky; top:0; z-index:5; background:var(--paper); border-bottom:1px solid var(--line); }
+.filters .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.4rem; padding-top:.7rem; padding-bottom:.7rem; }
+.f-group{ display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; border:0; margin:0; padding:0; min-width:0; }
+.f-group legend, .f-label{ float:left; padding:0; margin-right:.5rem; font-weight:700; font-size:.95rem; }
+.search{ position:relative; flex:1 1 15rem; max-width:22rem; }
+.search input{ width:100%; min-height:2.6rem; padding:.3rem .8rem .3rem 2.3rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; }
+.search .ico{ position:absolute; left:.7rem; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--mute); }
+.chip{ display:inline-flex; align-items:center; gap:.4rem; min-height:2.6rem; padding:.2rem .8rem; border:2px solid var(--line); border-radius:1.3rem; background:#fff; cursor:pointer; }
+.chip:hover{ border-color:var(--ink); }
+.chip[aria-pressed="true"]{ border-color:var(--ink); background:var(--ink); color:#fff; font-weight:700; }
+.chip .dot{ width:.8rem; height:.8rem; border-radius:50%; background:var(--c); flex:none; }
+.chip[aria-pressed="true"] .dot{ box-shadow:0 0 0 2px #fff; }
+.chip.num{ min-width:2.6rem; justify-content:center; padding:.2rem .6rem; }
+#f-bereich{ order:3; flex-basis:100%; }
+.status{ display:flex; align-items:center; gap:.8rem; margin-left:auto; font-size:.95rem; color:var(--mute); }
+.reset{ border:0; background:none; padding:.4rem .2rem; min-height:2.6rem; text-decoration:underline; cursor:pointer; color:var(--ink); }
+
+/* ---------- Bereiche und Karten ---------- */
+main{ padding:1.6rem 0 4rem; }
+.area{ margin-top:2.2rem; }
+.area:first-child{ margin-top:0; }
+.area-head{ display:flex; align-items:baseline; gap:.7rem; padding-bottom:.45rem; border-bottom:3px solid var(--c); }
+.area-head h2{ font-size:1.5rem; line-height:1.2; }
+.area-head span{ color:var(--mute); font-size:.95rem; }
+.grid{ list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(17.5rem, 1fr)); gap:1.2rem; margin-top:1.1rem; }
+.app{ display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--c); border-radius:.5rem; overflow:hidden; }
+.shot{ position:relative; display:block; aspect-ratio:4 / 3; background:#eef1f4; border-bottom:1px solid var(--line); overflow:hidden; }
+.shot img{ display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.shot .none{ position:absolute; inset:0; display:grid; place-items:center; font-size:4.5rem; font-weight:700; color:var(--c); opacity:.35; }
+.code{ position:absolute; left:.6rem; top:.6rem; min-width:2.5rem; padding:.05rem .45rem; text-align:center; font-weight:700; font-size:1.05rem; color:#fff; background:var(--c); border-radius:.3rem; box-shadow:0 0 0 2px #fff; }
+.body{ display:flex; flex-direction:column; gap:.5rem; flex:1; padding:.85rem 1rem 1rem; }
+.app h3{ font-size:1.22rem; line-height:1.25; }
+.sub{ color:var(--mute); font-size:.95rem; }
+.meta{ display:flex; flex-wrap:wrap; gap:.35rem; font-size:.85rem; }
+.meta span{ padding:.05rem .5rem; border:1px solid var(--line); border-radius:.3rem; background:var(--paper); }
+details{ font-size:.92rem; }
+summary{ cursor:pointer; padding:.35rem 0; min-height:2rem; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:.2em; }
+details ul{ list-style:none; padding:.2rem 0 .3rem; }
+details li{ padding:.12rem 0 .12rem .9rem; position:relative; }
+details li::before{ content:""; position:absolute; left:0; top:.72em; width:.4rem; height:.4rem; border-radius:50%; background:var(--c); }
+details li small{ color:var(--mute); }
+.acts{ display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:auto; padding-top:.4rem; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:2.8rem; padding:.3rem .6rem; border-radius:.4rem; border:2px solid var(--ink); background:#fff; text-decoration:none; font-weight:700; text-align:left; line-height:1.15; }
+.btn:hover{ background:var(--ink); color:#fff; }
+.btn span{ white-space:nowrap; }
+.btn small{ display:block; font-weight:400; font-size:.78rem; opacity:.8; }
+.btn.go{ grid-column:1 / -1; background:var(--go); border-color:var(--go); color:#fff; font-size:1.05rem; }
+.btn.go:hover{ background:var(--go-d); border-color:var(--go-d); }
+
+.empty{ margin:3rem auto; max-width:30rem; text-align:center; }
+.empty p{ font-size:1.15rem; margin-bottom:.8rem; }
+.foot{ border-top:1px solid var(--line); padding:1.4rem 0 2.5rem; color:var(--mute); font-size:.9rem; }
+.foot p{ max-width:60rem; }
+.foot p + p{ margin-top:.5rem; }
+
+@media (max-width:40rem){
+  html{ font-size:16px; scroll-padding-top:1rem; }
+  .head .wrap{ grid-template-columns:1fr; }
+  .owl{ width:calc(var(--k) * 3); }
+  .head h1{ font-size:2rem; }
+  .filters{ position:static; }
+  .status{ margin-left:0; width:100%; justify-content:space-between; }
+}
+@media print{ .filters, .bulk, .acts{ display:none; } }
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="wrap">
+    <div class="owl" aria-hidden="true">__OWL__</div>
+    <div>
+      <h1>Mathe-Lernapps</h1>
+      <p class="lead"><span id="total"></span> Apps für die Klassen 1 bis 3. Jede App ist eine einzelne Datei: gleich hier starten, für den Unterricht ohne Internet herunterladen oder als SCORM-Paket in die Lernplattform laden.</p>
+    </div>
+    <div class="bulk" id="bulk"></div>
+  </div>
+</header>
+
+<div class="filters" role="search" aria-label="Apps filtern">
+  <div class="wrap">
+    <label class="search"><span class="sr-only">App suchen</span>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input type="search" id="q" placeholder="Suchen, z. B. Uhr oder Einmaleins" autocomplete="off">
+    </label>
+    <fieldset class="f-group" id="f-klasse"><legend>Klasse</legend></fieldset>
+    <fieldset class="f-group" id="f-bereich"><legend>Bereich</legend></fieldset>
+    <div class="status"><span id="count" aria-live="polite"></span><button type="button" class="reset" id="reset" hidden>Filter zurücksetzen</button></div>
+  </div>
+</div>
+
+<main class="wrap" id="list"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Die Apps speichern Lernstände nur im Browser des Geräts. Sie laden nichts aus dem Internet nach und laufen nach dem Herunterladen auch per Doppelklick.</p>
+    <p>Startet ein Herunterladen-Knopf die Datei nur im Browser, hilft ein Rechtsklick auf den Knopf und „Ziel speichern unter“. Stand: __DATE__, Version __VERSION__.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+const DATA = __DATA__;
+(function () {
+  const h = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === 'text') el.textContent = v; else if (k === 'html') el.innerHTML = v; else el.setAttribute(k, v === true ? '' : v); }
+    el.append(...kids.filter(k => k != null));
+    return el;
+  };
+  const ICON = { down: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>', play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' };
+  const kb = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB';
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+  const klassen = k => k.length === 1 ? 'Klasse ' + k[0] : 'Klasse ' + k[0] + ' bis ' + k[k.length - 1];
+
+  const state = { q: '', k: 0, b: new Set() };
+  const list = document.getElementById('list'), q = document.getElementById('q');
+  document.getElementById('total').textContent = DATA.apps.length;
+
+  /* ----- Sammel-Downloads ----- */
+  document.getElementById('bulk').append(...DATA.bulk.map(b => h('a', { href: b.file, download: b.file.split('/').pop(), html: ICON.down + '<span>' + b.label + ' <small>' + kb(b.size) + '</small></span>' })));
+
+  /* ----- Filterknöpfe ----- */
+  const kBtns = [0, 1, 2, 3].map(k => h('button', { type: 'button', class: 'chip' + (k ? ' num' : ''), 'data-k': k, 'aria-label': k ? 'Klasse ' + k : 'alle Klassen', text: k ? String(k) : 'alle' }));
+  document.getElementById('f-klasse').append(...kBtns);
+  const bBtns = DATA.areas.map(a => h('button', { type: 'button', class: 'chip', 'data-b': a.id, style: '--c:var(--' + a.id + ')' }, h('span', { class: 'dot' }), h('span', { text: a.title })));
+  document.getElementById('f-bereich').append(...bBtns);
+  kBtns.forEach(b => b.addEventListener('click', () => { state.k = +b.dataset.k; apply(); }));
+  bBtns.forEach(b => b.addEventListener('click', () => { const id = b.dataset.b; if (state.b.has(id)) state.b.delete(id); else state.b.add(id); apply(); }));
+  q.addEventListener('input', () => { state.q = q.value; apply(); });
+  document.getElementById('reset').addEventListener('click', () => { state.q = ''; state.k = 0; state.b.clear(); q.value = ''; apply(); q.focus(); });
+
+  /* ----- Karten ----- */
+  const cards = [];
+  const sections = DATA.areas.map(a => {
+    const grid = h('ul', { class: 'grid' }), n = h('span');
+    const sec = h('section', { class: 'area', style: '--c:var(--' + a.id + ')', 'aria-labelledby': 'h-' + a.id }, h('div', { class: 'area-head' }, h('h2', { id: 'h-' + a.id, text: a.title }), n), grid);
+    for (const app of DATA.apps.filter(x => x.area === a.id)) {
+      const shot = h('a', { class: 'shot', href: app.file, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' },
+        app.shot ? h('img', { src: app.shot, alt: '', loading: 'lazy', width: 512, height: 384 }) : h('span', { class: 'none', text: app.code }),
+        h('span', { class: 'code', text: app.code }));
+      const modes = h('details', null, h('summary', { text: app.modes.length + ' Übungsformen ansehen' }),
+        h('ul', null, ...app.modes.map(m => h('li', null, m.title, m.note ? h('small', { text: ' · ' + m.note }) : null))));
+      const li = h('li', { class: 'app', id: app.code.toLowerCase() },
+        shot,
+        h('div', { class: 'body' },
+          h('h3', { text: app.title }),
+          h('p', { class: 'sub', text: app.subtitle }),
+          h('p', { class: 'meta' }, h('span', { text: klassen(app.klassen) }), app.partner ? h('span', { text: 'mit Partnerspiel' }) : null),
+          modes,
+          h('div', { class: 'acts' },
+            h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', 'aria-label': app.title + ' starten', html: ICON.play + '<span>Starten</span>' }),
+            h('a', { class: 'btn', href: app.file, download: app.file, 'aria-label': app.title + ': HTML-Datei herunterladen, ' + kb(app.size), html: ICON.down + '<span>HTML<small>Datei, ' + kb(app.size) + '</small></span>' }),
+            app.scorm ? h('a', { class: 'btn', href: app.scorm, download: app.scorm.split('/').pop(), 'aria-label': app.title + ': SCORM-Paket herunterladen, ' + kb(app.scormSize), html: ICON.down + '<span>SCORM<small>Paket, ' + kb(app.scormSize) + '</small></span>' }) : null)));
+      grid.append(li);
+      cards.push({ app, li, hay: norm([app.code, app.title, app.subtitle, a.title, ...app.modes.map(m => m.title)].join(' ')) });
+    }
+    list.append(sec);
+    return { a, sec, n };
+  });
+  const empty = h('div', { class: 'empty', hidden: true }, h('p', { text: 'Zu diesen Filtern gibt es keine App.' }), h('button', { type: 'button', class: 'btn', text: 'Alle Apps zeigen' }));
+  empty.querySelector('button').addEventListener('click', () => document.getElementById('reset').click());
+  list.append(empty);
+
+  function apply(skipHash) {
+    const words = norm(state.q).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) {
+      const ok = (!state.k || c.app.klassen.includes(state.k)) && (!state.b.size || state.b.has(c.app.area)) && words.every(w => c.hay.includes(w));
+      c.li.hidden = !ok; if (ok) shown++;
+    }
+    for (const s of sections) { const n = cards.filter(c => c.app.area === s.a.id && !c.li.hidden).length; s.sec.hidden = !n; s.n.textContent = n === 1 ? '1 App' : n + ' Apps'; }
+    kBtns.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.k === state.k)));
+    bBtns.forEach(b => b.setAttribute('aria-pressed', String(state.b.has(b.dataset.b))));
+    const active = !!(words.length || state.k || state.b.size);
+    document.getElementById('count').textContent = active ? shown + ' von ' + cards.length + ' Apps' : cards.length + ' Apps';
+    document.getElementById('reset').hidden = !active;
+    empty.hidden = shown > 0;
+    if (!skipHash) {                                   // Filter in der Adresse merken: der Link lässt sich so weitergeben
+      const p = new URLSearchParams();
+      if (state.k) p.set('klasse', state.k);
+      if (state.b.size) p.set('bereich', [...state.b].join(','));
+      if (state.q.trim()) p.set('suche', state.q.trim());
+      const hash = p.toString();
+      try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) { /* file:// in manchen Browsern */ }
+    }
+  }
+  function fromHash() {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const k = parseInt(p.get('klasse'), 10);
+    state.k = [1, 2, 3].includes(k) ? k : 0;
+    state.b = new Set((p.get('bereich') || '').split(',').filter(id => DATA.areas.some(a => a.id === id)));
+    state.q = p.get('suche') || ''; q.value = state.q;
+    apply(true);
+  }
+  addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
+</body>
+</html>

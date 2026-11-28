@@ -1,0 +1,26 @@
+/* Kalender: Monatsblatt und Jahreskreis */
+.cl{ --cl-s:3rem; display:flex; justify-content:center; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1; }
+.cl-small{ --cl-s:1.9rem; }
+.cl-wrap{ position:relative; padding:.5rem; border:.14rem solid #8a9399; border-radius:.7rem; background:#fff; }
+.cl-head{ padding:.2rem 0 .5rem; text-align:center; font-weight:700; font-size:1.3rem; }
+.cl-grid{ display:grid; grid-template-columns:repeat(7, var(--cl-s)); grid-auto-rows:var(--cl-s); gap:.15rem; }
+.cl-dow{ display:grid; place-items:center; font-weight:700; color:#4a5258; }
+.cl-dow.is-we{ color:#8a4b0d; }
+.cl-day{ display:grid; place-items:center; margin:0; padding:0; border:.08rem solid #d5dadf; border-radius:.4rem; background:#fff; color:#22262a; font:inherit; font-size:1.2rem; font-weight:700; }
+.cl-small .cl-day{ font-size:1rem; }
+button.cl-day{ cursor:pointer; }
+.cl-day.is-we{ background:#fdf3e4; }
+.cl-day.is-mark{ background:#2f7fd0; color:#fff; border-color:#1d5fa8; }
+.cl-day.is-today{ box-shadow:inset 0 0 0 .18rem #22262a; }
+.cl-day.is-sel{ background:var(--accent-soft, #dbeaf9); border-color:var(--accent-d, #1d5fa8); box-shadow:0 0 0 .16rem var(--accent-d, #1d5fa8); }
+.cl-day.is-hl{ background:var(--hintbg, #fdf0e2); border-color:var(--hint, #d9822b); }
+.cl-circle{ width:min(100%, 21rem); }
+.cl-csvg{ display:block; width:100%; height:auto; }
+.cl-seg path{ stroke:#22262a; stroke-width:1.2; }
+.cl-seg text{ font-size:11.5px; font-weight:700; fill:#22262a; pointer-events:none; }
+.cl-fruehling path{ fill:#bfe6b4; } .cl-sommer path{ fill:#ffe27a; } .cl-herbst path{ fill:#f3b77a; } .cl-winter path{ fill:#bcd8f3; }
+.cl-seg[role="button"]{ cursor:pointer; }
+.cl-seg:focus{ outline:none; }
+.cl-seg:focus-visible path{ stroke-width:3.5; }
+.cl-seg.is-sel path{ stroke:var(--accent-d, #1d5fa8); stroke-width:4; }
+.cl-seg.is-mark path{ stroke:#22262a; stroke-width:4; stroke-dasharray:5 3; }

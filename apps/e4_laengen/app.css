@@ -1,0 +1,60 @@
+/* E4 Lineal und Längen – Layout „side“ */
+.e4-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; min-width:0; }
+.e4-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.e4-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.e4-ans{ display:flex; align-items:flex-end; gap:.3rem; }
+.e4-unit{ font-size:1.5rem; font-weight:700; margin-right:.6rem; }
+
+/* Karten ordnen und auswählen */
+.e4-pool{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; max-width:36rem; }
+.e4-grid{ display:grid; grid-template-columns:repeat(3, auto); }
+.e4-card{ min-height:3.2rem; min-width:6.5rem; padding:0 .7rem; font-weight:700; }
+.e4-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.e4-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:.35rem; max-width:36rem; }
+.e4-place{ display:grid; place-items:center; min-width:6.6rem; height:3rem; padding:0 .3rem; border:.16rem dashed #9aa2a8; border-radius:.6rem; font-weight:700; }
+.e4-place.is-set{ border-style:solid; border-color:#22262a; background:#fff; }
+.e4-back{ min-height:3rem; min-width:8rem; }
+.e4-big{ font-size:2rem; font-weight:700; padding:.3rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; }
+
+/* Umwandeln */
+.e4-eq{ font-size:2.2rem; font-weight:700; display:flex; align-items:center; gap:.4rem; white-space:pre; }
+.e4-box{ display:grid; place-items:center; min-width:4.5rem; height:3.2rem; border:.16rem dashed #9aa2a8; border-radius:.6rem; background:#fff; color:#6b747b; }
+.e4-stairs{ display:flex; align-items:flex-start; margin-top:1.8rem; }
+.e4-step{ position:relative; display:grid; place-items:center; width:6.4rem; height:3rem; border:.14rem solid #8a9399; background:#fff; font-size:1.3rem; }
+.e4-s1{ margin-top:1.6rem; } .e4-s2{ margin-top:3.2rem; } .e4-s3{ margin-top:4.8rem; }
+.e4-step + .e4-step{ margin-left:-.14rem; }
+.e4-step.is-on{ background:#dcecfb; border-color:#1d5fa8; z-index:1; }
+.e4-stairs.is-hl .e4-step.is-on{ background:#ffe27a; }
+.e4-fac{ position:absolute; left:55%; top:-1.5rem; white-space:nowrap; font-size:1rem; font-weight:700; color:#3a4248; }
+
+/* Stützpunkte und Geschichten */
+.e4-points{ padding:.5rem 1rem; border:.14rem solid #b7a26a; border-radius:.8rem; background:#fff8e3; }
+.e4-points ul{ margin:.3rem 0 0; padding-left:1.2rem; }
+.e4-points li{ margin:.25rem 0; }
+.e4-story{ max-width:32rem; padding:.6rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; font-size:1.25rem; line-height:1.45; }
+.e4-story p{ margin:.2rem 0; }
+.e4-q{ font-weight:700; }
+.choices .choice{ text-align:left; }
+
+/* Schätz-Duell und Lineal einstellen */
+.tool-box.e4-free{ flex-direction:column; align-items:center; justify-content:safe center; gap:.7rem; padding:.6rem; overflow:auto; }
+.e4-free .prompt{ margin:0; flex:0 0 auto; align-self:stretch; }
+.e4-host{ max-width:100%; }
+.e4-kids{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem 1.6rem; }
+.e4-kid{ display:flex; align-items:center; gap:.4rem; padding:.3rem .6rem; border:.16rem solid transparent; border-radius:.8rem; }
+.e4-kid.is-win{ border-color:var(--ok); background:var(--okbg); }
+.e4-pm{ min-width:3.2rem; min-height:3.2rem; padding:0; font-size:1.5rem; font-weight:700; }
+.e4-guess{ min-width:4.6rem; text-align:center; font-size:1.4rem; font-weight:700; }
+.e4-go{ min-height:3rem; min-width:9rem; }
+.e4-score{ margin:0; font-size:1.5rem; font-weight:700; }
+.e4-calwrap{ max-width:100%; overflow:auto; padding:1rem .2rem; }
+.e4-cal{ height:1.6rem; border-left:.2rem solid #22262a; border-right:.2rem solid #22262a; background:linear-gradient(#1c6fb8, #1c6fb8) center/100% .3rem no-repeat; position:relative; box-sizing:border-box; }
+.e4-cal span{ position:absolute; left:50%; top:-1.3rem; transform:translateX(-50%); font-weight:700; }
+.e4-calbar{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.e4-calbtn{ min-height:3rem; min-width:7rem; }
+.e4-status{ margin:0; font-weight:700; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .e4-mat{ padding:.1rem; gap:.4rem; }
+  .e4-step{ width:5.4rem; }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "c1",
+  "file": "c1_malaufgaben.html",
+  "title": "Malaufgaben verstehen",
+  "subtitle": "Gleiche Gruppen, Plus und Mal, Rechengeschichten",
+  "klassen": [2],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "groups"],
+  "modes": [
+    {"id": "gleich", "title": "Gleich viele machen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gruppen", "title": "Gruppen legen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bild", "title": "Bild und Aufgabe", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "legen", "title": "Aufgabe legen", "phase": 1, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "passt", "title": "Passt das?", "phase": 2, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geschichte", "title": "Rechengeschichte", "phase": 2, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "tausch", "title": "Tausch sehen", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "markt", "title": "Markt-Spiel", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Gleich viele, aber anders", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Gleich viele und Gruppen", "zr": 36},
+    {"id": 2, "title": "Plus und Mal", "zr": 36},
+    {"id": 3, "title": "Malzeichen", "zr": 36},
+    {"id": 4, "title": "Rechengeschichten", "zr": 36}
+  ],
+  "settings": {"malzeichen": false},
+  "settingsInfo": {
+    "malzeichen": {"label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“"}
+  },
+  "errorCodes": {
+    "UNGLEICH_GRUPPEN": "ungleiche Gruppen als Malaufgabe angenommen",
+    "FAKTOR_ROLLE": "Anzahl der Gruppen und Gruppengröße vertauscht",
+    "ADDIERT_FAKTOREN": "Faktoren addiert (3 mal 4 = 7)"
+  },
+  "competences": [
+    {"id": "gruppen", "title": "Gleiche Gruppen herstellen und legen", "modes": ["gleich", "gruppen", "legen"],
+     "hefte": {"standard": ["K2 „Mal und Geteilt: Grundlagen“ S. ?"], "F": ["K2F „Mal und Geteilt: Grundlagen“ S. ?"]}},
+    {"id": "term", "title": "Plus- und Malaufgabe zu Bildern finden, Tauschaufgaben sehen", "modes": ["bild", "passt", "tausch"],
+     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": ["K2F „Einmaleins: Malaufgaben verstehen“ S. ?"]}},
+    {"id": "geschichte", "title": "Rechengeschichten zu Malaufgaben", "modes": ["geschichte"],
+     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": []}},
+    {"id": "forschen", "title": "Zerlegungen in gleiche Gruppen untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": []}}
+  ]
+}

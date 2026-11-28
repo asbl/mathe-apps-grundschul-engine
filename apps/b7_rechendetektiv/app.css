@@ -1,0 +1,61 @@
+/* B7 Rechendetektiv und Überschlag – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.b7-zone{ flex:1 1 100%; }
+.b7-zone:empty{ display:none; }
+.b7-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.b7-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.b7-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+
+/* Detektivakte */
+.b7-file{ display:flex; flex-direction:column; align-items:stretch; gap:.45rem; min-width:17rem; max-width:100%; padding:.6rem .9rem .8rem; border:.16rem solid #b7a26a; border-radius:.3rem .9rem .9rem .9rem; background:#fff8e3; box-shadow:.25rem .25rem 0 #e6d9b0; }
+.b7-fhead{ align-self:flex-start; margin:-.6rem 0 0 -.9rem; padding:.15rem .8rem; border-radius:0 0 .6rem 0; background:#b7a26a; color:#22262a; font-weight:700; }
+.b7-task{ padding:.2rem .6rem; font-size:2rem; font-weight:700; white-space:nowrap; text-align:center; }
+.b7-task.b7-big{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.3rem; }
+.b7-steps{ display:flex; flex-direction:column; gap:.3rem; }
+.b7-line{ min-height:3rem; display:flex; align-items:center; justify-content:center; padding:.1rem .8rem; border-radius:.5rem; font-size:1.5rem; font-weight:700; white-space:nowrap; background:#fff; }
+div.b7-line{ border:.1rem solid #e0d6b4; }
+.b7-line.is-sel, .b7-col.is-sel, .b7-cause.is-sel, .b7-card.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.b7-line.is-err, .b7-col.is-err{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.b7-scheme{ display:flex; justify-content:center; }
+.b7-scheme .sc{ --sc-cell:46px; }
+.b7-cols{ display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.b7-col{ min-height:3rem; padding:.1rem .7rem; font-weight:700; }
+
+/* Bausteine */
+.b7-note{ margin:0; font-weight:700; text-align:center; }
+.b7-causes{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.b7-cause{ min-height:3rem; padding:.2rem .9rem; font-weight:700; border-radius:.6rem; }
+div.b7-cause{ display:grid; place-items:center; border:.16rem solid var(--line); background:#fff; }
+
+/* Schnellcheck */
+.b7-quick{ display:flex; flex-direction:column; align-items:center; gap:.6rem; }
+.b7-quick .b7-task{ font-size:2.4rem; padding:.4rem 1.2rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fff; }
+.b7-timebar{ width:16rem; max-width:100%; height:.7rem; border-radius:.4rem; background:#e3e6ea; overflow:hidden; }
+.b7-timefill{ display:block; height:100%; width:100%; background:#f2b705; transform-origin:left center; animation:b7-time linear forwards; }
+@keyframes b7-time{ from{ transform:scaleX(1); } to{ transform:scaleX(0); } }
+@media (prefers-reduced-motion: reduce){ .b7-timefill{ animation:none; } }
+
+/* Karten (Forscher) */
+.b7-cards{ display:grid; grid-template-columns:repeat(2, minmax(11rem, 1fr)); gap:.6rem; }
+.b7-three{ grid-template-columns:repeat(3, minmax(5.4rem, 1fr)); }
+.b7-card{ min-height:3.4rem; padding:.1rem .7rem; font-size:1.45rem; font-weight:700; white-space:nowrap; }
+.choices .choice{ text-align:left; }
+
+/* Fallen stellen */
+.tool-box.b7-fallen{ align-items:flex-start; justify-content:center; gap:1rem 1.6rem; padding:.6rem; flex-wrap:wrap; }
+.b7-fleft{ flex:1 1 22rem; display:flex; flex-direction:column; align-items:center; gap:.7rem; min-width:0; }
+.b7-fleft .prompt{ margin:0; align-self:stretch; }
+.b7-fmid{ display:flex; flex-direction:column; align-items:center; gap:.7rem; }
+.b7-fentry{ flex:0 0 auto; width:min(100%, 21rem); }
+.b7-score{ margin:0; font-weight:700; }
+.b7-next{ min-height:3rem; min-width:10rem; }
+@media (max-aspect-ratio: 1/1), (max-width: 760px){
+  .b7-mat{ padding:.1rem; gap:.4rem; }
+  .b7-task{ font-size:1.7rem; }
+  .b7-task.b7-big, .b7-quick .b7-task{ font-size:1.9rem; }
+  .b7-line{ min-height:2.6rem; font-size:1.35rem; }
+  .b7-file{ padding:.4rem .7rem .6rem; gap:.3rem; }
+  .tool-box.b7-fallen{ flex-wrap:nowrap; flex-direction:column; align-items:center; overflow:auto; }
+  .b7-fleft{ flex:0 0 auto; width:100%; }
+}
