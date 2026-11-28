@@ -34,4 +34,4 @@ jobs:
         with:
           path: dist
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4   # v4 passt zu upload-pages-artifact@v3 (v5 fand das Paket nicht zuverlässig)
