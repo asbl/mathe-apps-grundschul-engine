@@ -47,8 +47,8 @@ async function run(browser, name, tmp) {
   section('Start per file://, Schrift, Profilwahl');
   await page.goto(URL0);
   ok(await page.locator('.profile-tile').count() === 1, 'Profilwahl zeigt zu Beginn nur „Gast“');
-  ok(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('20px Andika'))), 'Schrift Andika ist eingebettet und geladen');
-  eq(await page.evaluate(() => getComputedStyle(document.body).fontFamily.split(',')[0].replace(/"/g, '')), 'Andika', 'Grundschrift');
+  ok(await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('20px "Lernapps Schrift"'))), 'Schrift (Andika-Teilmenge) ist eingebettet und geladen');
+  eq(await page.evaluate(() => getComputedStyle(document.body).fontFamily.split(',')[0].replace(/"/g, '')), 'Lernapps Schrift', 'Grundschrift');
   ok(parseFloat(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)) >= 20, 'Grundgröße ≥ 20 px');
   if (full) await shotAll(page, 'profilwahl_leer');
 

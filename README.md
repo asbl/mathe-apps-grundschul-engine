@@ -72,7 +72,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
   `feedback`, `numpad`, `inputs` (Fertig-Knopf, Aufgaben-Lücken, Mehrfachauswahl), `embed`, `scorm`, `teacher`, `shell`, dazu `core.css`, `texts.json` (gemeinsame Kindertexte), `template.html`.
   `core/components/` – Arbeitsmittel nach der Schnittstelle T3.1, je `<name>.js` und optional `<name>.css`: bisher `tokenfield` (Plättchenfeld), `abacus` (Rechenrahmen mit 1, 2 oder 10 Stangen), `numberline` (Zahlenreihe, Zahlenstrahl, Sprungbögen, Kärtchen, Zoom) `cover` (Abdecktuch, mit `LA.Cover.flash` für den Blitzblick) sowie – mit den Apps dazugekommen – `dotfield`, `shakebox`, `numberhouse`, `hundredchart`, `placevalue`, `openline`, `groups`, `multable`, `pointfield`, `plustable`, `scheme` (Rechenschema für schriftliches Rechnen), `money` (Rechengeld), `clock` (Lernuhr), `cubes` (Würfelgebäude im Schrägbild), `net` (Würfelnetze, Faltung, Spielwürfel), `geoboard` (Geobrett), `mirrorgrid` (Kästchengitter mit Spiegelachse), `towers` (Steckwürfeltürme) `calendar` (Kalenderrechnung, Monatsblatt, Jahreskreis) `ruler` (Lineal mit Kalibrierung je Gerät) `balance` (Balkenwaage mit Gewichtsstücken) `tiles` (Legeplättchen mit Löser: Tangram, Pentominos) `gridplan` (Gitterplan mit Pfeilcode und Wegsuche) `chart` (Säulen- und Kästchendiagramm, Strichliste) `chance` (Zufallsgeräte mit fairem Zufall) und `combi` (Kombinier-Baukasten mit Sammlung, Tabelle und Baum). Jede App-README beschreibt ihre Komponente.
 - `apps/<app>/` – `manifest.json`, `texts.json`, `app.js`, optional `app.css`, `tasks.test.js`, `README.md`.
-- `assets/` – Schrift Andika (OFL, auf benötigte Zeichen reduziert), Maskottchen (Eule grau, Eule lila, Fuchs; je 4 Zustände), Symbole.
+- `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL, siehe `assets/fonts/LIZENZ.txt`), Maskottchen (Eule grau, Eule lila, Fuchs; je 4 Zustände), Symbole.
 - `dist/` – fertige Dateien. `tests/` – Tests.
 
 ## Übersichtsseite
@@ -142,3 +142,9 @@ Mit `requiredSettings` (Liste von Schlüsseln) verlangt eine App eine Pflicht-Ei
 - **Aufgaben-Lücken mit Vorlage:** `LA.inputs.slots(…, templates)` erlaubt beliebige Zeilen wie `33 + 4 = _` oder `_ < 47 < _`.
 - **Hochformat:** Der Ziffernblock ist dort breit und flach (5 Spalten), damit das Material mehr Platz hat.
 - Laufende Runden werden beim Neuladen nicht fortgesetzt (Profile, Stufen, Sterne und Protokoll bleiben erhalten).
+
+## Lizenz
+
+Die Lernapps, ihr Quelltext, die Texte, die Maskottchen und Symbole sind gemeinfrei gewidmet nach **CC0 1.0 Universal** (Datei `LICENSE`). Sie dürfen ohne Nachfrage und ohne Namensnennung genutzt, verändert, weitergegeben und in eigene Materialien eingebaut werden, auch kommerziell.
+
+Ausnahme ist die eingebettete Schrift: eine Teilmenge von Andika New Basic (SIL International) unter der **SIL Open Font License 1.1** (`assets/fonts/OFL.txt`). Copyright-Hinweis und Lizenztext stecken in den Schriftdateien und damit in jeder gebauten App. Wer die Schrift verändert, muss sie unter der OFL lassen und darf sie nicht „Andika“ nennen.
