@@ -324,7 +324,7 @@ async function run(browser, name) {
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Bündel-Werkstatt' }).click();
   await page.locator('.level-btn', { hasText: /Bis 100$/ }).click();
   await page.locator('.btn-go').click();
@@ -343,7 +343,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'lehrkraft_einstellungen');
   await closeTeacher(page);
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Legen und Schreiben' }).click(); await page.locator('.btn-go').click();
   eq(await page.evaluate(() => getComputedStyle(document.querySelector('.pv-zone-z .pv-head')).backgroundColor), 'rgb(123, 131, 138)', 'Einstellung „einfarbig grau“ bleibt nach Neuladen erhalten');
   eq(page.errors, [], 'keine Fehler in der Konsole');

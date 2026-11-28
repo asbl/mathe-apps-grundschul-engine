@@ -134,7 +134,7 @@ Mit `requiredSettings` (Liste von Schlüsseln) verlangt eine App eine Pflicht-Ei
 - **Wiederholungen** am Rundenende zählen nicht in die Sterne und nicht in die „letzten 10“ für den Stufenaufstieg.
 - **Einstufung** (sicher / teilweise sicher / Förderbedarf) aus den letzten 20 Aufgaben je Kompetenz, unter 10 Aufgaben „noch zu wenig Daten“.
 - **Hilfe-Knopf:** erstes Tippen Hilfestufe 1, zweites Tippen Lösung mit Weg (zählt als mit Hilfe).
-- **Gast-Profil** ist immer vorhanden, damit die App auch ohne angelegte Kinder sofort nutzbar ist.
+- **Gast-Profil** ist immer vorhanden, damit die App auch ohne angelegte Kinder sofort nutzbar ist. Nach dem Tippen auf „Gast“ wählt das Kind die Stufe (Kleine Schritte, Standard, Forscher); vorgemerkt ist das „Lernprofil Gast“ aus dem Bereich für Lehrkräfte. Die Wahl gilt für die Sitzung. Mit `?profil=…` oder in der Einbettung entfällt sie.
 - **Lehrkraftbereich** nutzt 18 px Schrift (dichte Tabellen für Erwachsene); alle Kinderansichten ≥ 20 px.
 - **SCORM:** Anbindung nur im SCORM-Paket aktiv; der Arbeitsstand in `cmi.suspend_data` enthält Stufen, Sterne und Kompetenz-Zähler.
 - **Layout „side“** (Manifest `"layout": "side"`): Für hohes Material (Hunderter-Rahmen) steht das Material links in voller Höhe, Aufgabe, Eule und Eingabe rechts. Bei Aufgaben mit Ziffernblock oder Auswahl steht die Eule unter dem Material.

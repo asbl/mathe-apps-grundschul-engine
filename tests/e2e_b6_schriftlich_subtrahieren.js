@@ -149,7 +149,7 @@ async function run(browser, name) {
   section('Verfahrenswechsel nur im Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.setup-open').click();
   await page.locator('.gate-input').fill(String(await page.evaluate(() => LA.shell.setupAnswer))); await page.locator('.dialog .btn-primary').click();
   await page.locator('.setup-option').first().click();
@@ -246,7 +246,7 @@ async function run(browser, name) {
 
   section('Ganze Runde, Lehrkraftbereich');
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Selbst rechnen' }).click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();

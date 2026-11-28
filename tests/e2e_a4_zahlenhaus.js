@@ -317,7 +317,7 @@ async function run(browser, name) {
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Haus vervollständigen' }).click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
@@ -337,7 +337,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'lehrkraft_einstellungen');
   await closeTeacher(page);
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Haus vervollständigen' }).click(); await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
   ok(await page.locator('.a4-field').isVisible(), 'Einstellung „Plättchenfeld von Anfang an“ bleibt nach Neuladen erhalten');

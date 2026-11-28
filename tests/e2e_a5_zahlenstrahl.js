@@ -315,7 +315,7 @@ async function run(browser, name) {
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Zahl ablesen' }).click();
   await page.locator('.level-btn', { hasText: 'Strahl bis 1000' }).click();
   await page.locator('.btn-go').click();
@@ -332,7 +332,7 @@ async function run(browser, name) {
   await page.locator('.t-check', { hasText: 'Figur' }).locator('input').uncheck();
   await closeTeacher(page);
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Schritte zählen' }).click(); await page.locator('.btn-go').click();
   ok(await page.locator('.nl-figure svg').count() === 0, 'Einstellung „Figur aus“ bleibt nach Neuladen erhalten');
   eq(page.errors, [], 'keine Fehler in der Konsole');

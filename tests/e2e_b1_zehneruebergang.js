@@ -273,7 +273,7 @@ async function run(browser, name) {
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Zerlege richtig' }).click();
   await page.locator('.level-btn', { hasText: 'Plus, selbst zerlegen' }).click();
   await page.locator('.btn-go').click();

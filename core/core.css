@@ -88,6 +88,11 @@ body.no-speech .speak{ display:none; }
 .profile-tile span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .profile-tile.is-last{ border-color:var(--accent); }
 .profile-tile:active{ transform:translateY(.1rem); }
+/* Gast wählt die Stufe: drei Kacheln mit Eule lila, Eule grau, Fuchs */
+.lp-tile{ display:flex; flex-direction:column; align-items:center; gap:.3rem; width:10rem; padding:.8rem .4rem .6rem; border:.12rem solid var(--line); border-bottom-width:.3rem; border-radius:1rem; background:var(--card); font-weight:700; }
+.lp-tile .mascot{ width:5rem; }
+.lp-tile.is-last{ border-color:var(--accent); }
+.lp-tile:active{ transform:translateY(.1rem); }
 .adult-note{ max-width:38rem; font-size:1rem; color:var(--mute); text-align:center; }
 
 /* ---------- Startbildschirm ---------- */

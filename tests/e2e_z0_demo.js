@@ -313,9 +313,43 @@ async function run(browser, name, tmp) {
   eq(seqA.slice(0, 3), seqB.slice(0, 3), 'seed: gleiche Aufgabenfolge');
   await page.goto(URL0 + '?modus=tippen&stufe=2&profil=Fuchs');
   ok(await page.locator('.profiles').count() === 1, 'ohne embed: erst Profilwahl');
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   eq(await page.evaluate(() => [document.body.dataset.lp, LA.shell.round.level, LA.shell.round.size]), ['Fuchs', 2, 6], 'modus/stufe/profil ohne embed');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Gast wählt die Stufe');
+  { const gctx = await newContext(browser), page = await newPage(gctx);     // eigenes Fenster: die Abschnitte danach nutzen das bisherige weiter
+  const lpNow = () => page.evaluate(() => [LA.shell.lp, document.body.dataset.lp]);
+  await page.goto(URL0);
+  await page.locator('.profile-tile').click();
+  eq(await page.locator('.lp-tile span').allTextContents(), ['Kleine Schritte', 'Standard', 'Forscher'], 'Gast: drei Stufen zur Wahl');
+  eq(await page.locator('.big-q').textContent(), 'Wie möchtest du üben?', 'Gast: Frage zur Stufe');
+  eq(await page.locator('.lp-tile.is-last').getAttribute('data-lp'), 'S', 'Gast: Standard ist vorgemerkt');
+  eq(await page.locator('.lp-tile .mascot svg').count(), 3, 'Gast: jede Stufe zeigt ihre Figur');
+  await shotAll(page, 'gast_stufe');
+  await page.locator('.top-btn[aria-label="Zurück"]').click();
+  ok(await page.locator('.profile-tile').count() === 1, 'Gast: Zurück führt zur Profilwahl');
+  await page.locator('.profile-tile').click();
+  await page.locator('.lp-tile[data-lp="Fuchs"]').click();
+  await page.locator('.home').waitFor();
+  eq(await lpNow(), ['Fuchs', 'Fuchs'], 'Gast: Forscher gewählt');
+  await openTeacher(page); await closeTeacher(page);
+  eq(await lpNow(), ['Fuchs', 'Fuchs'], 'Gast: Stufe bleibt nach dem Bereich für Lehrkräfte');
+  await page.locator('.chip').click();
+  await page.locator('.profile-tile').click();
+  await page.locator('.lp-tile[data-lp="F"]').click();
+  eq(await lpNow(), ['F', 'F'], 'Gast: kleine Schritte gewählt');
+  ok(await page.evaluate(() => LA.profiles.root.guestLp) === 'S', 'Gast: Voreinstellung der Lehrkraft bleibt unverändert');
+  await page.evaluate(() => LA.profiles.update('gast', { lp: 'F' }));
+  await page.reload();
+  await page.locator('.profile-tile').click();
+  eq(await page.locator('.lp-tile.is-last').getAttribute('data-lp'), 'F', 'Gast: Voreinstellung der Lehrkraft ist vorgemerkt');
+  await page.goto(URL0 + '?profil=Fuchs');
+  await page.locator('.profile-tile').click();
+  await page.locator('.home').waitFor();
+  eq(await lpNow(), ['Fuchs', 'Fuchs'], 'Gast: mit profil= in der Adresse entfällt die Wahl');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await gctx.close(); }
 
   section('Einbettung im iframe: postMessage am Rundenende');
   const host = path.join(TMP, 'heft.html');
@@ -355,7 +389,7 @@ async function run(browser, name, tmp) {
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.addInitScript(() => { const fail = () => { throw new DOMException('gesperrt', 'SecurityError'); }; Storage.prototype.setItem = fail; Storage.prototype.getItem = fail; });
   await page.goto(URL0);
-  await page.locator('.profile-tile').click(); await page.locator('.btn-go').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click(); await page.locator('.btn-go').click();
   await playRound(page);
   ok(await page.locator('.result').count() === 1, 'App läuft ohne Speicher im Arbeitsspeicher weiter');
   ok(!(await page.locator('.t-warn').count()) && !/speicher/i.test(await page.locator('#app').textContent()), 'das Kind sieht keinen Speicher-Hinweis');
@@ -378,7 +412,7 @@ async function run(browser, name, tmp) {
   ok(await page.evaluate(() => !document.body.classList.contains('no-speech')), 'mit deutscher Stimme sind die Vorlese-Knöpfe sichtbar');
   await page.locator('.top .speak').click();
   eq(await page.evaluate(() => window.spoken.pop()), 'de-DE: Wer bist du?', 'Vorlesen in der Kopfzeile (de-DE)');
-  await page.locator('.profile-tile').click(); await page.locator('.btn-go').click(); await page.locator('.bubble-actions .btn').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click(); await page.locator('.btn-go').click(); await page.locator('.bubble-actions .btn').click();
   t = await task(page);
   eq(await page.evaluate(() => window.spoken.pop()), 'de-DE: ' + t.prompt + ' ' + t.word, 'F-Profil: Aufgabe wird automatisch vorgelesen');
   await page.locator('.wordcard .speak').click();

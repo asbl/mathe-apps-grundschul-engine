@@ -187,7 +187,7 @@ async function run(browser, name) {
   section('Sammeltafel über Sitzungen, Lehrkraftbereich, Einstellungen');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Tägliche Blitzrunde' }).click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
@@ -196,7 +196,7 @@ async function run(browser, name) {
   await auto(page); await finishRound(page);
   await page.locator('.result-actions .btn', { hasText: 'Andere Übung' }).click();
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Meine Tafel' }).click(); await page.locator('.btn-go').click();
   const kept = await page.evaluate(() => LA.app.board.colored);
   ok(kept >= 10 && await page.locator('.mt-grid .mt-cell.mt-l1, .mt-grid .mt-cell.mt-l2, .mt-grid .mt-cell.mt-l3').count() === kept, 'nach Neuladen: die Sammeltafel ist erhalten (' + kept + ' Felder)');

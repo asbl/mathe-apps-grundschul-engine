@@ -242,7 +242,7 @@ async function run(browser, name) {
   // fester Startwert: keine Blitz-Aufgabe und keine Aufgabe, bei der „Faktoren addiert“ zufällig das richtige Ergebnis ist (2 · 2)
   for (let seed = 1; seed <= 60; seed++) {
     await page.goto(URL0 + '?seed=' + seed);
-    await page.locator('.profile-tile').click();
+    await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
     await page.locator('.mode-tile', { hasText: 'Welche Aufgabe siehst du?' }).click();
     await page.locator('.btn-go').click();
     if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();

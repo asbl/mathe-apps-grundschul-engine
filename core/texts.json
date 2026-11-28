@@ -16,6 +16,10 @@
 
   "prof.title": "Wer bist du?",
   "prof.guest": "Gast",
+  "prof.lp.title": "Wie möchtest du üben?",
+  "prof.lp.F": "Kleine Schritte",
+  "prof.lp.S": "Standard",
+  "prof.lp.Fuchs": "Forscher",
   "prof.help": "Tippe auf dein Tier.",
   "prof.empty": "Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.",
 

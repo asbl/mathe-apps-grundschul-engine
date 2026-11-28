@@ -446,7 +446,7 @@ async function run(browser, name) {
   section('Einstellungen der App, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Lege die Zahl' }).click();
   await page.locator('.level-btn', { hasText: 'Zwanzigerfeld' }).click();
   await page.locator('.btn-go').click();
@@ -469,7 +469,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'lehrkraft_einstellungen');
   await closeTeacher(page);
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   eq(await page.evaluate(() => [LA.profiles.settings.app.colors, LA.profiles.settings.app.flashMs, LA.profiles.settings.app.fillRule]), ['rot-gelb', 600, 'frame'], 'Einstellungen bleiben nach Neuladen erhalten');
   await page.locator('.mode-tile', { hasText: 'Zerlegen sehen' }).click(); await page.locator('.btn-go').click();
   ok(await page.locator('.tf-tok.tf-c2 circle[fill="#f0c330"]').count() > 0, 'Farbe der Plättchen folgt der Einstellung (gelb)');

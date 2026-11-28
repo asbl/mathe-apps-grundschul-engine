@@ -357,7 +357,7 @@ async function run(browser, name) {
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   await page.locator('.mode-tile', { hasText: 'Stelle ein' }).click();
   await page.locator('.level-btn', { hasText: 'Zahlen bis 100' }).click();
   await page.evaluate(() => { LA.embed.params.runde = 40; });
@@ -379,7 +379,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'lehrkraft_einstellungen');
   await closeTeacher(page);
   await page.reload();
-  await page.locator('.profile-tile').click();
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
   eq(await page.evaluate(() => LA.profiles.settings.app.strict), false, 'Einstellungen bleiben nach Neuladen erhalten');
   await page.locator('.mode-tile', { hasText: 'Stelle ein' }).click(); await page.locator('.btn-go').click();
   t = await until(page, x => x.data.z >= 2 && x.data.e >= 2 && x.data.e <= 8);
