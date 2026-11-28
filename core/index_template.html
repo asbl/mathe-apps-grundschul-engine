@@ -88,14 +88,56 @@ details li small{ color:var(--mute); }
 .btn.go{ grid-column:1 / -1; background:var(--go); border-color:var(--go); color:#fff; font-size:1.05rem; }
 .btn.go:hover{ background:var(--go-d); border-color:var(--go-d); }
 
+.hb-open{ display:flex; align-items:center; gap:.45rem; width:100%; min-height:2.4rem; padding:.25rem .1rem; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:none; cursor:pointer; font-size:.95rem; text-align:left; }
+.hb-open:hover{ background:var(--paper); }
+.hb-open .ico{ color:var(--c); }
+.hb-open small{ margin-left:auto; color:var(--mute); font-size:.85rem; }
+.bulk button{ display:inline-flex; align-items:center; gap:.45rem; min-height:2.6rem; padding:.3rem .9rem; background:#fff; border:2px solid var(--ink); border-radius:.4rem; font-weight:700; cursor:pointer; }
+.bulk button:hover{ background:var(--ink); color:#fff; }
+
+/* ---------- Handbuch im Fenster ---------- */
+#hb{ width:min(62rem, calc(100vw - 2rem)); max-height:calc(100vh - 2rem); padding:0; border:0; border-radius:.6rem; color:var(--ink); background:#fff; box-shadow:0 1rem 3rem rgba(0,0,0,.25); }
+#hb::backdrop{ background:rgba(42,48,51,.55); }
+#hb[open]{ display:flex; flex-direction:column; }
+.hb-top{ display:flex; align-items:flex-start; gap:1rem; padding:1rem 1.3rem .9rem; border-bottom:4px solid var(--c); }
+.hb-top .hb-area{ font-size:.85rem; font-weight:700; color:var(--c); }
+.hb-top h2{ display:flex; align-items:center; gap:.6rem; font-size:1.55rem; line-height:1.2; }
+.hb-top h2 .code{ position:static; box-shadow:none; }
+.hb-top .sub{ margin-top:.2rem; }
+.hb-close{ margin-left:auto; flex:none; }
+.hb-body{ overflow-y:auto; padding:1.1rem 1.3rem 1.6rem; }
+.hb-body h3{ font-size:1.15rem; margin:1.4rem 0 .4rem; }
+.hb-body h3:first-child{ margin-top:0; }
+.hb-body p + p, .hb-body p + ul, .hb-body ul + p{ margin-top:.5rem; }
+.hb-body ul, .hb-body ol{ padding-left:1.3rem; }
+.hb-body code{ font-family:inherit; font-weight:700; background:#eef1f4; padding:0 .3em; border-radius:.25em; }
+.hb-links{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem; }
+.hb-links .btn{ min-height:2.4rem; padding:.25rem .8rem; }
+.hb-cols{ display:grid; grid-template-columns:1fr 17rem; gap:1.5rem; }
+.hb-side{ background:var(--paper); border:1px solid var(--line); border-radius:.4rem; padding:.8rem 1rem; font-size:.92rem; align-self:start; }
+.hb-side h3{ font-size:1rem; margin:0 0 .3rem; }
+.hb-mode{ display:grid; grid-template-columns:20rem 1fr; gap:1.2rem; padding:1.1rem 0; border-top:1px solid var(--line); }
+.hb-mode img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; border:1px solid var(--line); border-radius:.35rem; background:#eef1f4; }
+.hb-mode h4{ font-size:1.1rem; line-height:1.25; }
+.hb-meta{ display:flex; flex-wrap:wrap; gap:.3rem; margin:.35rem 0 .55rem; font-size:.82rem; }
+.hb-meta span{ padding:0 .45rem; border:1px solid var(--line); border-radius:.3rem; color:var(--mute); }
+.hb-meta span.id{ color:var(--ink); font-weight:700; border-color:var(--c); }
+.hb-mode .go-mode{ display:inline-block; margin-top:.55rem; font-weight:700; font-size:.92rem; }
+
 .empty{ margin:3rem auto; max-width:30rem; text-align:center; }
 .empty p{ font-size:1.15rem; margin-bottom:.8rem; }
 .foot{ border-top:1px solid var(--line); padding:1.4rem 0 2.5rem; color:var(--mute); font-size:.9rem; }
 .foot p{ max-width:60rem; }
 .foot p + p{ margin-top:.5rem; }
 
+@media (max-width:48rem){
+  .hb-cols, .hb-mode{ grid-template-columns:1fr; }
+  .hb-mode img{ max-width:24rem; }
+}
 @media (max-width:40rem){
   html{ font-size:16px; scroll-padding-top:1rem; }
+  #hb{ width:100vw; max-width:100vw; max-height:100vh; height:100vh; border-radius:0; }
+  .hb-top, .hb-body{ padding-left:1rem; padding-right:1rem; }
   .head .wrap{ grid-template-columns:1fr; }
   .owl{ width:calc(var(--k) * 3); }
   .head h1{ font-size:2rem; }
@@ -111,7 +153,7 @@ details li small{ color:var(--mute); }
     <div class="owl" aria-hidden="true">__OWL__</div>
     <div>
       <h1>Mathe-Lernapps</h1>
-      <p class="lead"><span id="total"></span> Apps für die Klassen 1 bis 3. Jede App ist eine einzelne Datei: gleich hier starten, für den Unterricht ohne Internet herunterladen oder als SCORM-Paket in die Lernplattform laden.</p>
+      <p class="lead"><span id="total"></span> Apps für die Klassen 1 bis 3. Jede App ist eine einzelne Datei: gleich hier starten, für den Unterricht ohne Internet herunterladen oder als SCORM-Paket in die Lernplattform laden. Das Lehrerhandbuch erklärt jede Spielvariante mit Bild und didaktischer Funktion.</p>
     </div>
     <div class="bulk" id="bulk"></div>
   </div>
@@ -131,6 +173,12 @@ details li small{ color:var(--mute); }
 
 <main class="wrap" id="list"></main>
 
+<dialog id="hb" aria-labelledby="hb-title">
+  <div class="hb-top"><div><p class="hb-area" id="hb-area"></p><h2 id="hb-title"></h2><p class="sub" id="hb-sub"></p></div>
+    <button type="button" class="btn hb-close" id="hb-close">Schließen</button></div>
+  <div class="hb-body" id="hb-body"></div>
+</dialog>
+
 <footer class="foot">
   <div class="wrap">
     <p>Die Apps speichern Lernstände nur im Browser des Geräts. Sie laden nichts aus dem Internet nach und laufen nach dem Herunterladen auch per Doppelklick.</p>
@@ -149,17 +197,22 @@ const DATA = __DATA__;
     el.append(...kids.filter(k => k != null));
     return el;
   };
-  const ICON = { down: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>', play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>' };
+  const ICON = { down: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>', play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',
+    book: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg>' };
   const kb = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB';
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
   const klassen = k => k.length === 1 ? 'Klasse ' + k[0] : 'Klasse ' + k[0] + ' bis ' + k[k.length - 1];
 
-  const state = { q: '', k: 0, b: new Set() };
+  const state = { q: '', k: 0, b: new Set(), hb: '' };
   const list = document.getElementById('list'), q = document.getElementById('q');
   document.getElementById('total').textContent = DATA.apps.length;
 
   /* ----- Sammel-Downloads ----- */
   document.getElementById('bulk').append(...DATA.bulk.map(b => h('a', { href: b.file, download: b.file.split('/').pop(), html: ICON.down + '<span>' + b.label + ' <small>' + kb(b.size) + '</small></span>' })));
+  const HB = DATA.handbuch || { grundlagen: [], files: [] };
+  const pdf = HB.files.find(f => f.file.endsWith('.pdf'));
+  if (HB.grundlagen.length) document.getElementById('bulk').append(h('button', { type: 'button', id: 'hb-basics', html: ICON.book + '<span>Lehrerhandbuch: Grundlagen</span>' }));
+  document.getElementById('bulk').append(...HB.files.map(f => h('a', { href: f.file, download: f.file.split('/').pop(), html: ICON.down + '<span>Lehrerhandbuch ' + f.label + ' <small>' + kb(f.size) + '</small></span>' })));
 
   /* ----- Filterknöpfe ----- */
   const kBtns = [0, 1, 2, 3].map(k => h('button', { type: 'button', class: 'chip' + (k ? ' num' : ''), 'data-k': k, 'aria-label': k ? 'Klasse ' + k : 'alle Klassen', text: k ? String(k) : 'alle' }));
@@ -180,8 +233,12 @@ const DATA = __DATA__;
       const shot = h('a', { class: 'shot', href: app.file, target: '_blank', rel: 'noopener', tabindex: '-1', 'aria-hidden': 'true' },
         app.shot ? h('img', { src: app.shot, alt: '', loading: 'lazy', width: 512, height: 384 }) : h('span', { class: 'none', text: app.code }),
         h('span', { class: 'code', text: app.code }));
-      const modes = h('details', null, h('summary', { text: app.modes.length + ' Übungsformen ansehen' }),
-        h('ul', null, ...app.modes.map(m => h('li', null, m.title, m.note ? h('small', { text: ' · ' + m.note }) : null))));
+      const modes = app.hb
+        ? h('button', { type: 'button', class: 'hb-open', 'data-hb': app.code.toLowerCase(), 'aria-label': app.title + ': Handbuch mit ' + app.modes.length + ' Spielvarianten öffnen',
+            html: ICON.book + '<span>Handbuch</span><small>' + app.modes.length + ' Spielvarianten</small>' })
+        : h('details', null, h('summary', { text: app.modes.length + ' Übungsformen ansehen' }),
+          h('ul', null, ...app.modes.map(m => h('li', null, m.title, m.note ? h('small', { text: ' · ' + m.note }) : null))));
+      if (app.hb) modes.addEventListener('click', () => openHb(app.code.toLowerCase(), modes));
       const li = h('li', { class: 'app', id: app.code.toLowerCase() },
         shot,
         h('div', { class: 'body' },
@@ -217,15 +274,67 @@ const DATA = __DATA__;
     document.getElementById('count').textContent = active ? shown + ' von ' + cards.length + ' Apps' : cards.length + ' Apps';
     document.getElementById('reset').hidden = !active;
     empty.hidden = shown > 0;
-    if (!skipHash) {                                   // Filter in der Adresse merken: der Link lässt sich so weitergeben
-      const p = new URLSearchParams();
-      if (state.k) p.set('klasse', state.k);
-      if (state.b.size) p.set('bereich', [...state.b].join(','));
-      if (state.q.trim()) p.set('suche', state.q.trim());
-      const hash = p.toString();
-      try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) { /* file:// in manchen Browsern */ }
-    }
+    if (!skipHash) writeHash();
   }
+  function writeHash() {                               // Filter und offenes Handbuch in der Adresse merken: der Link lässt sich so weitergeben
+    const p = new URLSearchParams();
+    if (state.k) p.set('klasse', state.k);
+    if (state.b.size) p.set('bereich', [...state.b].join(','));
+    if (state.q.trim()) p.set('suche', state.q.trim());
+    if (state.hb) p.set('handbuch', state.hb);
+    const hash = p.toString();
+    try { history.replaceState(null, '', hash ? '#' + hash : location.pathname + location.search); } catch (e) { /* file:// in manchen Browsern */ }
+  }
+
+  /* ----- Handbuch im Fenster: je App Kern, Unterricht und alle Spielvarianten; dazu die Grundlagen ----- */
+  const dlg = document.getElementById('hb'), hbBody = document.getElementById('hb-body');
+  let hbReturn = null;
+  function openHb(key, from) {
+    const app = DATA.apps.find(a => a.code.toLowerCase() === key && a.hb);
+    if (key !== 'grundlagen' && !app) return false;
+    if (key === 'grundlagen' && !HB.grundlagen.length) return false;
+    hbBody.replaceChildren();
+    const area = app ? DATA.areas.find(a => a.id === app.area) : null;
+    dlg.style.setProperty('--c', app ? 'var(--' + app.area + ')' : 'var(--ink)');
+    document.getElementById('hb-area').textContent = app ? area.title : 'Lehrerhandbuch';
+    const title = document.getElementById('hb-title');
+    title.replaceChildren(...(app ? [h('span', { class: 'code', text: app.code }), h('span', { text: app.title })] : [h('span', { text: 'Grundlagen' })]));
+    document.getElementById('hb-sub').textContent = app ? app.subtitle + ' · ' + klassen(app.klassen) : 'Lernprofile, Rückmeldung, Bereich für Lehrkräfte, Diagnose und Datenschutz';
+    const links = h('div', { class: 'hb-links' });
+    if (app) links.append(h('a', { class: 'btn go', href: app.file, target: '_blank', rel: 'noopener', html: ICON.play + '<span>App starten</span>' }));
+    if (pdf) links.append(h('a', { class: 'btn', href: pdf.file + (app && app.hb.page ? '#page=' + app.hb.page : ''), target: '_blank', rel: 'noopener',
+      html: ICON.book + '<span>' + (app && app.hb.page ? 'Im PDF ab Seite ' + app.hb.page : 'Ganzes Handbuch als PDF') + '</span>' }));
+    if (links.children.length) hbBody.append(links);
+    if (app) {
+      const side = h('aside', { class: 'hb-side' }, h('h3', { text: 'Stufen' }), h('ul', null, ...app.hb.stufen.map(s => h('li', { text: s }))));
+      hbBody.append(h('div', { class: 'hb-cols' }, h('div', null, h('h3', { text: 'Didaktischer Kern' }), h('div', { html: app.hb.kern }),
+        h('h3', { text: 'Im Unterricht' }), h('div', { html: app.hb.unterricht })), side));
+      hbBody.append(h('h3', { text: app.hb.modes.length + ' Spielvarianten' }));
+      for (const m of app.hb.modes) {
+        hbBody.append(h('div', { class: 'hb-mode', id: 'hb-' + m.id },
+          m.img ? h('img', { src: m.img, alt: 'Bildschirmfoto: ' + m.title, loading: 'lazy', width: 768, height: 576 }) : h('div'),
+          h('div', null, h('h4', { text: m.title }),
+            h('p', { class: 'hb-meta' }, h('span', { class: 'id', text: m.id, title: 'Kurzname für Links: ?modus=' + m.id }), ...m.meta.map(x => h('span', { text: x }))),
+            h('div', { html: m.html }),
+            h('a', { class: 'go-mode', href: m.start, target: '_blank', rel: 'noopener', text: 'Diese Spielvariante starten' }))));
+      }
+    } else {
+      for (const c of HB.grundlagen) hbBody.append(h('h3', { text: c.title }), h('div', { html: c.html }));
+    }
+    hbReturn = from || null;
+    state.hb = key;
+    writeHash();
+    if (!dlg.open) dlg.showModal();
+    hbBody.scrollTop = 0;
+    document.getElementById('hb-close').focus();
+    return true;
+  }
+  document.getElementById('hb-close').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });          // Klick neben das Fenster
+  dlg.addEventListener('close', () => { state.hb = ''; writeHash(); if (hbReturn && document.contains(hbReturn)) hbReturn.focus(); hbReturn = null; });
+  const basicsBtn = document.getElementById('hb-basics');
+  if (basicsBtn) basicsBtn.addEventListener('click', () => openHb('grundlagen', basicsBtn));
+
   function fromHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     const k = parseInt(p.get('klasse'), 10);
@@ -233,6 +342,9 @@ const DATA = __DATA__;
     state.b = new Set((p.get('bereich') || '').split(',').filter(id => DATA.areas.some(a => a.id === id)));
     state.q = p.get('suche') || ''; q.value = state.q;
     apply(true);
+    const want = (p.get('handbuch') || '').toLowerCase();
+    if (want && want !== state.hb) openHb(want);
+    else if (!want && dlg.open) dlg.close();
   }
   addEventListener('hashchange', fromHash);
   fromHash();

@@ -5,6 +5,7 @@
     python3 build.py z0_demo --scorm    # zusätzlich dist/scorm/<datei>_scorm.zip
     python3 build.py --all [--scorm]    # alle Apps in apps/, dazu die Übersichtsseite dist/index.html
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
+    python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)
 
 Nur Python-Standardbibliothek. Die fertige HTML-Datei läuft ohne Build-Umgebung (Doppelklick, offline).
 Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist wichtiger).
@@ -205,7 +206,9 @@ def zip_files(zpath: Path, files: list[Path]) -> None:
 
 def build_index() -> Path:
     """Übersichtsseite dist/index.html: alle gebauten Apps mit Filter, Start und Downloads (HTML, SCORM).
-    Vorschaubilder kommen aus dist/vorschau/ (node tests/vorschau.js); ohne Bild zeigt die Karte das Kürzel."""
+    Vorschaubilder kommen aus dist/vorschau/ (node tests/vorschau.js); ohne Bild zeigt die Karte das Kürzel.
+    Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
+    import handbuch
     area_id = {title: aid for aid, title in AREAS}
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
@@ -228,6 +231,7 @@ def build_index() -> Path:
             "scorm": f"scorm/{scorm.name}" if scorm.exists() else None, "scormSize": scorm.stat().st_size if scorm.exists() else 0,
             "shot": f"vorschau/{shot.name}" if shot.exists() else None,
             "partner": any(mo.get("partner") for mo in m["modes"]), "modes": modes,
+            "hb": handbuch.for_index(adir, m),
         })
         htmls.append(out)
         if scorm.exists():
@@ -237,7 +241,8 @@ def build_index() -> Path:
         if files:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
-    data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps)], "apps": apps, "bulk": bulk}
+    data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps)], "apps": apps, "bulk": bulk,
+            "handbuch": handbuch.index_extra()}
     parts = {
         "__VERSION__": VERSION,
         "__DATE__": date.today().strftime("%d.%m.%Y"),
@@ -257,19 +262,22 @@ def build_index() -> Path:
 def main(argv: list[str]) -> int:
     flags = {a for a in argv if a.startswith("--")}
     names = [a for a in argv if not a.startswith("--")]
-    unknown = flags - {"--scorm", "--all", "--index"}
+    unknown = flags - {"--scorm", "--all", "--index", "--handbuch"}
     if unknown:
         raise SystemExit(f"Unbekannte Option: {', '.join(sorted(unknown))}\n{__doc__}")
     if "--all" in flags:
         names = sorted(p.name for p in APPS.iterdir() if (p / "manifest.json").exists())
-    if not names and "--index" not in flags:
+    if not names and not flags & {"--index", "--handbuch"}:
         raise SystemExit(__doc__)
     ok = True
     for app in names:
         if not (APPS / app / "manifest.json").exists():
             raise SystemExit(f"App nicht gefunden: apps/{app}/manifest.json")
         ok = build(app, "--scorm" in flags) and ok
-    if flags & {"--all", "--index"}:
+    if "--handbuch" in flags:
+        import handbuch
+        handbuch.build_handbook()
+    if flags & {"--all", "--index", "--handbuch"}:
         build_index()
     return 0 if ok else 1
 

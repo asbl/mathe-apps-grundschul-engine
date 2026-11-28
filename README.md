@@ -91,7 +91,21 @@ node tests/e2e_index.js [--webkit]   # Test der Übersichtsseite
 - Das Vorschaubild zeigt die erste Übungsform; im Manifest lässt es sich festlegen: `"vorschau": {"modus": "…", "stufe": 2, "seed": 3}`.
 - Per Doppelklick geöffnet (`file://`) öffnet der Browser die HTML-Datei, statt sie herunterzuladen; über eine Web-Adresse lädt er sie herunter.
 
-### Veröffentlichen über GitHub Pages
+### Lehrerhandbuch
+
+Das Handbuch stellt jede App mit didaktischem Kern, Hinweisen für den Unterricht und allen Spielvarianten vor, jede Variante mit Bildschirmfoto und didaktischer Funktion. Es gibt drei Ausgaben aus denselben Texten:
+
+- `dist/handbuch/mathe_lernapps_lehrerhandbuch.pdf` – Druckfassung A4 mit Inhaltsverzeichnis und Seitenzahlen
+- `dist/handbuch/mathe_lernapps_lehrerhandbuch.docx` – bearbeitbare Fassung (Word, LibreOffice)
+- auf der Übersichtsseite: Knopf „Handbuch“ auf jeder Karte und „Lehrerhandbuch: Grundlagen“ oben; Links wie `index.html#handbuch=a3` öffnen das Handbuch einer App direkt
+
+**Texte ändern:** `apps/<app>/handbuch.md` (Abschnitte `## Kern`, `## Unterricht`, dann `## Übung: <modus-id>` für jede Übungsform) und `handbuch/grundlagen.md` (allgemeine Kapitel). Erlaubt sind Absätze, Listen mit `- `, `**fett**` und `` `code` ``. Der Build bricht ab, wenn eine Übungsform ohne Text ist.
+
+**Bilder neu aufnehmen:** `node tests/handbuch_bilder.js [app …]` (nach `. tests/env.local.sh`) schreibt `dist/handbuch/bilder/<app>_<modus>.jpg`. Im Manifest steuert `"handbuchBild": {"<modus>": {"stufe", "seed", "profil", "settings", "klicks"}}` einzelne Bilder.
+
+**Bauen:** `python3 build.py --handbuch` erzeugt PDF (Chrome/Chromium, Pfad aus `CHROME_PATH`; Seitenzahlen über `pdftotext`) und DOCX (LibreOffice) und schreibt danach die Übersichtsseite neu. Die Übersichtsseite übernimmt die Handbuchtexte bei jedem `--index` bzw. `--all`.
+
+## Veröffentlichen über GitHub Pages
 
 Der Ordner `dist/` liegt im Repository. `.github/workflows/pages.yml` veröffentlicht ihn bei jedem Push auf `main`, der `dist/` ändert.
 Einmalig einschalten: Repository → Settings → Pages → Source „GitHub Actions“. Die Seite steht dann unter `https://<konto>.github.io/mathe_lernapps/`.

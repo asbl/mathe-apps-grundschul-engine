@@ -26,6 +26,7 @@
     {"id": 5, "title": "Dazu die Reihen mit 9 und 7", "zr": 100},
     {"id": 6, "title": "Geteilt", "zr": 100}
   ],
+  "handbuchBild": {"rennen": {"settings": {"rennen": true}, "klicks": ["button:has-text(\"Los\")"]}},
   "settings": {"zeit": 4, "zeitF": false, "tausch": true, "rennen": false},
   "settingsInfo": {
     "zeit": {"label": "Blitz-Zeit in Sekunden (schneller = eine Karte weiter)", "min": 2, "max": 10},

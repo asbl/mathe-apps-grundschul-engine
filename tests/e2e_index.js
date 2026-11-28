@@ -48,7 +48,7 @@ const want = pred => manifests.filter(pred).map(m => m.id).sort();
     eq(l.target, '_blank', l.id + ': Start in neuem Tab');
   }
   for (const b of await page.$$eval('#bulk a', as => as.map(a => a.getAttribute('href')))) ok(fs.existsSync(path.join(DIST, b)), 'Sammel-ZIP vorhanden ' + b);
-  eq(await page.locator('#bulk a').count(), 2, 'zwei Sammel-ZIPs');
+  eq(await page.locator('#bulk a').count(), 4, 'Sammel-ZIPs und Lehrerhandbuch (PDF, DOCX) oben verlinkt');
   await page.evaluate(() => scrollTo(0, document.body.scrollHeight)); await page.waitForTimeout(300);
   eq(await page.$$eval('.app img', is => is.filter(i => i.complete && !i.naturalWidth).length), 0, 'kein Vorschaubild fehlt');
   await page.evaluate(() => scrollTo(0, 0));
@@ -96,13 +96,41 @@ const want = pred => manifests.filter(pred).map(m => m.id).sort();
     eq(await pop.title(), 'Balkenwaage', where + ': die App läuft');
     if (!WEBKIT) await pop.close();                     // WebKit hängt in der Testumgebung nach dem Schließen des Tabs: dort bleibt er offen
   }
-  await page.locator('#e5 details summary').click();
-  eq(await page.locator('#e5 details li').count(), manifests.find(m => m.id === 'e5').modes.length, 'Übungsformen aufklappen');
+  console.log('• Lehrerhandbuch');
   {
-    for (const [sel, name] of [['#e5 a[download] >> nth=0', 'e5_waage.html'], ['#e5 a[download] >> nth=1', 'e5_waage_scorm.zip'], ['#bulk a >> nth=0', 'mathe_lernapps_html.zip']]) {
+    const n = manifests.find(m => m.id === 'e5').modes.length, dlg = page.locator('#hb');
+    for (const m of manifests) eq(await page.locator('#' + m.id + ' .hb-open').count(), 1, m.id + ': Knopf „Handbuch“ auf der Karte');
+    await page.locator('#e5 .hb-open').click();
+    ok(await dlg.evaluate(d => d.open), 'Handbuch öffnet sich im Fenster');
+    ok((await page.locator('#hb-title').textContent()).includes('Balkenwaage'), 'Fenster zeigt die richtige App');
+    eq(await page.locator('#hb .hb-mode').count(), n, 'alle Spielvarianten im Handbuch');
+    eq(await page.locator('#hb .hb-mode img').count(), n, 'jede Spielvariante mit Bild');
+    for (const src of await page.$$eval('#hb .hb-mode img', a => a.map(i => i.getAttribute('src')))) ok(fs.existsSync(path.join(DIST, src)), 'Bild vorhanden ' + src);
+    ok((await page.locator('#hb .hb-body').textContent()).includes('Didaktischer Kern'), 'Didaktischer Kern steht im Fenster');
+    await page.locator('#hb .hb-mode img >> nth=0').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => { const i = document.querySelector('#hb .hb-mode img'); return i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).catch(() => null);
+    ok(await page.$eval('#hb .hb-mode img', i => i.naturalWidth > 0), 'Bild wird geladen');
+    ok(/handbuch=e5/.test(page.url()), 'Adresse merkt das offene Handbuch');
+    ok(/#page=\d+$/.test(await page.locator('#hb .hb-links a >> nth=1').getAttribute('href')), 'Verweis auf die Seite im PDF');
+    ok(/\?modus=/.test(await page.locator('#hb .go-mode >> nth=0').getAttribute('href')), 'Spielvariante direkt startbar');
+    await page.locator('#hb-close').click();
+    ok(!(await dlg.evaluate(d => d.open)), 'Schließen schließt das Fenster');
+    ok(!/handbuch=/.test(page.url()), 'Adresse ohne Handbuch nach dem Schließen');
+    ok(await page.evaluate(() => document.activeElement && document.activeElement.matches('#e5 .hb-open')), 'Fokus zurück auf dem Knopf');
+    await page.locator('#hb-basics').click();
+    ok((await page.locator('#hb .hb-body h3').count()) >= 10, 'Grundlagen mit allen Kapiteln');
+    await page.keyboard.press('Escape');
+    ok(!(await dlg.evaluate(d => d.open)), 'Esc schließt das Fenster');
+    const here = page.url().split('#')[0];
+    await page.goto(here + '#handbuch=a3'); await page.reload();
+    ok(await dlg.evaluate(d => d.open) && (await page.locator('#hb-title').textContent()).includes('Rechenrahmen bis 100'), 'Link mit #handbuch=a3 öffnet das Handbuch der App');
+    await page.locator('#hb-close').click();
+  }
+  {
+    for (const [sel, name] of [['#e5 a[download] >> nth=0', 'e5_waage.html'], ['#e5 a[download] >> nth=1', 'e5_waage_scorm.zip'], ['#bulk a >> nth=0', 'mathe_lernapps_html.zip'], ['#bulk a >> nth=2', 'mathe_lernapps_lehrerhandbuch.pdf'], ['#bulk a >> nth=3', 'mathe_lernapps_lehrerhandbuch.docx']]) {
       const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 8000 }).catch(() => null), page.locator(sel).click()]);
       ok(dl && dl.suggestedFilename() === name, 'Download ' + name + (dl ? ' (erhalten: ' + dl.suggestedFilename() + ')' : ' startet nicht'));
-      if (dl) { const p = await dl.path(); eq(fs.statSync(p).size, fs.statSync(path.join(DIST, name.endsWith('scorm.zip') ? 'scorm' : name.startsWith('mathe') ? 'pakete' : '', name)).size, 'Download ' + name + ' ist vollständig'); }
+      if (dl) { const p = await dl.path(); eq(fs.statSync(p).size, fs.statSync(path.join(DIST, name.endsWith('scorm.zip') ? 'scorm' : name.includes('lehrerhandbuch') ? 'handbuch' : name.startsWith('mathe') ? 'pakete' : '', name)).size, 'Download ' + name + ' ist vollständig'); }
     }
   }
 
@@ -115,6 +143,11 @@ const want = pred => manifests.filter(pred).map(m => m.id).sort();
     const cut = await page.$$eval('.app:not([hidden]) .btn', els => els.filter(e => e.scrollWidth > e.clientWidth + 1).length);
     eq(cut, 0, name + ': keine abgeschnittene Knopfbeschriftung');
     if (SHOTS) { fs.mkdirSync(path.join(__dirname, 'screenshots', 'index'), { recursive: true }); await page.screenshot({ path: path.join(__dirname, 'screenshots', 'index', name + '.png') }); }
+    await page.locator('#a3 .hb-open').click();
+    ok(await page.$eval('#hb-body', b => b.scrollWidth <= b.clientWidth + 1), name + ': Handbuch-Fenster nicht zu breit');
+    ok(await page.$eval('#hb', d => { const r = d.getBoundingClientRect(); return r.left >= -1 && r.right <= innerWidth + 1 && r.top >= -1 && r.bottom <= innerHeight + 1; }), name + ': Handbuch-Fenster passt auf den Bildschirm');
+    if (SHOTS) await page.screenshot({ path: path.join(__dirname, 'screenshots', 'index', name + '_handbuch.png') });
+    await page.locator('#hb-close').click();
   }
   eq(network, [], 'keine Netzwerkzugriffe');
   eq(errors, [], 'keine Fehler in der Konsole');

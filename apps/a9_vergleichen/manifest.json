@@ -21,6 +21,7 @@
     {"id": 1, "title": "bis 10", "zr": 10},
     {"id": 2, "title": "bis 20", "zr": 20}
   ],
+  "handbuchBild": {"duell": {"klicks": ["button:has-text(\"würfelt\")"]}},
   "settings": {"krokodil": false},
   "settingsInfo": {
     "krokodil": {"label": "Relationszeichen als Krokodilmaul zeigen (mit Zähnen)"}

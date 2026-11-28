@@ -1,0 +1,130 @@
+<!-- Allgemeine Kapitel des Lehrerhandbuchs. Jede Überschrift "## …" ist ein Kapitel.
+     Daraus entstehen PDF, DOCX, ODT und die Grundlagen auf der Übersichtsseite (python3 build.py --handbuch). -->
+
+## Über die Lernapps
+Die Sammlung umfasst 40 Mathematik-Apps für die Klassen 1 bis 3. Sie decken alle fünf Leitideen der Bildungsstandards ab: Zahlen und Operationen, Muster und Strukturen, Größen und Messen, Raum und Form sowie Daten und Zufall. Jede App bildet ein Anschauungsmittel oder ein Übungsformat aus dem Unterricht nach, etwa Rechenrahmen, Hundertertafel, Zahlenmauer, Lernuhr oder Geobrett. Sie bietet dazu mehrere Spielvarianten vom freien Erkunden bis zur Forscheraufgabe.
+
+Jede App ist eine einzelne HTML-Datei. Sie läuft in jedem aktuellen Browser auf Tablet, Laptop und digitaler Tafel, braucht keine Installation und keine Anmeldung und lädt nichts aus dem Internet nach. Einmal heruntergeladen, funktioniert sie auch ohne Netz. Es gibt keine Werbung, keine Ranglisten und keinen Wettbewerb gegen andere Kinder.
+
+Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsatz und allen Spielvarianten vor. Zu jeder Variante gibt es ein Bildschirmfoto und eine Beschreibung ihrer didaktischen Funktion.
+
+## Apps starten und verteilen
+**Über die Übersichtsseite:** Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter. Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.
+
+**Auf Tablets:** Die HTML-Datei kann auf dem Tablet gespeichert und von dort geöffnet werden, oder die Apps werden direkt über die Übersichtsseite gestartet. Für die dauerhafte Nutzung mit Lernständen sollte immer dasselbe Gerät mit demselben Browser verwendet werden, weil die Daten im Browser gespeichert werden.
+
+**In der Lernplattform:** Das SCORM-Paket wird wie eine Lernaktivität hochgeladen. Die Lernplattform übernimmt dann den Namen des Kindes; Stufen, Sterne und Kompetenzstände werden in der Plattform gespeichert.
+
+**Links mit Voreinstellungen:** Hinter die Adresse einer App lassen sich Angaben hängen, etwa für einen Wochenplan oder einen QR-Code. Beispiel: `a3_rechenrahmen100.html?profil=S&modus=rechnen&stufe=4&lock=1`
+- `profil=F`, `profil=S` oder `profil=Fuchs` legt das Lernprofil für diese Sitzung fest.
+- `modus=…` startet direkt eine Spielvariante. Die Kurzbezeichnung steht in diesem Handbuch bei jeder Variante.
+- `stufe=…` wählt die Stufe.
+- `lock=1` hält das Kind in dieser Variante (kein Wechsel zu anderen Übungen).
+- `runde=…` legt die Zahl der Aufgaben je Runde fest.
+- `embed=1` blendet Profilauswahl und Menü aus, etwa zum Einbetten in eine andere Seite.
+- `werkzeug=1` öffnet nur das freie Werkzeug der App, zum Beispiel für die digitale Tafel.
+
+## So ist jede App aufgebaut
+Nach dem Start wählt das Kind sein Tier (sein Profil) oder tippt auf „Gast“. Ein Gast wählt danach, wie er üben möchte: Kleine Schritte, Standard oder Forscher. Auf der Startseite der App wählt das Kind eine Übung und eine Stufe und tippt auf „Los“. Eine Runde besteht aus mehreren Aufgaben, oben zeigen Punkte den Fortschritt. Am Ende gibt es eine kurze Rückmeldung und bis zu drei Sterne für den eigenen Fortschritt. Aufgaben, die nur mit Hilfe gelöst wurden, kommen am Ende der Runde noch einmal in veränderter Form.
+
+Oben rechts gibt es immer einen Knopf für Hilfe. Bei jedem Text gibt es einen Knopf zum Vorlesen, sofern das Gerät eine deutsche Stimme hat. Das Zahnrad führt, drei Sekunden gedrückt gehalten, in den Bereich für Lehrkräfte.
+
+Manche Spielvarianten sind keine Runden, sondern Werkzeuge oder Spiele: Freie Werkzeuge zum Erkunden haben keine Aufgaben und keine Wertung. Partnerspiele sind für zwei Kinder an einem Gerät gedacht. Spiele mit Zeit sind gekennzeichnet und lassen sich abschalten.
+
+## Drei Lernwege: Kleine Schritte, Standard, Forscher
+Jedes Kind übt in einem von drei Lernprofilen. Die Lehrkraft stellt es im Bereich für Lehrkräfte ein; ein Kind sieht nur seine eigenen Inhalte, ein öffentliches „Level“ gibt es nicht.
+
+**Kleine Schritte (lila Eule)** entspricht den F-Heften:
+- 5 Aufgaben je Runde.
+- Die Aufgaben werden automatisch vorgelesen.
+- Vor der Runde zeigt die App ein gelöstes Beispiel („So geht es“).
+- Spiele mit Zeit sind ausgeblendet.
+- Das Material bleibt häufiger sichtbar, die Zahlen sind kleiner.
+- Für einen Stufenaufstieg braucht es 9 von 10 Aufgaben ohne Hilfe. Auf Wunsch gibt die Lehrkraft den Aufstieg frei.
+
+**Standard (graue Eule)** entspricht den Standardheften:
+- 8 Aufgaben je Runde.
+- Material ist abrufbar.
+- Alle Stufen stehen offen.
+- Für einen Stufenaufstieg braucht es 8 von 10 Aufgaben ohne Hilfe.
+
+**Forscher (Fuchs)** entspricht der Fuchs-Reihe:
+- Gleicher Zahlenraum, aber anspruchsvollere Aufgaben.
+- 6 Aufgaben je Runde.
+- Zusätzlich gibt es die Forscheraufgaben: alle Lösungen finden, begründen, Behauptungen prüfen, eigene Aufgaben erfinden.
+- Material ist öfter verdeckt.
+
+Die Rundengrößen lassen sich im Bereich für Lehrkräfte ändern. Viele Apps passen außerdem Aufgaben und Hilfen an das Profil an; das ist bei den Spielvarianten beschrieben.
+
+## Rückmeldung ohne Rot
+Die Rückmeldung ist in allen Apps gleich, damit die Kinder ein einheitliches System erleben:
+- **Richtig:** grüne Markierung und ein kurzes, sachbezogenes Lob, zum Beispiel „Du hast die 10 voll gemacht.“
+- **Falsch, erster Versuch:** orange Umrandung und „Schau noch einmal genau hin.“ Es gibt kein Rot, kein Kreuz und keinen Fehlerton.
+- **Falsch, zweiter Versuch:** eine Hilfe passend zur Aufgabe, zum Beispiel Material einblenden oder einen Teilschritt vorgeben.
+- **Falsch, dritter Versuch:** Die App zeigt die Lösung mit dem Weg, meist am Material. Das Kind bestätigt mit „Verstanden“. Die Aufgabe zählt als „mit Hilfe gelöst“ und kommt später noch einmal.
+
+Der Hilfe-Knopf funktioniert genauso: einmal tippen für die Hilfe, zweimal tippen für die Lösung mit Weg.
+
+## Vom Handeln zum Automatisieren
+Die Apps mit Anschauungsmitteln folgen dem Vier-Phasen-Modell der Ablösung vom Material (nach Wartha und Schulz). Die Phase steht in diesem Handbuch bei jeder Spielvariante.
+- **Phase 1, Handeln am Material:** Das Kind schiebt, legt oder streicht selbst. Die App schreibt Zahl und Aufgabe mit.
+- **Phase 2, Beschreiben mit Sicht auf das Material:** Das Kind sagt, was zu tun ist; die App führt es aus.
+- **Phase 3, Beschreiben ohne Sicht:** Das Material liegt unter einem Tuch („Augen zu“). Das Kind stellt sich die Handlung vor und antwortet; danach wird zur Kontrolle aufgedeckt.
+- **Phase 4, symbolisch:** Das Kind rechnet ohne Material; das Material gibt es nur noch als Hilfe.
+
+Der Abdeck-Modus ist das wichtigste didaktische Merkmal der Apps gegenüber dem Papierheft. Er macht den Schritt vom Handeln zum Vorstellen gezielt übbar.
+
+Weitere Grundsätze gelten in allen Apps: Strukturen statt Zählen (Kraft der Fünf und der Zehn, Blitzblick), Darstellungswechsel zwischen Handlung, Bild, Zahl und Sprache, Verstehen vor Automatisieren und produktives Üben mit der Frage „Was fällt dir auf? Warum ist das so?“.
+
+## Anforderungsbereiche
+Jede Spielvariante ist einem Anforderungsbereich der Bildungsstandards zugeordnet:
+- **AB I, Reproduzieren:** Grundwissen und Routinen anwenden.
+- **AB II, Zusammenhänge herstellen:** Beziehungen erkennen und nutzen.
+- **AB III, Verallgemeinern und Reflektieren:** begründen, verallgemeinern, eigene Aufgaben erfinden.
+
+Die Forscheraufgaben liegen in den Bereichen II und III.
+
+## Stufen und Stufenaufstieg
+Jede App hat mehrere Stufen, die aufeinander aufbauen, zum Beispiel vom Zahlenraum bis 20 bis zum Zahlenraum bis 1000. Bei jeder App sind die Stufen in diesem Handbuch aufgeführt. Eine Spielvariante nutzt nur die Stufen, die zu ihr passen.
+
+Am Ende einer Runde schlägt die App die nächste Stufe vor, wenn von den letzten 10 Aufgaben dieser Stufe mindestens 8 ohne Hilfe richtig waren (im Profil „Kleine Schritte“ 9). War eine Runde schwach (unter 50 Prozent), bietet die App eine leichtere Stufe an. Die Lehrkraft kann Stufen für einzelne Kinder sperren und im Profil „Kleine Schritte“ verlangen, dass sie jeden Aufstieg freigibt. Kinder, die bereit für die nächste Stufe sind, werden dann im Bereich für Lehrkräfte angezeigt.
+
+## Der Bereich für Lehrkräfte
+**Zugang:** Das Zahnrad oben rechts drei Sekunden gedrückt halten und eine kleine Einmaleinsaufgabe lösen. Das ist eine Kindersicherung, kein Passwortschutz.
+
+**Reiter „Kinder“:** Kinder mit Vornamen oder Spitznamen anlegen (keine Nachnamen), Tiersymbol und Lernprofil wählen, Stufen freigeben oder sperren. Hier wird auch das Lernprofil für Gäste festgelegt.
+
+**Reiter „Auswertung“:** Für jedes Kind die Einstufung je Kompetenz, der Verlauf und die häufigsten Fehlertypen mit Beispielen. Dazu Verweise auf passende Heftseiten zum Wiederholen.
+
+**Reiter „Klasse“:** Alle Kinder und Kompetenzen in einer Übersicht.
+
+**Reiter „Einstellungen“:** Aufgaben je Runde, Vorlesen und Ton, Ziffernblock links oder rechts, Spiele mit Zeit erlauben, Freigabe des Aufstiegs im Profil „Kleine Schritte“, einzelne Übungen ein- oder ausschalten. Dazu kommen die Einstellungen der jeweiligen App, etwa Kugelfarben am Rechenrahmen oder das Verfahren der schriftlichen Subtraktion.
+
+**Reiter „Daten“:** Auswertung als CSV-Tabelle exportieren, alles als Sicherung speichern, die Klassenliste exportieren und in eine andere App übernehmen, Ergebnisse oder alles zurücksetzen.
+
+Die Einstellungen gelten für das Gerät und den Browser. Wer mehrere Tablets nutzt, legt die Klassenliste einmal an und überträgt sie mit „Nur Klassenliste“ auf die anderen Geräte und in andere Apps.
+
+## Diagnose
+Jede App protokolliert für jede Aufgabe, ob sie ohne Hilfe, mit Hilfe oder gar nicht gelöst wurde, wie lange das Kind brauchte und welcher Fehlertyp vorlag. Die Fehlertypen sind für jede App festgelegt, zum Beispiel Zahlendreher, Zählfehler um eins oder vergessener Übertrag. Daraus ergibt sich je Kompetenz eine Einstufung wie in den Auswertungsbögen der Diagnosetests:
+- **sicher:** mindestens 80 Prozent ohne Hilfe richtig
+- **teilweise sicher:** 50 bis 79 Prozent
+- **Förderbedarf:** unter 50 Prozent
+
+Grundlage sind die letzten 20 Aufgaben je Kompetenz. Bei weniger als 10 Aufgaben steht „noch zu wenig Daten“. Manche Apps erfassen außerdem Beobachtungen bei richtigen Antworten, etwa dass ein Kind Kugeln einzeln schiebt statt in Gruppen. Das ist ein Hinweis auf zählendes Rechnen.
+
+## Datenschutz
+Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand.
+
+## Zeichen in diesem Handbuch
+Bei jeder Spielvariante stehen kurze Angaben:
+- **Kurzname** für Links mit `modus=…`
+- **Phase** 1 bis 4 der Ablösung vom Material
+- **AB** Anforderungsbereich I, II oder III
+- **Stufen**, in denen die Variante vorkommt
+- **Profile**, für die sie freigegeben ist: Kleine Schritte, Standard, Forscher
+- **zu zweit:** Partnerspiel an einem Gerät
+- **mit Zeit:** Spielform mit Zeit, im Profil „Kleine Schritte“ ausgeblendet
+- **Werkzeug:** freie Form ohne Wertung
+
+## Lizenz
+Die Lernapps, ihre Texte, die Maskottchen und dieses Handbuch sind gemeinfrei nach CC0 1.0. Sie dürfen ohne Nachfrage und ohne Namensnennung genutzt, verändert und weitergegeben werden. Die eingebettete Schrift beruht auf Andika New Basic von SIL International und steht unter der SIL Open Font License 1.1. Der Quelltext liegt offen auf GitHub.

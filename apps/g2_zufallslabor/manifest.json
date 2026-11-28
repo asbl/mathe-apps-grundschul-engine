@@ -22,6 +22,7 @@
     {"id": 2, "title": "Wahrscheinlicher, Glücksrad, Versuche", "zr": 100},
     {"id": 3, "title": "Faire Spiele und Augensummen", "zr": 100}
   ],
+  "handbuchBild": {"labor": {"klicks": ["button:has-text(\"100 mal\")"]}},
   "settings": {},
   "errorCodes": {
     "SICHER_MOEGLICH": "sicher mit sehr wahrscheinlich oder unmöglich mit unwahrscheinlich verwechselt",

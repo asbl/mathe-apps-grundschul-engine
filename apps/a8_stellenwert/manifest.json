@@ -24,6 +24,7 @@
     {"id": 3, "title": "Bis 1000: Hunderter, Zehner, Einer", "zr": 1000},
     {"id": 4, "title": "Nullstellen und Entbündeln", "zr": 1000}
   ],
+  "handbuchBild": {"laden": {"klicks": ["button:has-text(\"Würfeln\")"]}},
   "settings": {"farben": "gruen-rot-blau"},
   "settingsInfo": {
     "farben": {"label": "Stellenwertfarben H / Z / E", "options": [["gruen-rot-blau", "grün / rot / blau"], ["blau-rot-gruen", "blau / rot / grün"], ["gelb-rot-blau", "gelb / rot / blau"], ["grau", "einfarbig grau (nur Buchstaben)"]]}

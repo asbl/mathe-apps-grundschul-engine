@@ -24,6 +24,7 @@
     {"id": 3, "title": "Malzeichen", "zr": 36},
     {"id": 4, "title": "Rechengeschichten", "zr": 36}
   ],
+  "handbuchBild": {"markt": {"klicks": ["button:has-text(\"Würfeln\")"]}},
   "settings": {"malzeichen": false},
   "settingsInfo": {
     "malzeichen": {"label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“"}
