@@ -32,6 +32,7 @@ svg{ display:block; }
 /* ---------- Kopfzeile ---------- */
 .top{ flex:none; display:flex; align-items:center; justify-content:space-between; gap:.5rem; min-height:3rem; padding:.15rem .6rem; background:var(--accent); color:var(--on-accent); }
 .top-left,.top-right{ display:flex; align-items:center; gap:.25rem; min-width:0; }
+.top-left{ flex:1 1 auto; } .top-right{ flex:none; }   /* der Titel wird gekürzt, die Knöpfe bleiben ganz */
 .top-title{ font-size:1.1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-left:.3rem; }
 .ibtn{ position:relative; flex:none; display:inline-grid; place-items:center; width:2.4rem; height:2.4rem; min-width:48px; min-height:48px; padding:0; border:0; border-radius:50%; background:transparent; }
 .ibtn svg{ width:1.45rem; height:1.45rem; }
@@ -255,6 +256,22 @@ body.no-speech .speak{ display:none; }
 .dialog-actions{ display:flex; justify-content:flex-end; flex-wrap:wrap; gap:.6rem; margin-top:.4rem; }
 .gate{ display:flex; align-items:center; gap:.6rem; font-size:1.5rem; font-weight:700; }
 .gate-input{ width:5rem; min-height:48px; padding:.2rem .5rem; border:.12rem solid #8a9399; border-radius:.5rem; text-align:center; }
+/* Link und QR-Code zu einer Übung (link.js) */
+.link-dlg{ width:min(46rem,100%); }
+.link-box{ display:grid; grid-template-columns:minmax(0,1fr) 14rem; gap:1rem 1.4rem; align-items:start; }
+.link-form{ display:flex; flex-direction:column; gap:.6rem; min-width:0; }
+.link-row{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); align-items:center; gap:.6rem; }
+.link-row span{ font-weight:700; }
+.link-row select, .link-url{ width:100%; min-height:44px; padding:4px 8px; border:2px solid #8a9399; border-radius:8px; background:#fff; font-size:17px; }
+.link-url{ font-size:15px; color:var(--mute); }
+.link-check{ display:flex; gap:.5rem; align-items:flex-start; font-size:16px; }
+.link-check input{ width:1.3rem; height:1.3rem; flex:none; margin-top:.15rem; }
+.link-note{ font-size:15px; color:#8a4b0d; }
+.link-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.link-qr{ width:14rem; height:14rem; }
+.link-qr svg{ display:block; width:100%; height:100%; }
+.link-cap{ font-size:14px; text-align:center; color:var(--mute); line-height:1.3; }
+@media (max-width:40rem){ .link-box{ grid-template-columns:minmax(0,1fr); } .link-fig{ order:-1; } .link-qr{ width:11rem; height:11rem; } }
 
 /* ---------- Lehrkraftbereich (für Erwachsene: kleinere Schrift, dichtere Tabellen) ---------- */
 .adult{ font-size:18px; }
@@ -325,6 +342,7 @@ html.layout-side{ font-size:clamp(20px, min(1.9vw, 2.6vh), 30px); }
 
 /* ---------- Einbettung ---------- */
 body.embed .top{ min-height:2.6rem; }
+@media (max-width:32rem){ .top .chip-name, .top-btn.full{ display:none; } }   /* Handy hochkant: alle Knöpfe der Kopfzeile bleiben erreichbar */
 body.embed .top-title{ font-size:1rem; }
 
 /* ---------- Hochformat und schmale Fenster ---------- */

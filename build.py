@@ -21,10 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CORE, APPS, ASSETS, DIST = ROOT / "core", ROOT / "apps", ROOT / "assets", ROOT / "dist"
 VERSION = "1.0"
+WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
-                "numpad", "inputs", "embed", "scorm", "teacher", "shell"]
+                "numpad", "inputs", "embed", "scorm", "teacher", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 400 * 1024, 800 * 1024
 
@@ -103,7 +104,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         "manifest": manifest,
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
-        "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm},
+        "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
     }
 
     def module(path: Path) -> str:

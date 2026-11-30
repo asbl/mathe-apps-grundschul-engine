@@ -113,10 +113,11 @@
       }, 'top-btn sound');
       snd.setAttribute('aria-pressed', String(LA.feedback.soundOn));
       right.append(snd);
+      if (!slim) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
       if (!slim) {
         if (document.fullscreenEnabled) right.append(LA.iconBtn('fullscreen', t('top.full'), () => {
           if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
-        }, 'top-btn'));
+        }, 'top-btn full'));
         const gear = LA.iconBtn('gear', t('top.gear'), null, 'top-btn gear');
         LA.teacher.attach(gear);
         right.append(gear);
@@ -240,6 +241,7 @@
       const go = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: t('home.go'), onclick: () => sel && shell.startRound(sel.id, shell.levelFor(sel.id)) });
 
       const draw = () => {
+        shell.linkSel = sel ? { modeId: sel.id, level: shell.levelFor(sel.id) } : null;   // Vorauswahl für Link und QR-Code
         tiles.replaceChildren(...modes.map(m => {
           const offered = LA.engine.offered(shell.manifest, s.pdata, m.id, shell.levelFor(m.id));
           const b = h('button', { type: 'button', class: 'mode-tile' + (m === sel ? ' is-sel' : '') + (offered ? '' : ' is-done'), role: 'radio', 'aria-checked': String(m === sel),
@@ -287,6 +289,7 @@
       const mode = shell.app.modes[modeId];
       s.pdata.lastMode = modeId;
       s.pdata.cur[modeId] = level;
+      shell.linkSel = { modeId, level };
       shell.save();
       shell.modeMeta = meta;
       shell.mode = mode;
@@ -321,6 +324,7 @@
     showFree(modeId, level) {
       const s = shell.session, meta = shell.manifest.modes.find(m => m.id === modeId), mode = shell.app.modes[modeId];
       s.pdata.lastMode = modeId; s.pdata.cur[modeId] = level; shell.save();
+      shell.linkSel = { modeId, level };
       shell.round = null;
       const box = h('div', { class: 'tool-box free-box' });
       shell.currentText = () => meta.title;

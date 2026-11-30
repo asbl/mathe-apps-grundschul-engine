@@ -15,6 +15,8 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 
 **In der Lernplattform:** Das SCORM-Paket wird wie eine Lernaktivität hochgeladen. Die Lernplattform übernimmt dann den Namen des Kindes; Stufen, Sterne und Kompetenzstände werden in der Plattform gespeichert.
 
+**Link und QR-Code zu einer Übung:** In jeder App öffnet das QR-Symbol oben in der Kopfzeile ein Fenster. Dort werden Übung, Stufe und Lernweg gewählt (Kleine Schritte, Standard, Forscher oder „nicht festlegen“), auf Wunsch auch „nur diese Übung“. Die App zeigt den fertigen Link und den QR-Code. „Link kopieren“ legt den Link in die Zwischenablage, „QR-Code speichern“ speichert den Code mit Beschriftung als Bild, etwa für ein Arbeitsblatt oder den Wochenplan. Der Link führt immer zur Online-Fassung der App. Wer ihn öffnet oder den Code mit dem Tablet scannt, startet direkt die gewählte Übung.
+
 **Links mit Voreinstellungen:** Hinter die Adresse einer App lassen sich Angaben hängen, etwa für einen Wochenplan oder einen QR-Code. Beispiel: `a3_rechenrahmen100.html?profil=S&modus=rechnen&stufe=4&lock=1`
 - `profil=F`, `profil=S` oder `profil=Fuchs` legt das Lernprofil für diese Sitzung fest.
 - `modus=…` startet direkt eine Spielvariante. Die Kurzbezeichnung steht in diesem Handbuch bei jeder Variante.
