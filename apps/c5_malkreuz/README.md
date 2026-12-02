@@ -7,7 +7,7 @@ Datei: `dist/c5_malkreuz.html` · Klasse 3 · Komponenten: `cover` (Rechteck, Ma
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
 | 1 | `rechteck` Rechteck zerlegen | Trennlinie im Rechteck verschieben; das Malkreuz zeigt dieselbe Zerlegung; Produkt eintippen | 2 | alle |
-| 2 | `malkreuz` Malkreuz füllen | Teilprodukte und Summe ins Malkreuz eintragen | 2–3 | alle |
+| 2 | `malkreuz` Malkreuz füllen | Teilprodukte und Summe ins Malkreuz eintragen; Stufe 7 als Malkreuz 2 × 2 (ZE · ZE) | 2–3, 7, 8 | alle |
 | 3 | `zehner` Mal 10, mal 100 und Zehnerzahlen | `6 · 40` mit Zehner- und Hunderterstangen | 1 | alle |
 | 4 | `teilen` Geschickt zerlegen beim Teilen | `84 = _ + _`, `84 : 6 = _ + _ = _` mit Notizzettel | 4, 6, 9 | alle |
 | 5 | `notiz` Notizzettel nutzen | Geteiltaufgaben mit dem Notizzettel, in Stufe 5 mit Rest | 4–6, 9 | alle |

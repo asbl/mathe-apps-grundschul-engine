@@ -1,0 +1,49 @@
+/* C6 Schriftliche Multiplikation – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.c6-zone{ flex:1 1 100%; display:flex; flex-direction:column; align-items:flex-start; gap:.4rem; }
+.c6-zone:empty{ display:none; }
+.c6-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.4rem; border-radius:.8rem; border:.16rem solid transparent; }
+.c6-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.c6-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.c6-views{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem; }
+.c6-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; white-space:nowrap; }
+/* Karopapier */
+.c6-scheme{ --c6-cell:2.3rem; display:grid; grid-template-columns:repeat(var(--c6-w), var(--c6-cell)); grid-auto-rows:minmax(var(--c6-cell), auto); padding:.3rem; border-radius:.4rem; background-color:#fff;
+  background-image:linear-gradient(#cfe0ef 1px, transparent 1px), linear-gradient(90deg, #cfe0ef 1px, transparent 1px); background-size:var(--c6-cell) var(--c6-cell); }
+.c6-c{ display:grid; place-items:center; font-size:1.6rem; font-weight:700; }
+.c6-op{ color:var(--accent-d); }
+.c6-dig.is-hl{ background:#ffe9a8; border-radius:.3rem; }
+.c6-carry{ align-self:end; font-size:max(20px,1rem); color:#5d6165; }
+.c6-carry.is-used{ text-decoration:line-through; }
+.c6-line{ height:.2rem; align-self:end; background:#2f3437; }
+.c6-rowslot{ justify-items:end; padding-right:.1rem; }
+.c6-slot .slot{ min-width:5rem; height:2.6rem; font-size:1.5rem; }
+.c6-sol{ font-size:1.6rem; font-weight:700; letter-spacing:.35em; padding:0 .3rem; border-radius:.3rem; }
+.c6-scheme .c6-row0 .slot, .c6-sol.c6-row0, .c6-kp.c6-row0{ background:#dbe8f8; }
+.c6-scheme .c6-row1 .slot, .c6-sol.c6-row1, .c6-kp.c6-row1{ background:#fde3cc; }
+.c6-scheme .c6-row2 .slot, .c6-sol.c6-row2, .c6-kp.c6-row2{ background:#dcefd9; }
+/* Malkreuz */
+.c6-kreuz{ display:grid; grid-template-columns:repeat(var(--c6-n, 3), minmax(4rem, auto)); gap:3px; padding:3px; border-radius:.5rem; background:#2f3437; }
+.c6-kc{ display:grid; place-items:center; min-height:2.8rem; padding:.2rem .5rem; background:#fff; font-size:1.3rem; font-weight:700; white-space:nowrap; border-radius:.2rem; }
+.c6-kh{ background:#e6eaee; }
+.c6-steps{ margin:0; padding-left:1.4rem; font-size:max(20px,1rem); }
+.c6-next{ min-height:3rem; }
+.c6-estrow{ display:flex; align-items:center; gap:.6rem; font-weight:700; }
+.c6-file{ display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:.6rem 1rem; border:.14rem solid #8a6d3b; border-radius:.6rem; background:#fbf3df; }
+.c6-fhead{ font-weight:700; color:#8a6d3b; }
+.c6-cards{ display:flex; gap:.6rem; }
+.c6-card{ display:grid; place-items:center; width:3.6rem; height:4.4rem; border:.16rem solid #2f3437; border-radius:.5rem; background:#fff; font-size:2rem; font-weight:700; }
+/* Duell */
+.c6-duell{ display:flex; flex-direction:column; align-items:center; gap:.8rem; padding:.6rem; }
+.c6-dtop{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.8rem; }
+.c6-draw{ display:grid; place-items:center; width:3.6rem; height:4.4rem; border:.16rem dashed #2f3437; border-radius:.5rem; font-size:2rem; font-weight:700; }
+.c6-boards{ display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; }
+.c6-board{ display:flex; flex-direction:column; align-items:center; gap:.3rem; padding:.5rem; border:.14rem solid var(--line); border-radius:.7rem; background:#fff; }
+.c6-board.is-turn{ box-shadow:0 0 0 .22rem var(--accent-d); }
+.c6-brow{ display:flex; align-items:center; gap:.3rem; }
+.c6-bcell{ width:3.4rem; height:3.4rem; font-size:1.6rem; font-weight:700; }
+.c6-dot{ font-size:1.8rem; font-weight:700; }
+.c6-bhead, .c6-bres{ font-weight:700; }
+.c6-sold.c6-row0{ background:#dbe8f8; } .c6-sold.c6-row1{ background:#fde3cc; } .c6-sold.c6-row2{ background:#dcefd9; }
+.c6-guide{ display:flex; flex-direction:column; align-items:flex-start; gap:.3rem; max-width:24rem; }

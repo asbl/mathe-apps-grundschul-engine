@@ -1,0 +1,51 @@
+{
+  "id": "c6",
+  "file": "c6_schriftlich_multiplizieren.html",
+  "title": "Schriftliche Multiplikation",
+  "subtitle": "Vom Malkreuz zum Normalverfahren: einstellig, mit Zehnerzahlen und mehrstellig",
+  "klassen": [4],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover"],
+  "related": ["c5", "b5", "b7"],
+  "modes": [
+    {"id": "malkreuz", "title": "Vom Malkreuz zum Schema", "phase": 1, "ab": "I", "levels": [1, 2, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeilen", "title": "Zeile für Zeile", "phase": 4, "ab": "I", "levels": [4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ueberschlag", "title": "Überschlag zuerst", "phase": 4, "ab": "II", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kleckse", "title": "Ziffern-Kleckse", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Fehlerdetektiv", "phase": 4, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Größtes Produkt", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Produkt-Forscher", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "HZE · E ohne Übertrag", "zr": 1000},
+    {"id": 2, "title": "HZE · E mit Übertrag", "zr": 10000},
+    {"id": 3, "title": "Bis 10 000 · E", "zr": 100000},
+    {"id": 4, "title": "· Zehnerzahl", "zr": 100000},
+    {"id": 5, "title": "· ZE", "zr": 100000},
+    {"id": 6, "title": "· HZE (bis 1 000 000)", "zr": 1000000},
+    {"id": 7, "title": "Sachaufgaben", "zr": 100000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "UEBERTRAG_VERGESSEN": "Übertrag nicht dazugerechnet",
+    "UEBERTRAG_VOR_MULT": "Übertrag zuerst addiert, dann multipliziert",
+    "ZEILE_NICHT_VERSCHOBEN": "Zeile zum Zehner (Hunderter) nicht eingerückt bzw. ohne 0",
+    "EINMALEINS": "ein Teilprodukt aus dem Einmaleins falsch",
+    "NULL_MULT": "mal 0 wie mal 1 gerechnet",
+    "ADD_ZEILEN": "Fehler beim Addieren der Zeilen",
+    "UEBERSCHLAG_FALSCH": "Überschlag passt nicht"
+  },
+  "competences": [
+    {"id": "einstellig", "title": "Schriftlich mit einstelligem Faktor", "modes": ["malkreuz", "begleitet", "selbst", "kleckse"],
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_einstellig S. ?"], "F": ["K4.schriftlich_multiplizieren_einstellig S. ?"]}},
+    {"id": "mehrstellig", "title": "Schriftlich mit mehrstelligem Faktor", "modes": ["zeilen", "ueberschlag"],
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"], "F": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"]}},
+    {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["detektiv", "duell"],
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"], "F": []}},
+    {"id": "forschen", "title": "Produkte untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}}
+  ]
+}
