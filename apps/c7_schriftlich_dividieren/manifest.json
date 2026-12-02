@@ -1,0 +1,50 @@
+{
+  "id": "c7",
+  "file": "c7_schriftlich_dividieren.html",
+  "title": "Schriftliche Division",
+  "subtitle": "Verteilen und umtauschen: das Normalverfahren mit Rest, Nullen im Ergebnis und Probe",
+  "klassen": [4],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover"],
+  "related": ["c4", "c6", "a8"],
+  "modes": [
+    {"id": "verteilen", "title": "Verteilen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stellen", "title": "Stellenzahl vorhersagen", "phase": 4, "ab": "II", "levels": [4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "nullen", "title": "Nullen im Ergebnis", "phase": 4, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "probe", "title": "Mit Rest und Probe", "phase": 4, "ab": "II", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zehner", "title": "Durch Zehnerzahlen", "phase": 4, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Fehlerdetektiv", "phase": 4, "ab": "II", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rennen", "title": "Rest-Rennen", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Teiler-Fuchs", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "HZE : E ohne Rest, ohne Null", "zr": 1000},
+    {"id": 2, "title": "Mit Rest", "zr": 1000},
+    {"id": 3, "title": "Nullen im Ergebnis", "zr": 10000},
+    {"id": 4, "title": "Bis 10 000", "zr": 10000},
+    {"id": 5, "title": "Bis 1 000 000", "zr": 1000000},
+    {"id": 6, "title": "Durch Zehnerzahlen", "zr": 10000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NULL_IM_QUOTIENT": "Null im Ergebnis vergessen (2436 : 4 = 69 statt 609)",
+    "REST_ZU_GROSS": "Rest ist so groß wie der Divisor oder größer",
+    "HERUNTERHOLEN": "Ziffer beim Herunterholen vergessen oder doppelt",
+    "STELLENZAHL": "Stellenzahl des Ergebnisses falsch",
+    "PROBE_OHNE_REST": "bei der Probe den Rest vergessen",
+    "EINMALEINS": "ein falsches Vielfaches des Divisors gewählt"
+  },
+  "competences": [
+    {"id": "verstehen", "title": "Schriftliches Dividieren als Verteilen verstehen", "modes": ["verteilen", "begleitet", "stellen", "detektiv"],
+     "hefte": {"standard": ["K4.schriftlich_dividieren S. ?"], "F": ["K4.schriftlich_dividieren S. ?"]}},
+    {"id": "verfahren", "title": "Schriftlich dividieren (auch mit Nullen und durch Zehnerzahlen)", "modes": ["selbst", "nullen", "zehner", "rennen"],
+     "hefte": {"standard": ["K4.schriftlich_dividieren S. ?", "K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"], "F": ["K4.schriftlich_dividieren S. ?"]}},
+    {"id": "probe", "title": "Rest und Probe", "modes": ["probe"],
+     "hefte": {"standard": ["K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"], "F": ["K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"]}},
+    {"id": "forschen", "title": "Teilbarkeit und Reste untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}}
+  ]
+}
