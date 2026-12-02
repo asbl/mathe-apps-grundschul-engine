@@ -1,0 +1,62 @@
+{
+  "id": "f7",
+  "file": "f7_geodreieck.html",
+  "title": "Geodreieck-Werkstatt",
+  "subtitle": "Strecke, Gerade, senkrecht und parallel – mit dem virtuellen Geodreieck zeichnen",
+  "klassen": [3, 4],
+  "leitidee": "Raum und Form",
+  "layout": "side",
+  "components": ["cover", "measure", "geodreieck"],
+  "related": ["f3", "f4", "e4"],
+  "modes": [
+    {"id": "tour", "title": "Geodreieck kennenlernen", "phase": 1, "ab": "-", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "strecke", "title": "Strecke zeichnen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begriff", "title": "Strecke, Gerade, Halbgerade?", "phase": 2, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "senkrecht", "title": "Senkrecht zeichnen", "phase": 1, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "parallel", "title": "Parallel zeichnen", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "erkennen", "title": "Senkrecht oder parallel?", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "viereck", "title": "Rechteck und Quadrat", "phase": 1, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muster", "title": "Muster fortsetzen", "phase": 1, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "diktat", "title": "Zeichen-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Geraden-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Strecken", "zr": 20},
+    {"id": 2, "title": "Senkrecht", "zr": 20},
+    {"id": 3, "title": "Parallel", "zr": 20},
+    {"id": 4, "title": "Vierecke", "zr": 20},
+    {"id": 5, "title": "Muster", "zr": 20}
+  ],
+  "settings": {"toleranzMm": 1, "toleranzGrad": 2, "einrasten": true, "laengen": true},
+  "settingsInfo": {
+    "toleranzMm": {"label": "Toleranz bei Längen", "options": [[1, "± 1 mm (Voreinstellung)"], [2, "± 2 mm"], [3, "± 3 mm"]]},
+    "toleranzGrad": {"label": "Toleranz bei Winkeln", "options": [[2, "± 2° (Voreinstellung)"], [3, "± 3°"], [5, "± 5°"]]},
+    "einrasten": {"label": "Geodreieck rastet beim Anlegen an Linien ein"},
+    "laengen": {"label": "Längen der Strecken anzeigen"}
+  },
+  "errorCodes": {
+    "NULLPUNKT_GEO": "vom Rand statt von der 0 gemessen",
+    "NICHT_SENKRECHT": "nicht senkrecht (Abweichung größer als die Toleranz)",
+    "NICHT_PARALLEL": "nicht parallel",
+    "LAENGE": "Länge außerhalb der Toleranz",
+    "BEGRIFF": "Strecke, Gerade oder Halbgerade verwechselt"
+  },
+  "competences": [
+    {"id": "zeichnen", "title": "Strecken mit dem Geodreieck zeichnen und messen", "modes": ["tour", "strecke"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+    {"id": "begriffe", "title": "Strecke, Gerade, Halbgerade unterscheiden", "modes": ["begriff"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+    {"id": "senkrecht", "title": "Senkrechte zeichnen", "modes": ["senkrecht", "diktat"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+    {"id": "parallel", "title": "Parallelen zeichnen", "modes": ["parallel"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+    {"id": "erkennen", "title": "Senkrecht und parallel erkennen", "modes": ["erkennen"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": []}},
+    {"id": "konstruieren", "title": "Rechtecke und Quadrate konstruieren", "modes": ["viereck"],
+     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": []}},
+    {"id": "muster", "title": "Muster mit Parallelen und Senkrechten", "modes": ["muster"],
+     "hefte": {"standard": ["K4.symmetrie_und_drehen S. ?"], "F": []}},
+    {"id": "forschen", "title": "Geraden untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}}
+  ]
+}

@@ -1,0 +1,14 @@
+/* Geodreieck als Ebene über dem Zeichenblatt */
+.geo-layer{ position:absolute; left:0; top:0; pointer-events:none; overflow:visible; touch-action:none; }
+.geo-body{ fill:rgba(190, 220, 240, .55); stroke:#1d5f8a; stroke-width:.5; pointer-events:all; cursor:move; }
+.geo-par{ stroke:#1d5f8a; stroke-width:.15; opacity:.55; pointer-events:none; }
+.geo-par.is-cm{ stroke-width:.25; opacity:.8; }
+.geo-mid{ stroke:#c2410c; stroke-width:.35; pointer-events:none; }
+.geo-tick{ stroke:#11354f; stroke-width:.25; pointer-events:none; }
+.geo-num{ font-size:3.4px; font-weight:700; text-anchor:middle; dominant-baseline:middle; fill:#11354f; pointer-events:none; }
+.geo-num.is-zero{ fill:#c2410c; font-size:4px; }
+.geo-edge{ fill:transparent; pointer-events:none; }
+.geo-edge.is-pencil{ fill:rgba(255, 200, 40, .25); pointer-events:all; cursor:crosshair; }
+.geo-grip{ fill:#fff; stroke:#1d5f8a; stroke-width:.6; pointer-events:all; cursor:grab; }
+.geo-griparrow{ fill:none; stroke:#1d5f8a; stroke-width:.6; pointer-events:none; }
+.geo-penline{ stroke:#2f3437; stroke-width:.6; stroke-dasharray:1.5 1; pointer-events:none; }

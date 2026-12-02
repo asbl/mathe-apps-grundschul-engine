@@ -149,7 +149,8 @@
         for (let x = st; x < o.widthMm; x += st) for (let y = st; y < o.heightMm; y += st) s += '<circle class="ms-dot" cx="' + x + '" cy="' + y + '" r=".6"/>';
       }
       const seg = (q, cls) => '<line class="' + cls + '" x1="' + q.a.x + '" y1="' + q.a.y + '" x2="' + q.b.x + '" y2="' + q.b.y + '"/>' +
-        (o.showLengths && M.dist(q.a, q.b) >= 4 ? '<text class="ms-len" x="' + ((q.a.x + q.b.x) / 2 + 2) + '" y="' + ((q.a.y + q.b.y) / 2 - 2) + '">' + M.fmtLen(M.dist(q.a, q.b)) + '</text>' : '');
+        (q.name ? '<text class="ms-name ms-gname" x="' + (q.b.x - 6) + '" y="' + (q.b.y - 2.5) + '">' + LA.esc(q.name) + '</text>' : '') +
+        (o.showLengths && !q.noLen && M.dist(q.a, q.b) >= 4 ? '<text class="ms-len" x="' + ((q.a.x + q.b.x) / 2 + 2) + '" y="' + ((q.a.y + q.b.y) / 2 - 2) + '">' + M.fmtLen(M.dist(q.a, q.b)) + '</text>' : '');
       for (const q of this.objs.segments) s += seg(q, 'ms-seg' + (q.given ? ' is-given' : ''));
       if (this.draft) s += seg(this.draft, 'ms-seg is-draft');
       for (const p of this.objs.points) s += '<circle class="ms-pt" cx="' + p.x + '" cy="' + p.y + '" r="1.2"/><text class="ms-name" x="' + (p.x + 2) + '" y="' + (p.y - 2) + '">' + LA.esc(p.name) + '</text>';

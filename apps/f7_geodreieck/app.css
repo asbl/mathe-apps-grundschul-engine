@@ -1,0 +1,18 @@
+/* F7 Geodreieck-Werkstatt – Layout „side“ */
+.prompt-row{ flex-wrap:wrap; }
+.f7-zone{ flex:1 1 100%; }
+.f7-zone:empty{ display:none; }
+.f7-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.4rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.f7-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f7-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f7-tools{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.f7-tools .btn{ min-height:3rem; }
+.f7-begriff{ width:min(100%, 30rem); height:auto; background:#fff; border-radius:.6rem; box-shadow:0 0 0 .1rem var(--line); }
+.f7-line{ stroke:#2f3437; stroke-width:2.5; }
+.f7-end{ fill:#2f3437; }
+.f7-arrow{ stroke:#2f3437; stroke-width:2.5; fill:none; stroke-linecap:round; }
+.f7-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; }
+.f7-free{ display:flex; flex-wrap:wrap; gap:.8rem; align-items:flex-start; justify-content:center; padding:.5rem; }
+.f7-side{ display:flex; flex-direction:column; gap:.6rem; max-width:22rem; }
+.ms-seg.is-given[data-hint]{ stroke:var(--ok); }
