@@ -38,7 +38,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Verstehen mit Material', 'Begleitet rechnen', 'Selbst rechnen', 'Untereinander schreiben', 'Überschlag zuerst', 'Ziffern-Kleckse', 'Zielzahl-Spiel'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Verstehen mit Material', 'Begleitet rechnen', 'Selbst rechnen', 'Untereinander schreiben', 'Überschlag zuerst', 'Ziffern-Kleckse', 'Zielzahl-Spiel', 'Probe mit der Tauschaufgabe'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Ziffernforscher'), 'Fuchs: Ziffernforscher');
@@ -212,6 +212,30 @@ async function run(browser, name) {
   eq((await zs()).over, false, 'neues Spiel');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-B5: bis 1 000 000, vier Summanden, Probe mit der Tauschaufgabe');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  t = await seek(page, '?embed=1&profil=S&modus=selbst&stufe=8', x => String(x.solution).length === 6);
+  eq(await page.locator('.sc-row').first().locator('.sc-cell').count() >= 7, true, 'sieben Spalten im Schema');
+  if (full) await shotAll(page, 'gross_selbst');      // Abnahme: 7 Spalten auf Tablet quer ohne Scrollen (Layoutprüfung in allen Formaten)
+  await typeRes(page, t.solution);
+  await page.evaluate(() => { const f = LA.Scheme.last, s = LA.app.solState(LA.shell.task.data.nums, 0, LA.shell.task.data.width); f.setState({ car: s.car }); });
+  await okKey(page);
+  ok((await bubble(page)).includes('\u202F'), 'Lob mit großer Zahl nach Q1: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=selbst&stufe=9', x => x.data.nums.length === 4);
+  eq(await page.locator('.sc-row').count() >= 4, true, 'vier Summanden untereinander');
+  if (full) await shotAll(page, 'vier_summanden');
+  await page.evaluate(() => LA.shell.onAnswer(LA.shell.mode.solve(LA.shell.task)));
+  ok((await bubble(page)).includes(t.solution >= 10000 ? String(t.solution).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F') : String(t.solution)), 'vier Summanden gerechnet: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=probe&stufe=7', x => x.solution.verdict === 'nein');
+  if (full) await shotAll(page, 'probe');
+  await typeRes(page, t.solution.sum);
+  await page.locator('.b5-verdict[data-v="ja"]').click(); await okKey(page);
+  eq(await errs(page), ['PROBE_FALSCH'], 'Probe richtig gerechnet, aber falsch entschieden → PROBE_FALSCH');
+  await page.locator('.b5-verdict[data-v="nein"]').click(); await okKey(page);
+  ok((await bubble(page)).includes('stimmt nicht'), 'Probe zeigt: Die Rechnung stimmt nicht');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
   section('Ganze Runde, Lehrkraftbereich, Übertrag-Position');

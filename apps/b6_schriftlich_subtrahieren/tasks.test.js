@@ -53,6 +53,8 @@ function okNumbers(d, level, lp) {
   if (level <= 3) assert.ok(!String(d.a).includes('0'), 'keine Null in der ersten Zahl vor Stufe 4');
   if (level === 4) assert.ok(String(d.a).split('').reverse().some((ch, i) => ch === '0' && (needs(d.a, d.b, i) || (i > 0 && needs(d.a, d.b, i - 1)))), 'eine Null ist am Rechnen beteiligt');
   if (level <= 2 && F) int(d.a, 31, 99); else if (level <= 3) int(d.a, 211, X && level === 3 ? 9999 : 999);
+  if (level === 6) { int(d.a, 2005, 9999); int(d.b, 1005, 9898); assert.ok(c >= 1); }      // W-B6: bis 10 000
+  if (level === 7) { int(d.a, 100050, 999999); int(d.b, 10050, 998998); assert.ok(c >= 2); }      // bis 1 000 000
   return c;
 }
 function okSub(t, level, lp, m) {
@@ -66,7 +68,7 @@ function okSub(t, level, lp, m) {
   const mode = M[t.key[0] === 'm' ? 'material' : t.key[0] === 'b' ? 'begleitet' : t.key[0] === 's' ? 'selbst' : 'nullen'];
   const chk = n => mode.check(t, { res: cells(String(n).split('').reverse(), w), ex: [], car: [] });
   assert.ok(chk(d.diff).ok);
-  if (c > 0) { assert.strictEqual(chk(fKlein(d.a, d.b)).errorCode, 'KLEIN_VON_GROSS'); const v = fVergessen(d.a, d.b), r = chk(v); assert.ok(!r.ok); if (v !== fKlein(d.a, d.b) && !(level === 4 && r.errorCode === 'NULL_PROBLEM')) assert.strictEqual(r.errorCode, m === 'a' ? 'ENTBUENDELN_VERGESSEN' : 'UEBERTRAG_VERGESSEN'); }
+  if (c > 0) { assert.strictEqual(chk(fKlein(d.a, d.b)).errorCode, 'KLEIN_VON_GROSS'); const v = fVergessen(d.a, d.b), r = chk(v); assert.ok(!r.ok); if (v !== fKlein(d.a, d.b) && !((level === 4 || level >= 6) && r.errorCode === 'NULL_PROBLEM')) assert.strictEqual(r.errorCode, m === 'a' ? 'ENTBUENDELN_VERGESSEN' : 'UEBERTRAG_VERGESSEN'); }
   if (level === 4) { const v = fNull(d.a, d.b); if (v != null && v !== d.diff && v !== fKlein(d.a, d.b)) assert.strictEqual(chk(v).errorCode, 'NULL_PROBLEM'); }
   assert.ok(!chk(d.diff + 1).ok); assert.ok(!mode.check(t, { res: new Array(w).fill(''), ex: [], car: [] }).ok);
   // Sprechweise jeder Spalte stimmt rechnerisch

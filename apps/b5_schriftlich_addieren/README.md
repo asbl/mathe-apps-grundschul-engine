@@ -7,15 +7,16 @@ Datei: `dist/b5_schriftlich_addieren.html` · Klasse 3 · Komponenten: `scheme` 
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
 | 1 | `material` Verstehen mit Material | Spalte für Spalte: Plättchen zusammenschieben, 10 bündeln – das Schema füllt sich mit | 1–3 | alle |
-| 2 | `begleitet` Begleitet rechnen | im Schema rechnen; nach jeder Ergebnisziffer zeigt das Material die Spalte | 1–4 | alle |
-| 3 | `selbst` Selbst rechnen | Schema ohne Material; Material als Hilfe 1 | 1–6 | alle |
+| 2 | `begleitet` Begleitet rechnen | im Schema rechnen; nach jeder Ergebnisziffer zeigt das Material die Spalte | 1–4, 7 | alle |
+| 3 | `selbst` Selbst rechnen | Schema ohne Material; Material als Hilfe 1 | 1–9 | alle |
 | 4 | `untereinander` Untereinander schreiben | Aufgabe steht nebeneinander und wird stellengerecht eingetragen (auch mit Komma) | 5–6 | alle |
 | 5 | `ueberschlag` Überschlag zuerst | Überschlag eintippen → genau rechnen → beides muss passen | 2–4 | alle |
 | 6 | `kleckse` Ziffern-Kleckse | fehlende Ziffern in Summanden und Summe (je Spalte höchstens ein Klecks, eindeutig lösbar) | 1–3 | alle |
 | 7 | `zielzahl` Zielzahl-Spiel 👥 | Ziffern 0–9 ziehen und ins eigene Schema setzen; Summe möglichst nahe an 1000 | – | alle |
+| 9 | `probe` Probe mit der Tauschaufgabe | Behauptung „a + b = c“; Tauschaufgabe b + a rechnen, dann entscheiden: stimmt / stimmt nicht (falsche Behauptungen: Übertrag vergessen, Spaltensumme als Ganzes) | 7, 8 | alle |
 | 8 | `forscher` Ziffernforscher 🦊 | größte und kleinste Summe aus sechs Ziffern · Finde alle Aufgaben mit einer Summe · Begründe die Hunderterstelle · Begründe das Tauschen in einer Spalte | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 ohne Übertrag · 2 ein Übertrag · 3 mehrere Überträge · 4 drei Summanden · 5 Komma (Geld) · 6 unterschiedliche Stellenzahl.
+Stufen (`stufe=`): 1 ohne Übertrag · 2 ein Übertrag · 3 mehrere Überträge · 4 drei Summanden · 5 Komma (Geld) · 6 unterschiedliche Stellenzahl · 7 bis 10 000 · 8 bis 1 000 000 · 9 bis zu vier Summanden (W-B5, Klasse 4; Zahlen nach Q1, Spalten bis Millionen; Abnahme: sieben Spalten auf Tablet quer ohne Scrollen, Layoutprüfung im Browsertest). Neuer Fehlercode `PROBE_FALSCH`.
 
 ## Rechenschema (`LA.Scheme`)
 

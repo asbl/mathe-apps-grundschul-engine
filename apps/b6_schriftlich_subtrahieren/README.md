@@ -21,8 +21,8 @@ Verfahrens enthalten keine Begriffe des anderen (im Logiktest und im Browsertest
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
 | 1 | `material` Verstehen mit Material | Plättchen je Spalte; Abziehen: wechseln und wegnehmen · Ergänzen: dazulegen und bündeln; das Schema füllt sich mit | 1–3 | alle |
-| 2 | `begleitet` Begleitet rechnen | Schema mit Ziffernblock; nach jeder Ergebnisziffer erscheint die Sprechweise der Spalte (mit Vorlese-Knopf) | 1–3 | alle |
-| 3 | `selbst` Selbst rechnen | Schema ohne Begleitung; Stufe 5 mit Komma (Geld) | 1–3, 5 | alle |
+| 2 | `begleitet` Begleitet rechnen | Schema mit Ziffernblock; nach jeder Ergebnisziffer erscheint die Sprechweise der Spalte (mit Vorlese-Knopf) | 1–3, 6 | alle |
+| 3 | `selbst` Selbst rechnen | Schema ohne Begleitung; Stufe 5 mit Komma (Geld) | 1–3, 5–7 | alle |
 | 4 | `nullen` Nullen in der ersten Zahl | 500 − 237, 703 − 458, Fuchs auch 1000 − 364 | 4 | alle |
 | 5 | `probe` Probe mit Plus | Behauptung „a − b = c“; Umkehraddition rechnen, dann entscheiden: stimmt / stimmt nicht | 2–3 | alle |
 | 6 | `detektiv` Fehlerdetektiv | fertige Rechnung: unten minus oben · Ziffer nicht vermindert bzw. Übertrag vergessen · (Abziehen, Stufe 4) Null: 10 statt 9 · stimmt | 2–4 | alle |
@@ -30,7 +30,7 @@ Verfahrens enthalten keine Begriffe des anderen (im Logiktest und im Browsertest
 | 8 | `forscher` Zahlenforscher 🦊 | Spiegelzahlen (732 − 237) · Begründe die 99 · Geheimnis der 495 · Finde alle Aufgaben mit gleichem Ergebnis · größte/kleinste Differenz aus sechs Ziffern | 3 | Fuchs |
 
 Stufen (`stufe=`): 1 jede Spalte reicht · 2 eine Spalte reicht nicht · 3 zwei Spalten reichen nicht · 4 Nullen in der ersten Zahl · 5 mit Komma.
-Profil F rechnet in den Stufen 1 und 2 mit zweistelligen Zahlen, Fuchs in Stufe 3 mit vierstelligen.
+Profil F rechnet in den Stufen 1 und 2 mit zweistelligen Zahlen, Fuchs in Stufe 3 mit vierstelligen · 6 bis 10 000 · 7 bis 1 000 000 (W-B6, Klasse 4; Nullen in der ersten Zahl erlaubt, Verfahren nach T16 unverändert).
 
 ## Rechenschema (`LA.Scheme`, erweitert)
 

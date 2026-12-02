@@ -17,7 +17,7 @@
 
   /* ---------- Zahlen ---------- */
   /** Anzeige: mit Komma als Geldbetrag (Cent → „12,45 €“) */
-  const fmt = (n, dec) => (dec ? (n / 100).toFixed(2).replace('.', ',') + ' €' : String(n));
+  const fmt = (n, dec) => (dec ? (n / 100).toFixed(2).replace('.', ',') + ' €' : LA.fmt(n));      // Q1: 340 000 mit schmalem Leerzeichen
   const term = (nums, dec) => nums.map(n => fmt(n, dec)).join(' + ');
   /** Ziffernfolge fürs Schema (mit Komma mindestens drei Ziffern: 0,85 → „085“) */
   const str = (n, dec) => (dec ? String(n).padStart(3, '0') : String(n));
@@ -32,13 +32,17 @@
       else if (level === 3) nums = X ? [rng.int(1005, 4899), rng.int(1005, 4899)] : [rng.int(125, 899), rng.int(125, 899)];
       else if (level === 4) nums = F ? [rng.int(12, 99), rng.int(12, 99), rng.int(12, 99)] : [rng.int(105, 499), rng.int(105, 399), rng.int(12, 299)];
       else if (level === 5) { dec = 2; nums = F ? [5 * rng.int(21, 399), 5 * rng.int(11, 199)] : [rng.int(105, 4999), rng.int(55, 2999)]; }
+      else if (level === 7) nums = F ? [rng.int(1105, 4899), rng.int(1105, 4899)] : [rng.int(1005, 7999), rng.int(1005, 7999)];      // W-B5: bis 10 000
+      else if (level === 8) nums = F ? [rng.int(10050, 449999), rng.int(10050, 449999)] : [rng.int(100050, 599999), rng.int(10050, 399999)];      // bis 1 000 000
+      else if (level === 9) { const k = F ? 3 : rng.int(3, 4); nums = range(1, k).map(i => (i === 1 ? rng.int(1050, 39999) : rng.int(105, 19999))); }      // bis zu vier Summanden
       else nums = rng.shuffle(X ? [rng.int(1005, 4999), rng.int(12, 899)] : [rng.int(105, 899), rng.int(12, 99)]);
       const t = S.add(nums), c = t.carry.filter(Boolean).length;
-      if (t.sum > (dec ? 99999 : 9999)) continue;
+      if (t.sum > (dec ? 99999 : level === 8 ? 999999 : level === 9 ? 99999 : 9999)) continue;
+      if (level >= 7 && c < (level === 8 ? 2 : 1)) continue;
       if (level === 1 && c !== 0) continue;
       if (level === 2 && (c !== 1 || (F && !t.carry[1]))) continue;
       if (level === 3 && c < 2) continue;
-      if (level >= 4 && c < 1) continue;
+      if (level >= 4 && level <= 6 && c < 1) continue;
       if (level === 6 && String(nums[0]).length === String(nums[1]).length) continue;
       return { nums, dec, sum: t.sum };
     }
@@ -51,7 +55,7 @@
     return { res: r, car: c };
   }
   const widthOf = (nums, dec) => Math.max(...nums.map(n => str(n, dec).length)) + 1;
-  const COLN = i => T('col.' + i);
+  const COLN = i => T('col.' + Math.min(i, 6));
   /** Hinweis 1: erste Spalte mit Übertrag (sonst die Einer) */
   function colHint(nums, dec) {
     const t = S.add(nums), ds = nums.map(S.digits), i = t.carry.findIndex((x, k) => x && k < t.width);
@@ -345,6 +349,46 @@
   }
 
   /* =====================================================================================================
+     W-B5  Probe (AB II): Eine Rechnung wird mit der Tauschaufgabe geprüft – stimmt sie?
+     ===================================================================================================== */
+  /** typische falsche Ergebnisse: Übertrag vergessen · Spaltensumme als Ganzes hingeschrieben */
+  function wrongSum(nums, kind) {
+    const ds = nums.map(S.digits), w = Math.max(...ds.map(d => d.length)), cols = range(0, w - 1).map(i => ds.reduce((a, d) => a + (d[i] || 0), 0));
+    const x = kind === 'vergessen' ? Number(cols.map(c => c % 10).reverse().join('')) : Number(cols.slice().reverse().join(''));
+    return x === nums.reduce((a, b) => a + b, 0) ? null : x;
+  }
+  const probe = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const d = gen(level, lp, rng), right = rng.chance(0.5), claim = right ? d.sum : wrongSum(d.nums, rng.pick(['vergessen', 'zehn']));
+        if (claim == null || claim > 9999999) continue;
+        const swap = d.nums.slice().reverse(), v = { term: term(d.nums, 0), claim: fmt(claim, 0), swap: term(swap, 0), sum: fmt(d.sum, 0) };
+        return { key: 'p' + d.nums.join('+') + '=' + claim, prompt: T('pb.p', v), data: { nums: d.nums, swap, claim, sum: d.sum, right, dec: 0, width: widthOf(swap, 0), vars: v }, answerType: 'component', solution: { sum: d.sum, verdict: right ? 'ja' : 'nein' },
+          hints: [hint(1, 'pb.h1', v, {}), hint(2, right ? 'pb.h2.ja' : 'pb.h2.nein', v, { show: true })], meta: { ab: 'II', competence: 'verfahren' } };
+      }
+    },
+    check(task, ans) { const d = task.data, n = S.number(ans.res || []); if (n === d.sum && ans.verdict === (d.right ? 'ja' : 'nein')) return res(true); return res(false, n != null && n !== d.sum ? S.judgeAdd(d.swap, ans.res) || 'PROBE_FALSCH' : ans.verdict ? 'PROBE_FALSCH' : undefined); },
+    brief: (ans, task) => { const n = S.number(ans.res || []); return 'Probe ' + (n == null ? '–' : fmt(n, 0)) + ', Urteil: ' + (ans.verdict === 'ja' ? 'stimmt' : ans.verdict === 'nein' ? 'stimmt nicht' : '–'); },
+    solve(task) { const sol = solState(task.data.swap, 0, task.data.width); return { res: sol.res, car: sol.car, verdict: task.data.right ? 'ja' : 'nein', rows: [] }; },
+    label: task => 'Probe zu ' + task.data.nums.join(' + ') + ' = ' + task.data.claim + (task.data.right ? ' (stimmt)' : ' (stimmt nicht)'),
+    praise: task => T(task.data.right ? 'pb.ok.ja' : 'pb.ok.nein', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.wrap.append(h('div', { class: 'b5-term', text: d.vars.term + ' = ' + d.vars.claim }));
+      scheme({ rows: d.swap.map(n => str(n, 0)), width: d.width });
+      cur.verdict = null;
+      const btns = ['ja', 'nein'].map(k => h('button', { type: 'button', class: 'btn b5-verdict', 'aria-pressed': 'false', 'data-v': k, text: T('pb.' + k), onclick: () => { if (cur.locked) return; cur.verdict = k; cur.drawV(); } }));
+      cur.drawV = () => btns.forEach(b => { const on = b.dataset.v === cur.verdict; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-sel', on); });
+      cur.wrap.append(h('div', { class: 'b5-verdicts', role: 'group', 'aria-label': T('pb.verdict') }, btns));
+    },
+    input: (entry, task, submit) => schemeInput(entry, submit, () => { const v = cur.f.getValue(); return { res: v.res, car: v.car, verdict: cur.verdict, rows: [] }; }, t => probe.show(t)),
+    show(task) { const sol = probe.solve(task); cur.f.setState({ res: sol.res, car: sol.car, active: null }); cur.verdict = sol.verdict; cur.drawV(); },
+    applyHint(hi, task) { if ((hi.action || {}).show) { probe.show(task); cur.f.setInteractive(false); cur.locked = true; } },
+    resultText: resultText('probe')
+  };
+
+  /* =====================================================================================================
      8  Ziffernforscher (Fuchs, AB III)
      ===================================================================================================== */
   const FO = ['groesste', 'kleinste', 'paare', 'warum', 'tausch'];
@@ -407,7 +451,7 @@
 
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
-    modes: { material: materialMode, begleitet, selbst, untereinander, ueberschlag, kleckse, zielzahl: { free: zielzahl }, forscher },
-    gen, carries, solState, estOk, rounded, fmt, str
+    modes: { material: materialMode, begleitet, selbst, untereinander, ueberschlag, kleckse, zielzahl: { free: zielzahl }, forscher, probe },
+    gen, carries, solState, estOk, rounded, fmt, str, wrongSum
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

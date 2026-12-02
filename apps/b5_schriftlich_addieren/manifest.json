@@ -3,19 +3,20 @@
   "file": "b5_schriftlich_addieren.html",
   "title": "Schriftliche Addition",
   "subtitle": "Stellengerecht untereinander, Überträge verstehen, Überschlag als Kontrolle",
-  "klassen": [3],
+  "klassen": [3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "scheme"],
   "related": ["b6", "a8", "b7"],
   "modes": [
     {"id": "material", "title": "Verstehen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "selbst", "title": "Selbst rechnen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9], "profiles": ["F", "S", "Fuchs"]},
     {"id": "untereinander", "title": "Untereinander schreiben", "phase": 4, "ab": "I", "levels": [5, 6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ueberschlag", "title": "Überschlag zuerst", "phase": 4, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "kleckse", "title": "Ziffern-Kleckse", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zielzahl", "title": "Zielzahl-Spiel", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "probe", "title": "Probe mit der Tauschaufgabe", "phase": 4, "ab": "II", "levels": [7, 8], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Ziffernforscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -24,7 +25,10 @@
     {"id": 3, "title": "Mehrere Überträge", "zr": 10000},
     {"id": 4, "title": "Drei Summanden", "zr": 10000},
     {"id": 5, "title": "Mit Komma (Geld)", "zr": 1000},
-    {"id": 6, "title": "Unterschiedliche Stellenzahl", "zr": 10000}
+    {"id": 6, "title": "Unterschiedliche Stellenzahl", "zr": 10000},
+    {"id": 7, "title": "Bis 10 000", "zr": 10000},
+    {"id": 8, "title": "Bis 1 000 000", "zr": 1000000},
+    {"id": 9, "title": "Bis zu vier Summanden", "zr": 100000}
   ],
   "settings": {"uebertrag": "unten"},
   "settingsInfo": {
@@ -35,12 +39,13 @@
     "UEBERTRAG_FALSCH_SPALTE": "Übertrag in einer falschen Spalte dazugerechnet",
     "STELLEN_VERSCHOBEN": "Zahlen nicht stellengerecht untereinander geschrieben",
     "EINS_ALS_ZEHN": "zweistellige Spaltensumme als Ganzes hingeschrieben (47 + 38 = 715)",
-    "UEBERSCHLAG_FALSCH": "Überschlag passt nicht zur Aufgabe"
+    "UEBERSCHLAG_FALSCH": "Überschlag passt nicht zur Aufgabe",
+    "PROBE_FALSCH": "Probe falsch gerechnet oder falsch gedeutet"
   },
   "competences": [
     {"id": "verstehen", "title": "Übertrag als Bündeln verstehen", "modes": ["material", "begleitet"],
      "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
-    {"id": "verfahren", "title": "Schriftlich addieren", "modes": ["selbst", "kleckse", "zielzahl"],
+    {"id": "verfahren", "title": "Schriftlich addieren", "modes": ["selbst", "kleckse", "zielzahl", "probe"],
      "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
     {"id": "stellen", "title": "Stellengerecht untereinander schreiben", "modes": ["untereinander"],
      "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},

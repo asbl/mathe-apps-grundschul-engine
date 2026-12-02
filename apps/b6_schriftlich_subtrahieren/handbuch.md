@@ -2,7 +2,7 @@
 Die schriftliche Subtraktion wird in einem der beiden Verfahren geübt, die die Schule festlegt. Beim **Abziehen mit Entbündeln** wird ein Zehner in zehn Einer gewechselt, wenn eine Spalte nicht reicht. Beim **Ergänzen mit Erweitern** wird von unten nach oben ergänzt; bei Bedarf werden beide Zahlen gleichsinnig erweitert (Übertrag unten). Die App erklärt das Verfahren mit Material und Sprechweise, übt es selbstständig und führt zur Kontrolle durch die Probe mit Plus.
 
 ## Unterricht
-Beim ersten Start fragt die App nach dem Verfahren. Die Lehrkraft wählt es im Bereich für Lehrkräfte (Zahnrad drei Sekunden halten) einmal für das Gerät aus. Die Sprechweise in „Begleitet rechnen“ entspricht dem gewählten Verfahren. Nullen in der ersten Zahl (500 − 237) sind die schwierigste Stufe und bekommen eine eigene Übung. Im Profil „Kleine Schritte“ wird in den ersten Stufen mit zweistelligen Zahlen gerechnet.
+Beim ersten Start fragt die App nach dem Verfahren. Die Lehrkraft wählt es im Bereich für Lehrkräfte (Zahnrad drei Sekunden halten) einmal für das Gerät aus. Die Sprechweise in „Begleitet rechnen“ entspricht dem gewählten Verfahren. Nullen in der ersten Zahl (500 − 237) sind die schwierigste Stufe und bekommen eine eigene Übung. Im Profil „Kleine Schritte“ wird in den ersten Stufen mit zweistelligen Zahlen gerechnet. In Klasse 4 (Stufen 6 und 7) wird bis 10 000 und bis 1 000 000 gerechnet; das gewählte Verfahren bleibt dasselbe.
 
 ## Übung: material
 Plättchen je Spalte zeigen das Verfahren. Beim Abziehen wird gewechselt und weggenommen, beim Ergänzen wird dazugelegt und gebündelt. Das Schema füllt sich mit. So wird klar, warum man wechselt oder einen Übertrag schreibt.

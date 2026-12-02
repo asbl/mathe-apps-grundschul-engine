@@ -245,6 +245,21 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
+  section('W-B6: bis 10 000 und 1 000 000, Probe');
+  { const p2 = page;
+    const st = async q => { await p2.goto(URL0 + q); if (await p2.locator('.stage.is-example').count()) await p2.locator('.bubble-actions .btn').click(); };
+    const tk = () => p2.evaluate(() => ({ sol: LA.shell.task.solution, d: JSON.parse(JSON.stringify(LA.shell.task.data)) }));
+    await st('?embed=1&profil=S&modus=selbst&stufe=7&seed=3');
+    let x = await tk();
+    ok(x.d.a >= 100050 && await p2.locator('.sc-cell').count() > 0, 'Stufe 7: sechsstellige Zahlen im Schema (' + x.d.a + ' − ' + x.d.b + ')');
+    if (full) await shotAll(p2, 'gross_selbst');
+    await p2.evaluate(() => LA.shell.onAnswer(LA.shell.mode.solve(LA.shell.task)));
+    ok((await p2.locator('.bubble-text').textContent()).includes('\u202F'), 'Lob mit großer Zahl nach Q1');
+    await st('?embed=1&profil=S&modus=probe&stufe=6&seed=5');
+    x = await tk();
+    ok(x.d.a >= 2005 && x.d.a <= 9999, 'Probe bis 10 000');
+    eq(p2.errors, [], 'keine Fehler in der Konsole'); }
+
   section('Ganze Runde, Lehrkraftbereich');
   await page.goto(URL0);
   await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();

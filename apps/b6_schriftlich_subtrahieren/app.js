@@ -20,16 +20,18 @@
   const METHOD = { a: 'abziehen', e: 'ergaenzen' };
 
   /* ---------- Zahlen ---------- */
-  const fmt = (n, dec) => (dec ? (n / 100).toFixed(2).replace('.', ',') + ' €' : String(n));
+  const fmt = (n, dec) => (dec ? (n / 100).toFixed(2).replace('.', ',') + ' €' : LA.fmt(n));      // Q1
   const term = (a, b, dec) => fmt(a, dec) + ' − ' + fmt(b, dec);
   const str = (n, dec) => (dec ? String(n).padStart(3, '0') : String(n));
-  const COLN = i => T('col.' + Math.min(i, 3));
+  const COLN = i => T('col.' + Math.min(i, 6));
   /** Minuend und Subtrahend einer Stufe: { a, b, dec, diff } */
   function gen(level, lp, rng) {
     const F = lp === 'F', X = lp === 'Fuchs';
     for (;;) {
       let a, b, dec = 0;
-      if (level === 5) { dec = 2; a = F ? 5 * rng.int(60, 999) : rng.int(350, 9999); b = F ? 5 * rng.int(11, 600) : rng.int(55, 6999); }
+      if (level === 6) { a = F ? rng.int(2105, 9899) : rng.int(2005, 9999); b = rng.int(1005, a - 101); }      // W-B6: bis 10 000
+      else if (level === 7) { a = F ? rng.int(100050, 899999) : rng.int(200050, 999999); b = rng.int(F ? 10050 : 100005, a - 1001); }      // bis 1 000 000
+      else if (level === 5) { dec = 2; a = F ? 5 * rng.int(60, 999) : rng.int(350, 9999); b = F ? 5 * rng.int(11, 600) : rng.int(55, 6999); }
       else if (level === 4) {
         const kind = rng.pick(F ? ['x00', 'xy0'] : X ? ['x00', 'x0y', 'x000', 'xy0', 'x00y'] : ['x00', 'x0y', 'xy0']);
         a = kind === 'x00' ? 100 * rng.int(2, 9) : kind === 'x0y' ? 100 * rng.int(2, 9) + rng.int(1, 9) : kind === 'xy0' ? 100 * rng.int(2, 9) + 10 * rng.int(1, 9) : kind === 'x000' ? 1000 * rng.int(1, 5) : 1000 * rng.int(1, 5) + rng.int(1, 9);
@@ -44,7 +46,8 @@
       if (level === 2 && c !== 1) continue;
       if (level === 3 && c < 2) continue;
       if (level === 5 && c < 1) continue;
-      if (level !== 4 && level !== 5 && t.top.includes(0)) continue;                        // Nullen in der ersten Zahl erst in Stufe 4
+      if (level >= 6 && c < (level === 7 ? 2 : 1)) continue;
+      if (level !== 4 && level !== 5 && level < 6 && t.top.includes(0)) continue;                        // Nullen in der ersten Zahl erst in Stufe 4
       if (level === 4 && !t.top.some((x, i) => x === 0 && (t.borrow[i] || (i > 0 && t.borrow[i - 1])))) continue;
       return { a, b, dec, diff: a - b };
     }

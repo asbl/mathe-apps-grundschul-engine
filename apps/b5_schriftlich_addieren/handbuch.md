@@ -25,5 +25,8 @@ Klecksaufgaben: Einige Ziffern in den Summanden oder in der Summe sind verdeckt.
 ## Übung: zielzahl
 Ein Partnerspiel: Die Kinder ziehen abwechselnd Ziffern und setzen sie in ihr eigenes Schema. Ziel ist eine Summe möglichst nahe an 1000. Strategisches Denken über Stellenwerte verbindet sich mit Üben.
 
+## Übung: probe
+Probe mit der Tauschaufgabe (Klasse 4): Eine fertige Rechnung wird geprüft, indem die Kinder die Tauschaufgabe schriftlich rechnen und dann entscheiden, ob die Rechnung stimmt. Die falschen Rechnungen enthalten typische Fehler (Übertrag vergessen). In Klasse 4 kommen Aufgaben bis 1 000 000 und bis zu vier Summanden dazu.
+
 ## Übung: forscher
 Ziffernforscher: Größte und kleinste Summe aus sechs Ziffern. Alle Aufgaben mit einer bestimmten Summe finden. Warum bleibt die Summe gleich, wenn man Ziffern innerhalb einer Spalte tauscht? Die Kinder untersuchen das Verfahren und begründen.

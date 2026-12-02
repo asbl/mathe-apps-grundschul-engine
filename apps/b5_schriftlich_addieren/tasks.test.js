@@ -20,6 +20,13 @@ const fromCells = cells => { const s = cells.slice().reverse().join(''); return 
 const money = c => (c / 100).toFixed(2).replace('.', ',') + ' €';
 const checkNums = (t, level, lp) => {
   const d = t.data, nums = d.nums, sum = sumOf(nums), cc = carryCount(nums);
+  const BIG = { 7: [1005, 7999, 9999], 8: [10050, 599999, 999999], 9: [105, 39999, 99999] }[level];
+  if (BIG) {                                               // W-B5: bis 10 000, bis 1 000 000, bis zu vier Summanden
+    for (const x of nums) int(x, BIG[0], BIG[1]); assert.ok(sum <= BIG[2]);
+    if (level === 9) assert.ok(nums.length === 3 || (lp !== 'F' && nums.length === 4)); else assert.strictEqual(nums.length, 2);
+    assert.ok(cc >= (level === 8 ? 2 : 1)); assert.ok(!d.dec);
+    return { nums, sum, cc };
+  }
   for (const x of nums) int(x, 10, d.dec ? 5000 : 4999);
   assert.strictEqual(nums.length, level === 4 ? 3 : 2);
   if (level === 1) assert.strictEqual(cc, 0, 'Stufe 1 ohne Übertrag');
@@ -36,16 +43,23 @@ const sumVerify = (t, level, lp) => {
   assert.strictEqual(d.sum, sum); assert.strictEqual(t.solution, sum);
   const sol = M.selbst.solve(t);
   assert.strictEqual(fromCells(sol.res), sum, 'Musterlösung im Schema'); assert.ok(sol.res.length === d.width && d.width === Math.max(...nums.map(x => LA.app.str(x, d.dec).length)) + 1);
-  assert.ok(sol.car.every(x => x === '' || /^[12]$/.test(x)), 'Abnahme: Übertrag ist genau eine Ziffer');
+  assert.ok(sol.car.every(x => x === '' || /^[123]$/.test(x)), 'Abnahme: Übertrag ist genau eine Ziffer');
   assert.strictEqual(sol.car.filter(Boolean).length, carryCount(nums));
-  assert.ok(t.prompt.includes(nums.map(x => (d.dec ? money(x) : String(x))).join(' + ')));
-  assert.ok(M.selbst.praise(t).includes(d.dec ? money(sum) : String(sum)));
+  assert.ok(t.prompt.includes(nums.map(x => (d.dec ? money(x) : LA.fmt(x))).join(' + ')));
+  assert.ok(M.selbst.praise(t).includes(d.dec ? money(sum) : LA.fmt(sum)));
   // Übertrag weglassen: Ziffern spaltenweise ohne Übertrag
   if (carryCount(nums) && !d.dec) { const w = Math.max(...nums.map(x => String(x).length)), cells = []; for (let i = 0; i < w; i++) cells.push(String(nums.reduce((a, x) => a + Math.floor(x / 10 ** i) % 10, 0) % 10)); assert.strictEqual(M.selbst.check(t, { res: cells }).errorCode, 'UEBERTRAG_VERGESSEN'); }
   return 'e' + Math.floor(sum / 10) % 10;      // Zehnerziffer (im F-Profil enden Geldbeträge auf 0 oder 5 Cent)
 };
 
 const VERIFY = {
+  probe(t, level, lp) {
+    const d = t.data; checkNums(t, level, lp); assert.deepStrictEqual(d.swap, d.nums.slice().reverse()); assert.strictEqual(d.sum, sumOf(d.nums));
+    assert.strictEqual(t.solution.verdict, d.claim === d.sum ? 'ja' : 'nein'); assert.strictEqual(d.right, d.claim === d.sum);
+    const sol = M.probe.solve(t); assert.strictEqual(fromCells(sol.res), d.sum, 'Tauschaufgabe im Schema gerechnet');
+    assert.ok(!M.probe.check(t, Object.assign({}, sol, { verdict: d.right ? 'nein' : 'ja' })).ok, 'falsches Urteil zählt nicht');
+    return t.solution.verdict + Math.floor(d.sum / 10) % 3;
+  },
   material: sumVerify, begleitet: sumVerify, selbst: sumVerify,
   untereinander(t, level, lp) {
     const { nums } = checkNums(t, level, lp), d = t.data;
@@ -90,7 +104,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { material: 'verstehen', begleitet: 'verstehen', selbst: 'verfahren', untereinander: 'stellen', ueberschlag: 'ueberschlag', kleckse: 'verfahren', forscher: 'forschen' };
+const COMP = { probe: 'verfahren', material: 'verstehen', begleitet: 'verstehen', selbst: 'verfahren', untereinander: 'stellen', ueberschlag: 'ueberschlag', kleckse: 'verfahren', forscher: 'forschen' };
 const LIMIT = {};
 const pools = {};
 
@@ -178,7 +192,7 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.deepStrictEqual([600, 630, 700, 500, 632, 900, null].map(e => code(M.ueberschlag.check(t, Object.assign({ est: e }, good)))), [true, true, true, 'UEBERSCHLAG_FALSCH', 'UEBERSCHLAG_FALSCH', 'UEBERSCHLAG_FALSCH', 'UEBERSCHLAG_FALSCH']);
   assert.strictEqual(code(M.ueberschlag.check(t, { est: 600, res: cells(522) })), 'UEBERTRAG_VERGESSEN');
   assert.deepStrictEqual([LA.app.rounded([347, 285]), LA.app.rounded([47, 38, 55])], [[300, 300], [50, 40, 60]]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['UEBERTRAG_VERGESSEN', 'UEBERTRAG_FALSCH_SPALTE', 'STELLEN_VERSCHOBEN', 'EINS_ALS_ZEHN', 'UEBERSCHLAG_FALSCH'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['UEBERTRAG_VERGESSEN', 'UEBERTRAG_FALSCH_SPALTE', 'STELLEN_VERSCHOBEN', 'EINS_ALS_ZEHN', 'UEBERSCHLAG_FALSCH', 'PROBE_FALSCH'].includes(c));
 });
 
 test('Forscher: fünf Aufgabenarten', () => {

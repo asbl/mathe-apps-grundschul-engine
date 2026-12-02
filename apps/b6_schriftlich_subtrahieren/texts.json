@@ -1,6 +1,6 @@
 {
   "task": "Rechne schriftlich: {term}",
-  "col.0": "Einer", "col.1": "Zehner", "col.2": "Hunderter", "col.3": "Tausender",
+  "col.0": "Einer", "col.1": "Zehner", "col.2": "Hunderter", "col.3": "Tausender", "col.4": "Zehntausender", "col.5": "Hunderttausender", "col.6": "Millionen",
   "ok": "Richtig. {term} = {diff}.",
   "h2": "{term} = {diff}.",
   "h1.dec": "Rechne Spalte für Spalte von rechts. Das Komma steht untereinander.",
