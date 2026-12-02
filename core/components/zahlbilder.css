@@ -1,0 +1,39 @@
+/* zahlbilder.css – Würfelbild, Fingerbild, Eierkarton, Rechenstreifen, Bildmengen */
+.zb{ display:block; width:100%; height:auto; overflow:visible; }
+.zb-die{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-pip{ fill:#2a3033; }
+.zb-palm{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-f{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-finger:not(.is-up) .zb-f{ fill:#d9a882; }
+.zb-finger.is-up .zb-f{ fill:#ffc999; }
+.zb-handbox.is-edit .zb-finger{ cursor:pointer; }
+.zb-handbox.is-edit .zb-finger:focus-visible .zb-f{ stroke:var(--focus, #1b63c9); stroke-width:4; }
+.zb-handbox{ width:min(100%, 22rem); margin:0 auto; touch-action:manipulation; }
+.zb-box{ fill:#d9c3a0; stroke:#8a6b3d; stroke-width:3; }
+.zb-cup{ fill:#c4a97e; }
+.zb-egg{ fill:#fffaf0; stroke:#b8a17a; stroke-width:2; }
+.zb-cell{ fill:#fff; stroke:#2a3033; stroke-width:2; }
+.zb-cell.is-a{ fill:#d8433b; }
+.zb-cell.is-b{ fill:#2f62a3; }
+.zb-mid{ stroke:#2a3033; stroke-width:4; }
+.zb-card{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-num{ font-size:62px; font-weight:700; fill:#2a3033; font-family:inherit; }
+
+.zb-scene{ touch-action:manipulation; }
+.zb-item{ transition:transform .9s ease-in-out; }
+.zb-item[role="button"]{ cursor:pointer; }
+.zb-item:focus, .zb-finger:focus, .a10-plate:focus{ outline:none; }
+.zb-item:focus-visible .zb-hit{ stroke:var(--focus, #1b63c9); stroke-width:.8; }
+.zb-dot{ fill:#d8433b; stroke:#8e221c; stroke-width:.6; }
+.zb-shine{ fill:#fff; opacity:.6; }
+.zb-mark .zb-trace, .zb-mark .zb-cross{ display:none; }
+.zb-item.is-counted .zb-trace{ display:inline; fill:#2a3033; stroke:#fff; stroke-width:.6; }
+.zb-item.is-crossed .zb-cross{ display:inline; stroke:#2a3033; stroke-width:1.6; stroke-linecap:round; }
+.zb-item.is-crossed image, .zb-item.is-crossed .zb-dot{ opacity:.45; }
+.zb-item.is-hl .zb-hit{ fill:#ffe58a; }
+.zb-item.is-twice{ animation:zb-shake .35s; }
+.zb-item.is-gone{ opacity:0; transition:transform .9s ease-in-out, opacity .6s; }
+.zb-item.is-new{ animation:zb-in .7s ease-out; }
+@keyframes zb-shake{ 25%{ translate:-1.2px 0; } 75%{ translate:1.2px 0; } }
+@keyframes zb-in{ from{ opacity:0; } to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .zb-item{ transition:none; } .zb-item.is-twice, .zb-item.is-new{ animation:none; } }

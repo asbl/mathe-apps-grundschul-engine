@@ -1,0 +1,81 @@
+/* A10 Zahlen bis 10: Mengen und Bilder */
+.a10-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.7rem; padding:.35rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a10-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a10-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a10-zone{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; }
+.a10-zone:empty{ display:none; }
+.a10-field{ width:min(100%, 40rem); background:#fff; border:.1rem solid var(--line, #d5dade); border-radius:.8rem; padding:.3rem; }
+.a10-target{ display:grid; place-items:center; min-width:4.6rem; height:4.6rem; padding:0 .6rem; border:.2rem solid var(--ink, #2a3033); border-radius:.8rem; background:#fff; font-size:3rem; font-weight:700; line-height:1; }
+
+/* Zählen */
+.a10-mat.is-fill{ height:100%; min-height:0; }
+.a10-mat.is-fill .a10-field{ flex:1 1 auto; min-height:0; display:flex; }
+.a10-mat.is-fill .a10-field .zb{ width:100%; height:100%; }
+.a10-count .zb-item.is-counted .zb-hit{ fill:#eaf3ff; }
+.a10-clear{ min-height:48px; }
+
+/* Blitzblick */
+.a10-flash{ position:relative; width:min(100%, 26rem); padding:.6rem; background:#fff; border:.1rem solid var(--line, #d5dade); border-radius:.8rem; }
+.a10-flashpic{ display:flex; justify-content:center; }
+.a10-flashpic.a10-dice .zb{ max-width:20rem; max-height:11rem; }
+.a10-flashpic.a10-hands .zb, .a10-flashpic.a10-eggs .zb{ max-width:24rem; }
+.a10-cover{ position:absolute; inset:0; border-radius:.7rem; background:repeating-linear-gradient(45deg, #5c656b, #5c656b 12px, #6b757b 12px, #6b757b 24px); display:none; }
+.a10-flash.is-covered .a10-cover{ display:block; }
+.a10-start{ min-height:52px; min-width:8rem; font-size:1.2rem; }
+.a10-how{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.5rem; }
+.a10-how .btn{ min-height:52px; }
+
+/* Gleich viele: Teller und Linien */
+.a10-lines line{ stroke:#2f62a3; stroke-width:.7; stroke-linecap:round; }
+.a10-plate{ cursor:pointer; }
+.a10-plate-c{ fill:#fff; stroke:#9aa2a8; stroke-width:.6; stroke-dasharray:1.2 1; }
+.a10-plate.is-on .a10-plate-c{ fill:#f4f1e8; stroke:#2a3033; stroke-width:.9; stroke-dasharray:none; }
+.a10-plate.is-alone .a10-plate-c, .a10-pair .zb-item.is-alone .zb-hit{ fill:#ffe0a3; }
+.a10-plate:focus-visible .a10-plate-c{ stroke:var(--focus, #1b63c9); stroke-width:1.2; }
+
+/* Mehr oder weniger */
+.a10-sides{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; width:min(100%, 44rem); }
+.a10-side{ position:relative; padding:.3rem; border:.2rem solid var(--line, #d5dade); border-radius:.9rem; background:#fff; cursor:pointer; min-height:48px; }
+.a10-side:hover{ border-color:var(--ink, #2a3033); }
+.a10-side.is-sel{ border-color:var(--accent-d, #234b7e); box-shadow:inset 0 0 0 .15rem var(--accent-d, #234b7e); }
+.a10-cnt{ position:absolute; right:.4rem; bottom:.3rem; min-width:2.2rem; padding:0 .3rem; border-radius:.4rem; background:var(--ink, #2a3033); color:#fff; font-weight:700; font-size:1.3rem; }
+.a10-eq, .a10-inv{ display:inline-flex; align-items:center; gap:.5rem; min-height:52px; font-size:1.1rem; }
+.a10-eq-sign, .a10-inv-sign{ font-size:1.9rem; font-weight:700; line-height:1; }
+.a10-eq.is-sel, .a10-inv.is-sel, .a10-card.is-sel, .a10-num.is-sel{ border-color:var(--accent-d, #234b7e); background:var(--accent-soft, #e6eefb); box-shadow:inset 0 0 0 .15rem var(--accent-d, #234b7e); }
+
+/* Eine Zahl – viele Bilder */
+.a10-cards{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.6rem; width:min(100%, 42rem); }
+.a10-cards.is-four{ grid-template-columns:repeat(2, minmax(0, 1fr)); width:min(100%, 30rem); }
+.a10-card{ display:grid; place-items:center; min-height:6.2rem; padding:.5rem; border:.18rem solid var(--line, #d5dade); border-radius:.8rem; background:#fff; cursor:pointer; }
+.a10-card:hover{ border-color:var(--ink, #2a3033); }
+.a10-card .zb{ max-height:5.6rem; }
+.a10-card.a10-strip .zb{ max-height:2.4rem; }
+
+/* Dazu und weg */
+.a10-frame .zb-item.is-empty image, .a10-frame .zb-item.is-empty .zb-dot, .a10-frame .zb-item.is-empty .zb-shine{ opacity:0; }
+.a10-frame .zb-hit{ stroke:#9aa2a8; stroke-width:.4; stroke-dasharray:1.5 1; }
+.a10-frame .zb-item:not(.is-empty) .zb-hit{ stroke:none; }
+.a10-frame .zb-item.is-new .zb-hit{ fill:#eaf7ea; }
+
+/* Ändert sich die Anzahl? */
+.a10-invrow{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem; }
+.a10-replay{ min-height:48px; }
+
+/* Zahlen-Zoo */
+.a10-zoo{ display:flex; flex-direction:column; align-items:center; gap:.8rem; width:100%; }
+.a10-ztop{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.8rem; }
+.a10-zoohost{ width:min(100%, 24rem); }
+.a10-zoohost.is-hidden{ visibility:hidden; }
+.a10-zoopad{ width:min(100%, 18rem); }
+.a10-zoogo{ min-height:52px; min-width:7rem; }
+.a10-score{ font-weight:700; }
+
+/* Zahl-Detektive */
+.a10-nums{ display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:.45rem; width:min(100%, 40rem); }
+.a10-num{ display:flex; flex-direction:column; align-items:center; gap:.15rem; min-height:4.6rem; padding:.3rem; border:.18rem solid var(--line, #d5dade); border-radius:.7rem; background:#fff; cursor:pointer; }
+.a10-num-d{ font-size:1.6rem; font-weight:700; line-height:1; }
+.a10-num-pic{ width:100%; max-width:4.2rem; }
+.a10-ways{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; min-height:3rem; }
+.a10-way{ width:8.5rem; padding:.2rem; border:.15rem solid var(--line, #d5dade); border-radius:.6rem; background:#fff; cursor:pointer; }
+.a10-keep{ min-height:52px; }
+@media (max-width:40rem){ .a10-nums{ grid-template-columns:repeat(4, minmax(0, 1fr)); } .a10-cards{ grid-template-columns:repeat(2, minmax(0, 1fr)); } }

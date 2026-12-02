@@ -1,0 +1,57 @@
+{
+  "id": "a10",
+  "file": "a10_mengen.html",
+  "title": "Zahlen bis 10: Mengen und Bilder",
+  "subtitle": "Zählen, auf einen Blick sehen, vergleichen – Würfel-, Finger- und Bildmengen",
+  "klassen": [1],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["zahlbilder"],
+  "related": ["a1", "a4", "a9"],
+  "symbole": ["apfel", "birne", "banane", "trauben", "ball", "luftballon", "puppe", "kuschelbaer", "ente", "hase", "hund", "fisch", "schnecke", "pferd"],
+  "modes": [
+    {"id": "zaehlen", "title": "Zählen im Bild", "spoken": "Zählen im Bild. Tippe jedes Bild an und zähle.", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "blitz", "title": "Wie viele? Auf einen Blick", "spoken": "Wie viele? Schau ganz kurz hin.", "phase": 3, "ab": "I", "icon": "eye", "levels": [1, 2, 3, 4, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gleich", "title": "Gleich viele", "spoken": "Gleich viele. Lege genauso viele Teller.", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vergleich", "title": "Mehr oder weniger?", "spoken": "Mehr oder weniger? Wo sind mehr?", "phase": 2, "ab": "I", "levels": [2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bilder", "title": "Eine Zahl – viele Bilder", "spoken": "Eine Zahl, viele Bilder. Finde alle Bilder zur Zahl.", "phase": 2, "ab": "II", "levels": [2, 3, 4, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ergaenzen", "title": "Dazu und weg", "spoken": "Dazu und weg. Male dazu oder streiche weg.", "phase": 1, "ab": "I", "levels": [2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "invarianz", "title": "Ändert sich die Anzahl?", "spoken": "Ändert sich die Anzahl? Schau genau zu.", "phase": 2, "ab": "II", "levels": [2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zoo", "title": "Zahlen-Zoo", "spoken": "Zahlen-Zoo. Für zwei Kinder: Eins zeigt Finger, eins tippt die Zahl.", "phase": 3, "ab": "I", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Zahl-Detektive", "spoken": "Zahl-Detektive. Finde alle Zahlen, die passen.", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "bis 3 (auf einen Blick)", "zr": 3},
+    {"id": 2, "title": "bis 5", "zr": 5},
+    {"id": 3, "title": "bis 6 (Würfelbilder)", "zr": 6},
+    {"id": 4, "title": "bis 10 geordnet", "zr": 10},
+    {"id": 5, "title": "bis 10 durcheinander", "zr": 10},
+    {"id": 6, "title": "mit der Null", "zr": 10}
+  ],
+  "settings": {"thema": "gemischt", "blitzMs": 1000},
+  "settingsInfo": {
+    "thema": {"label": "Bilder zum Zählen", "options": [["gemischt", "gemischt"], ["obst", "Obst"], ["spielzeug", "Spielzeug"], ["tiere", "Tiere"]]},
+    "blitzMs": {"label": "Blitzzeit in Millisekunden (500–1500):", "min": 500, "max": 1500}
+  },
+  "errorCodes": {
+    "ZAEHL_DOPPELT": "Gegenstand doppelt gezählt",
+    "ZAEHL_AUSGELASSEN": "Gegenstand beim Zählen ausgelassen",
+    "KARDINAL": "zählt richtig, nennt aber nicht die letzte Zahl als Anzahl",
+    "GROESSE_STATT_ANZAHL": "große Bilder als „mehr“ gedeutet",
+    "INVARIANZ": "meint, durch Umordnen ändere sich die Anzahl",
+    "Z±1": "um eins daneben",
+    "ZAEHLT": "zählt beim Blitzblick (nicht auf einen Blick)"
+  },
+  "competences": [
+    {"id": "zaehlen", "title": "Zählen: eins zu eins, die letzte Zahl sagt, wie viele", "modes": ["zaehlen", "gleich"],
+     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+    {"id": "simultan", "title": "Anzahlen auf einen Blick erfassen (Würfel- und Fingerbilder)", "modes": ["blitz", "zoo"],
+     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder S. ?", "K1.zahlen_bis_10_darstellen S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+    {"id": "vergleichen", "title": "Mengen vergleichen, Anzahl bleibt beim Umordnen gleich", "modes": ["vergleich", "invarianz"],
+     "hefte": {"standard": ["K1.zahlenreihe_und_vergleichen S. ?"], "F": ["K1.zahlenreihe_und_vergleichen S. ?"]}},
+    {"id": "darstellen", "title": "Zahlen verschieden darstellen und Mengen verändern", "modes": ["bilder", "ergaenzen"],
+     "hefte": {"standard": ["K1.zahlen_bis_10_darstellen S. ?"], "F": ["K1.zahlen_bis_10_darstellen S. ?"]}},
+    {"id": "forschen", "title": "Zahleigenschaften erforschen (Forscher)", "modes": ["detektiv"],
+     "hefte": {"standard": ["FK1.zahl_detektive S. ?"], "F": []}}
+  ]
+}
