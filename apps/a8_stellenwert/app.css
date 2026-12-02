@@ -49,3 +49,6 @@
   .entry{ flex-wrap:wrap; align-items:center; }
   .entry .choices,.entry .chips{ flex:1 1 100%; }
 }
+/* W-A8 Stufe 5: Tausenderwürfel kommen dazu – Material etwas kleiner, damit alles ohne Scrollen passt */
+.a8-mat .pv-comp.pv-thze{ --pv-u:.7px; }
+.a8-mat .pv-thze .pv-zone-z .pv-ex, .a8-mat .pv-thze .pv-zone-e .pv-ex{ flex-wrap:nowrap; }

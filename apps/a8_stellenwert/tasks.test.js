@@ -20,6 +20,51 @@ const dig = x => String(x).padStart(3, '0').split('').map(Number);
 const qs = x => dig(x).reduce((a, b) => a + b, 0);
 const fits = s => { for (const k of ['h', 'z', 'e']) inRange(s[k], PV.MAXN[k]); };
 
+/* W-A8: große Stellentafeln (Stufe 5 bis T, 6 bis ZT, 7 bis HT) – unabhängig über die Ziffernfolge geprüft */
+const BKEYS = { 5: ['t', 'h', 'z', 'e'], 6: ['zt', 't', 'h', 'z', 'e'], 7: ['ht', 'zt', 't', 'h', 'z', 'e'] }, BVAL = { ht: 1e5, zt: 1e4, t: 1e3, h: 100, z: 10, e: 1 };
+const bval = s => Object.keys(BVAL).reduce((a, k) => a + (s[k] || 0) * BVAL[k], 0);
+const BMAX = { 5: 9999, 6: 99999, 7: 999999 };
+const BIGV = {
+  material(t, level, lp) {
+    const d = t.data; assert.strictEqual(d.places, { 5: 'THZE', 6: 'ZT', 7: 'HT' }[level]); inRange(d.n, BMAX[level], (BMAX[level] + 1) / 10 + 1);
+    assert.strictEqual(bval(d.c), d.n); for (const k of BKEYS[level]) inRange(d.c[k], 9, 0);
+    assert.deepStrictEqual(BKEYS[level].map(k => d.c[k]).join(''), String(d.n), 'Stellentafel zeigt die Ziffern');
+    assert.ok(M.material.check(t, d.c).ok); const wrong = Object.assign({}, d.c); wrong.e = (wrong.e + 1) % 10; assert.ok(!M.material.check(t, wrong).ok);
+    if (t.kind === 'wort') assert.ok(t.prompt.includes(LA.speech.zahlwort(d.n)));
+    return t.kind + d.n % 5;
+  },
+  geheim(t, level) {
+    const d = t.data, parts = d.code.split(' '), got = {};
+    for (const p of parts) { const m = p.match(/^([1-9])(HT|ZT|T|H|Z|E)$/); assert.ok(m, 'Schreibweise ' + p); assert.ok(!(m[2] in got)); got[m[2]] = +m[1]; }
+    const n = Object.keys(got).reduce((a, k) => a + got[k] * BVAL[k.toLowerCase()], 0); assert.strictEqual(n, d.n); assert.strictEqual(t.solution, d.n);
+    inRange(d.n, BMAX[level], (BMAX[level] + 1) / 10); const z = String(d.n).split('').filter(c => c === '0').length; inRange(z, 2, 1);
+    const noZero = Number(String(d.n).replace(/0/g, '')); assert.strictEqual(M.geheim.check(t, noZero).errorCode, 'NULL_FEHLT');
+    return 'z' + z + d.n % 3;
+  },
+  verschieben(t, level) {
+    const d = t.data, ks = BKEYS[level]; assert.ok(ks.includes(d.from) && ks.includes(d.to) && d.from !== d.to);
+    assert.strictEqual(bval(d.start), d.n0); assert.strictEqual(t.solution, d.n0 - BVAL[d.from] + BVAL[d.to]); assert.strictEqual(bval(d.end), t.solution); inRange(t.solution, BMAX[level], 1);
+    assert.strictEqual(M.verschieben.check(t, 2 * d.n0 - t.solution).errorCode, 'STELLE_VERTAUSCHT');
+    return t.kind + t.solution % 4;
+  },
+  stufen(t, level, lp) {
+    const d = t.data, ks = BKEYS[level];
+    assert.ok([10, 100, 1000].includes(d.f)); if (lp === 'F') assert.ok(d.f <= 100);
+    assert.strictEqual(d.mal ? d.a * d.f : d.a / d.f, d.n); assert.ok(Number.isInteger(d.n)); inRange(d.n, BMAX[level], 1); inRange(d.a, BMAX[level], 10);
+    assert.strictEqual(bval(d.s0), d.a); assert.strictEqual(bval(d.s1), d.n);
+    const k = String(d.f).length - 1; for (const key of ks) { const i = ks.indexOf(key); if (d.s0[key]) assert.strictEqual(d.s1[ks[i - (d.mal ? k : -k)]], d.s0[key], 'jedes Plättchen rückt ' + k + ' Spalten'); }
+    if (t.kind === 'ansage') { assert.strictEqual(t.solution, (d.mal ? 'l' : 'r') + k); assert.strictEqual(t.choices.length, 3); assert.strictEqual(new Set(t.choices.map(c => c.value)).size, 3); assert.strictEqual(M.stufen.check(t, (d.mal ? 'r' : 'l') + k).errorCode, 'STELLE_VERTAUSCHT'); }
+    else { assert.strictEqual(t.solution, d.n); assert.strictEqual(M.stufen.check(t, d.mal ? d.n / 10 : d.n * 10).errorCode, 'NULL_FEHLT'); }
+    return t.kind + (d.mal ? 'm' : 'd') + k;
+  },
+  forscher(t, level) {
+    const d = t.data; assert.strictEqual(t.kind, 'million');
+    // unabhängig: alle Zahlen im Bereich mit Quersumme k (ein Plättchen je Einheit einer Ziffer) zählen
+    const lo = d.top === 'ht' ? 100000 : 10000; let c = 0; for (let x = lo; x < 2 * lo; x++) { let q = 0, y = x; while (y) { q += y % 10; y = Math.floor(y / 10); } if (q === d.k) c++; }
+    assert.strictEqual(t.solution, c, 'Anzahl durch Abzählen aller Zahlen');
+    return d.top + d.k;
+  }
+};
 const VERIFY = {
   buendeln(t, level) {
     const d = t.data; fits(d.start); assert.strictEqual(d.places, places(level));
@@ -111,7 +156,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { buendeln: 'buendeln', material: 'darstellen', arten: 'darstellen', geheim: 'schreibweise', verschieben: 'veraendern', mal10: 'veraendern', forscher: 'forschen' };
+const COMP = { stufen: 'veraendern', buendeln: 'buendeln', material: 'darstellen', arten: 'darstellen', geheim: 'schreibweise', verschieben: 'veraendern', mal10: 'veraendern', forscher: 'forschen' };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -122,7 +167,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
       const classes = {}, keys = new Set();
       for (let i = 0; i < N; i++) {
         const t = mode.generate(level, lp, rng);
-        const cls = VERIFY[meta.id](t, level, lp);
+        const cls = (level >= 5 || (meta.id === 'forscher' && level === 7) ? BIGV : VERIFY)[meta.id](t, level, lp);
         classes[cls] = (classes[cls] || 0) + 1; keys.add(t.key);
         assert.strictEqual(t.meta.competence, COMP[meta.id]);
         const sol = mode.solve(t), r = mode.check(t, sol);

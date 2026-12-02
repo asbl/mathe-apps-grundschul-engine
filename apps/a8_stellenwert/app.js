@@ -10,17 +10,31 @@
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
   const near = (a, s) => (Math.abs(a - s) === 1 ? 'Z±1' : Math.abs(a - s) === 10 ? 'Z±10' : undefined);
-  const placesOf = level => (level <= 2 ? 'ZE' : 'HZE');
+  /** Stellentafel der Stufe: 1–2 Z E · 3–4 H Z E · 5 bis T (mit Tausenderwürfeln) · 6 bis ZT · 7 bis HT (W-A8: ab ZT nur Plättchen) */
+  const placesOf = level => (level <= 2 ? 'ZE' : level === 5 ? 'THZE' : level === 6 ? 'ZT' : level === 7 ? 'HT' : 'HZE');
+  const BIG = level => level >= 5;
+  const viewOf = level => (level >= 6 ? 'table' : 'both');
+  /** größte Zahl der Stufe (Stufe 5 bis 9 999, 6 bis 99 999, 7 bis 999 999) */
+  const topOf = level => (level === 5 ? 9999 : level === 6 ? 99999 : 999999);
+  const lowOf = level => (level === 5 ? 1001 : level === 6 ? 10001 : 100001);
+  const fmtN = n => LA.fmt(n);                                    // Q1: 40 500 mit schmalem Leerzeichen, 4000 ohne
   const digits = n => ({ h: Math.floor(n / 100), z: Math.floor(n / 10) % 10, e: n % 10 });
   const txt = (s, places) => PV.text(s, places);
   const COLORS = {
     'gruen-rot-blau': { h: '#3f9a5a', z: '#d0312d', e: '#3f72af' }, 'blau-rot-gruen': { h: '#3f72af', z: '#d0312d', e: '#3f9a5a' },
     'gelb-rot-blau': { h: '#d9a400', z: '#d0312d', e: '#3f72af' }, grau: { h: '#7b838a', z: '#7b838a', e: '#7b838a' }
   };
-  const L = { h: 'H', z: 'Z', e: 'E' };
+  const L = { h: 'H', z: 'Z', e: 'E', t: 'T', zt: 'ZT', ht: 'HT', m: 'M' };
 
   /** Fehlertyp, wenn zu einer Zahl n (mit Stellen h, z, e) die Zahl a genannt oder gelegt wird */
   function placeError(n, a, src) {
+    if (n >= 1000 || a >= 1000) {                           // große Zahlen: über die Ziffernfolge
+      const sn = String(n), sa = String(a), nz = Number(sn.replace(/0/g, '') || '0');
+      if (nz !== n && a === nz) return 'NULL_FEHLT';                                          // 40 500 → 45
+      if (sa.length === sn.length - 1 && [...sn].some((c, i) => c === '0' && sn.slice(0, i) + sn.slice(i + 1) === sa)) return 'NULL_FEHLT';      // 40 500 → 4 500
+      if (a !== n && sa.length === sn.length && [...sa].sort().join('') === [...sn].sort().join('')) return 'STELLE_VERTAUSCHT';
+      return near(a, n);
+    }
     const d = src || digits(n), parts = [d.h, d.z, d.e];
     const noZero = Number(parts.filter(x => x !== 0).join('') || '0');
     if (noZero !== n && a === noZero) return 'NULL_FEHLT';                                   // 402 → 42
@@ -100,31 +114,32 @@
     generate(level, lp, rng) {
       const places = placesOf(level);
       let n;
-      do { n = level === 1 ? rng.int(11, 20) : level === 2 ? rng.int(21, 99) : rng.int(101, 999); }
+      do { n = level === 1 ? rng.int(11, 20) : level === 2 ? rng.int(21, 99) : BIG(level) ? bigN(level, rng) : rng.int(101, 999); }
       while ((level === 3 && (n % 10 === 0 || Math.floor(n / 10) % 10 === 0)) || (level === 4 && n % 10 !== 0 && Math.floor(n / 10) % 10 !== 0));
-      const variant = lp !== 'F' && rng.chance(0.4) ? 'wort' : 'zahl', c = PV.canonical(n, places), vars = { n, wort: zw(n), text: txt(c, places) };
+      const variant = lp !== 'F' && rng.chance(0.4) ? 'wort' : 'zahl', c = PV.canonical(n, places), vars = { n: BIG(level) ? fmtN(n) : n, wort: zw(n), text: txt(c, places) };
       return { key: 'ma' + n + variant[0], kind: variant, prompt: T('ma.p.' + variant, vars), say: T('ma.p.' + variant, vars), data: { n, places, c, vars, wort: zw(n) }, answerType: 'component', solution: n,
-        hints: [hint(1, places === 'ZE' ? 'ma.h1' : 'ma.h1.h', vars, { hl: true }), hint(2, 'ma.h2', vars, { show: true })], meta: { ab: 'I', competence: 'darstellen' } };
+        hints: [hint(1, places === 'ZE' ? 'ma.h1' : BIG(level) ? 'ma.h1.gross' : 'ma.h1.h', vars, { hl: true }), hint(2, 'ma.h2', vars, { show: true })], meta: { ab: 'I', competence: 'darstellen' }, level };
     },
     check(task, st) {
       const d = task.data, total = PV.total(st);
       if (total !== d.n) return res(false, placeError(d.n, total));
       const obs = [];
-      const cubes = d.n >= 10 && st.z === 0 && st.h === 0;            // alles mit einzelnen Würfeln gelegt
+      const cubes = d.n >= 10 && st.z === 0 && st.h === 0 && !st.t && !st.zt && !st.ht;            // alles mit einzelnen Würfeln gelegt
       if (cubes) obs.push('ZAEHLT_WUERFEL'); else if (!PV.bundled(st) || PV.pieces(st) !== PV.pieces(d.c)) obs.push('NICHT_GEBUENDELT');
       return { ok: true, obs, praise: T(cubes ? 'ma.ok.cubes' : obs.length ? 'ma.ok.loose' : 'ma.ok', d.vars) };
     },
-    brief: st => txt(st, st.h ? 'HZE' : 'ZE'),
+    brief: st => txt(st, st.ht != null ? 'HT' : st.zt != null ? 'ZT' : st.t != null ? 'THZE' : st.h ? 'HZE' : 'ZE'),
     solve: task => Object.assign({}, task.data.c),
     label: task => (task.kind === 'wort' ? 'Zahlwort legen: ' : 'Legen: ') + task.data.n,
     render(stage, task, ctx) {
-      mount(stage, ctx, { places: task.data.places });
+      mount(stage, ctx, { places: task.data.places, view: task.data.places === 'ZT' || task.data.places === 'HT' ? 'table' : 'both' });
+      bigNote(task.data.places);
       if (task.kind === 'wort') { cur.zone.append(ctx.speech.button(task.data.wort)); if (ctx.lp !== 'F') ctx.speech.speak(task.say); }
     },
     input: (entry, task, submit) => doneInput(entry, submit, () => cur.f.getState()),
     applyHint(hi, task) {
       const f = cur.f, a = hi.action || {}, d = task.data;
-      if (a.hl) f.highlight(d.places === 'ZE' ? 'z' : 'h');
+      if (a.hl) f.highlight(f.keys[0]);
       if (a.show) { f.setInteractive(false); f.highlight(''); f.clear(); f.setState(d.c, { animate: true }); }
     },
     example: (level, lp, rng) => material.generate(level, 'F', rng),
@@ -138,15 +153,18 @@
     generate(level, lp, rng) {
       const places = placesOf(level);
       let d;
-      for (;;) {
+      if (BIG(level)) {                                       // große Zahlen: eine oder zwei Nullstellen, nie an der ersten Stelle
+        const ks = PV.keysOf(places);
+        for (;;) { d = PV.canonical(0, places); ks.forEach((k, i) => { d[k] = i === 0 ? rng.int(1, 9) : rng.chance(0.3) ? 0 : rng.int(1, 9); }); const z = ks.filter(k => d[k] === 0).length; if (z >= 1 && z <= 2) break; }
+      } else for (;;) {
         d = { h: places === 'ZE' ? 0 : rng.int(1, 9), z: rng.int(0, 9), e: rng.int(0, 9) };
         const zeros = (d.z === 0) + (d.e === 0);
         if (level === 4 ? zeros === 1 : level === 2 ? d.z > 0 && (d.e > 0 || rng.chance(0.25)) : zeros === 0) break;
       }
-      const n = PV.total(d), keys = ['h', 'z', 'e'].filter(k => d[k] > 0), order = rng.shuffle(keys);
+      const n = PV.total(d), keys = PV.keysOf(places).filter(k => d[k] > 0), order = rng.shuffle(keys);
       if (order.join('') === keys.join('') && keys.length > 1 && rng.chance(0.6)) order.reverse();
       const code = order.map(k => d[k] + L[k]).join(' '), sorted = keys.map(k => d[k] + ' ' + L[k]).join(' '), vars = { code, sorted, n };
-      return { key: 'ge' + code.replace(/ /g, ''), prompt: T('ge.p', vars), data: { n, d, places, code, vars, zero: keys.length < (places === 'ZE' ? 2 : 3) }, answerType: 'number', solution: n, maxLen: 4,
+      return { key: 'ge' + code.replace(/ /g, ''), prompt: T('ge.p', vars), data: { n, d, places, code, vars, zero: keys.length < PV.keysOf(places).length }, answerType: 'number', solution: n, maxLen: BIG(level) ? 7 : 4,
         hints: [hint(1, 'ge.h1', vars, { sorted: true }), hint(2, 'ge.h2', vars, { show: true })], meta: { ab: order.join('') === keys.join('') ? 'I' : 'II', competence: 'schreibweise' } };
     },
     check(task, a) {
@@ -160,7 +178,7 @@
     praise: task => T(task.data.zero ? 'ge.ok.null' : 'ge.ok', task.data.vars),
     render(stage, task, ctx) {
       stage.append(h('div', { class: 'a8-code', text: task.data.code }));
-      const f = mount(stage, ctx, { places: task.data.places, view: 'table', controls: false, exchange: false, interactive: false });
+      const f = mount(stage, ctx, { places: task.data.places === 'THZE' ? 'THZE' : task.data.places, view: 'table', controls: false, exchange: false, interactive: false });
       cur.wrap.hidden = true;                                // Phase 4: Stellentafel erst als Hilfe
       void f;
     },
@@ -221,18 +239,20 @@
      ===================================================================================================== */
   const verschieben = {
     generate(level, lp, rng) {
-      const places = placesOf(level), keys = places === 'ZE' ? ['z', 'e'] : ['h', 'z', 'e'];
-      const start = { h: places === 'ZE' ? 0 : rng.int(1, 8), z: rng.int(1, 8), e: rng.int(1, 8) };
+      const places = placesOf(level), keys = PV.keysOf(places);
+      const start = BIG(level) ? PV.canonical(0, places) : { h: places === 'ZE' ? 0 : rng.int(1, 8), z: rng.int(1, 8), e: rng.int(1, 8) };
+      if (BIG(level)) for (const k of keys) start[k] = rng.int(1, 8);
       let from, to; do { from = rng.pick(keys); to = rng.pick(keys); } while (from === to);
       const end = Object.assign({}, start); end[from]--; end[to]++;
       const n0 = PV.total(start), n = PV.total(end), up = n > n0, vars = { from: L[from], to: L[to], n, diff: Math.abs(n - n0), text0: txt(start, places), text1: txt(end, places) };
-      return { key: 'vs' + n0 + from + to, kind: up ? 'up' : 'down', prompt: T('vs.p', vars), data: { start, end, from, to, places, n0, n, vars }, answerType: 'number', solution: n, maxLen: 4,
+      if (BIG(level)) Object.assign(vars, { n: fmtN(n), diff: fmtN(Math.abs(n - n0)) });
+      return { key: 'vs' + n0 + from + to, kind: up ? 'up' : 'down', prompt: T('vs.p', vars), data: { start, end, from, to, places, n0, n, vars }, answerType: 'number', solution: n, maxLen: BIG(level) ? 7 : 4,
         hints: [hint(1, 'vs.h1', vars, { hl: from }), hint(2, 'vs.h2.' + (up ? 'up' : 'down'), vars, { show: true })], meta: { ab: 'II', competence: 'veraendern' } };
     },
     check(task, a) {
       a = Number(a); const d = task.data;
       if (a === d.n) return res(true);
-      return res(false, a === 2 * d.n0 - d.n ? 'STELLE_VERTAUSCHT' : near(a, d.n));           // in die falsche Richtung verschoben
+      return res(false, a === 2 * d.n0 - d.n ? 'STELLE_VERTAUSCHT' : near(a, d.n));           // in die falsche Richtung verschoben (große Zahlen ebenso)
     },
     solve: task => task.solution,
     label: task => task.data.n0 + ': ' + L[task.data.from] + ' → ' + L[task.data.to],
@@ -277,6 +297,63 @@
   };
 
   /* =====================================================================================================
+     10  Stufenzahlen (W-A8, P3): · 10, · 100, · 1000 und : 10, : 100, : 1000 als Verschieben aller Plättchen.
+         „ansage“: vorher sagen, wohin die Plättchen wandern · „ergebnis“: Zahl nennen (Knopf zeigt das Verschieben)
+     ===================================================================================================== */
+  const FAKT = { 10: 1, 100: 2, 1000: 3 };
+  /** Zufallszahl der Stufe mit ein paar Nullen (nicht an der ersten Stelle) */
+  function bigN(level, rng) { for (;;) { const n = rng.int(lowOf(level), topOf(level)), s = String(n); if (s.slice(1).includes('0') || rng.chance(0.35)) return n; } }
+  const stufen = {
+    generate(level, lp, rng, forceKind) {
+      const places = placesOf(level), cols = PV.keysOf(places).length, kind = forceKind || (rng.chance(0.5) ? 'ansage' : 'ergebnis');
+      for (;;) {
+        const f = rng.pick(lp === 'F' ? [10, 100] : [10, 100, 1000]), k = FAKT[f], mal = rng.chance(0.5), digitsN = rng.int(1, Math.max(1, cols - k - (lp === 'F' ? 1 : 0)));
+        let a = rng.int(10 ** (digitsN - 1) || 1, 10 ** digitsN - 1);
+        if (!mal) a *= f;                                     // durch: die Zahl endet auf genug Nullen
+        const n = mal ? a * f : a / f;
+        if (n > topOf(level) || a > topOf(level) || n < 1 || a < 10) continue;
+        const s0 = PV.canonical(a, places), s1 = PV.shifted(s0, mal ? k : -k, places);
+        if (!s1 || PV.total(s1) !== n) continue;
+        const op = mal ? '·' : ':', vars = { a: fmtN(a), n: fmtN(n), f: fmtN(f), op, k, dir: T(mal ? 'st.links' : 'st.rechts'), sp: T(k === 1 ? 'st.spalte1' : 'st.spalten', { k }) };
+        const meta = { ab: kind === 'ansage' ? 'II' : 'I', competence: 'veraendern' }, base = { kind, data: { a, n, f, k, mal, s0, s1, places, vars }, meta };
+        if (kind === 'ansage') {
+          const right = (mal ? 'l' : 'r') + k, opts = [right, (mal ? 'r' : 'l') + k, (mal ? 'l' : 'r') + (k === 1 ? 2 : k - 1)], order = rng.shuffle(opts.slice());
+          const label = c => T('st.wohin.' + c[0], { k: Number(c[1]), sp: T(Number(c[1]) === 1 ? 'st.spalte1' : 'st.spalten', { k: Number(c[1]) }) });
+          return Object.assign(base, { key: 'sa' + a + op + f, prompt: T('st.p.ansage', vars), answerType: 'choice', solution: right, choices: order.map(c => ({ value: c, label: label(c) })),
+            hints: [hint(1, 'st.h1.' + (mal ? 'mal' : 'durch'), vars, {}), hint(2, 'st.h2', vars, { show: true })] });
+        }
+        return Object.assign(base, { key: 'se' + a + op + f, prompt: T('st.p.ergebnis', vars), answerType: 'number', solution: n, maxLen: 7,
+          hints: [hint(1, 'st.h1.' + (mal ? 'mal' : 'durch'), vars, {}), hint(2, 'st.h2', vars, { show: true })] });
+      }
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (task.kind === 'ansage') return ans === task.solution ? res(true) : res(false, ans[0] !== task.solution[0] ? 'STELLE_VERTAUSCHT' : undefined);
+      const a = Number(ans);
+      if (a === d.n) return res(true);
+      return res(false, a === d.n * 10 || a * 10 === d.n || (d.mal && a === d.a * 10 ** Math.max(0, d.k - 1)) ? 'NULL_FEHLT' : placeError(d.n, a));
+    },
+    solve: task => task.solution,
+    label: task => (task.kind === 'ansage' ? 'Ansage: ' : '') + task.data.a + ' ' + task.data.vars.op + ' ' + task.data.f,
+    praise: task => T('st.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => stufen.generate(task.level, lp, rng, task.kind),
+    shift(task) { const f = cur.f, d = task.data; if (f.getValue().total === d.n) return; f.setInteractive(false); cur.btn && (cur.btn.disabled = true); f.animateSolution([{ shift: d.mal ? d.k : -d.k }]); },
+    render(stage, task, ctx) {
+      const d = task.data;
+      stage.append(h('div', { class: 'a8-code', text: d.vars.a + ' ' + d.vars.op + ' ' + d.vars.f }));
+      mount(stage, ctx, { places: d.places, view: 'table', state: d.s0, controls: false, exchange: false, interactive: false });
+      if (task.kind === 'ergebnis') { cur.btn = h('button', { type: 'button', class: 'btn btn-primary', text: T('st.btn'), onclick: () => stufen.shift(task) }); cur.zone.append(cur.btn); }
+      else cur.btn = null;
+    },
+    applyHint(hi, task) { if ((hi.action || {}).show) stufen.shift(task); },
+    afterOk(task) { stufen.shift(task); },
+    example: (level, lp, rng) => stufen.generate(level, lp, rng, 'ansage'),
+    resultText: resultText('stufen')
+  };
+  /** Hinweis bei den großen Tafeln (Einstieg): Ab ZT gibt es nur noch Plättchen */
+  function bigNote(places) { if (places === 'ZT' || places === 'HT' || places === 'M') cur.zone.append(h('p', { class: 'a8-note', text: T('pv.note.gross') })); }
+
+  /* =====================================================================================================
      9  Plättchen-Forscher (Fuchs, AB III)
      ===================================================================================================== */
   const FO = ['gross', 'klein', 'anzahl', 'warum', 'finde'];
@@ -286,7 +363,15 @@
   const withDots = k => { const out = []; for (let hh = k; hh >= 0; hh--) for (let z = k - hh; z >= 0; z--) out.push(hh * 100 + z * 10 + (k - hh - z)); return out; };
   const forscher = {
     generate(level, lp, rng, forceKind) {
-      const kind = forceKind || rng.pick(FO), base = { kind, meta: { ab: 'III', competence: 'forschen' } };
+      const kind = forceKind || (level === 7 ? 'million' : rng.pick(FO)), base = { kind, meta: { ab: 'III', competence: 'forschen' } };
+      if (kind === 'million') {                             // Plättchen-Zahlen bis zur Million: eines liegt fest oben, die übrigen verteilen sich
+        // Zahlen von 100 000 bis 199 999 (bzw. 10 000 bis 19 999): ein Plättchen liegt bei HT (ZT), die übrigen r verteilen sich auf die freien Spalten rechts davon
+        const k = rng.int(2, 4), top = rng.pick(['ht', 'zt']), r = k - 1, free = top === 'ht' ? 5 : 4;
+        const binom = (n, q) => { let x = 1; for (let i = 1; i <= q; i++) x = x * (n - q + i) / i; return Math.round(x); };
+        const count = binom(r + free - 1, free - 1), vars = { k, lo: fmtN(PV.VAL[top]), hi: fmtN(2 * PV.VAL[top] - 1), top: L[top], r, n: count, free };
+        return Object.assign(base, { key: 'mio' + k + top, prompt: T('fo.million.p', vars), data: { k, top, count, vars, places: 'HT' }, answerType: 'number', solution: count, maxLen: 3,
+          hints: [hint(1, 'fo.million.h1', vars, { hl: top }), hint(2, 'fo.million.h2', vars, {})] });
+      }
       if (kind === 'gross' || kind === 'klein') {
         const k = rng.int(2, 9), n = kind === 'gross' ? k * 100 : k, vars = { k, n };
         return Object.assign(base, { key: kind + k, prompt: T('fo.' + kind + '.p', vars), data: { k, n, vars, target: kind === 'gross' ? { h: k, z: 0, e: 0 } : { h: 0, z: 0, e: k } }, answerType: 'number', solution: n, maxLen: 4,
@@ -321,11 +406,11 @@
     collect: (a, task) => (task.answerType === 'number' ? Number(a) : a),
     brief: ans => (Array.isArray(ans) ? ans.join(',') : ans),
     solve: task => task.solution,
-    label: task => ({ gross: 'Größte Zahl mit ', klein: 'Kleinste Zahl mit ', anzahl: 'Wie viele Zahlen mit ', warum: 'Begründe Verschieben ', finde: 'Zahlen mit ' }[task.kind]) + (task.kind === 'warum' ? task.data.vars.from + ' → ' + task.data.vars.to : task.data.k + ' Plättchen'),
+    label: task => (task.kind === 'million' ? 'Zahlen mit ' + task.data.k + ' Plättchen von ' + task.data.vars.lo + ' bis ' + task.data.vars.hi : ({ gross: 'Größte Zahl mit ', klein: 'Kleinste Zahl mit ', anzahl: 'Wie viele Zahlen mit ', warum: 'Begründe Verschieben ', finde: 'Zahlen mit ' }[task.kind]) + (task.kind === 'warum' ? task.data.vars.from + ' → ' + task.data.vars.to : task.data.k + ' Plättchen')),
     praise: task => T('fo.' + task.kind + '.ok', task.data.vars),
     variant: (task, rng, lp) => forscher.generate(task.level, lp, rng, task.kind),
     render(stage, task, ctx) {
-      const d = task.data, f = mount(stage, ctx, { places: 'HZE', view: 'table', exchange: false, move: true, state: d.start || null });
+      const d = task.data, f = mount(stage, ctx, { places: d.places || 'HZE', view: 'table', exchange: false, move: true, state: d.start || null });
       if (d.collect) {                                       // gefundene Zahlen mit genau k Plättchen werden gesammelt
         const found = new Set(), list = h('span', { class: 'a8-found' }, h('span', { text: T('fo.anzahl.found') }));
         cur.zone.append(list);
@@ -349,14 +434,14 @@
      ===================================================================================================== */
   function tool(box, ctx) {
     box.classList.add('a8-free');
-    const places = ctx.level && ctx.level <= 2 ? 'ZE' : 'HZE';
+    const places = ctx.level && ctx.level <= 2 ? 'ZE' : ctx.level === 5 ? 'THZE' : ctx.level === 6 ? 'ZT' : ctx.level === 7 ? 'M' : 'HZE', bigT = places === 'ZT' || places === 'M';
     let showWord = false, showNumber = true;
     const holder = h('div', { class: 'a8-mat' }), side = h('div', { class: 'a8-side' });
     const line = h('div', { class: 'a8-live', 'aria-live': 'polite' }), word = h('div', { class: 'a8-word' }), note = h('p', { class: 'a8-note' }), bar = h('div', { class: 'a8-tools', role: 'toolbar' });
-    const f = new PV(holder, { places, colors: COLORS[ctx.settings.farben] || COLORS['gruen-rot-blau'] });
+    const f = new PV(holder, { places, view: bigT ? 'table' : 'both', colors: COLORS[ctx.settings.farben] || COLORS['gruen-rot-blau'] });
     const draw = () => {
       const v = f.getValue();
-      line.textContent = showNumber ? txt(v, places) + ' = ' + v.total : '';
+      line.textContent = showNumber ? txt(v, places) + ' = ' + (places.length > 3 || places === 'ZT' || places === 'M' ? fmtN(v.total) : v.total) : '';
       word.replaceChildren();
       if (showWord) word.append(h('span', { text: zw(v.total) }), ctx.speech.button(() => zw(f.getValue().total)));
       note.textContent = v.bundled ? '' : T('free.tidy');
@@ -364,6 +449,7 @@
     };
     /* Liegt sehr viel Material (mehr als eine Reihe Platten, mehr als zwei Reihen Stangen), wird alles gemeinsam kleiner gezeichnet */
     const fit = () => {
+      if (bigT) return;
       const v = f.getState(), column = getComputedStyle(box).flexDirection === 'column';
       const units = Math.max(1, Math.ceil(v.h / 5)) * 100 + Math.max(1, Math.ceil(v.z / 10)) * 102 + (places === 'ZE' ? -100 : 0);
       const avail = box.clientHeight - (column ? side.offsetHeight + 40 : 24) - (places === 'ZE' ? 150 : 270);
@@ -376,6 +462,7 @@
     bar.append(h('button', { type: 'button', class: 'btn', text: T('tb.clear'), onclick: () => f.clear() }), h('button', { type: 'button', class: 'btn', text: T('tb.tidy'), onclick: () => f.tidy() }),
       toggle(T('tb.number'), () => showNumber, v => { showNumber = v; }), toggle(T('tb.word'), () => showWord, v => { showWord = v; if (v) ctx.speech.speak(zw(f.getValue().total)); }));
     side.append(h('p', { class: 'prompt', text: T('free.p') }), line, word, note, bar);
+    if (bigT) side.append(h('p', { class: 'a8-note', text: T('pv.note.gross') }));
     box.append(holder, side);
     ctx.onLeave(() => f.destroy());
     draw();
@@ -429,6 +516,7 @@
   LA.app = {
     placeError, withDots, digits, COLORS,                    // für Tests
     tool,
-    modes: { frei: { free: tool }, buendeln, material, geheim, arten, verschieben, mal10, laden: { free: laden }, forscher }
+    placesOf, bigN, fmtN,
+    modes: { frei: { free: tool }, buendeln, material, geheim, arten, verschieben, mal10, laden: { free: laden }, forscher, stufen }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -42,3 +42,17 @@
 .pv-zone-h .pv-head{ flex:1 1 auto; align-self:auto; }
 .pv-zone-h .pv-ex{ flex:0 0 auto; align-items:center; padding:.1rem .25rem; }
 .pv-zone-h .pv-pic{ flex:1 1 100%; }
+/* W-A8: große Stellentafeln. THZE mit Material (Tausenderwürfel oben), ab ZT nur Stellentafel */
+.pv-thze .pv-body{ grid-template-areas:"k k t" "h h t" "z e t"; }
+.pv-zone-t{ grid-area:k; justify-self:start; }
+.pv-view-material.pv-thze .pv-body{ grid-template-areas:"k k" "h h" "z e"; }
+.pv-table.pv-n5 .pv-head, .pv-table.pv-n6 .pv-head, .pv-table.pv-n7 .pv-head{ font-size:1rem; gap:.1rem; flex-wrap:wrap; }
+.pv-table.pv-n6 .pv-col, .pv-table.pv-n7 .pv-col{ min-width:48px; }
+.pv-table.pv-n7 .pv-head .pv-btn{ min-width:48px; padding:0; }
+.pv-view-table.pv-zt .pv-tab, .pv-view-table.pv-ht .pv-tab, .pv-view-table.pv-m .pv-tab{ max-width:56rem; }
+.pv-comp.is-shifting .pv-dots, .pv-comp.is-shifting .pv-svg{ transition:transform .6s ease-in-out; transform:translateX(calc(var(--pv-shift, 0) * 100%)); }
+.pv-comp.pv-thze{ --pv-u:.95px; }
+.pv-zone-t{ flex-direction:row; flex-wrap:wrap; align-items:stretch; gap:0; }
+.pv-zone-t .pv-head{ flex:1 1 auto; align-self:auto; }
+.pv-zone-t .pv-ex{ flex:0 0 auto; align-items:center; padding:.1rem .25rem; }
+.pv-zone-t .pv-pic{ flex:1 1 100%; }

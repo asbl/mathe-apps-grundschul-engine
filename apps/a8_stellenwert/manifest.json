@@ -3,27 +3,31 @@
   "file": "a8_stellenwert.html",
   "title": "Stellenwert",
   "subtitle": "Bündeln, Stellentafel, Zehner und Einer, Hunderter",
-  "klassen": [1, 2, 3],
+  "klassen": [1, 2, 3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "placevalue"],
   "related": ["a7", "a5", "b5"],
   "modes": [
-    {"id": "frei", "title": "Legen und Schreiben", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "frei", "title": "Legen und Schreiben", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 3, 5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "buendeln", "title": "Bündel-Werkstatt", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "material", "title": "Zahl in Material", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "geheim", "title": "Geheimschrift", "phase": 4, "ab": "I-II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "material", "title": "Zahl in Material", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geheim", "title": "Geheimschrift", "phase": 4, "ab": "I-II", "levels": [2, 3, 4, 5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "arten", "title": "Verschiedene Darstellungen", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "verschieben", "title": "Plättchen verschieben", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "verschieben", "title": "Plättchen verschieben", "phase": 1, "ab": "II", "levels": [2, 3, 5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "mal10", "title": "Mal 10 und durch 10", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "laden", "title": "Tausch-Laden", "phase": 1, "ab": "I", "free": true, "partner": true, "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Plättchen-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+    {"id": "stufen", "title": "Stufenzahlen", "phase": 3, "ab": "I-II", "levels": [5, 6, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Plättchen-Forscher", "ab": "III", "levels": [3, 7], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Bis 20: Zehner und Einer", "zr": 20},
     {"id": 2, "title": "Bis 100", "zr": 100},
     {"id": 3, "title": "Bis 1000: Hunderter, Zehner, Einer", "zr": 1000},
-    {"id": 4, "title": "Nullstellen und Entbündeln", "zr": 1000}
+    {"id": 4, "title": "Nullstellen und Entbündeln", "zr": 1000},
+    {"id": 5, "title": "Bis 10 000: Tausender", "zr": 10000},
+    {"id": 6, "title": "Bis 100 000: Zehntausender", "zr": 100000},
+    {"id": 7, "title": "Bis 1 000 000: Hunderttausender", "zr": 1000000}
   ],
   "handbuchBild": {"laden": {"klicks": ["button:has-text(\"Würfeln\")"]}},
   "settings": {"farben": "gruen-rot-blau"},
@@ -45,7 +49,7 @@
      "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K2.zahlen_bis_100 S. ?", "K3.zahlen_bis_1000 S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K3.zahlen_bis_1000 S. ?"]}},
     {"id": "schreibweise", "title": "Stellenwert-Schreibweise lesen (Geheimschrift, Nullstellen)", "modes": ["geheim"],
      "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": ["K3.zahlen_bis_1000 S. ?"]}},
-    {"id": "veraendern", "title": "Plättchen verschieben, mal 10 und durch 10", "modes": ["verschieben", "mal10"],
+    {"id": "veraendern", "title": "Plättchen verschieben, mal 10 und durch 10", "modes": ["verschieben", "mal10", "stufen"],
      "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?", "K3.dividieren_durch_10_100_zehner_und_einerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},
     {"id": "forschen", "title": "Stellentafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": []}}

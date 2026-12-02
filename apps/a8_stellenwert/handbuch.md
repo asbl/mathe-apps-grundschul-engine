@@ -28,5 +28,8 @@ Ein Knopf lässt jedes Teil eine Stelle nach links oder rechts rücken: mal 10 o
 ## Übung: laden
 Ein Partnerspiel: Die Kinder würfeln abwechselnd, nehmen Einer und tauschen bei zehn in einen Zehner. Wer zuerst 100 hat, gewinnt; in Stufe 3 werden Zehner bis 1000 gesammelt. Das Tauschen wird so oft wiederholt, dass das Bündeln automatisch wird.
 
+## Übung: stufen
+Stufenzahlen in Klasse 4: Mal 10, 100 oder 1000 und durch 10, 100 oder 1000 heißt, dass alle Plättchen in der Stellentafel um eine, zwei oder drei Spalten wandern. Erst sagen die Kinder an, wohin die Plättchen wandern, dann sehen sie es. Das ersetzt die Regel „Nullen anhängen“ durch eine Vorstellung. Die Stufen 5 bis 7 erweitern die Stellentafel bis zu den Hunderttausendern; ab den Zehntausendern gibt es nur noch Plättchen, weil das Material zu groß würde.
+
 ## Übung: forscher
 Plättchen-Forscher: Welche Zahlen kann man mit genau fünf Plättchen in der Stellentafel legen? Welche ist die größte, welche die kleinste? Wie viele gibt es? Warum ändert Verschieben die Zahl um 9 oder 90? Die Kinder finden alle Lösungen systematisch und begründen.

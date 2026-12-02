@@ -1,5 +1,5 @@
-/* placevalue.js – Stellenwertmaterial (Einerwürfel, Zehnerstangen, Hunderterplatten in 2D-Draufsicht) und Stellentafel H | Z | E
-   mit Plättchen. Beide Ansichten zeigen denselben Zustand und liegen nebeneinander (synchron in jeder Situation).
+/* placevalue.js – Stellenwertmaterial (Einerwürfel, Zehnerstangen, Hunderterplatten in 2D-Draufsicht, Tausenderwürfel als
+   3D-Würfel) und Stellentafel H | Z | E (W-A8: bis HT, optional M) mit Plättchen. Ab ZT gibt es nur noch Plättchen in der Stellentafel. Beide Ansichten zeigen denselben Zustand und liegen nebeneinander (synchron in jeder Situation).
    Bedienung: je Stellenwert „+“ legt ein Teil dazu, „−“ nimmt eines weg; auch das Antippen des Feldes legt ein Teil.
               Bündeln: 10 Einer → 1 Zehner, 10 Zehner → 1 Hunderter. Entbündeln (Wechseln): 1 Zehner → 10 Einer, 1 Hunderter → 10 Zehner.
               Stellentafel: Plättchen von einer Spalte in eine andere ziehen (verschieben).
@@ -8,35 +8,58 @@
   'use strict';
   const LA = g.LA = g.LA || {};
   const NS = 'http://www.w3.org/2000/svg';
-  const VAL = { h: 100, z: 10, e: 1 }, UP = { e: 'z', z: 'h' }, DOWN = { h: 'z', z: 'e' };
-  const MAXN = { h: 10, z: 30, e: 30 };
+  const VAL = { m: 1000000, ht: 100000, zt: 10000, t: 1000, h: 100, z: 10, e: 1 };
+  const UP = { e: 'z', z: 'h', h: 't', t: 'zt', zt: 'ht', ht: 'm' }, DOWN = { m: 'ht', ht: 'zt', zt: 't', t: 'h', h: 'z', z: 'e' };
+  const MAXN = { h: 10, z: 30, e: 30, t: 20, zt: 20, ht: 20, m: 9 };
+  /** Spalten je Variante (places): ZE · HZE (bisher) · THZE · ZT · HT · M (W-A8) */
+  const PLACES = { ZE: ['z', 'e'], HZE: ['h', 'z', 'e'], THZE: ['t', 'h', 'z', 'e'], ZT: ['zt', 't', 'h', 'z', 'e'], HT: ['ht', 'zt', 't', 'h', 'z', 'e'], M: ['m', 'ht', 'zt', 't', 'h', 'z', 'e'] };
+  const LETTER = { m: 'M', ht: 'HT', zt: 'ZT', t: 'T', h: 'H', z: 'Z', e: 'E' };
+  const keysOf = places => PLACES[places] || PLACES.HZE;
+  const big = places => keysOf(places).length > 3;
+  /** größte Anzahl je Spalte: Hunderter wie bisher 10, in den großen Tafeln 20 (damit ein Tausender gewechselt werden kann) */
+  const maxOf = (k, places) => (k === 'h' && big(places) ? 20 : MAXN[k]);
+  const blank = places => { const o = { h: 0, z: 0, e: 0 }; for (const k of keysOf(places)) o[k] = 0; return o; };
 
   class PlaceValue {
     /* ---------- Rechnen ohne DOM ---------- */
-    static total(s) { return (s.h || 0) * 100 + (s.z || 0) * 10 + (s.e || 0); }
-    static pieces(s) { return (s.h || 0) + (s.z || 0) + (s.e || 0); }
-    /** vollständig gebündelt: höchstens 9 Teile je Stellenwert */
-    static bundled(s) { return (s.e || 0) <= 9 && (s.z || 0) <= 9; }
+    static total(s) { let n = 0; for (const k in VAL) n += (s[k] || 0) * VAL[k]; return n; }
+    static pieces(s) { let n = 0; for (const k in VAL) n += s[k] || 0; return n; }
+    /** vollständig gebündelt: höchstens 9 Teile je Stellenwert (die oberste Spalte darf mehr haben) */
+    static bundled(s) { return ['e', 'z', 'h', 't', 'zt', 'ht'].every(k => (s[k] || 0) <= 9 || !(UP[k] in s)) && (s.e || 0) <= 9 && (s.z || 0) <= 9; }
     /** Zustand mit möglichst wenig Teilen (alles gebündelt) */
-    static canonical(n, places) { const h = places === 'ZE' ? 0 : Math.floor(n / 100); return { h, z: Math.floor((n - 100 * h) / 10), e: n % 10 }; }
+    static canonical(n, places) {
+      if (!big(places)) { const h = places === 'ZE' ? 0 : Math.floor(n / 100); return { h, z: Math.floor((n - 100 * h) / 10), e: n % 10 }; }
+      const ks = keysOf(places), out = blank(places); let rest = n;
+      ks.forEach((k, i) => { out[k] = i === 0 ? Math.floor(rest / VAL[k]) : Math.floor(rest / VAL[k]) % 10; rest -= out[k] * VAL[k]; });
+      return out;
+    }
     /** „Aufräumen“: so lange bündeln, bis höchstens 9 Teile je Spalte liegen (bei ZE bleiben Zehner Zehner) */
     static tidy(s, places) {
-      let { h, z, e } = Object.assign({ h: 0, z: 0, e: 0 }, s);
-      z += Math.floor(e / 10); e %= 10;
-      if (places !== 'ZE') { h += Math.floor(z / 10); z %= 10; }
-      return { h, z, e };
+      if (!big(places)) {
+        let { h, z, e } = Object.assign({ h: 0, z: 0, e: 0 }, s);
+        z += Math.floor(e / 10); e %= 10;
+        if (places !== 'ZE') { h += Math.floor(z / 10); z %= 10; }
+        return { h, z, e };
+      }
+      const ks = keysOf(places).slice().reverse(), out = Object.assign(blank(places), s);
+      ks.forEach((k, i) => { if (i < ks.length - 1) { out[ks[i + 1]] += Math.floor(out[k] / 10); out[k] %= 10; } });
+      return out;
     }
-    static bundle(s, from) { const to = UP[from], out = Object.assign({ h: 0, z: 0, e: 0 }, s); if (!to || out[from] < 10 || out[to] >= MAXN[to]) return null; out[from] -= 10; out[to] += 1; return out; }
-    static unbundle(s, from) { const to = DOWN[from], out = Object.assign({ h: 0, z: 0, e: 0 }, s); if (!to || out[from] < 1 || out[to] + 10 > MAXN[to]) return null; out[from] -= 1; out[to] += 10; return out; }
-    /** Schreibweise „3 Z 17 E“ */
-    static text(s, places) { const p = []; if (places !== 'ZE') p.push((s.h || 0) + ' H'); p.push((s.z || 0) + ' Z', (s.e || 0) + ' E'); return p.join(' '); }
+    static bundle(s, from, places) { const to = UP[from], out = Object.assign(blank(places), s); if (!to || !(to in out) || out[from] < 10 || out[to] >= maxOf(to, places)) return null; out[from] -= 10; out[to] += 1; return out; }
+    static unbundle(s, from, places) { const to = DOWN[from], out = Object.assign(blank(places), s); if (!to || out[from] < 1 || out[to] + 10 > maxOf(to, places)) return null; out[from] -= 1; out[to] += 10; return out; }
+    /** Schreibweise „3 Z 17 E“ (große Tafeln: „1 ZT 0 T 4 H 0 Z 5 E“) */
+    static text(s, places) {
+      if (big(places)) return keysOf(places).map(k => (s[k] || 0) + ' ' + LETTER[k]).join(' ');
+      const p = []; if (places !== 'ZE') p.push((s.h || 0) + ' H'); p.push((s.z || 0) + ' Z', (s.e || 0) + ' E'); return p.join(' ');
+    }
 
-    /** options: { places:'ZE'|'HZE', view:'both'|'material'|'table', colors:{h,z,e}, interactive:true, exchange:true (Bündeln/Wechseln erlaubt),
+    /** options: { places:'ZE'|'HZE'|'THZE'|'ZT'|'HT'|'M', view:'both'|'material'|'table', colors:{h,z,e}, interactive:true, exchange:true (Bündeln/Wechseln erlaubt),
           controls:true (Knöpfe + und −), move:false (Plättchen in der Stellentafel verschieben) } */
     constructor(container, options) {
       this.o = Object.assign({ places: 'HZE', view: 'both', colors: { h: '#3f9a5a', z: '#d0312d', e: '#3f72af' }, interactive: true, exchange: true, controls: true, move: false }, options);
+      this.o.colors = Object.assign({ t: '#7a5bb5', zt: '#d9822b', ht: '#b8478a', m: '#5c4a32' }, this.o.colors);
       this.handlers = {};
-      this.s = { h: 0, z: 0, e: 0 };
+      this.s = blank(this.o.places);
       this.animToken = 0;
       this.resetStats();
       this.host = LA.h('div', { class: 'pv-comp pv-' + this.o.places.toLowerCase() + ' pv-view-' + this.o.view });
@@ -50,7 +73,9 @@
       this.render();
       PlaceValue.last = this;
     }
-    get keys() { return this.o.places === 'ZE' ? ['z', 'e'] : ['h', 'z', 'e']; }
+    get keys() { return keysOf(this.o.places).slice(); }
+    /** Spalten mit Material (ab ZT nur noch Plättchen in der Stellentafel) */
+    get matKeys() { return this.keys.filter(k => ['t', 'h', 'z', 'e'].includes(k)); }
 
     /* ----- Zeichnen ----- */
     /** Material eines Stellenwerts als SVG: Würfel in Zehnerreihen (5 + 5), Stangen stehend in Zehnerreihen, Platten in Fünferreihen */
@@ -71,6 +96,15 @@
           s += '</g>';
         }
         w = 10 * step + gap5; hgt = rows * (10 * c + 10);
+      } else if (key === 't') {                              // Tausenderwürfel: schräg gezeichnet, Vorderseite mit 10 × 10 Kästchen
+        const f = 3.2 * c, d = f * 0.42, step = f + d + 6, rows = Math.max(1, Math.ceil(n / 5)), g = f / 10;
+        for (let i = 0; i < n; i++) {
+          const x = (i % 5) * step, y = Math.floor(i / 5) * (f + d + 6) + d;
+          s += `<g class="pv-piece"><path d="M${x} ${y}l${d} ${-d}h${f}l${-d} ${d}z" fill="${color}" stroke="${stroke}" stroke-width="1" style="filter:brightness(1.25)"/><path d="M${x + f} ${y}l${d} ${-d}v${f}l${-d} ${d}z" fill="${color}" stroke="${stroke}" stroke-width="1" style="filter:brightness(.75)"/><rect x="${x}" y="${y}" width="${f}" height="${f}" fill="${color}" stroke="${stroke}" stroke-width="1"/>`;
+          for (let k = 1; k < 10; k++) s += `<path d="M${x + k * g} ${y}v${f}M${x} ${y + k * g}h${f}" stroke="${stroke}" stroke-width=".4"/>`;
+          s += '</g>';
+        }
+        w = 5 * step; hgt = rows * (f + d + 6);
       } else {
         const rows = Math.max(1, Math.ceil(n / 5)), step = 10 * c + 8;
         for (let i = 0; i < n; i++) {
@@ -92,7 +126,8 @@
       return `<svg xmlns="${NS}" class="pv-svg pv-dots" viewBox="0 0 ${5 * step} ${Math.max(2, Math.ceil(n / 5)) * step}" aria-hidden="true">${s}</svg>`;
     }
     render() {
-      const names = { h: LA.t('pv.h'), z: LA.t('pv.z'), e: LA.t('pv.e') }, L = { h: 'H', z: 'Z', e: 'E' }, big = this.o.places === 'ZE', act = this.o.interactive;
+      const names = {}, L = LETTER, big = this.o.places === 'ZE', act = this.o.interactive;
+      for (const k of this.keys) names[k] = LA.t('pv.' + k);
       // Tastaturbedienung: der Fokus bleibt auf dem Knopf, auch wenn neu gezeichnet wird
       const fa = g.document ? document.activeElement : null, fz = fa && this.host.contains(fa) ? fa.closest('[data-k]') : null;
       const fk = fz ? [fz.dataset.k, (String(fa.className).match(/pv-(plus|minus|bundle|unbundle|pic|cell)/) || [])[0]] : null;
@@ -101,10 +136,10 @@
       const head = k => LA.h('div', { class: 'pv-head', style: 'background:' + this.o.colors[k], title: names[k] },
         this.o.controls ? btn('pv-minus', '−', LA.t('pv.remove', { name: names[k] }), () => this.remove(k), this.s[k] < 1) : null,
         LA.h('span', { class: 'pv-letter', text: L[k] }), this.o.counts !== false ? LA.h('span', { class: 'pv-count', text: String(this.s[k]) }) : null,
-        this.o.controls ? btn('pv-plus', '+', LA.t('pv.add', { name: names[k] }), () => this.add(k), this.s[k] >= MAXN[k]) : null);
+        this.o.controls ? btn('pv-plus', '+', LA.t('pv.add', { name: names[k] }), () => this.add(k), this.s[k] >= maxOf(k, this.o.places)) : null);
       // Material: je Stellenwert ein Feld mit „−“ und „+“, darunter Bündeln (10 → 1 nach links) und Wechseln (1 → 10 nach rechts)
       if (this.o.view !== 'table') {
-        const zones = this.keys.map(k => {
+        const zones = this.matKeys.map(k => {
           const zone = LA.h('div', { class: 'pv-zone pv-zone-' + k + (this.hl === k ? ' is-hl' : ''), 'data-k': k });
           const tap = act && this.o.controls;               // Antippen des Feldes legt ein Teil dazu
           const pic = tap ? LA.h('button', { type: 'button', class: 'pv-pic', 'aria-label': LA.t('pv.add', { name: names[k] }) }) : LA.h('div', { class: 'pv-pic' });
@@ -113,8 +148,8 @@
           zone.append(head(k));
           if (this.o.exchange) {
             const ex = LA.h('div', { class: 'pv-ex' });
-            if (UP[k] && this.keys.includes(UP[k])) ex.append(btn('pv-bundle' + (this.s[k] >= 10 ? ' is-ready' : ''), LA.t('pv.bundle'), LA.t('pv.bundle.aria', { from: names[k], to: names[UP[k]] }), () => this.bundle(k), !PlaceValue.bundle(this.s, k)));
-            if (DOWN[k] && this.keys.includes(DOWN[k])) ex.append(btn('pv-unbundle', LA.t('pv.unbundle'), LA.t('pv.unbundle.aria', { from: names[k], to: names[DOWN[k]] }), () => this.unbundle(k), !PlaceValue.unbundle(this.s, k)));
+            if (UP[k] && this.keys.includes(UP[k])) ex.append(btn('pv-bundle' + (this.s[k] >= 10 ? ' is-ready' : ''), LA.t('pv.bundle'), LA.t('pv.bundle.aria', { from: names[k], to: names[UP[k]] }), () => this.bundle(k), !PlaceValue.bundle(this.s, k, this.o.places)));
+            if (DOWN[k] && this.keys.includes(DOWN[k])) ex.append(btn('pv-unbundle', LA.t('pv.unbundle'), LA.t('pv.unbundle.aria', { from: names[k], to: names[DOWN[k]] }), () => this.unbundle(k), !PlaceValue.unbundle(this.s, k, this.o.places)));
             zone.append(ex);
           }
           zone.append(pic);
@@ -124,7 +159,7 @@
       }
       // Stellentafel
       if (this.o.view !== 'material') {
-        const table = LA.h('div', { class: 'pv-table', role: 'group', 'aria-label': LA.t('pv.table') });
+        const table = LA.h('div', { class: 'pv-table pv-n' + this.keys.length, role: 'group', 'aria-label': LA.t('pv.table') });
         for (const k of this.keys) {
           const col = LA.h('div', { class: 'pv-col pv-col-' + k + (this.hl === k ? ' is-hl' : ''), 'data-k': k });
           const tap = act && this.o.controls && this.o.view === 'table';      // neben dem Material ist die Stellentafel nur Anzeige
@@ -145,7 +180,7 @@
     /* ----- Schnittstelle T3.1 ----- */
     getState() { return Object.assign({}, this.s); }
     setState(state, opts) {
-      const target = Object.assign({ h: 0, z: 0, e: 0 }, state);
+      const target = Object.assign(blank(this.o.places), state);
       if (opts && opts.animate) return this.animateSolution([{ set: target }]);
       this.animToken++;
       this.s = target;
@@ -169,10 +204,12 @@
           if (st.set) {                                      // Teil für Teil auf- bzw. abbauen
             for (const k of this.keys) while (this.s[k] !== st.set[k]) { if (token !== this.animToken) return; this.s[k] += this.s[k] < st.set[k] ? 1 : -1; this.render(); this.flash(k); await LA.wait(Math.abs(st.set[k] - this.s[k]) > 12 ? 30 : 90); }
             for (const k of ['h', 'z', 'e']) if (!this.keys.includes(k)) this.s[k] = st.set[k] || 0;
+            for (const k of this.keys) if (st.set[k] == null) this.s[k] = 0;
           }
           if (st.add) for (const k of Object.keys(st.add)) for (let i = 0; i < st.add[k]; i++) { if (token !== this.animToken) return; this.s[k]++; this.render(); this.flash(k); await LA.wait(110); }
-          if (st.bundle) { await this.exchangeAnim(st.bundle, UP[st.bundle], PlaceValue.bundle(this.s, st.bundle), token); await LA.wait(250); }
-          if (st.unbundle) { await this.exchangeAnim(st.unbundle, DOWN[st.unbundle], PlaceValue.unbundle(this.s, st.unbundle), token); await LA.wait(250); }
+          if (st.bundle) { await this.exchangeAnim(st.bundle, UP[st.bundle], PlaceValue.bundle(this.s, st.bundle, this.o.places), token); await LA.wait(250); }
+          if (st.unbundle) { await this.exchangeAnim(st.unbundle, DOWN[st.unbundle], PlaceValue.unbundle(this.s, st.unbundle, this.o.places), token); await LA.wait(250); }
+          if (st.shift) await this.shiftAnim(st.shift, token);
         }
         if (token === this.animToken) { this.render(); this.emit('change', this.getValue()); this.emit('done', this.getValue()); }
       };
@@ -186,19 +223,19 @@
     resetStats() { this.stats = { adds: 0, removes: 0, bundles: 0, unbundles: 0, moves: 0 }; }
     flash(k) { for (const el of this.host.querySelectorAll('[data-k="' + k + '"]')) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
     changed(kind, k) { this.render(); if (k) this.flash(k); this.emit('change', this.getValue()); this.emit('gesture', { kind, key: k, stats: this.stats }); }
-    add(k) { if (!this.o.interactive || this.busy || this.s[k] >= MAXN[k]) return false; this.s[k]++; this.stats.adds++; this.changed('add', k); return true; }
+    add(k) { if (!this.o.interactive || this.busy || this.s[k] >= maxOf(k, this.o.places)) return false; this.s[k]++; this.stats.adds++; this.changed('add', k); return true; }
     remove(k) { if (!this.o.interactive || this.busy || this.s[k] < 1) return false; this.s[k]--; this.stats.removes++; this.changed('remove', k); return true; }
-    clear() { this.animToken++; this.s = { h: 0, z: 0, e: 0 }; this.hl = null; this.resetStats(); this.render(); this.emit('change', this.getValue()); }
+    clear() { this.animToken++; this.s = blank(this.o.places); this.hl = null; this.resetStats(); this.render(); this.emit('change', this.getValue()); }
     /** Bündeln: 10 Teile verschmelzen zu einem Teil des nächsten Stellenwerts (Animation unter 1 s) */
     bundle(from) {
-      const next = PlaceValue.bundle(this.s, from);
+      const next = PlaceValue.bundle(this.s, from, this.o.places);
       if (!this.o.interactive || this.busy || !next) return Promise.resolve(false);
       this.stats.bundles++;
       return this.exchangeAnim(from, UP[from], next, ++this.animToken).then(() => { this.emit('change', this.getValue()); this.emit('gesture', { kind: 'bundle', key: from, stats: this.stats }); return true; });
     }
     /** Entbündeln (Wechseln): ein Teil zerfällt in 10 Teile des kleineren Stellenwerts */
     unbundle(from) {
-      const next = PlaceValue.unbundle(this.s, from);
+      const next = PlaceValue.unbundle(this.s, from, this.o.places);
       if (!this.o.interactive || this.busy || !next) return Promise.resolve(false);
       this.stats.unbundles++;
       return this.exchangeAnim(from, DOWN[from], next, ++this.animToken).then(() => { this.emit('change', this.getValue()); this.emit('gesture', { kind: 'unbundle', key: from, stats: this.stats }); return true; });
@@ -215,10 +252,30 @@
       if (this.host.isConnected) this.render();
     }
     /** Alles bündeln, bis höchstens 9 Teile je Spalte liegen („Aufräumen“) */
-    async tidy() { while (this.o.interactive && (PlaceValue.bundle(this.s, 'e') || (this.o.places !== 'ZE' && PlaceValue.bundle(this.s, 'z')))) await this.bundle(PlaceValue.bundle(this.s, 'e') ? 'e' : 'z'); }
+    async tidy() {
+      if (!big(this.o.places)) { while (this.o.interactive && (PlaceValue.bundle(this.s, 'e') || (this.o.places !== 'ZE' && PlaceValue.bundle(this.s, 'z')))) await this.bundle(PlaceValue.bundle(this.s, 'e') ? 'e' : 'z'); return; }
+      for (;;) { const k = this.keys.slice().reverse().find(x => PlaceValue.bundle(this.s, x, this.o.places)); if (!this.o.interactive || !k) return; await this.bundle(k); }
+    }
+    /** Stufenzahlen (W-A8): alle Plättchen wandern um n Spalten (n > 0 nach links = mal 10, 100, 1000; n < 0 nach rechts = durch) */
+    static shifted(s, n, places) {
+      const ks = keysOf(places), out = blank(places);
+      for (const k of ks) { const i = ks.indexOf(k) - n; if (!s[k]) continue; if (i < 0 || i >= ks.length) return null; out[ks[i]] = s[k]; }
+      return out;
+    }
+    async shiftAnim(n, token) {
+      const next = PlaceValue.shifted(this.s, n, this.o.places);
+      if (!next) return;
+      this.busy = true;
+      this.host.style.setProperty('--pv-shift', String(-n));
+      this.host.classList.add('is-shifting');
+      await LA.wait(700);
+      this.host.classList.remove('is-shifting');
+      if (token === this.animToken && this.host.isConnected) { this.s = next; this.render(); for (const k of this.keys) if (this.s[k]) this.flash(k); }
+      this.busy = false;
+    }
     /** Plättchen in der Stellentafel von einer Spalte in eine andere verschieben */
     move(from, to) {
-      if (!this.o.interactive || from === to || this.s[from] < 1 || this.s[to] >= MAXN[to] || !this.keys.includes(to)) return false;
+      if (!this.o.interactive || from === to || this.s[from] < 1 || this.s[to] >= maxOf(to, this.o.places) || !this.keys.includes(to)) return false;
       this.s[from]--; this.s[to]++; this.stats.moves++;
       this.lastMove = { from, to, diff: VAL[to] - VAL[from] };
       this.changed('move', to);
@@ -243,6 +300,6 @@
       g.addEventListener('pointermove', move); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
     }
   }
-  PlaceValue.VAL = VAL; PlaceValue.MAXN = MAXN;
+  PlaceValue.VAL = VAL; PlaceValue.MAXN = MAXN; PlaceValue.PLACES = PLACES; PlaceValue.LETTER = LETTER; PlaceValue.keysOf = keysOf;
   LA.PlaceValue = PlaceValue;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
