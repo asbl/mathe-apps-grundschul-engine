@@ -13,13 +13,14 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
 
-const ZR = { 1: 30, 2: 30, 3: 100, 4: 100, 5: 1000 };
+const ZR = { 1: 30, 2: 30, 3: 100, 4: 100, 5: 1000 , 6: 999, 7: 810 };
 /* unabhängig: Division mit Rest */
 const div = (n, k) => ({ q: Math.floor(n / k), r: n % k });
 const base = (t, level, lp, kind) => {
   const d = t.data, x = div(d.n, d.k);
-  int(d.n, 2, ZR[level]); int(d.k, 2, 10); assert.strictEqual(d.q, x.q); assert.strictEqual(d.r, x.r);
-  assert.ok(d.r < d.k, 'Abnahme: Rest ist nie ≥ Divisor'); assert.strictEqual(d.r > 0, level === 4, 'Rest nur in Stufe 4');
+  int(d.n, 2, ZR[level]); int(d.k, 2, level === 7 ? 90 : 10); assert.strictEqual(d.q, x.q); assert.strictEqual(d.r, x.r);
+  assert.ok(d.r < d.k, 'Abnahme: Rest ist nie ≥ Divisor'); assert.strictEqual(d.r > 0, level === 4 || level === 6, 'Rest nur in Stufe 4 und 6');
+  if (level === 7) assert.ok(d.k % 10 === 0 && d.r === 0, 'Stufe 7: durch Zehnerzahlen ohne Rest');
   if (level === 1) assert.ok(d.k <= 3); if (level === 5) assert.ok(d.n % 10 === 0 && d.q % 10 === 0);
   if (kind === 'v') assert.ok(d.k <= 6 && d.n <= 40, 'höchstens 6 Teller, 40 Dinge'); if (kind === 'a') assert.ok(d.q <= 6 && d.n <= 40, 'höchstens 6 Tüten');
   if (lp === 'F' && kind) assert.ok(d.n <= 25);
@@ -53,13 +54,17 @@ const VERIFY = {
   },
   rest(t, level, lp) {
     const d = t.data;
+    if (level === 6) { assert.strictEqual(t.kind, 'rechne'); int(d.n, 100, 999); assert.ok(d.q >= 12); }
     if (t.kind === 'rechne') { const x = div(d.n, d.k); assert.ok(x.r > 0 && x.r < d.k); assert.deepStrictEqual(t.solution, [[x.q, x.r]]); assert.strictEqual(d.vars.m, x.q * d.k); assert.strictEqual(M.rest.check(t, [[x.q - 1, x.r + d.k]]).errorCode, 'REST_ZU_GROSS'); return 'r' + d.k; }
     assert.ok(d.r > 0 && d.r < d.k, 'Abnahme: Rest < Divisor'); assert.strictEqual(d.nums.length, 6); assert.strictEqual(new Set(d.nums).size, 6);
     assert.deepStrictEqual(t.solution, d.nums.filter(x => x % d.k === d.r)); assert.ok(t.solution.length >= 2 && t.solution.length <= 3); assert.ok(d.nums.every(x => x > d.k));
     return 'w' + d.k;
   },
-  forscher(t) {
+  forscher(t, level) {
     const d = t.data, k = t.kind, v = d.vars;
+    if (level === 6) assert.ok(k === 'regel' || k === 'teilbar');
+    if (k === 'regel') { assert.strictEqual(t.solution, 'a'); assert.strictEqual(t.choices.length, 3); assert.strictEqual(d.group, d.t === '3' || d.t === '9' ? 'qs' : 'end'); return k + d.group; }
+    if (k === 'teilbar') { const want = [2, 3, 5, 9, 10].filter(x => d.n % x === 0); assert.deepStrictEqual(t.solution, want); assert.strictEqual(v.qs, String(d.n).split('').reduce((a, b) => a + +b, 0)); if (want.length) assert.ok(!M.forscher.check(t, want.slice(1)).ok); return k + want.length; }
     if (k === 'teiler') { assert.strictEqual(d.nums.length, 6); assert.strictEqual(new Set(d.nums).size, 6); assert.deepStrictEqual(t.solution, d.nums.filter(x => x % d.a === 0 && x % d.b === 0)); assert.ok(t.solution.length >= 2 && t.solution.length <= 3); assert.ok(t.prompt.includes('Finde alle')); }
     if (k === 'warum') { const list = []; for (let x = 1; x <= d.max; x++) if (x % 2 === 0 && x % 3 === 0 && x % 4 === 0) list.push(x); assert.strictEqual(v.list, list.join(', ')); assert.strictEqual(t.solution, 'a'); assert.ok(t.prompt.includes('Warum')); }
     if (k === 'anzahl') { let c = 0; for (let x = 1; x <= d.max; x++) if (x % d.a === 0 && x % d.b === 0) c++; assert.strictEqual(t.solution, c); assert.ok(c >= 1); assert.strictEqual(v.list.split(', ').length, c); }

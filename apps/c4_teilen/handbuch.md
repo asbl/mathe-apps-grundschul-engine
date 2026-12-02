@@ -2,7 +2,7 @@
 Die Division wird über zwei Grundvorstellungen erarbeitet. **Aufteilen:** 16 Bonbons, je 8 in eine Tüte: Wie viele Tüten? **Verteilen:** 20 Bonbons gerecht an 5 Kinder: Wie viele bekommt jedes? Beide führen zur selben Rechnung, sind aber verschiedene Handlungen. Der Zusammenhang zur Multiplikation („72 : 8 = 9, denn 9 · 8 = 72“) und der Rest bei nicht aufgehenden Aufgaben gehören dazu.
 
 ## Unterricht
-Einsatz in Klasse 2 nach der Einführung der Multiplikation und in Klasse 3 beim Dividieren mit Rest. Die Übungen „Verteilen an Teller“ und „Aufteilen in Tüten“ sollten vor den symbolischen Formaten stehen. „Aufteilen oder Verteilen?“ ist ein guter Anlass zum Sprechen über Sachsituationen. Der Restekönig ist ein Würfelspiel zu zweit für die Übungsphase.
+Einsatz in Klasse 2 nach der Einführung der Multiplikation und in Klasse 3 beim Dividieren mit Rest. Die Übungen „Verteilen an Teller“ und „Aufteilen in Tüten“ sollten vor den symbolischen Formaten stehen. „Aufteilen oder Verteilen?“ ist ein guter Anlass zum Sprechen über Sachsituationen. Der Restekönig ist ein Würfelspiel zu zweit für die Übungsphase. In Klasse 4 kommen Divisionen mit Rest bis 1000 im Kopf (437 : 6) und Divisionen durch Zehnerzahlen (480 : 60) dazu. Forscherkinder begründen die Teilbarkeitsregeln am Stellenwertmaterial: Jeder Zehner ist 9 + 1, jeder Hunderter 99 + 1.
 
 ## Übung: verteilen
 Der Vorrat wird reihum an die Teller verteilt (Teller antippen oder „Runde austeilen“). Dann wird die Rechnung mit Ergebnis und gegebenenfalls Rest ausgefüllt. Verteilen ist die Vorstellung, die Kinder aus dem Alltag kennen.

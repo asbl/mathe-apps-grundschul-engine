@@ -19,6 +19,8 @@
       if (level === 1) { k = rng.int(2, 3); q = rng.int(2, F ? 5 : 8); }
       else if (level === 2) { k = rng.int(2, 5); q = rng.int(2, 5); }
       else if (level === 5) { k = rng.pick(F ? [2, 4, 5] : [2, 3, 4, 5, 6, 7, 8, 9]); q = 10 * rng.int(1, 9); }
+      else if (level === 6) { k = rng.int(3, 9); q = rng.int(Math.max(12, Math.ceil(100 / k)), Math.floor(998 / k)); r = rng.int(1, k - 1); }      // W-C4: mit Rest bis 1000 im Kopf (437 : 6)
+      else if (level === 7) { k = 10 * rng.int(2, 9); q = rng.int(2, 9); }                                         // durch Zehnerzahlen (480 : 60)
       else {
         k = kind === 'c' ? rng.pick(F ? [2, 5, 10, 3, 4] : [2, 3, 4, 5, 6, 7, 8, 9, 10]) : kind === 'v' ? rng.int(2, F ? 4 : 6) : rng.int(2, F ? 5 : 10);
         q = kind === 'a' ? rng.int(2, F ? 5 : 6) : rng.int(2, kind === 'c' ? 10 : 9);
@@ -27,6 +29,7 @@
       const n = q * k + r;
       if (kind !== 'c' && n > (F ? 25 : 40)) continue;
       if (level === 5 && n > 810) continue;
+      if (level === 6 && n > 999) continue;
       return { n, k, q, r };
     }
   }
@@ -128,9 +131,9 @@
      ===================================================================================================== */
   const denmal = {
     generate(level, lp, rng) {
-      const d = gen(level, lp, rng, 'c'), v = Object.assign({ nz: d.n / 10 }, d);
+      const d = gen(level, lp, rng, 'c'), v = Object.assign({ nz: d.n / 10, kz: d.k / 10 }, d);
       return { key: 'dm' + d.n + ':' + d.k, prompt: T('dm.p'), data: Object.assign({ vars: v }, d), answerType: 'component', solution: [[d.q], [d.q]],
-        hints: [hint(1, level === 5 ? 'dm.h1.z' : 'dm.h1', v, {}), hint(2, 'dm.h2', v, {})], meta: { ab: 'I', competence: 'denmal' } };
+        hints: [hint(1, level === 5 ? 'dm.h1.z' : level === 7 ? 'dm.h1.zz' : 'dm.h1', v, {}), hint(2, 'dm.h2', v, {})], meta: { ab: 'I', competence: 'denmal' } };
     },
     check(task, ans) {
       const d = task.data, a = ((ans || [])[0] || [])[0], b = ((ans || [])[1] || [])[0];
@@ -143,7 +146,7 @@
     label: task => task.data.n + ' : ' + task.data.k + ', denn _ · ' + task.data.k,
     praise: task => T('dm.ok', task.data.vars),
     render(stage, task, ctx) { mount(stage, ctx); cur.wrap.classList.add('c4-denn'); },
-    input(entry, task, submit) { const d = task.data, api = slotInput(entry, [[String(d.n), ':', String(d.k), '=', '_'], ['_', '·', String(d.k), '=', String(d.n)]], submit, 3), rows = cur.wrap.querySelectorAll('.slot-row'); if (rows[1]) rows[1].before(h('p', { class: 'c4-dennword', text: T('dm.denn') })); return api; },
+    input(entry, task, submit) { const d = task.data, api = slotInput(entry, [[String(d.n), ':', String(d.k), '=', '_'], ['_', '·', String(d.k), '=', String(d.n)]], submit, d.n > 999 ? 4 : 3), rows = cur.wrap.querySelectorAll('.slot-row'); if (rows[1]) rows[1].before(h('p', { class: 'c4-dennword', text: T('dm.denn') })); return api; },
     resultText: resultText('denmal')
   };
 
@@ -153,10 +156,10 @@
   const rest = {
     generate(level, lp, rng, forceKind) {
       const kind = forceKind || (rng.chance(0.5) ? 'welche' : 'rechne'), meta = { ab: 'II', competence: 'rest' };
-      if (kind === 'rechne') {
-        const d = gen(4, lp, rng, 'c'), v = Object.assign({ m: d.q * d.k }, d);
-        return { key: 'rr' + d.n + ':' + d.k, kind, prompt: T('re.rechne.p', v), data: Object.assign({ vars: v }, d), answerType: 'component', solution: [[d.q, d.r]],
-          hints: [hint(1, 're.rechne.h1', v, {}), hint(2, 're.rechne.h2', v, {})], meta };
+      if (kind === 'rechne' || level === 6) {
+        const d = gen(level === 6 ? 6 : 4, lp, rng, 'c'), v = Object.assign({ m: d.q * d.k }, d);
+        return { key: 'rr' + d.n + ':' + d.k, kind: 'rechne', prompt: T('re.rechne.p', v), data: Object.assign({ vars: v }, d), answerType: 'component', solution: [[d.q, d.r]],
+          hints: [hint(1, level === 6 ? 're.rechne.h1.gross' : 're.rechne.h1', Object.assign({ z: Math.floor(d.q / 10) * 10 * d.k, zq: Math.floor(d.q / 10) * 10 }, v), {}), hint(2, 're.rechne.h2', v, {})], meta };
       }
       const k = rng.pick(lp === 'F' ? [2, 3, 5] : [3, 4, 5, 6, 7, 8, 9]), r = rng.int(1, k - 1), good = rng.shuffle(range(1, 9)).slice(0, rng.int(2, 3)).map(q => q * k + r), set = new Set(good);
       for (let i = 0; set.size < 6 && i < 300; i++) { const x = rng.int(k + 1, 10 * k); if (x % k !== r) set.add(x); }
@@ -172,7 +175,7 @@
     variant: (task, rng, lp) => rest.generate(task.level, lp, rng, task.kind),
     render(stage, task, ctx) { mount(stage, ctx); if (task.kind === 'welche') cur.wrap.append(h('div', { class: 'c4-term', text: '? : ' + task.data.k + ' = … R ' + task.data.r })); },
     input(entry, task, submit) {
-      if (task.kind === 'rechne') return slotInput(entry, [[String(task.data.n), ':', String(task.data.k), '=', '_', 'R', '_']], submit, 2);
+      if (task.kind === 'rechne') return slotInput(entry, [[String(task.data.n), ':', String(task.data.k), '=', '_', 'R', '_']], submit, task.data.n > 99 ? 3 : 2);
       const api = LA.inputs.multi(entry, task.data.nums, submit), sol = api.solution; api.solution = t => sol(t.solution); return api;
     },
     resultText: resultText('rest')
@@ -218,7 +221,18 @@
   const lcm = (a, b) => { let x = a; while (x % b) x += a; return x; };
   const forscher = {
     generate(level, lp, rng, forceKind) {
-      const kind = forceKind || rng.pick(FO), meta = { ab: 'III', competence: 'forschen' };
+      const kind = forceKind || (level === 6 ? rng.pick(['regel', 'teilbar']) : rng.pick(FO)), meta = { ab: 'III', competence: 'forschen' };
+      if (kind === 'regel') {                              // W-C4 Fuchs: Teilbarkeitsregeln am Stellenwertmaterial begründen
+        const t = rng.pick(['2', '5', '10', '3', '9']), order = rng.shuffle(['a', 'b', 'c']), group = t === '3' || t === '9' ? 'qs' : 'end', v = { t };
+        return { key: 'regel' + t + order.join(''), kind, prompt: T('fo.regel.p.' + group, v), data: { t, group, vars: v }, answerType: 'choice', solution: 'a',
+          choices: order.map(o => ({ value: o, label: T('fo.regel.' + group + '.' + o, v) })), hints: [hint(1, 'fo.regel.h1.' + group, v, {}), hint(2, 'fo.regel.h2.' + group, v, {})], meta };
+      }
+      if (kind === 'teilbar') {
+        const n = rng.int(102, 999), divs = [2, 3, 5, 9, 10], sol = divs.filter(x => n % x === 0), hz = { h: Math.floor(n / 100), z: Math.floor(n / 10) % 10, e: n % 10 };
+        const v = Object.assign({ n, qs: hz.h + hz.z + hz.e, list: sol.length ? sol.join(', ') : T('fo.teilbar.keine') }, hz);
+        return { key: 'teilbar' + n, kind, prompt: T('fo.teilbar.p', v), data: { n, nums: divs, vars: v }, answerType: 'multi', solution: sol,
+          hints: [hint(1, 'fo.teilbar.h1', v, {}), hint(2, 'fo.teilbar.h2', v, {})], meta };
+      }
       if (kind === 'teiler') {
         const [a, b] = rng.pick(PAIRS), m = lcm(a, b), good = rng.shuffle(range(1, Math.floor(60 / m))).slice(0, rng.int(2, 3)).map(x => x * m), set = new Set(good);
         // Ablenker: nur durch eine der beiden Zahlen teilbar (oder durch keine)
@@ -249,7 +263,7 @@
     },
     check(task, ans) {
       const k = task.kind;
-      if (k === 'warum') return res(ans === 'a');
+      if (k === 'warum' || k === 'regel') return res(ans === 'a');
       if (k === 'anzahl') return res(Number(ans) === task.solution);
       if (k === 'max') { const a = Number(ans); return a === task.solution ? res(true) : res(false, a >= task.data.k ? 'REST_ZU_GROSS' : undefined); }
       const s = task.solution;
@@ -258,13 +272,26 @@
     },
     brief: ans => (Array.isArray(ans) ? (ans.length ? ans.join(', ') : 'nichts gewählt') : String(ans)),
     solve: task => task.solution,
-    label: task => { const d = task.data; return { teiler: 'Finde alle Zahlen, teilbar durch ' + d.a + ' und ' + d.b, warum: 'Begründe: teilbar durch 2, 3 und 4', anzahl: 'Anzahl bis ' + d.max + ', teilbar durch ' + d.a + ' und ' + d.b, reste: 'Finde alle Reste beim Teilen durch ' + d.k, max: 'Größter Rest beim Teilen durch ' + d.k }[task.kind]; },
+    label: task => { const d = task.data; if (task.kind === 'regel') return 'Begründe die Teilbarkeitsregel für ' + d.t; if (task.kind === 'teilbar') return 'Teiler von ' + d.n; return { teiler: 'Finde alle Zahlen, teilbar durch ' + d.a + ' und ' + d.b, warum: 'Begründe: teilbar durch 2, 3 und 4', anzahl: 'Anzahl bis ' + d.max + ', teilbar durch ' + d.a + ' und ' + d.b, reste: 'Finde alle Reste beim Teilen durch ' + d.k, max: 'Größter Rest beim Teilen durch ' + d.k }[task.kind]; },
     praise: task => T('fo.' + task.kind + '.ok', task.data.vars),
     variant: (task, rng, lp) => forscher.generate(task.level, lp, rng, task.kind),
-    render(stage, task, ctx) { const d = task.data, k = task.kind; mount(stage, ctx); cur.wrap.append(h('div', { class: 'c4-term', text: k === 'teiler' || k === 'anzahl' ? ': ' + d.a + '   und   : ' + d.b : k === 'warum' ? ': 2   : 3   : 4' : '? : ' + d.k + ' = … R ?' })); },
+    render(stage, task, ctx) {
+      const d = task.data, k = task.kind;
+      mount(stage, ctx);
+      if (k === 'regel' || k === 'teilbar') { cur.wrap.append(stellen(k === 'teilbar' ? d.n : d.group === 'qs' ? 312 : 340)); return; }
+      cur.wrap.append(h('div', { class: 'c4-term', text: k === 'teiler' || k === 'anzahl' ? ': ' + d.a + '   und   : ' + d.b : k === 'warum' ? ': 2   : 3   : 4' : '? : ' + d.k + ' = … R ?' }));
+    },
     input(entry, task, submit) { const api = LA.inputs.multi(entry, task.data.nums, submit), sol = api.solution; api.solution = t => sol(t.solution); return api; },
     resultText: resultText('forscher')
   };
+
+  /** Stellenwertmaterial einer dreistelligen Zahl: Hunderter (99 + 1), Zehner (9 + 1), Einer – für die Begründung der Regeln */
+  function stellen(n) {
+    const hz = [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10], name = ['H', 'Z', 'E'];
+    return h('div', { class: 'c4-stellen', role: 'img', 'aria-label': n + ': ' + hz[0] + ' Hunderter, ' + hz[1] + ' Zehner, ' + hz[2] + ' Einer' },
+      h('div', { class: 'c4-sterm', text: String(n) }),
+      h('div', { class: 'c4-scols' }, hz.map((x, i) => h('div', { class: 'c4-scol c4-s' + name[i] }, h('span', { class: 'c4-shead', text: name[i] }), h('span', { class: 'c4-sitems' }, range(1, x).map(() => h('span', { class: 'c4-sitem' })))))));
+  }
 
   LA.app = { modes: { verteilen, aufteilen, zuordnen, denmal, rest, restekoenig: { free: restekoenig }, forscher }, gen, judge, lcm };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

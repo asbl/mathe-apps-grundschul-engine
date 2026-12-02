@@ -134,6 +134,32 @@ async function run(browser, name) {
   ok((await bubble(page)).startsWith(`Richtig. ${d.n} : ${d.k} = ${d.q} Rest ${d.r}`), 'mit Rest gerechnet');
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
+  section('W-C4: Rest bis 1000, durch Zehnerzahlen, Teilbarkeitsregeln (Fuchs)');
+  t = await seek(page, '?embed=1&profil=S&modus=rest&stufe=6', () => true);
+  d = t.data;
+  ok(d.n >= 100 && d.n <= 999 && d.r > 0, 'Stufe 6: ' + d.n + ' : ' + d.k);
+  if (full) await shotAll(page, 'rest_gross');
+  await fill(page, [d.q - 1, d.r + d.k]);
+  eq(await errs(page), ['REST_ZU_GROSS'], 'Rest zu groß erkannt');
+  await fill(page, [d.q, d.r]);
+  ok((await bubble(page)).startsWith('Richtig. ' + d.n + ' : ' + d.k + ' = ' + d.q + ' Rest ' + d.r), 'dreistellig mit Rest');
+  t = await seek(page, '?embed=1&profil=S&modus=denmal&stufe=7', () => true);
+  d = t.data;
+  ok(d.k % 10 === 0, 'durch Zehnerzahl: ' + d.n + ' : ' + d.k);
+  await fill(page, [d.q, d.q]);
+  ok((await bubble(page)).startsWith('Richtig.'), 'geteilt, denn mal mit Zehnerzahlen');
+  t = await seek(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=6', x => x.kind === 'teilbar' && x.solution.length >= 2);
+  d = t.data;
+  eq(await page.locator('.c4-scol').count(), 3, 'Stellenwertmaterial H Z E');
+  if (full) await shotAll(page, 'teilbar');
+  for (const x of t.solution) await page.locator('.chip-num', { hasText: new RegExp('^' + x + '$') }).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig. ' + d.n + ' ist teilbar durch'), 'Teiler gefunden: ' + t.solution.join(', '));
+  t = await seek(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=6', x => x.kind === 'regel' && x.data.group === 'qs');
+  await page.locator('.choice', { hasText: 'Neuner' }).first().click();
+  eq(await bubble(page), 'Richtig begründet.', 'Quersummenregel am Material begründet');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
   section('7 Teiler-Forscher (Fuchs)');
   await start(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=4&seed=2&runde=24');
   const kinds = new Set();

@@ -9,12 +9,12 @@ Datei: `dist/c4_teilen.html` · Klassen 2–3 · Komponenten: `cover` (Vorrat, T
 | 1 | `verteilen` Verteilen an Teller | Vorrat reihum austeilen (Teller antippen oder „Runde austeilen“), dann `14 : 4 = _ R _` ausfüllen | 1, 3, 4 | alle |
 | 2 | `aufteilen` Aufteilen in Tüten | „Tüte füllen“ packt eine Gruppe ab; Zahl der Tüten (und Rest) eintragen | 2, 3, 4 | alle |
 | 3 | `zuordnen` Aufteilen oder Verteilen? | Geschichte lesen und die Grundvorstellung wählen | 2–4 | alle |
-| 4 | `denmal` Geteilt, denn mal | `42 : 6 = _`, denn `_ · 6 = 42` | 3, 5 | alle |
-| 5 | `rest` Rest-Rätsel | Zahlen mit einem bestimmten Rest finden · mit Rest rechnen | 4 | alle |
+| 4 | `denmal` Geteilt, denn mal | `42 : 6 = _`, denn `_ · 6 = 42` | 3, 5, 7 | alle |
+| 5 | `rest` Rest-Rätsel | Zahlen mit einem bestimmten Rest finden · mit Rest rechnen | 4, 6 | alle |
 | 6 | `restekoenig` Restekönig 👥 | zweistellige Zahl würfeln, Divisor 2–9 wählen, der Rest sind Punkte (fünf Runden je Kind) | – | alle |
-| 7 | `forscher` Teiler-Forscher 🦊 | Finde alle Zahlen, die durch zwei Zahlen teilbar sind · Begründe die 12er-Reihe · Anzahl bis zu einer Grenze · Finde alle möglichen Reste · größter Rest | 4 | Fuchs |
+| 7 | `forscher` Teiler-Forscher 🦊 | Finde alle Zahlen, die durch zwei Zahlen teilbar sind · Begründe die 12er-Reihe · Anzahl bis zu einer Grenze · Finde alle möglichen Reste · größter Rest  · Stufe 6: Teilbarkeitsregeln (2, 5, 10, 3, 9) am Stellenwertmaterial begründen, Teiler einer Zahl finden | 4, 6 | Fuchs |
 
-Stufen (`stufe=`): 1 Verteilen auf 2 und 3 · 2 Aufteilen · 3 alle Reihen ohne Rest · 4 mit Rest · 5 Zehnerzahlen.
+Stufen (`stufe=`): 1 Verteilen auf 2 und 3 · 2 Aufteilen · 3 alle Reihen ohne Rest · 4 mit Rest · 5 Zehnerzahlen · 6 mit Rest bis 1000 im Kopf (437 : 6) · 7 durch Zehnerzahlen (480 : 60) (W-C4, Klasse 4).
 
 ## Material
 

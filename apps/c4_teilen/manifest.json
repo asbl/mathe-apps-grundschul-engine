@@ -3,7 +3,7 @@
   "file": "c4_teilen.html",
   "title": "Aufteilen und Verteilen",
   "subtitle": "Division verstehen: verteilen, aufteilen, geteilt denn mal, Rest",
-  "klassen": [2, 3],
+  "klassen": [2, 3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],
@@ -12,17 +12,19 @@
     {"id": "verteilen", "title": "Verteilen an Teller", "phase": 1, "ab": "I", "levels": [1, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "aufteilen", "title": "Aufteilen in Tüten", "phase": 1, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zuordnen", "title": "Aufteilen oder Verteilen?", "phase": 2, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "denmal", "title": "Geteilt, denn mal", "phase": 4, "ab": "I", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "rest", "title": "Rest-Rätsel", "phase": 4, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "denmal", "title": "Geteilt, denn mal", "phase": 4, "ab": "I", "levels": [3, 5, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rest", "title": "Rest-Rätsel", "phase": 4, "ab": "II", "levels": [4, 6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "restekoenig", "title": "Restekönig", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Teiler-Forscher", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Teiler-Forscher", "ab": "III", "levels": [4, 6], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Verteilen auf 2 und 3", "zr": 30},
     {"id": 2, "title": "Aufteilen", "zr": 30},
     {"id": 3, "title": "Alle Reihen ohne Rest", "zr": 100},
     {"id": 4, "title": "Mit Rest", "zr": 100},
-    {"id": 5, "title": "Zehnerzahlen", "zr": 1000}
+    {"id": 5, "title": "Zehnerzahlen", "zr": 1000},
+    {"id": 6, "title": "Mit Rest bis 1000 (437 : 6)", "zr": 1000},
+    {"id": 7, "title": "Durch Zehnerzahlen (480 : 60)", "zr": 1000}
   ],
   "settings": {},
   "errorCodes": {
