@@ -33,7 +33,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Rechteck zerlegen', 'Malkreuz füllen', 'Mal 10, mal 100 und Zehnerzahlen', 'Geschickt zerlegen beim Teilen', 'Notizzettel nutzen', 'Klecksaufgaben', 'Zerlegungs-Wettstreit'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Rechteck zerlegen', 'Malkreuz füllen', 'Mal 10, mal 100 und Zehnerzahlen', 'Geschickt zerlegen beim Teilen', 'Notizzettel nutzen', 'Klecksaufgaben', 'Zerlegungs-Wettstreit', 'Malkreuz → schriftlich'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Zerlege-Forscher'), 'Fuchs: Zerlege-Forscher');
@@ -140,6 +140,33 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'kleckse_faktor');
   await type(page, t.solution);
   ok((await bubble(page)).startsWith('Richtig.'), 'verdeckter Faktor gefunden');
+
+  section('W-C5: Malkreuz 2 × 2, bis 10 000, Malkreuz → schriftlich');
+  t = await seek(page, '?embed=1&profil=S&modus=malkreuz&stufe=7', () => true);
+  d = t.data;
+  eq([await page.locator('.c5-prod').count(), await page.locator('.c5-head').count()], [4, 5], 'Malkreuz 2 × 2 (vier Felder)');
+  if (full) await shotAll(page, 'malkreuz_2x2');
+  const w2 = t.solution.slice(); w2[4] = d.p - w2[3];
+  await fill(page, w2);
+  eq(await errs(page), ['TEILPRODUKT_FEHLT'], 'ein Teilprodukt in der Summe vergessen');
+  await fill(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Malkreuz 2 × 2: ' + d.a + ' · ' + d.n + ' = ' + d.p);
+  t = await seek(page, '?embed=1&profil=S&modus=bruecke&stufe=7', () => true);
+  d = t.data;
+  const colors = await page.evaluate(() => [...document.querySelectorAll('.c5-prod')].map(e => getComputedStyle(e).backgroundColor));
+  const rowColors = await page.evaluate(() => [...document.querySelectorAll('.c5-wline.c5-col0, .c5-wline.c5-col1')].map(e => getComputedStyle(e).backgroundColor));
+  eq([colors[0], colors[1]], [rowColors[0], rowColors[1]], 'gleiche Teilprodukte gleichfarbig: Spalte im Malkreuz = Zeile schriftlich');
+  if (full) await shotAll(page, 'bruecke');
+  await fill(page, [t.solution[0] / 10, t.solution[1], t.solution[2]]);
+  eq(await errs(page), ['NULL_FEHLER'], 'Null vergessen (34 · 2 statt 34 · 20)');
+  await fill(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig. Gleiche Farbe'), 'Brücke: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=notiz&stufe=9', () => true);
+  d = t.data;
+  ok(d.n >= 1000 && (await page.locator('.c5-zrow').allTextContents()).some(x => x.startsWith('1000 ·') || x.startsWith('500 ·') || x.startsWith('200 ·')), 'Notizzettel mit großen Vielfachen bei ' + d.n + ' : ' + d.k);
+  await type(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Notizzettel bis 10 000');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('8 Zerlege-Forscher (Fuchs)');
   await start(page, '?embed=1&profil=Fuchs&modus=forscher&stufe=3&seed=2&runde=24');

@@ -1,4 +1,10 @@
 {
+  "br.p": "{a} · {n}: Das Malkreuz ist fertig. Schreibe die Teilergebnisse und das Ergebnis schriftlich.",
+  "br.written": "schriftliches Verfahren",
+  "br.h1": "Die Spalte mit {t} ergibt zusammen {c1}. Die Spalte mit {e} ergibt {c2}.",
+  "br.h2": "{a} · {t} = {r1}, {a} · {e} = {r2}, zusammen {p}.",
+  "br.ok": "Richtig. Gleiche Farbe, gleiche Zahl: {r1} + {r2} = {p}.",
+  "res.bruecke.3": "Stark! Du siehst das Malkreuz im schriftlichen Rechnen wieder.",
   "re.p": "Zerlege das Rechteck geschickt. Wie viel ist {a} · {n}?",
   "re.aria": "Rechteck {a} mal {n}, zerlegt in {x} und {y}",
   "re.h1": "Zerlege {n} in Zehner und Einer: {t} und {e}.",

@@ -77,3 +77,11 @@
   .c5-panels{ grid-template-columns:1fr; }
   .c5-rpart{ height:calc(var(--c5-rows) * 1rem); background-size:100% 1rem; }
 }
+/* W-C5: Malkreuz → schriftlich, gleiche Teilprodukte gleichfarbig */
+.c5-bridge{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1.2rem; }
+.c5-cell.c5-col0, .c5-wline.c5-col0, .c5-slot.c5-col0{ background:#dbe8f8; }
+.c5-cell.c5-col1, .c5-wline.c5-col1, .c5-slot.c5-col1{ background:#fde3cc; }
+.c5-written{ display:flex; flex-direction:column; align-items:flex-end; gap:.3rem; padding:.5rem .8rem; border:.14rem solid var(--line); border-radius:.6rem; background:#fff; font-size:1.5rem; font-weight:700; }
+.c5-wline{ display:flex; align-items:center; gap:.5rem; padding:.1rem .4rem; border-radius:.4rem; }
+.c5-wsum{ border-top:.18rem solid #2f3437; padding-top:.3rem; }
+.c5-wnote{ font-size:max(20px,1rem); font-weight:400; color:#5d6165; }

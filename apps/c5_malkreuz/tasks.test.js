@@ -15,19 +15,29 @@ const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= m
 
 const digitsParts = n => String(n).split('').map((d, i, a) => +d * 10 ** (a.length - 1 - i)).filter(Boolean);
 const mulBase = (d, level, lp) => {
+  if (level === 7) { int(d.a, 12, 99); int(d.n, 12, 99); assert.ok(d.a % 10 && d.n % 10); assert.strictEqual(d.p, d.a * d.n); return; }      // W-C5: ZE · ZE
   int(d.a, 2, 9); assert.strictEqual(d.p, d.a * d.n); assert.ok(d.n % 10 !== 0);
-  if (level === 2) int(d.n, 12, 99); else int(d.n, 112, 999);
+  if (level === 2) int(d.n, 12, 99); else if (level === 8) int(d.n, 1012, 4999); else int(d.n, 112, 999);
   if (lp === 'F') assert.ok(d.a <= 5 && d.n % 10 <= 5);
   assert.ok(d.p <= 9999);
 };
 const divBase = (d, level, lp) => {
   int(d.k, 2, 9); assert.strictEqual(d.q * d.k + d.r, d.n); assert.ok(d.r < d.k, 'Rest < Divisor'); assert.strictEqual(d.r > 0, level === 5);
-  if (level === 6) int(d.n, 100, 999); else int(d.n, 22, 99);
+  if (level === 9) int(d.n, 1000, 9999); else if (level === 6) int(d.n, 100, 999); else int(d.n, 22, 99);
   assert.ok(d.q >= 11);
-  assert.strictEqual(d.p1 + d.p2, d.q * d.k); assert.ok(d.p1 % d.k === 0 && d.p2 % d.k === 0 && d.p1 > 0 && d.p2 > 0, 'geschickte Zerlegung: beide Teile teilbar'); assert.strictEqual(d.q1 + d.q2, d.q); assert.ok(d.q1 % 10 === 0);
+  assert.strictEqual(d.p1 + d.p2, d.q * d.k); assert.ok(d.p1 % d.k === 0 && d.p2 % d.k === 0 && d.p1 > 0 && d.p2 > 0, 'geschickte Zerlegung: beide Teile teilbar'); assert.strictEqual(d.q1 + d.q2, d.q); assert.ok(d.q1 % 10 === 0); if (level === 9) assert.ok(d.p1 >= d.n / 2, 'große Zahl vom Notizzettel zuerst');
   assert.ok(LA.app.zettel(d.n, d.k).every(x => x % d.k === 0 && x <= d.n));
 };
 const VERIFY = {
+  bruecke(t, level, lp) {
+    const d = t.data; mulBase(d, 7, lp);
+    assert.deepStrictEqual(t.solution, [d.a * d.cs[0], d.a * d.cs[1], d.p]);
+    // gleiche Farbe, gleiche Zahl: Spalte im Malkreuz = Zeile im schriftlichen Verfahren
+    for (let j = 0; j < 2; j++) assert.strictEqual(d.rs.reduce((x, r) => x + r * d.cs[j], 0), t.solution[j]);
+    assert.strictEqual(M.bruecke.check(t, [t.solution[0] / 10, t.solution[1], d.p]).errorCode, 'NULL_FEHLER');
+    assert.strictEqual(M.bruecke.check(t, [t.solution[0], t.solution[1], t.solution[0]]).errorCode, 'TEILPRODUKT_FEHLT');
+    return 'b' + (d.a % 10) % 3 + (d.n % 10) % 3;
+  },
   rechteck(t, level, lp) {
     const d = t.data, v = d.vars; mulBase(d, 2, lp); assert.strictEqual(t.solution, d.p);
     assert.strictEqual(v.t + v.e, d.n); assert.strictEqual(v.pt + v.pe, d.p); assert.ok(v.t % 10 === 0 && v.e < 10);
@@ -39,6 +49,13 @@ const VERIFY = {
   },
   malkreuz(t, level, lp) {
     const d = t.data; mulBase(d, level, lp);
+    if (level === 7) {
+      assert.deepStrictEqual([d.rs, d.cs], [digitsParts(d.a), digitsParts(d.n)]);
+      const prods = d.rs.flatMap(r => d.cs.map(c => r * c)); assert.deepStrictEqual(t.solution, prods.concat([d.p])); assert.strictEqual(prods.reduce((x, y) => x + y, 0), d.p, 'vier Teilprodukte ergeben das Produkt');
+      const w = t.solution.slice(); w[0] = w[0] / 10; assert.strictEqual(M.malkreuz.check(t, w).errorCode, 'NULL_FEHLER');
+      const u = t.solution.slice(); u[4] = d.p - prods[3]; assert.strictEqual(M.malkreuz.check(t, u).errorCode, 'TEILPRODUKT_FEHLT');
+      return 'zz' + (d.a % 10) % 3 + (d.n % 10) % 3;
+    }
     assert.deepStrictEqual(d.ps, digitsParts(d.n)); assert.deepStrictEqual(d.prods, d.ps.map(x => d.a * x));
     assert.deepStrictEqual(t.solution, d.prods.concat([d.p])); assert.strictEqual(d.prods.reduce((a, b) => a + b, 0), d.p);
     const w = t.solution.slice(); w[0] = d.a * Number(String(d.ps[0]).replace(/0+$/, ''));
@@ -89,7 +106,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { rechteck: 'mal', malkreuz: 'mal', zehner: 'zehner', teilen: 'teilen', notiz: 'teilen', kleckse: 'mal', forscher: 'forschen' };
+const COMP = { bruecke: 'mal', rechteck: 'mal', malkreuz: 'mal', zehner: 'zehner', teilen: 'teilen', notiz: 'teilen', kleckse: 'mal', forscher: 'forschen' };
 /* F-Profil rechnet mit den Faktoren 2 bis 5: Klassen nach Faktor bzw. Divisor */
 const LIMIT = { rechteck: 0.30, malkreuz: 0.30, teilen: 0.36, notiz: 0.36, kleckse: 0.40, zehner: 0.36 };
 const pools = {};

@@ -25,5 +25,8 @@ Klecksaufgaben: Ein Feld des Malkreuzes ist verdeckt, ein Teil, ein Teilprodukt 
 ## Übung: wettstreit
 Ein Partnerspiel: Beide Kinder zerlegen dieselbe Zahl in Vielfache des Teilers. Wer braucht weniger Schritte? Große Teile sind geschickter, das erleben die Kinder im Spiel.
 
+## Übung: bruecke
+Malkreuz → schriftlich (Klasse 4): Neben dem fertigen Malkreuz 2 × 2 steht das schriftliche Verfahren. Gleiche Teilprodukte haben dieselbe Farbe: Die Spalte „20“ im Malkreuz ergibt dieselbe Zahl wie die erste Zeile im schriftlichen Rechnen. So wird das schriftliche Verfahren (App C6) verständlich.
+
 ## Übung: forscher
 Zerlege-Forscher: Warum rechnet Ida 7 · 49 als 7 · 50 − 7? Finde alle geschickten Zerlegungen. Wie viele Zerlegungen gibt es? Ein großes Malkreuz für zweistellige mal zweistellige Zahlen. Die Kinder vergleichen Wege und begründen.

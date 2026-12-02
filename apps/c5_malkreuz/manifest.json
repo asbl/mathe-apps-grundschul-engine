@@ -3,19 +3,20 @@
   "file": "c5_malkreuz.html",
   "title": "Malkreuz",
   "subtitle": "Halbschriftlich multiplizieren und dividieren: zerlegen, Teilaufgaben rechnen, zusammensetzen",
-  "klassen": [3],
+  "klassen": [3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],
   "related": ["c2", "c3", "c4"],
   "modes": [
     {"id": "rechteck", "title": "Rechteck zerlegen", "phase": 1, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "malkreuz", "title": "Malkreuz füllen", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "malkreuz", "title": "Malkreuz füllen", "phase": 2, "ab": "I", "levels": [2, 3, 7, 8], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zehner", "title": "Mal 10, mal 100 und Zehnerzahlen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "teilen", "title": "Geschickt zerlegen beim Teilen", "phase": 2, "ab": "II", "levels": [4, 6], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "notiz", "title": "Notizzettel nutzen", "phase": 4, "ab": "I", "levels": [4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "teilen", "title": "Geschickt zerlegen beim Teilen", "phase": 2, "ab": "II", "levels": [4, 6, 9], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "notiz", "title": "Notizzettel nutzen", "phase": 4, "ab": "I", "levels": [4, 5, 6, 9], "profiles": ["F", "S", "Fuchs"]},
     {"id": "kleckse", "title": "Klecksaufgaben", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wettstreit", "title": "Zerlegungs-Wettstreit", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bruecke", "title": "Malkreuz → schriftlich", "phase": 3, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Zerlege-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -24,7 +25,10 @@
     {"id": 3, "title": "Einer mal Hunderter-Zehner-Einer", "zr": 10000},
     {"id": 4, "title": "Zehner-Einer geteilt durch Einer, ohne Rest", "zr": 100},
     {"id": 5, "title": "Geteilt mit Rest", "zr": 100},
-    {"id": 6, "title": "Hunderter-Zehner-Einer geteilt durch Einer", "zr": 1000}
+    {"id": 6, "title": "Hunderter-Zehner-Einer geteilt durch Einer", "zr": 1000},
+    {"id": 7, "title": "Zehner-Einer mal Zehner-Einer (Malkreuz 2 × 2)", "zr": 10000},
+    {"id": 8, "title": "Einer mal Tausender bis 10 000", "zr": 10000},
+    {"id": 9, "title": "Tausender geteilt durch Einer bis 10 000", "zr": 10000}
   ],
   "settings": {},
   "errorCodes": {
@@ -34,7 +38,7 @@
     "REST_ZU_GROSS": "Rest ist so groß wie der Divisor oder größer"
   },
   "competences": [
-    {"id": "mal", "title": "Halbschriftlich multiplizieren (Malkreuz)", "modes": ["rechteck", "malkreuz", "kleckse"],
+    {"id": "mal", "title": "Halbschriftlich multiplizieren (Malkreuz)", "modes": ["rechteck", "malkreuz", "kleckse", "bruecke"],
      "hefte": {"standard": ["K3.halbschriftlich_multiplizieren S. ?", "K3.halbschriftlich_dividieren S. ?"], "F": ["K3.halbschriftlich_multiplizieren S. ?"]}},
     {"id": "zehner", "title": "Mit 10, 100 und Zehnerzahlen multiplizieren", "modes": ["zehner"],
      "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},

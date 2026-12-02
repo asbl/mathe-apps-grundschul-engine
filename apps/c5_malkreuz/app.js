@@ -17,6 +17,8 @@
   /** Malaufgabe a · n einer Stufe */
   function mul(level, lp, rng) {
     const F = lp === 'F';
+    if (level === 7) for (;;) { const a = rng.int(12, F ? 49 : 99), n = rng.int(12, F ? 49 : 99); if (a % 10 && n % 10) return { a, n, p: a * n }; }      // W-C5: ZE · ZE (Malkreuz 2 × 2)
+    if (level === 8) for (;;) { const a = rng.int(2, F ? 5 : 9), n = rng.int(1012, Math.floor(9999 / a)), zero = String(n).includes('0'); if (n % 10 !== 0 && !(F && n % 10 > 5) && (!zero || rng.chance(0.2))) return { a, n, p: a * n }; }      // E · TZHE bis 10 000 (selten mit Null)
     for (;;) {
       const a = rng.int(2, F ? 5 : 9);
       const n = level === 2 ? rng.int(12, F ? 49 : 99) : rng.int(112, F ? 399 : 999);
@@ -38,7 +40,7 @@
     for (;;) {
       // erst der Divisor, dann ein Quotient aus dem dazu passenden Bereich (sonst käme der Divisor 2 viel häufiger vor)
       const k = rng.int(2, F ? 5 : 9), r = level === 5 ? rng.int(1, k - 1) : 0;
-      const lo = level === 6 ? Math.max(21, Math.ceil(100 / k)) : 11, hi = level === 6 ? Math.min(F ? 99 : 199, Math.floor(999 / k)) : Math.floor((99 - r) / k);
+      const lo = level === 9 ? Math.ceil(1000 / k) : level === 6 ? Math.max(21, Math.ceil(100 / k)) : 11, hi = level === 9 ? Math.min(F ? 999 : 4999, Math.floor(9999 / k)) : level === 6 ? Math.min(F ? 99 : 199, Math.floor(999 / k)) : Math.floor((99 - r) / k);      // Stufe 9: TZHE : E bis 10 000
       if (hi < lo) continue;
       const q = rng.int(lo, hi), n = k * q + r;
       if (q % 10 === 0 || (F && level === 6 && q % 10 > 3)) continue;
@@ -46,9 +48,9 @@
     }
   }
   /** Notizzettel: Vielfache des Divisors (1, 2, 5, 10, 20, 50, 100 mal), die in n passen */
-  const zettel = (n, k) => [1, 2, 5, 10, 20, 50, 100].map(m => m * k).filter(x => x <= n);
+  const zettel = (n, k) => [1, 2, 5, 10, 20, 50, 100].concat(n >= 1000 ? [200, 500, 1000] : []).map(m => m * k).filter(x => x <= n);
   /** geschickte Zerlegung: größtes Zehnerfaches des Divisors und der Rest */
-  function split(n, k) { const q = Math.floor(n / k), big = q >= 100 ? 100 * Math.floor(q / 100) : 10 * Math.floor(q / 10), p1 = big * k; return { p1, p2: q * k - p1, q1: big, q2: q - big }; }
+  function split(n, k) { const q = Math.floor(n / k), big = q >= 1000 ? 1000 * Math.floor(q / 1000) : q >= 100 ? 100 * Math.floor(q / 100) : 10 * Math.floor(q / 10), p1 = big * k; return { p1, p2: q * k - p1, q1: big, q2: q - big }; }
 
   /* ---------- Darstellung ---------- */
   let cur = null;
@@ -78,6 +80,14 @@
     const grid = h('div', { class: 'c5-cross', style: '--c5-n:' + (ps.length + 1), role: 'img', 'aria-label': 'Malkreuz ' + a + ' · ' + ps.join(' + ') },
       cell('·', 'c5-head c5-corner'), ps.map((x, i) => cell(o.blot === 'kopf' && o.at === i ? h('span', { class: 'c5-blot', 'aria-label': 'Klecks' }) : String(x), 'c5-head')),
       cell(o.blot === 'faktor' ? h('span', { class: 'c5-blot', 'aria-label': 'Klecks' }) : String(a), 'c5-head'), ps.map((x, i) => cell(o.blot === 'prod' && o.at === i ? h('span', { class: 'c5-blot', 'aria-label': 'Klecks' }) : cells[i], 'c5-prod')));
+    return h('div', { class: 'c5-crossbox' }, grid, sum === undefined ? null : h('div', { class: 'c5-sumrow' }, h('span', { class: 'c5-sumlabel', text: T('mk.sum') }), cell(sum, 'c5-sum')));
+  }
+  /** Malkreuz 2 × 2 (W-C5): Zeilen = Teile des ersten Faktors, Spalten = Teile des zweiten; Spalten farbig (gleiche Farbe wie die Zeile im schriftlichen Verfahren) */
+  function cross2(rs, cs, cells, sum, colored) {
+    const cell = (c, cls) => h('div', { class: 'c5-cell ' + (cls || '') }, c == null ? '' : c);
+    const grid = h('div', { class: 'c5-cross', style: '--c5-n:' + (cs.length + 1), role: 'img', 'aria-label': 'Malkreuz ' + rs.join(' + ') + ' · ' + cs.join(' + ') },
+      cell('·', 'c5-head c5-corner'), cs.map((x, j) => cell(String(x), 'c5-head' + (colored ? ' c5-col' + j : ''))),
+      rs.flatMap((r, i) => [cell(String(r), 'c5-head')].concat(cs.map((x, j) => cell(cells[i * cs.length + j], 'c5-prod' + (colored ? ' c5-col' + j : ''))))));
     return h('div', { class: 'c5-crossbox' }, grid, sum === undefined ? null : h('div', { class: 'c5-sumrow' }, h('span', { class: 'c5-sumlabel', text: T('mk.sum') }), cell(sum, 'c5-sum')));
   }
   const note = (n, k) => h('div', { class: 'c5-zettel' }, h('div', { class: 'c5-zhead', text: T('te.zettel') }), zettel(n, k).map(x => h('div', { class: 'c5-zrow', text: x / k + ' · ' + k + ' = ' + x })));
@@ -131,6 +141,12 @@
      ===================================================================================================== */
   const malkreuz = {
     generate(level, lp, rng) {
+      if (level === 7) {
+        const d = mul(7, lp, rng), rs = parts(d.a), cs = parts(d.n), prods = rs.flatMap(r => cs.map(c => r * c));
+        const v = Object.assign({ terms: rs.flatMap(r => cs.map(c => r + ' · ' + c)).join(', '), list: rs.flatMap((r, i) => cs.map((c, j) => r + ' · ' + c + ' = ' + prods[i * cs.length + j])).join(', '), sum: prods.join(' + ') }, d);
+        return { key: 'mk2' + d.a + 'x' + d.n, kind: 'zwei', prompt: T('mk.p', v), data: Object.assign({ rs, cs, ps: cs, prods, vars: v }, d), answerType: 'component', solution: prods.concat([d.p]),
+          hints: [hint(1, 'mk.h1', v, {}), hint(2, 'mk.h2', v, {})], meta: { ab: 'I', competence: 'mal' } };
+      }
       const d = mul(level, lp, rng), ps = parts(d.n), prods = ps.map(x => d.a * x);
       const v = Object.assign({ terms: ps.map(x => d.a + ' · ' + x).join(', '), list: ps.map((x, i) => d.a + ' · ' + x + ' = ' + prods[i]).join(', '), sum: prods.join(' + ') }, d);
       return { key: 'mk' + d.a + 'x' + d.n, prompt: T('mk.p', v), data: Object.assign({ ps, prods, vars: v }, d), answerType: 'component', solution: prods.concat([d.p]),
@@ -139,6 +155,12 @@
     check(task, ans) {
       const d = task.data, a = ans || [], s = task.solution;
       if (s.every((x, i) => a[i] === x)) return res(true);
+      if (d.rs) {                                         // 2 × 2: Null-Fehler in einem Feld · ein Teilprodukt fehlt in der Summe
+        const k2 = d.prods.length;
+        if (d.prods.some((x, i) => a[i] !== x && x % 10 === 0 && (a[i] * 10 === x || a[i] * 100 === x || a[i] === x * 10))) return res(false, 'NULL_FEHLER');
+        if (d.prods.every((x, i) => a[i] === x) && a[k2] !== d.p && d.prods.some(x => a[k2] === d.p - x)) return res(false, 'TEILPRODUKT_FEHLT');
+        return res(false, d.prods.every((x, i) => a[i] === x) ? mulCode(d.a, d.n, a[k2]) : undefined);
+      }
       const k = d.ps.length;
       if (d.ps.some((x, i) => x >= 10 && a[i] !== s[i] && (a[i] === d.a * strip(x) || a[i] * 10 === s[i] || a[i] === s[i] * 10 || a[i] * 100 === s[i]))) return res(false, 'NULL_FEHLER');
       if (d.ps.some((x, i) => a[i] === x) || (d.ps.every((x, i) => a[i] === s[i]) && a[k] !== d.p && a[k] < d.p && s.slice(0, k).some(x => a[k] === d.p - x || a[k] === x))) return res(false, 'TEILPRODUKT_FEHLT');
@@ -151,6 +173,7 @@
     render(stage, task, ctx) {
       const d = task.data;
       mount(stage, ctx);
+      if (d.rs) { cur.targets = d.prods.map(() => h('span', { class: 'c5-slot' })).concat([h('span', { class: 'c5-slot' })]); cur.wrap.append(cross2(d.rs, d.cs, cur.targets.slice(0, d.prods.length), cur.targets[d.prods.length])); return; }
       cur.targets = d.ps.map(() => h('span', { class: 'c5-slot' })).concat([h('span', { class: 'c5-slot' })]);
       cur.wrap.append(cross(d.a, d.ps, cur.targets.slice(0, d.ps.length), cur.targets[d.ps.length]));
     },
@@ -221,7 +244,7 @@
         const msg = teilen.advise(task, vals);
         if (msg) { cur.note.textContent = msg; cur.soft = true; LA.app.softNotes = (LA.app.softNotes || 0) + 1; return; }      // Hinweis statt „falsch“
         cur.note.textContent = ''; submit({ v: vals, soft: cur.soft });
-      }, 3, cur.targets);
+      }, task.data.n >= 1000 ? 4 : 3, cur.targets);
       return api;
     },
     resultText: resultText('teilen')
@@ -233,7 +256,7 @@
   const notiz = {
     generate(level, lp, rng) {
       const d = divi(level, lp, rng), s = split(d.n, d.k), v = Object.assign({ m: d.q * d.k }, d, s), rest = d.r > 0;
-      return { key: 'no' + d.n + ':' + d.k, prompt: T('no.p', v), data: Object.assign({ vars: v }, d, s), answerType: rest ? 'component' : 'number', solution: rest ? [d.q, d.r] : d.q, maxLen: 3,
+      return { key: 'no' + d.n + ':' + d.k, prompt: T('no.p', v), data: Object.assign({ vars: v }, d, s), answerType: rest ? 'component' : 'number', solution: rest ? [d.q, d.r] : d.q, maxLen: d.n >= 1000 ? 4 : 3,
         hints: [hint(1, 'no.h1', v, {}), hint(2, rest ? 'no.h2.rest' : 'no.h2', v, {})], meta: { ab: level === 4 ? 'I' : 'II', competence: 'teilen' } };
     },
     check(task, ans) {
@@ -253,6 +276,43 @@
     },
     input: (entry, task, submit) => cellInput(entry, 2, submit, 2, cur.targets),
     resultText: resultText('notiz')
+  };
+
+  /* =====================================================================================================
+     W-C5  Malkreuz → schriftlich (Verstehensbrücke zu C6): 34 · 26 im Malkreuz und schriftlich; gleiche Teilprodukte gleichfarbig
+           (Spalte 20 im Malkreuz = Zeile 34 · 20 = 680 im schriftlichen Verfahren, Spalte 6 = Zeile 34 · 6 = 204)
+     ===================================================================================================== */
+  const bruecke = {
+    generate(level, lp, rng) {
+      const d = mul(7, lp, rng), rs = parts(d.a), cs = parts(d.n), prods = rs.flatMap(r => cs.map(c => r * c)), rows = cs.map(c => d.a * c);
+      const v = Object.assign({ r1: rows[0], r2: rows[1], t: cs[0], e: cs[1], c1: rs.map(r => r * cs[0]).join(' + '), c2: rs.map(r => r * cs[1]).join(' + ') }, d);
+      return { key: 'br' + d.a + 'x' + d.n, prompt: T('br.p', v), data: Object.assign({ rs, cs, prods, rows, vars: v }, d), answerType: 'component', solution: rows.concat([d.p]),
+        hints: [hint(1, 'br.h1', v, {}), hint(2, 'br.h2', v, {})], meta: { ab: 'II', competence: 'mal' } };
+    },
+    check(task, ans) {
+      const d = task.data, a = ans || [];
+      if (a[0] === d.rows[0] && a[1] === d.rows[1] && a[2] === d.p) return res(true);
+      if (a[0] * 10 === d.rows[0]) return res(false, 'NULL_FEHLER');                       // 34 · 2 statt 34 · 20
+      if (a[0] === d.rows[0] && a[1] === d.rows[1] && (a[2] === d.rows[0] || a[2] === d.rows[1])) return res(false, 'TEILPRODUKT_FEHLT');
+      return res(false);
+    },
+    brief: ans => (ans || []).join(', '),
+    solve: task => task.solution,
+    label: task => 'Malkreuz → schriftlich: ' + task.data.a + ' · ' + task.data.n,
+    praise: task => T('br.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data, s = cls => h('span', { class: 'c5-slot ' + (cls || '') });
+      mount(stage, ctx);
+      cur.targets = [s('c5-col0'), s('c5-col1'), s('')];
+      const written = h('div', { class: 'c5-written', role: 'group', 'aria-label': T('br.written') },
+        h('div', { class: 'c5-wline c5-whead', text: d.a + ' · ' + d.n }),
+        h('div', { class: 'c5-wline c5-col0' }, cur.targets[0], h('span', { class: 'c5-wnote', text: '(' + d.a + ' · ' + d.cs[0] + ')' })),
+        h('div', { class: 'c5-wline c5-col1' }, cur.targets[1], h('span', { class: 'c5-wnote', text: '(' + d.a + ' · ' + d.cs[1] + ')' })),
+        h('div', { class: 'c5-wline c5-wsum' }, cur.targets[2]));
+      cur.wrap.append(h('div', { class: 'c5-bridge' }, cross2(d.rs, d.cs, d.prods.map(String), undefined, true), written));
+    },
+    input: (entry, task, submit) => cellInput(entry, 3, submit, 4, cur.targets),
+    resultText: resultText('bruecke')
   };
 
   /* =====================================================================================================
@@ -366,5 +426,5 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { rechteck, malkreuz, zehner, teilen, notiz, kleckse, wettstreit: { free: wettstreit }, forscher }, parts, mul, divi, mulCode, zettel, split };
+  LA.app = { modes: { rechteck, malkreuz, zehner, teilen, notiz, kleckse, wettstreit: { free: wettstreit }, forscher, bruecke }, parts, mul, divi, mulCode, zettel, split };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
