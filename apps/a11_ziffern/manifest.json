@@ -1,0 +1,51 @@
+{
+  "id": "a11",
+  "file": "a11_ziffern.html",
+  "title": "Ziffern-Schreibkurs",
+  "subtitle": "Ziffern 0 bis 10 nachspuren, schreiben und mit Mengen verbinden",
+  "klassen": [1],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["schrift", "zahlbilder"],
+  "related": ["a10", "a1", "a4"],
+  "modes": [
+    {"id": "zeigen", "title": "Zeig mir die Ziffer", "spoken": "Zeig mir die Ziffer. Tippe eine Ziffer an. Die Eule schreibt sie vor.", "phase": 1, "ab": "I", "icon": "eye", "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "spuren", "title": "Nachspuren", "spoken": "Nachspuren. Fahre die Ziffer mit dem Finger nach.", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schreiben", "title": "Schreiben in der Lineatur", "spoken": "Schreiben. Schreibe die Ziffer selbst.", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "menge", "title": "Ziffer und Menge", "spoken": "Ziffer und Menge. Schreibe die Zahl zum Bild.", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "diktat", "title": "Ziffern-Diktat", "spoken": "Ziffern-Diktat. Hör zu und schreibe die Zahl.", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fangen", "title": "Ziffern-Fangen", "spoken": "Ziffern-Fangen. Für zwei Kinder: Eins schreibt, eins tippt die Ziffer.", "phase": 4, "ab": "I", "partner": true, "free": true, "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Ziffern-Rätsel", "spoken": "Ziffern-Rätsel.", "ab": "II", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Ziffern 1 bis 5", "zr": 5},
+    {"id": 2, "title": "Ziffern 6 bis 9", "zr": 9},
+    {"id": 3, "title": "0 und 10", "zr": 10},
+    {"id": 4, "title": "alle gemischt", "zr": 10}
+  ],
+  "settings": {"eins": "aufstrich", "sieben": "ohne", "vier": "offen", "hand": "rechts", "strenge": 2, "stift": false, "verse": true},
+  "settingsInfo": {
+    "eins": {"label": "Ziffernform 1", "options": [["aufstrich", "mit Aufstrich (Voreinstellung)"], ["strich", "nur senkrechter Strich"]]},
+    "sieben": {"label": "Ziffernform 7", "options": [["ohne", "ohne Querstrich (Voreinstellung)"], ["mit", "mit Querstrich"]]},
+    "vier": {"label": "Ziffernform 4", "options": [["offen", "offen (Voreinstellung)"], ["geschlossen", "geschlossen (Spitze oben)"]]},
+    "hand": {"label": "Schreibhand", "options": [["rechts", "rechts"], ["links", "links (Startnummern rechts, Handauflage links, 0 in beide Richtungen)"]]},
+    "strenge": {"label": "Strenge beim Nachspuren", "options": [[1, "großzügig"], [2, "mittel"], [3, "genau"]]},
+    "stift": {"label": "Stiftmodus: nur der Eingabestift schreibt (Finger und Handballen werden nicht gezählt)"},
+    "verse": {"label": "Sprechverse beim Vorschreiben"}
+  },
+  "errorCodes": {
+    "STARTPUNKT": "falscher Beginn der Ziffer",
+    "RICHTUNG_SCHREIB": "gegen die Schreibrichtung gefahren",
+    "SPIEGEL": "Ziffer gespiegelt geschrieben (nur festgehalten, freundlicher Hinweis)",
+    "FORM": "Ziffer nicht erkennbar oder eine andere Ziffer",
+    "ZIFFER_MENGE": "Ziffer und Menge passen nicht zusammen"
+  },
+  "competences": [
+    {"id": "schreiben", "title": "Ziffern formklar schreiben (Startpunkt, Richtung, Reihenfolge)", "modes": ["spuren", "schreiben", "diktat"],
+     "hefte": {"standard": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?"], "F": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?"]}},
+    {"id": "menge", "title": "Ziffer, Menge und Zahlwort verbinden", "modes": ["menge"],
+     "hefte": {"standard": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?", "K1.mengen_und_wuerfelbilder S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+    {"id": "forschen", "title": "Ziffernformen untersuchen (Forscher)", "modes": ["raetsel"],
+     "hefte": {"standard": ["K1.ziffern_6_bis_10_und_0 S. ?"], "F": []}}
+  ]
+}

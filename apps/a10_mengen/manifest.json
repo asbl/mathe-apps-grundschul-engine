@@ -7,7 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["zahlbilder"],
-  "related": ["a1", "a4", "a9"],
+  "related": ["a11", "a1", "a4", "a9"],
   "symbole": ["apfel", "birne", "banane", "trauben", "ball", "luftballon", "puppe", "kuschelbaer", "ente", "hase", "hund", "fisch", "schnecke", "pferd"],
   "modes": [
     {"id": "zaehlen", "title": "Zählen im Bild", "spoken": "Zählen im Bild. Tippe jedes Bild an und zähle.", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},

@@ -11,7 +11,8 @@
   /** opts: { markEl: Element für die Rückmeldefarbe, onLock: Funktion (z. B. Material sperren) } */
   function done(entry, submit, getAnswer, opts) {
     opts = opts || {};
-    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: T('input.done'), onclick: () => submit(getAnswer()) });
+    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => submit(getAnswer()) });
+    LA.symLabel(btn, T('input.done'), 'check');                  // Q2: im Nichtleser-Modus ✓ statt „Fertig“
     entry.append(btn);
     return {
       mark: k => { const el = opts.markEl; if (!el) return; el.classList.remove('fb-ok', 'fb-again'); if (k) el.classList.add('fb-' + k); },
@@ -80,7 +81,8 @@
       return b;
     });
     const box = h('div', { class: 'chips' }, chips);
-    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: T('input.done'), onclick: () => submit([...chosen].sort((a, b) => a - b)) });
+    const btn = h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => submit([...chosen].sort((a, b) => a - b)) });
+    LA.symLabel(btn, T('input.done'), 'check');
     entry.append(box, btn);
     return {
       mark: k => { box.classList.remove('fb-ok', 'fb-again'); if (k) box.classList.add('fb-' + k); },
