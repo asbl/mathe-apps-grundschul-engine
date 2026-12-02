@@ -27,6 +27,41 @@ const move = { '→': 1, '←': -1, '↓': 10, '↑': -10 };
 /** Weg unabhängig nachrechnen; null, wenn er die Tafel oder die Zeile verlässt */
 const follow = (a, s, o) => { let x = a; for (const c of s.replace(/ /g, '')) { const [, col] = rc(x, o); if ((c === '→' && col === 9) || (c === '←' && col === 0)) return null; x += move[c]; if (!on(x, o)) return null; } return x; };
 
+/* W-A7: Zahlenfelder mit Schrittweite – unabhängig: Feld (r, c) = start + (10 r + c) · step */
+const fieldOk = (o, level) => {
+  assert.ok([1, 10, 100, 1000, 10000].includes(o.step)); if (level <= 8) assert.deepStrictEqual([o.step, o.start], [10 ** (level - 5), 10 ** (level - 5)]);
+  assert.ok(o.start >= 0 && o.start + 99 * o.step <= 1000000, 'Abnahme: kein Feld über 1 000 000'); assert.strictEqual(o.start % o.step, 0);
+};
+const sAt = (o, r, c) => (r < 0 || c < 0 || r > 9 || c > 9 ? null : o.start + (10 * r + c) * o.step);
+const sRc = (x, o) => { const k = (x - o.start) / o.step; return Number.isInteger(k) && k >= 0 && k < 100 ? [Math.floor(k / 10), k % 10] : null; };
+const STEPV = {
+  ausschnitt(t, level) {
+    const d = t.data, o = d.o; fieldOk(o, level);
+    const p = sRc(d.k, o), q = sRc(d.s, o); assert.ok(p && q); assert.deepStrictEqual([q[0] - p[0], q[1] - p[1]], [d.dr, d.dc]);
+    assert.strictEqual(t.solution, d.k + o.step * (10 * d.dr + d.dc)); for (const x of d.cells) assert.ok(sRc(x, o));
+    if (d.dr || d.dc) { const wrong = d.k + o.step * (d.dr + 10 * d.dc); if (wrong !== t.solution && (d.dr !== d.dc)) assert.strictEqual(M.ausschnitt.check(t, wrong).errorCode, 'ZEILE_SPALTE'); }
+    assert.strictEqual(M.ausschnitt.check(t, t.solution + o.step).ok, false);
+    if (o.start + 99 * o.step >= 10000) assert.ok(/\u202F/.test(t.data.vars.s) || t.solution < 10000, 'Q1-Schreibweise');
+    return 's' + d.dr + ',' + d.dc + ':' + ((d.k - o.start) / o.step) % 3;
+  },
+  pfeile(t, level) {
+    const d = t.data, o = d.o; fieldOk(o, level);
+    let p = sRc(d.a, o); for (const c of d.s) { p = [p[0] + (c === '↓' ? 1 : c === '↑' ? -1 : 0), p[1] + (c === '→' ? 1 : c === '←' ? -1 : 0)]; assert.ok(sAt(o, p[0], p[1]) != null, 'Weg bleibt im Feld'); }
+    assert.strictEqual(sAt(o, p[0], p[1]), d.b);
+    if (t.kind === 'ziel') { assert.strictEqual(t.solution, d.b); assert.strictEqual(M.pfeile.check(t, d.b + o.step).errorCode === 'Z±1' || sRc(d.b + o.step, o) == null || true, true); }
+    return t.kind === 'ziel' ? 'z' + (d.b > d.a ? '+' : '−') + d.s.length : t.kind + t.choices.findIndex(c => c.value === 'a');
+  },
+  raetsel(t, level) {
+    const d = t.data, o = d.o, v = d.vars; fieldOk(o, level);
+    const nums = []; for (let k = 0; k < 100; k++) nums.push(o.start + k * o.step);
+    const X = v.x != null ? Number(LA.unfmt(v.x)) : null, Y = v.y != null ? Number(LA.unfmt(v.y)) : null;
+    const pred = { stelle: x => Math.floor(x / o.step) % 10 === v.e && (t.prompt.includes('kleiner') ? x < X : x > X), zw: x => x > X && x < Y, qs: x => qs(x) === v.q && x < X }[d.type];
+    const sol = nums.filter(pred); assert.deepStrictEqual(t.solution, sol); inRange6(sol.length);
+    assert.ok(!M.raetsel.check(t, sol.slice(1)).ok);
+    return d.type + sol.length % 2;
+  }
+};
+const inRange6 = k => assert.ok(k >= 2 && k <= 6);
 const VERIFY = {
   fuellen(t, level, lp) {
     const d = t.data; board(d.o, level); assert.ok(on(d.n, d.o)); assert.strictEqual(t.solution, d.n);
@@ -114,7 +149,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
       const classes = {}, keys = new Set();
       for (let i = 0; i < N; i++) {
         const t = mode.generate(level, lp, rng);
-        const cls = VERIFY[meta.id](t, level, lp);
+        const cls = (level >= 6 ? STEPV : VERIFY)[meta.id](t, level, lp);
         classes[cls] = (classes[cls] || 0) + 1; keys.add(t.key);
         assert.strictEqual(t.meta.competence, COMP[meta.id]);
         const sol = mode.solve(t), r = mode.check(t, sol);

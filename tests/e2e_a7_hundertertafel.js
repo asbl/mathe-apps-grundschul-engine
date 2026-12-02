@@ -285,6 +285,44 @@ async function run(browser, name) {
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
+  section('W-A7: Zahlenfelder mit Schrittweite (Stufen 6–9), bis 1 000 000');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  let d;
+  const cellOf = n => page.locator('.hc-cell[data-n="' + n + '"]');
+  t = await seek(page, '?embed=1&profil=S&modus=ausschnitt&stufe=8', x => Math.abs(x.data.dr) + Math.abs(x.data.dc) >= 1);
+  d = t.data;
+  ok((await page.locator('.a7-step').textContent()).includes('1000'), 'Hinweis zur Schrittweite: ' + await page.locator('.a7-step').textContent());
+  ok(await page.locator('.hc-cell.hc-two').count() >= 1, 'große Zahlen zweizeilig im Feld');
+  if (full) await shotAll(page, 'feld_ausschnitt');
+  await type(page, t.solution + d.o.step);
+  eq(await errs(page), ['Z±1'], 'ein Schritt daneben → Z±1');
+  await type(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Ausschnitt im Feld mit Schritt 1000: ' + t.solution);
+  t = await seek(page, '?embed=1&profil=S&modus=pfeile&stufe=7', x => x.kind === 'ziel');
+  d = t.data;
+  await cellOf(t.solution).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig'), 'Pfeilweg im Feld mit Schritt 100 (→ + 100, ↓ + 1000)');
+  t = await seek(page, '?embed=1&profil=S&modus=raetsel&stufe=9', () => true);
+  d = t.data;
+  for (const n of t.solution) await cellOf(n).click();
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Rätsel im Zahlenfeld (Start ' + d.o.start + ', Schritt ' + d.o.step + ')');
+  // Erkunden Stufe 9: Startwert und Schrittweite frei wählen, nie über 1 000 000
+  await page.goto(URL0 + '?embed=1&profil=S&modus=erkunden&stufe=9');
+  const fld = () => page.evaluate(() => LA.app.field());
+  eq(await fld(), { start: 34000, step: 100, max: 43900 }, 'Beispiel aus der Spezifikation: Start 34 000, Schritt 100');
+  eq(await page.locator('.hc-cell').first().textContent(), '34000', 'erstes Feld 34 000 (zweizeilig)');
+  if (full) await shotAll(page, 'feld_erkunden');
+  await page.locator('.a7-steps .btn', { hasText: 'Schritt 10' + '\u202F' + '000' }).click();
+  for (let i = 0; i < 12; i++) await page.locator('.a7-steps .btn[aria-label="ein Feld weiter"]').click();
+  const Fd = await fld();
+  ok(Fd.max <= 1000000 && Fd.step === 10000, 'Abnahme: kein Feld über 1 000 000 (größtes Feld ' + Fd.max + ')');
+  const cellsOk = await page.evaluate(() => [...document.querySelectorAll('.hc-cell')].every(e => { const r = e.getBoundingClientRect(), c = e.querySelectorAll('span'); return [...c].every(x => { const q = x.getBoundingClientRect(); return q.left >= r.left - 1 && q.right <= r.right + 1; }); }));
+  ok(cellsOk, 'sechsstellige Zahlen passen ins Feld');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);

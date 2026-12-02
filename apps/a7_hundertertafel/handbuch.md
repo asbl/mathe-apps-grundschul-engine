@@ -4,6 +4,9 @@ Die Hundertertafel macht die dezimale Struktur der Zahlenfolge sichtbar: Eine Ze
 ## Unterricht
 Einsatz in Klasse 2 und 3. Der Modus „Erkunden“ ist ein Tafelwerkzeug: Zahlen vorlesen lassen, Zeilen und Spalten färben, Zahlen verstecken. Ausschnitte und Pfeilwege entsprechen bekannten Heftformaten. Bei Unsicherheiten hilft die Frage: „Was passiert, wenn du eins nach unten gehst?“
 
+## Klasse 4: Zahlenfelder
+In den Stufen 6 bis 9 wird die Hundertertafel zum Zahlenfeld mit Schrittweite: Nach rechts kommt jeweils ein Schritt dazu (10, 100, 1000 …), nach unten zehn Schritte. So entstehen das Tausenderfeld, Hunderterfelder im Zehntausender (34 000 bis 43 900) und Felder bis zur Million. Ausschnitte, Pfeilwege und Zahlenrätsel funktionieren darin wie in der Hundertertafel; die Kinder übertragen ihr Wissen über die Tafel auf große Zahlen.
+
 ## Übung: erkunden
 Werkzeug: Eine angetippte Zahl wird vorgelesen und gefärbt, ganze Zeilen und Spalten lassen sich färben und Zahlen verstecken. In Stufe 5 wird im Tausenderbuch geblättert. Für Einführung, Gespräch und freies Entdecken.
 

@@ -18,13 +18,14 @@
 
   class HundredChart {
     /* ---------- Rechnen ohne DOM ---------- */
-    /** o: { first: 1 (Tafel 1–100) | 0 (Tafel 0–99), page: 0…9 (Tausenderbuch), rows: 10 | 2 } */
-    static cfg(o) { return Object.assign({ first: 1, page: 0, rows: 10 }, o); }
-    static base(o) { o = HundredChart.cfg(o); return o.page * 100 + o.first; }
+    /** o: { first: 1 (Tafel 1–100) | 0 (Tafel 0–99), page: 0…9 (Tausenderbuch), rows: 10 | 2,
+          start, step (W-A7 Zahlenfeld mit Schrittweite: → = + step, ↓ = + 10 · step; ohne start wie bisher) } */
+    static cfg(o) { return Object.assign({ first: 1, page: 0, rows: 10, step: 1 }, o); }
+    static base(o) { o = HundredChart.cfg(o); return o.start != null ? o.start : o.page * 100 + o.first; }
     static min(o) { return HundredChart.base(o); }
-    static max(o) { o = HundredChart.cfg(o); return HundredChart.base(o) + o.rows * 10 - 1; }
-    static numAt(r, c, o) { o = HundredChart.cfg(o); return r < 0 || c < 0 || c > 9 || r >= o.rows ? null : HundredChart.base(o) + r * 10 + c; }
-    static pos(n, o) { o = HundredChart.cfg(o); const k = n - HundredChart.base(o); return k < 0 || k >= o.rows * 10 ? null : { r: Math.floor(k / 10), c: k % 10 }; }
+    static max(o) { o = HundredChart.cfg(o); return HundredChart.base(o) + (o.rows * 10 - 1) * o.step; }
+    static numAt(r, c, o) { o = HundredChart.cfg(o); return r < 0 || c < 0 || c > 9 || r >= o.rows ? null : HundredChart.base(o) + (r * 10 + c) * o.step; }
+    static pos(n, o) { o = HundredChart.cfg(o); const k = (n - HundredChart.base(o)) / o.step; return !Number.isInteger(k) || k < 0 || k >= o.rows * 10 ? null : { r: Math.floor(k / 10), c: k % 10 }; }
     /** Seite des Tausenderbuchs, auf der n steht */
     static pageOf(n, first) { return Math.floor((n - (first == null ? 1 : first)) / 100); }
     /** Nachbarn in der Tafel: links, rechts, oben, unten (null am Rand) */
@@ -68,7 +69,7 @@
       this.render();
       HundredChart.last = this;
     }
-    get cfg() { return { first: this.o.first, page: this.o.page, rows: this.o.rows }; }
+    get cfg() { const c = { first: this.o.first, page: this.o.page, rows: this.o.rows }; if (this.o.start != null) Object.assign(c, { start: this.o.start, step: this.o.step || 1 }); return c; }
     visible(n) { return this.shown == null || this.shown.has(n) || this.texts[n] != null; }
 
     render() {
@@ -79,19 +80,21 @@
       const r0 = mask ? Math.min(...rows) : 0, r1 = mask ? Math.max(...rows) : o.rows - 1, c0 = mask ? Math.min(...cols) : 0, c1 = mask ? Math.max(...cols) : 9;
       this.grid.style.setProperty('--hc-cols', c1 - c0 + 1);
       this.grid.classList.toggle('hc-mask', !!mask); this.grid.classList.toggle('hc-big', o.page > 0 || HundredChart.max(o) > 100);
+      const mx = HundredChart.max(o); this.grid.classList.toggle('hc-k4', mx >= 10000); this.grid.classList.toggle('hc-k5', mx >= 100000);      // W-A7: fünf- und sechsstellige Zahlen kleiner
       const cells = [];
       for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) {
         const n = HundredChart.numAt(r, c, o);
         if (mask && !mask.has(n)) { cells.push(LA.h('span', { class: 'hc-gap', 'aria-hidden': 'true' })); continue; }
-        const sel = this.selected.includes(n), col = this.colors[n], vis = this.visible(n), text = this.texts[n] != null ? String(this.texts[n]) : vis ? String(n) : (this.ask === n ? '?' : '');
+        const sel = this.selected.includes(n), col = this.colors[n], vis = this.visible(n), text = this.texts[n] != null ? String(this.texts[n]) : vis ? LA.fmt(n) : (this.ask === n ? '?' : '');
         const cls = 'hc-cell' + (col ? ' hc-c' + col : '') + (sel ? ' is-sel' : '') + (this.locked.has(n) ? ' is-locked' : '') + (this.hl.has(n) ? ' is-hl' : '') + (vis ? '' : ' is-blank') + (this.ask === n ? ' is-ask' : '') +
           (c === 4 ? ' hc-mid' : '') + (r === 4 && o.rows === 10 ? ' hc-half' : '') + (this.path && this.path.includes(n) ? ' is-path' + (this.path[0] === n ? ' is-start' : '') + (this.path[this.path.length - 1] === n ? ' is-end' : '') : '');
-        const label = vis ? String(n) : LA.t('hc.blank', { r: r + 1, c: c + 1 });
+        const label = vis ? LA.fmt(n) : LA.t('hc.blank', { r: r + 1, c: c + 1 });
         let el;
         if (act) {
           el = LA.h('button', { type: 'button', class: cls, 'data-n': n, 'aria-label': label + (col ? ', ' + LA.t('hc.colored') : ''), 'aria-pressed': String(sel || !!col), disabled: this.locked.has(n), text });
           el.addEventListener('click', () => this.tap(n));
         } else el = LA.h('span', { class: cls, 'data-n': n, role: 'gridcell', 'aria-label': label, text });
+        if (mx >= 10000 && text.includes(LA.NNBSP)) { const [hi, lo] = text.split(LA.NNBSP); el.textContent = ''; el.classList.add('hc-two'); el.append(LA.h('span', { text: hi }), LA.h('span', { text: lo })); }      // 340 900: Tausender oben, Rest unten
         cells.push(el);
       }
       this.grid.replaceChildren(...cells);
@@ -102,7 +105,7 @@
       if (fn != null) { const el = this.grid.querySelector('button[data-n="' + fn + '"]:not(:disabled)'); if (el) el.focus(); }
       if (o.pages) {
         const b = (cls, text, label, to) => { const x = LA.h('button', { type: 'button', class: 'hc-page ' + cls, 'aria-label': label, text, disabled: to < 0 || to > 9 }); x.addEventListener('click', () => this.setPage(to)); return x; };
-        this.nav.replaceChildren(b('hc-prev', '‹', LA.t('hc.prev'), o.page - 1), LA.h('span', { class: 'hc-range', text: HundredChart.min(o) + ' – ' + HundredChart.max(o) }), b('hc-next', '›', LA.t('hc.next'), o.page + 1));
+        this.nav.replaceChildren(b('hc-prev', '‹', LA.t('hc.prev'), o.page - 1), LA.h('span', { class: 'hc-range', text: LA.fmt(HundredChart.min(o)) + ' – ' + LA.fmt(HundredChart.max(o)) }), b('hc-next', '›', LA.t('hc.next'), o.page + 1));
       } else this.nav.replaceChildren();
       this.host.classList.toggle('is-static', !act);
       this.live.textContent = LA.t('hc.live', { a: HundredChart.min(o), b: HundredChart.max(o), n: this.selected.length + Object.keys(this.colors).length });

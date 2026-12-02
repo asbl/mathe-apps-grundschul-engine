@@ -16,18 +16,30 @@
   let forced = null;                                        // nur für Tests
   const first = () => (forced != null ? forced : (LA.profiles && LA.profiles.settings && LA.profiles.settings.app && LA.profiles.settings.app.null ? 0 : 1));
   /** Tafel einer Stufe: 1 = bis 20 · 5 = eine Seite des Tausenderbuchs (ab der zweiten Seite) · sonst Hundertertafel */
-  const cfgOf = (level, rng) => (level === 1 ? { first: first(), page: 0, rows: 2 } : level === 5 ? { first: first(), page: rng.int(1, 9), rows: 10 } : { first: first(), page: 0, rows: 10 });
-  const all = o => { const out = []; for (let n = HC.min(o); n <= HC.max(o); n++) out.push(n); return out; };
+  const cfgOf = (level, rng) => (level >= 6 ? stepCfg(level, rng) : level === 1 ? { first: first(), page: 0, rows: 2 } : level === 5 ? { first: first(), page: rng.int(1, 9), rows: 10 } : { first: first(), page: 0, rows: 10 });
+  /** W-A7 Zahlenfelder mit Schrittweite (→ = + Schritt, ↓ = + 10 · Schritt): 6 Tausenderfeld (Schritt 10) · 7 Schritt 100 · 8 Schritt 1000 ·
+      9 beliebig bis 1 000 000 (Startwert und Schritt 1 bis 10 000). Kein Feld überschreitet 1 000 000 (Abnahme). */
+  const STEPS = [1, 10, 100, 1000, 10000];
+  function stepCfg(level, rng) {
+    if (level <= 8) { const step = 10 ** (level - 5); return { first: first(), page: 0, rows: 10, start: step * first(), step }; }
+    const step = rng.pick(STEPS), top = Math.floor((1000000 - 99 * step) / (10 * step));      // Start auf einer Zehnerstufe des Schritts
+    return { first: first(), page: 0, rows: 10, start: 10 * step * rng.int(step === 10000 ? 0 : 1, top) + (step === 10000 ? step * first() : 0), step };
+  }
+  const STEP = o => o.step || 1;
+  /** zufälliges Feld der Tafel; bei Schrittweite über eine Feldnummer (die alten Stufen behalten ihre Zufallsfolge) */
+  const rndCell = (o, rng) => (STEP(o) > 1 ? HC.numAt(rng.int(0, o.rows - 1), rng.int(0, 9), o) : rng.int(HC.min(o), HC.max(o)));
+  const fmt = n => LA.fmt(n);
+  const all = o => { const out = []; for (let k = 0; k < (o.rows || 10) * 10; k++) out.push(HC.min(o) + k * (o.step || 1)); return out; };      // alle Felder (mit Schrittweite)
   const rowStart = (n, o) => HC.numAt(HC.pos(n, o).r, 0, o);
   /** Fehlertyp, wenn statt des Feldes n das Feld a gewählt (oder die Zahl a genannt) wird */
   function placeError(n, a, o) {
     if (a == null) return undefined;
-    const rev = HC.reversed(n % 100);
+    const s = STEP(o), rev = s === 1 ? HC.reversed(n % 100) : null;
     if (rev != null && Math.floor(n / 100) * 100 + rev === a) return 'DREHER';
     const p = HC.pos(n, o), q = HC.pos(a, o);
     if (p && q && o.rows === 10 && p.r !== p.c && q.r === p.c && q.c === p.r) return 'ZEILE_SPALTE';
-    if (Math.abs(a - n) === 1) return p && q && p.r !== q.r ? 'ZEHNER_ENDE' : 'Z±1';
-    if (Math.abs(a - n) === 10) return 'Z±10';
+    if (Math.abs(a - n) === s) return p && q && p.r !== q.r ? 'ZEHNER_ENDE' : 'Z±1';
+    if (Math.abs(a - n) === 10 * s) return 'Z±10';
     return undefined;
   }
   /** Zahlen, die in einer leeren Tafel als Halt stehen bleiben */
@@ -79,31 +91,31 @@
      3  Ausschnitte (P2, AB I/II): Kreuz, Treppe, Winkel … – eine Zahl bekannt, die Lösung wird aus der Form berechnet
      ===================================================================================================== */
   const SHAPES_F = ['stange', 'zeile', 'quadrat', 'kreuz'], SHAPES_S = ['stange', 'zeile', 'quadrat', 'kreuz', 'winkel', 'treppe', 'rechteck'];
-  function pieceAt(shape, o, rng) { for (;;) { const n = rng.int(HC.min(o), HC.max(o)), cells = HC.shapeCells(shape, n, o); if (cells) return { anchor: n, cells }; } }
+  function pieceAt(shape, o, rng) { for (;;) { const n = rndCell(o, rng), cells = HC.shapeCells(shape, n, o); if (cells) return { anchor: n, cells }; } }
   const ausschnitt = {
     generate(level, lp, rng) {
-      const o = level === 5 ? { first: first(), page: rng.int(1, 9), rows: 10 } : { first: first(), page: 0, rows: 10 };
+      const o = level >= 6 ? stepCfg(level, rng) : level === 5 ? { first: first(), page: rng.int(1, 9), rows: 10 } : { first: first(), page: 0, rows: 10 }, st = STEP(o);
       const shape = rng.pick(lp === 'F' ? SHAPES_F : SHAPES_S), { anchor, cells } = pieceAt(shape, o, rng), k = rng.pick(cells);
       const dist = c => Math.abs(c.dr - k.dr) + Math.abs(c.dc - k.dc), others = cells.filter(c => c !== k);
       const far = Math.max(...others.map(dist)), pool = lp === 'F' ? others.filter(c => dist(c) === 1) : lp === 'Fuchs' ? others.filter(c => dist(c) === far) : others;
       const q = rng.pick(pool.length ? pool : others), dr = q.dr - k.dr, dc = q.dc - k.dc, s = q.n, parts = [];
-      if (dc) parts.push(T(dc > 0 ? 'au.step.r' : 'au.step.l', { n: Math.abs(dc), v: Math.abs(dc) }));
-      if (dr) parts.push(T(dr > 0 ? 'au.step.d' : 'au.step.u', { n: Math.abs(dr), v: 10 * Math.abs(dr) }));
-      const vars = { k: k.n, s, weg: parts.join(', ') };
-      return { key: 'au' + shape + anchor + '-' + k.n + '-' + s, kind: shape, prompt: T('au.p'), data: { o, shape, cells: cells.map(c => c.n), k: k.n, s, dr, dc, vars }, answerType: 'number', solution: s, maxLen: 4,
+      if (dc) parts.push(T(dc > 0 ? 'au.step.r' : 'au.step.l', { n: Math.abs(dc), v: fmt(st * Math.abs(dc)) }));
+      if (dr) parts.push(T(dr > 0 ? 'au.step.d' : 'au.step.u', { n: Math.abs(dr), v: fmt(st * 10 * Math.abs(dr)) }));
+      const vars = { k: fmt(k.n), s: fmt(s), weg: parts.join(', '), step: fmt(st), row: fmt(10 * st) };
+      return { key: 'au' + shape + anchor + '-' + k.n + '-' + s + (st > 1 ? 's' + st : ''), kind: shape, prompt: T(st > 1 ? 'au.p.step' : 'au.p', vars), data: { o, shape, cells: cells.map(c => c.n), k: k.n, s, dr, dc, vars }, answerType: 'number', solution: s, maxLen: st > 1 || level >= 6 ? 7 : 4,
         hints: [hint(1, 'au.h1', vars, { from: true }), hint(2, 'au.h2', vars, { show: true })], meta: { ab: Math.abs(dr) + Math.abs(dc) === 1 ? 'I' : 'II', competence: 'nachbar' } };
     },
     check(task, ans) {
-      const d = task.data, a = Number(ans);
+      const d = task.data, a = Number(ans), st = STEP(d.o);
       if (a === d.s) return res(true);
-      if (a === d.k + d.dr + 10 * d.dc || a === d.k - d.dr - 10 * d.dc) return res(false, 'ZEILE_SPALTE');      // ±1 und ±10 verwechselt
-      const rev = HC.reversed(d.s % 100);
-      return res(false, rev != null && a === Math.floor(d.s / 100) * 100 + rev ? 'DREHER' : Math.abs(a - d.s) === 1 ? 'Z±1' : Math.abs(a - d.s) === 10 ? 'Z±10' : undefined);
+      if (a === d.k + st * (d.dr + 10 * d.dc) || a === d.k - st * (d.dr + 10 * d.dc)) return res(false, 'ZEILE_SPALTE');      // ±1 und ±10 (Schritt und Zeile) verwechselt
+      const rev = st === 1 ? HC.reversed(d.s % 100) : null;
+      return res(false, rev != null && a === Math.floor(d.s / 100) * 100 + rev ? 'DREHER' : Math.abs(a - d.s) === st ? 'Z±1' : Math.abs(a - d.s) === 10 * st ? 'Z±10' : undefined);
     },
     solve: task => task.solution,
     label: task => 'Ausschnitt (' + task.data.shape + ') von ' + task.data.k + ' aus: ' + task.data.s,
     praise: task => T('au.ok', task.data.vars),
-    render(stage, task, ctx) { const d = task.data, f = mount(stage, ctx, Object.assign({}, d.o, { mask: d.cells, labels: [d.k] })); f.setAsk(d.s); },
+    render(stage, task, ctx) { const d = task.data, f = mount(stage, ctx, Object.assign({}, d.o, { mask: d.cells, labels: [d.k] })); f.setAsk(d.s); if (STEP(d.o) > 1) stepNote(d.o); },
     applyHint(hi, task) {
       const d = task.data, a = hi.action || {}, f = cur.f;
       if (a.from) f.highlight([d.k]);
@@ -160,7 +172,7 @@
   function randomWalk(o, lp, rng) {
     const dirs = lp === 'F' ? '→↓' : '→↓←↑', len = lp === 'F' ? rng.int(2, 3) : lp === 'Fuchs' ? rng.int(4, 6) : rng.int(3, 4);
     for (;;) {
-      const a = rng.int(HC.min(o), HC.max(o));
+      const a = rndCell(o, rng);
       let s = '';
       for (let i = 0; i < len; i++) { let c; do { c = dirs[rng.int(0, dirs.length - 1)]; } while (s && c === BACK[s[s.length - 1]]); s += c; }
       const path = HC.walk(a, s, o);
@@ -172,21 +184,21 @@
       const o = cfgOf(level, rng), x = rng.next(), kind = lp === 'F' ? (x < 0.7 ? 'ziel' : 'weg') : x < 0.6 ? 'ziel' : x < 0.85 ? 'weg' : 'kurz';
       const base = { kind, meta: { ab: 'II', competence: 'nachbar' } };
       if (kind === 'ziel') {
-        const { a, s, path } = randomWalk(o, lp, rng), b = path[path.length - 1], vars = { a, b, weg: arrows(s) };
-        return Object.assign(base, { key: 'pz' + a + s, prompt: T('pf.p.ziel', vars), data: { o, a, b, s, path, shown: level === 3 ? [a] : null, vars }, answerType: 'component', solution: b,
+        const { a, s, path } = randomWalk(o, lp, rng), b = path[path.length - 1], vars = { a: fmt(a), b: fmt(b), weg: arrows(s) };
+        return Object.assign(base, { key: 'pz' + a + s + (o.step ? 's' + o.step : ''), prompt: T('pf.p.ziel', vars), data: { o, a, b, s, path, shown: level === 3 ? [a] : null, vars }, answerType: 'component', solution: b,
           hints: [hint(1, 'pf.h1', vars, { start: true }), hint(2, 'pf.h2.ziel', vars, { path: true })] });
       }
       let a, b, r;
-      do { a = rng.int(HC.min(o), HC.max(o)); b = rng.int(HC.min(o), HC.max(o)); r = HC.route(a, b, o); }
+      do { a = rndCell(o, rng); b = rndCell(o, rng); r = HC.route(a, b, o); }
       while (!r || r.length < 2 || r.length > 6 || new Set(r).size < 2 || !HC.walk(a, swapAxes(r), o) || HC.walk(a, swapAxes(r), o).pop() === b);      // der vertauschte Weg führt woandershin
       const path = HC.walk(a, r, o);
       if (kind === 'weg') {
-        const wrongAxis = swapAxes(r), off = r + r[r.length - 1], order = rng.shuffle(['a', 'b', 'c']), opt = { a: r, b: wrongAxis, c: off }, vars = { a, b, weg: arrows(r) };
+        const wrongAxis = swapAxes(r), off = r + r[r.length - 1], order = rng.shuffle(['a', 'b', 'c']), opt = { a: r, b: wrongAxis, c: off }, vars = { a: fmt(a), b: fmt(b), weg: arrows(r) };
         return Object.assign(base, { key: 'pw' + a + '-' + b + order.join(''), prompt: T('pf.p.weg', vars), data: { o, a, b, s: r, path, shown: level === 3 ? [a, b] : null, vars }, answerType: 'choice', solution: 'a',
           choices: order.map(v => ({ value: v, label: arrows(opt[v]) })), hints: [hint(1, 'pf.h1', vars, { ends: true }), hint(2, 'pf.h2.weg', vars, { path: true })] });
       }
       let d, long; do { d = rng.pick(['→', '←', '↓', '↑']); long = d + r + BACK[d]; } while (!HC.walk(a, long, o));
-      const order = rng.shuffle(['a', 'b']), opt = { a: r, b: long }, vars = { a, b, weg: arrows(r), k: r.length };
+      const order = rng.shuffle(['a', 'b']), opt = { a: r, b: long }, vars = { a: fmt(a), b: fmt(b), weg: arrows(r), k: r.length };
       return Object.assign(base, { key: 'pk' + a + '-' + b + d + order.join(''), prompt: T('pf.p.kurz', vars), data: { o, a, b, s: r, path, shown: level === 3 ? [a, b] : null, vars }, answerType: 'choice', solution: 'a',
         choices: order.map(v => ({ value: v, label: arrows(opt[v]) })), hints: [hint(1, 'pf.h1', vars, { ends: true }), hint(2, 'pf.h2.kurz', vars, { path: true })] });
     },
@@ -196,7 +208,8 @@
       if (ans === d.b) return res(true);
       const sw = HC.walk(d.a, swapAxes(d.s), d.o);
       if (ans != null && sw && sw[sw.length - 1] === ans) return res(false, 'ZEILE_SPALTE');
-      return res(false, ans == null ? undefined : Math.abs(ans - d.b) === 1 ? 'Z±1' : Math.abs(ans - d.b) === 10 ? 'Z±10' : undefined);
+      const st = STEP(d.o);
+      return res(false, ans == null ? undefined : Math.abs(ans - d.b) === st ? 'Z±1' : Math.abs(ans - d.b) === 10 * st ? 'Z±10' : undefined);
     },
     brief: ans => (ans == null ? 'nichts gewählt' : ans),
     solve: task => task.solution,
@@ -206,6 +219,7 @@
       const d = task.data, f = mount(stage, ctx, Object.assign({}, d.o, { labels: d.shown || 'all', mode: task.kind === 'ziel' ? 'pick' : 'none' }));
       f.setPath([d.a]);
       if (task.kind !== 'ziel') f.setState({ colors: { [d.b]: 1 } });
+      if (STEP(d.o) > 1) stepNote(d.o);
     },
     input: (entry, task, submit) => doneInput(entry, submit, () => cur.f.getValue().picked),
     applyHint(hi, task) {
@@ -221,8 +235,26 @@
   /* =====================================================================================================
      6  Zahlenrätsel (P4, AB II): mehrere Lösungen einfärben
      ===================================================================================================== */
+  /** Stelle des Schritts: bei Schritt 100 die Hunderterziffer usw. */
+  const PLACE = { 1: 'Einer', 10: 'Zehner', 100: 'Hunderter', 1000: 'Tausender', 10000: 'Zehntausender' };
+  function raetselStep(level, lp, rng) {
+    const o = stepCfg(level, rng), st = o.step, nums = all(o), lo = HC.min(o), hi = HC.max(o);
+    for (;;) {
+      const type = rng.pick(['stelle', 'zw', 'qs']);
+      let key, vars, pred, h1;
+      if (type === 'stelle') { const e = rng.int(0, 9), less = rng.chance(0.5), x = lo + st * rng.int(15, 84); key = 'ra.stelle.' + (less ? 'k' : 'g'); vars = { e, x: fmt(x), stelle: PLACE[st] + 'ziffer' }; pred = n => Math.floor(n / st) % 10 === e && (less ? n < x : n > x); h1 = 'ra.h1.stelle'; }
+      else if (type === 'zw') { const x = lo + st * rng.int(0, 90), y = x + st * rng.int(3, 7); key = 'ra.zw.s'; vars = { x: fmt(x), y: fmt(y), xn: x, yn: y }; pred = n => n > x && n < y; h1 = 'ra.h1.zw'; }
+      else { const q = rng.int(3, 20), x = lo + st * rng.int(20, 99); key = 'ra.qs'; vars = { q, x: fmt(x) }; pred = n => HC.digitSum(n) === q && n < x; h1 = 'ra.h1.qs'; }
+      const sol = nums.filter(pred);
+      if (sol.length < 2 || sol.length > 6) continue;
+      Object.assign(vars, { list: sol.map(fmt).join(', '), k: sol.length, bsp: fmt(sol[0]), bspN: sol[0], step: fmt(st) });
+      return { key: 'rs' + type + JSON.stringify([vars.e, vars.x, vars.y, vars.q, key.slice(-1), o.start, st]), kind: type, prompt: T(key, vars) + T('ra.all'), data: { o, type, sol, vars }, answerType: 'component', solution: sol,
+        hints: [hint(1, h1, vars, { look: true }), hint(2, 'ra.h2', vars, { show: true })], meta: { ab: 'II', competence: 'muster' } };
+    }
+  }
   const raetsel = {
     generate(level, lp, rng) {
+      if (level >= 6) return raetselStep(level, lp, rng);
       const o = cfgOf(level === 5 ? 5 : 2, rng), nums = all(o), lo = HC.min(o), hi = HC.max(o);
       for (;;) {
         const type = rng.pick(o.page ? ['einer', 'zw', 'qs'] : ['zehner', 'einer', 'zw', 'qs']), even = rng.chance(0.5);
@@ -249,11 +281,11 @@
     solve: task => task.solution,
     label: task => 'Rätsel: ' + task.prompt.replace(T('ra.all'), ''),
     praise: task => T('ra.ok', task.data.vars),
-    render(stage, task, ctx) { mount(stage, ctx, Object.assign({}, task.data.o, { mode: 'multi' })); },
+    render(stage, task, ctx) { mount(stage, ctx, Object.assign({}, task.data.o, { mode: 'multi' })); if (STEP(task.data.o) > 1) stepNote(task.data.o); },
     input: (entry, task, submit) => doneInput(entry, submit, () => cur.f.getValue().selected),
     applyHint(hi, task) {
       const d = task.data, a = hi.action || {}, f = cur.f, v = d.vars;
-      if (a.look) f.highlight(d.type === 'zw' ? [v.x, v.y] : d.type === 'qs' ? [v.bsp] : d.type === 'einer' ? all(d.o).filter(n => n % 10 === v.e) : all(d.o).filter(n => Math.floor(n / 10) === v.z));
+      if (a.look) f.highlight(d.type === 'zw' ? (v.xn != null ? [v.xn, v.yn] : [v.x, v.y]) : d.type === 'qs' ? [v.bspN != null ? v.bspN : v.bsp] : d.type === 'stelle' ? all(d.o).filter(n => Math.floor(n / STEP(d.o)) % 10 === v.e) : d.type === 'einer' ? all(d.o).filter(n => n % 10 === v.e) : all(d.o).filter(n => Math.floor(n / 10) === v.z));
       if (a.show) { f.setInteractive(false); f.highlight([]); f.setState({ selected: d.sol }); }
     },
     example: (level, lp, rng) => raetsel.generate(level, lp, rng),
@@ -363,25 +395,40 @@
     resultText: resultText('forscher')
   };
 
+  /** Hinweis neben dem Feld: Schrittweite (→ = + Schritt, ↓ = + 10 · Schritt) */
+  function stepNote(o) { cur.zone.append(h('p', { class: 'a7-step', text: T('st.note', { step: fmt(STEP(o)), row: fmt(10 * STEP(o)) }) })); }
+
   /* =====================================================================================================
      1  Erkunden (auch Werkzeugmodus): antippen = vorlesen und färben, Zeilen und Spalten färben, Zahlen verstecken, blättern
      ===================================================================================================== */
   function tool(box, ctx) {
     box.classList.add('a7-free');
-    const level = ctx.level || 2, o = { first: first(), page: 0, rows: level === 1 ? 2 : 10 };
+    const level = ctx.level || 2, o = level >= 6 ? stepCfg(Math.min(level, 8), LA.rng.mulberry32(1)) : { first: first(), page: 0, rows: level === 1 ? 2 : 10 };
     const holder = h('div', { class: 'a7-mat' }), side = h('div', { class: 'a7-side' }), say = h('p', { class: 'prompt a7-say', 'aria-live': 'polite', text: T('ek.p') });
     const f = new HC(holder, Object.assign({}, o, { mode: 'pick', pages: level === 5 }));
+    /* W-A7 Stufe 9: Startwert und Schrittweite frei wählen (kein Feld über 1 000 000) */
+    const stepBar = level === 9 ? h('div', { class: 'a7-group a7-steps', role: 'group', 'aria-label': T('st.choose') }) : null;
+    const setField = (start, step) => {
+      step = step || f.o.step; start = Math.max(0, Math.min(1000000 - 99 * step, Math.round(start / step) * step));
+      Object.assign(f.o, { start, step }); f.colors = {}; f.render();
+      say.textContent = T('st.field', { a: fmt(HC.min(f.o)), b: fmt(HC.max(f.o)), step: fmt(step) });
+      if (stepBar) drawSteps();
+    };
+    const drawSteps = () => stepBar.replaceChildren(...STEPS.map(st => h('button', { type: 'button', class: 'btn a7-opt' + (f.o.step === st ? ' is-sel' : ''), 'aria-pressed': String(f.o.step === st), text: T('st.step', { s: fmt(st) }), onclick: () => setField(f.o.start, st) })),
+      h('button', { type: 'button', class: 'btn', text: '▲', 'aria-label': T('st.up'), onclick: () => setField(f.o.start - 10 * f.o.step) }), h('button', { type: 'button', class: 'btn', text: '▼', 'aria-label': T('st.down'), onclick: () => setField(f.o.start + 10 * f.o.step) }),
+      h('button', { type: 'button', class: 'btn', text: '‹', 'aria-label': T('st.prev'), onclick: () => setField(f.o.start - 100 * f.o.step) }), h('button', { type: 'button', class: 'btn', text: '›', 'aria-label': T('st.next'), onclick: () => setField(f.o.start + 100 * f.o.step) }));
+    if (stepBar) { Object.assign(f.o, { start: 34000, step: 100 }); drawSteps(); LA.app.field = () => ({ start: f.o.start, step: f.o.step, max: HC.max(f.o) }); LA.app.setField = setField; f.render(); }
     let paint = 'cell', hidden = false;
     f.on('pick', ({ n }) => {
       const p = HC.pos(n, f.cfg);
       f.selected = [];
       if (paint === 'cell') { if (f.colors[n] === f.o.color) delete f.colors[n]; else f.colors[n] = f.o.color; f.render(); } else f.paintLine(paint, paint === 'row' ? p.r : p.c);
-      say.textContent = T('ek.said', { n, wort: zw(n) });
+      say.textContent = T('ek.said', { n: fmt(n), wort: zw(n) });
       ctx.speech.speak(zw(n));
     });
     f.on('page', () => { f.colors = {}; f.render(); });
     const group = (items, get, set, cls) => { const el = h('div', { class: 'a7-group ' + (cls || ''), role: 'group' }); const draw = () => el.replaceChildren(...items.map(([v, label, extra]) => { const b = h('button', Object.assign({ type: 'button', class: 'btn a7-opt' + (get() === v ? ' is-sel' : ''), 'aria-pressed': String(get() === v), text: label, onclick: () => { set(v); draw(); } }, extra || {})); return b; })); draw(); return el; };
-    side.append(say,
+    side.append(say, ...(stepBar ? [stepBar] : []),
       group([1, 2, 3, 4].map(i => [i, '', { class: 'btn a7-color a7-col' + i + (f.o.color === i ? ' is-sel' : ''), 'aria-label': T('ek.color', { i }) + ': ' + T('ek.c' + i) }]), () => f.o.color, v => { f.setColor(v); side.querySelectorAll('.a7-color').forEach((b, i) => b.classList.toggle('is-sel', i + 1 === v)); }, 'a7-colors'),
       group([['cell', T('ek.cell')], ['row', T('ek.row')], ['col', T('ek.col')]], () => paint, v => { paint = v; }),
       h('div', { class: 'a7-group' },
@@ -437,7 +484,7 @@
   }
 
   LA.app = {
-    setFirst: v => { forced = v; }, placeError, swapAxes,      // für Tests
+    setFirst: v => { forced = v; }, placeError, swapAxes, stepCfg, STEPS,      // für Tests
     tool,
     modes: { erkunden: { free: tool }, fuellen, ausschnitt, puzzle, pfeile, raetsel, muster, versteckt: { free: versteckt }, forscher }
   };

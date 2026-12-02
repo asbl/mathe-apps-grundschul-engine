@@ -35,3 +35,6 @@
   .entry{ flex-wrap:wrap; align-items:center; }
   .entry .choices,.entry .chips{ flex:1 1 100%; }
 }
+/* W-A7: Hinweis zur Schrittweite, Wahl von Start und Schritt */
+.a7-step{ margin:0; font-weight:700; font-size:1.2rem; }
+.a7-steps{ flex-wrap:wrap; }

@@ -6,18 +6,24 @@ Datei: `dist/a7_hundertertafel.html` · Klassen 2–3 · Komponenten: `hundredch
 
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
-| 1 | `erkunden` Erkunden | Werkzeug: Zahl antippen → vorgelesen und gefärbt (4 Farben), Zeile oder Spalte färben, Zahlen verstecken; Stufe 5: Tausenderbuch blättern | 1, 2, 5 | alle |
+| 1 | `erkunden` Erkunden | Werkzeug: Zahl antippen → vorgelesen und gefärbt (4 Farben), Zeile oder Spalte färben, Zahlen verstecken; Stufe 5: Tausenderbuch blättern | 1, 2, 5, 6–9 | alle |
 | 2 | `fuellen` Leere Tafel füllen | „Wo steht die 47?“ → Feld antippen | 1, 3, 5 | alle |
-| 3 | `ausschnitt` Ausschnitte | Kreuz, Treppe, Winkel, Quadrat, Rechteck, Stange, Zeile: eine Zahl bekannt, gefragtes Feld eintippen | 4, 5 | alle |
+| 3 | `ausschnitt` Ausschnitte | Kreuz, Treppe, Winkel, Quadrat, Rechteck, Stange, Zeile: eine Zahl bekannt, gefragtes Feld eintippen | 4–9 | alle |
 | 4 | `puzzle` Puzzle | ein Teil mit Zahlen: Feld der gelben Zahl in der leeren Tafel antippen, das Teil legt sich dorthin | 3, 5 | alle |
-| 5 | `pfeile` Pfeilwege | Ziel eines Weges antippen · richtigen Weg wählen · kürzeren Weg wählen (nicht im F-Profil) | 2, 3, 5 | alle |
-| 6 | `raetsel` Zahlenrätsel | Rätsel mit 2 bis 6 Lösungen: alle passenden Zahlen färben | 2, 5 | alle |
+| 5 | `pfeile` Pfeilwege | Ziel eines Weges antippen · richtigen Weg wählen · kürzeren Weg wählen (nicht im F-Profil) | 2, 3, 5–9 | alle |
+| 6 | `raetsel` Zahlenrätsel | Rätsel mit 2 bis 6 Lösungen: alle passenden Zahlen färben | 2, 5–9 | alle |
 | 7 | `muster` Muster färben | Reihe weiterfärben, Ziffernsumme, gleiche Einer; das Lob beschreibt das Muster | 2 | alle |
 | 8 | `versteckt` Zahl versteckt 👥 | A wählt verdeckt (oder die App), B stellt Ja/Nein-Fragen, ausgeschlossene Felder werden gesperrt | 2 | alle |
 | 9 | `forscher` Tafel-Forscher 🦊 | über Kreuz im Quadrat · Begründe · Schräge · Summen in Spalten · Finde alle (Ziffernsumme im Tausenderbuch) | 2 | Fuchs |
 
 Stufen (`stufe=`): 1 Tafel bis 20 · 2 Hundertertafel mit Zahlen · 3 leere Hundertertafel · 4 Ausschnitte · 5 Tausenderbuch
-(Aufgaben auf einer Seite von 101 bis 1000).
+(Aufgaben auf einer Seite von 101 bis 1000) · 6 Tausenderfeld (Schritt 10) · 7 Zahlenfeld Schritt 100 bis 10 000 · 8 Schritt 1000 bis 100 000 · 9 beliebig bis 1 000 000 (W-A7).
+
+## W-A7 Zahlenfelder mit Schrittweite
+
+- `LA.HundredChart` kennt `start` und `step`: → = + Schritt, ↓ = + 10 · Schritt (ohne `start` wie bisher). Fünf- und sechsstellige Zahlen stehen zweizeilig im Feld (34 / 000), Schrift bleibt mindestens 20 px.
+- Ausschnitte, Pfeilwege und Zahlenrätsel funktionieren in jedem Zahlenfeld; Fehlercodes rechnen mit der Schrittweite (Z±1 = ein Schritt, Z±10 = eine Zeile).
+- Erkunden Stufe 9: Startwert und Schrittweite frei wählen (Beispiel 34 000, Schritt 100); kein Feld überschreitet 1 000 000 (Abnahme, Test).
 
 ## Die Tafel
 
