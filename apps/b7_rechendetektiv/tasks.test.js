@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/scheme.js'].forEach(f => require(path.join(root, 'core', f)));
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/scheme.js', 'components/calculator.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, S = LA.Scheme, M = LA.app.modes, A = LA.app;
 const N = 10000;
@@ -70,6 +70,23 @@ function okEst(e, level) {
   assert.ok(e.est > 0 && e.exact > 0 && e.a % e.u !== 0 && e.b % e.u !== 0); assert.ok(Math.abs(e.est - e.exact) <= e.u);
 }
 const VERIFY = {
+  rechner(t) {
+    const d = t.data, x = d.t, op = { '+': (a, b) => a + b, '−': (a, b) => a - b, '·': (a, b) => a * b }[x.op];
+    assert.strictEqual(op(x.a, x.b), x.r); assert.ok(x.r > 0);
+    const lead = n => { const p = 10 ** (String(n).length - 1); return Math.floor((n + p / 2) / p) * p; };      // unabhängig: auf die höchste Stelle, Mitte aufrunden
+    if (t.kind === 'sortieren') {
+      const glatt = n => String(n).replace(/0+$/, '').length <= 1, nz = n => String(n).replace(/0/g, '').length;
+      const want = x.op === '·' && !glatt(x.b) ? 'rech' : glatt(x.a) && glatt(x.b) || (x.op === '·' && (x.a < 10 || glatt(x.a)) && glatt(x.b)) ? 'kopf' : nz(x.b) <= 2 && String(x.b).endsWith('0') ? 'halb' : 'schr';
+      assert.strictEqual(t.solution, want, 'Einteilung: ' + x.a + ' ' + x.op + ' ' + x.b);
+      return 'sort' + want;
+    }
+    assert.strictEqual(d.est, op(lead(x.a), lead(x.b)));
+    if (t.kind === 'rechnen') { assert.strictEqual(t.solution, x.r); assert.ok(!M.rechner.check(t, String(x.r + 1)).ok); return 'rechnen'; }
+    assert.strictEqual(t.solution, d.shown === x.r ? 'ja' : 'nein');
+    if (t.solution === 'nein') { assert.strictEqual(M.rechner.check(t, 'ja').errorCode, 'RECHNER_UNGEPRUEFT'); assert.ok(Math.abs(d.shown - d.est) / d.est >= 0.6, 'Tippfehler ist mit dem Überschlag sicher zu erkennen'); }
+    else { assert.strictEqual(M.rechner.check(t, 'nein').errorCode, 'PLAUSIBEL_FALSCH'); assert.ok(Math.abs(d.shown - d.est) / d.est <= 0.35); }
+    return 'pruefen' + t.solution + x.op;
+  },
   stimmt(t, level, lp) {
     const c = t.data.c; okCalc(c, level, lp); assert.strictEqual(t.solution, c.err ? 'nein' : 'ja');
     assert.strictEqual(M.stimmt.check(t, c.err ? 'ja' : 'nein').errorCode, c.err ? 'F_' + c.err : 'F_RICHTIG'); assert.ok(t.prompt.includes(A.term(c) + ' = ' + c.shown));
@@ -114,7 +131,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { stimmt: 'fehler', antippen: 'fehler', warum: 'fehler', schnell: 'ueberschlag', ueberschlag: 'ueberschlag', forscher: 'forschen' };
+const COMP = { rechner: 'ueberschlag', stimmt: 'fehler', antippen: 'fehler', warum: 'fehler', schnell: 'ueberschlag', ueberschlag: 'ueberschlag', forscher: 'forschen' };
 const LIMIT = { stimmt: 0.36, antippen: 0.4, warum: 0.4, schnell: 0.36 };      // wenige Klassen: Fehlertyp × Rechenart
 const pools = {};
 
@@ -170,7 +187,7 @@ test('Fehlermodelle: Beispiele aus dem Unterricht', () => {
   assert.deepStrictEqual(A.steps(1, '+', 47, 38), ['40 + 30 = 70', '7 + 8 = 15', '70 + 15 = 85']); assert.deepStrictEqual(A.steps(1, '-', 72, 38), ['72 − 30 = 42', '42 − 8 = 34']);
   assert.deepStrictEqual(A.wrong(1, '-', 72, 38, 'HERUM').steps, ['70 − 30 = 40', '8 − 2 = 6', '40 + 6 = 46']); assert.deepStrictEqual(A.wrong(1, '+', 47, 38, 'ZEHNER').steps, ['40 + 30 = 70', '7 + 8 = 5', '70 + 5 = 75']);
   assert.deepStrictEqual([A.diagnose(1, '+', 47, 38, 75), A.diagnose(1, '+', 47, 38, 715), A.diagnose(1, '-', 72, 38, 46), A.diagnose(1, '+', 47, 38, 86)], ['ZEHNER', 'STELLE', 'HERUM', null]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(/^F_(ZEHNER|UEBERTRAG|HERUM|STELLE|NULL|TEIL|RICHTIG)$|^PLAUSIBEL_FALSCH$|^UEBERSCHLAG_RUNDUNG$/.test(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(/^F_(ZEHNER|UEBERTRAG|HERUM|STELLE|NULL|TEIL|RICHTIG)$|^PLAUSIBEL_FALSCH$|^UEBERSCHLAG_RUNDUNG$|^RECHNER_UNGEPRUEFT$/.test(c));
   for (const k of ['ZEHNER', 'UEBERTRAG', 'HERUM', 'STELLE', 'NULL', 'TEIL']) assert.ok(manifest.errorCodes['F_' + k] && texts['cause.' + k] && texts['why.' + k], 'Erkennungsquote je Fehlertyp: ' + k);
 });
 

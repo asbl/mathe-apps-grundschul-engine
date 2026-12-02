@@ -1,8 +1,8 @@
 .calculator{ display:flex; flex-direction:column; gap:.4rem; width:min(100%, 17rem); padding:.6rem; border-radius:1rem; background:#3b4043; color:#fff; }
 .calculator.is-off{ opacity:.55; }
-.calc-head{ font-weight:700; font-size:.95rem; opacity:.8; }
+.calc-head{ font-weight:700; font-size:max(20px,.95rem); opacity:.8; }
 .calc-display{ display:flex; flex-direction:column; align-items:flex-end; min-height:3.6rem; padding:.3rem .6rem; border-radius:.5rem; background:#e9f1e4; color:#1d2a17; font-variant-numeric:tabular-nums; }
-.calc-expr{ min-height:1.2rem; font-size:.95rem; color:#4c5a46; }
+.calc-expr{ min-height:1.2rem; font-size:max(20px,.95rem); color:#4c5a46; }
 .calc-main{ font-size:1.7rem; font-weight:700; }
 .calc-keys{ display:grid; grid-template-columns:repeat(4, 1fr); gap:.35rem; }
 .calc-key{ min-height:52px; border:0; border-radius:.6rem; background:#f4f5f6; color:#22272a; font-size:1.35rem; font-weight:700; }

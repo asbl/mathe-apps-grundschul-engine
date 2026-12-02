@@ -345,5 +345,81 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { stimmt, antippen, warum, schnell, ueberschlag, fallen: { free: fallen }, forscher }, calc, wrong, steps, numbers, diagnose, estimate, exact, term, CAUSES, GEN, rnd };
+  /* =====================================================================================================
+     W-B7  Rechner oder Kopf? (Klasse 4, Stufe 5): Aufgaben sortieren · Rechnerergebnis mit Überschlag prüfen
+           (Tippfehler-Fallen) · mit dem Rechner rechnen. Überschlag mit der Rundungslogik aus A12 (Mitte: aufrunden).
+     ===================================================================================================== */
+  const F = n => LA.fmt(n);
+  const roundHalfUp = (n, p) => Math.floor((n + p / 2) / p) * p;
+  /** Überschlag: jede Zahl auf ihre höchste Stelle runden (bei Mal: beide Faktoren) */
+  const lead = n => { let p = 1; while (p * 10 <= n) p *= 10; return roundHalfUp(n, p); };
+  const OPS = { '+': (a, b) => a + b, '−': (a, b) => a - b, '·': (a, b) => a * b };
+  const glatt = (rng, lo, hi) => { const k = rng.int(lo, hi); return rng.int(1, 9) * 10 ** k; };
+  function sortTask(rng, cat) {
+    for (;;) {
+      let a, b, op;
+      if (cat === 'kopf') { op = rng.pick(['+', '−', '·']); if (op === '·') { a = rng.int(2, 9); b = glatt(rng, 2, 4); } else { const k = rng.int(2, 5); a = rng.int(2, 9) * 10 ** k; b = rng.int(1, 9) * 10 ** k; } }
+      else if (cat === 'halb') { op = rng.pick(['+', '−']); a = rng.int(1200, 98000); b = rng.int(11, 99) * 10 ** rng.int(1, 2); }
+      else if (cat === 'schr') { op = rng.pick(['+', '−']); a = rng.int(123456, 899999); b = rng.int(102345, 699999); }
+      else { op = '·'; a = rng.int(1234, 98765); b = rng.int(123, 987); }
+      if (op === '−' && b >= a) [a, b] = [b, a];
+      const r = OPS[op](a, b);
+      if (r <= 0 || (cat !== 'rech' && r > 1000000) || a === b) continue;
+      if ((cat === 'rech' || cat === 'schr') && (a % 10 === 0 || b % 10 === 0)) continue;      // eindeutig: krumme Zahlen
+      if (cat === 'halb' && a % 10 === 0) continue;
+      return { a, b, op, r };
+    }
+  }
+  const CATS = ['kopf', 'halb', 'schr', 'rech'];
+  /** Tippfehler am Rechner: Ziffer vergessen · Ziffer doppelt · falsche Rechenart */
+  function typo(t, rng) {
+    const s = String(t.r), kind = rng.pick(['weg', 'doppelt', 'art']);
+    if (kind === 'weg' && s.length > 3) { const i = rng.int(1, s.length - 1); return Number(s.slice(0, i) + s.slice(i + 1)); }
+    if (kind === 'doppelt') { const i = rng.int(1, s.length - 1); return Number(s.slice(0, i) + s[i] + s.slice(i)); }
+    return t.op === '+' ? t.a - t.b : t.op === '−' ? t.a + t.b : t.a + t.b;
+  }
+  const rechner = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['sortieren', 'pruefen', 'pruefen', 'rechnen']), meta = { ab: 'II', competence: 'ueberschlag' };
+      if (kind === 'sortieren') {
+        const cat = rng.pick(CATS), t = sortTask(rng, cat), v = { term: F(t.a) + ' ' + t.op + ' ' + F(t.b), how: T('re.' + cat) };
+        return { key: 'rs' + cat + t.a + t.op + t.b, kind, prompt: T('re.p.sort', v), data: { t, cat, vars: v }, answerType: 'choice', solution: cat,
+          choices: CATS.map(c => ({ value: c, label: T('re.' + c) })), hints: [hint(1, 're.h1.sort', v, {}), hint(2, 're.h2.' + cat, v, {})], meta: Object.assign({}, meta, { ab: 'II' }) };
+      }
+      for (;;) {
+        const t = sortTask(rng, rng.pick(kind === 'rechnen' ? ['schr', 'rech'] : ['halb', 'schr', 'rech'])), est = OPS[t.op](lead(t.a), lead(t.b));
+        if (kind === 'rechnen') {
+          const v = { term: F(t.a) + ' ' + t.op + ' ' + F(t.b), r: F(t.r), est: F(est), ra: F(lead(t.a)), rb: F(lead(t.b)), op: t.op };
+          return { key: 'rr' + t.a + t.op + t.b, kind, prompt: T('re.p.rechnen', v), data: { t, est, vars: v }, answerType: 'number', solution: t.r, maxLen: 9,
+            hints: [hint(1, 're.h1.rechnen', v, {}), hint(2, 're.h2.rechnen', v, {})], meta: Object.assign({}, meta, { ab: 'I' }) };
+        }
+        const ok = rng.chance(0.4), shown = ok ? t.r : typo(t, rng);
+        if (shown <= 0 || shown === t.r) continue;
+        const far = Math.abs(shown - est) / est, near = Math.abs(t.r - est) / est;
+        if (near > 0.35 || (!ok && far < 0.6)) continue;                      // der Überschlag muss sicher entscheiden
+        const v = { term: F(t.a) + ' ' + t.op + ' ' + F(t.b), shown: F(shown), est: F(est), ra: F(lead(t.a)), rb: F(lead(t.b)), op: t.op, r: F(t.r) };
+        return { key: 'rp' + t.a + t.op + t.b + '=' + shown, kind, prompt: T('re.p.pruefen', v), data: { t, est, shown, ok, vars: v }, answerType: 'choice', solution: ok ? 'ja' : 'nein',
+          choices: [{ value: 'ja', label: T('re.ja') }, { value: 'nein', label: T('re.nein') }], hints: [hint(1, 're.h1.pruefen', v, {}), hint(2, ok ? 're.h2.ja' : 're.h2.nein', v, {})], meta };
+      }
+    },
+    check(task, ans) {
+      if (task.kind === 'sortieren') return res(ans === task.solution);
+      if (task.kind === 'pruefen') return ans === task.solution ? res(true) : res(false, ans === 'ja' ? 'RECHNER_UNGEPRUEFT' : 'PLAUSIBEL_FALSCH');
+      const x = Number(LA.unfmt(ans)); return res(x === task.solution);
+    },
+    solve: task => task.solution,
+    label: task => ({ sortieren: 'Sortieren: ', pruefen: 'Rechner prüfen: ', rechnen: 'Mit dem Rechner: ' }[task.kind]) + task.data.vars.term + (task.kind === 'pruefen' ? ' → ' + task.data.vars.shown : ''),
+    praise: task => T('re.ok.' + (task.kind === 'pruefen' ? (task.data.ok ? 'ja' : 'nein') : task.kind), task.data.vars),
+    variant: (task, rng, lp) => rechner.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      cur.wrap.append(h('div', { class: 'b7-task', text: d.vars.term + (task.kind === 'pruefen' ? ' = ?' : '') }));
+      if (task.kind === 'pruefen') cur.wrap.append(h('div', { class: 'b7-calcshow' }, h('span', { class: 'b7-calclabel', text: T('re.zeigt') }), h('output', { class: 'calc-display b7-shown', text: d.vars.shown })));
+      if (task.kind === 'rechnen') { const box = h('div', { class: 'b7-calc' }); cur.wrap.append(box); cur.calc = new LA.Calculator(box, { enabled: true, onUse: e => { LA.app.calcUsed = (LA.app.calcUsed || 0) + 1; LA.app.lastCalc = e; } }); }
+    },
+    resultText: sum => (sum.stars === 3 ? T('res.rechner.3') : null)
+  };
+
+  LA.app = { modes: { stimmt, antippen, warum, schnell, ueberschlag, fallen: { free: fallen }, forscher, rechner }, lead, typo, sortTask, CATS, calc, wrong, steps, numbers, diagnose, estimate, exact, term, CAUSES, GEN, rnd };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

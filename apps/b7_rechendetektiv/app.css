@@ -59,3 +59,10 @@ div.b7-cause{ display:grid; place-items:center; border:.16rem solid var(--line);
   .tool-box.b7-fallen{ flex-wrap:nowrap; flex-direction:column; align-items:center; overflow:auto; }
   .b7-fleft{ flex:0 0 auto; width:100%; }
 }
+/* W-B7: Rechner oder Kopf? */
+.b7-calcshow{ display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.b7-calclabel{ font-weight:700; }
+.b7-shown{ min-width:12rem; font-size:2rem; font-weight:700; }
+.b7-calc{ display:flex; justify-content:center; }
+.b7-calc .calculator{ width:16rem; flex:0 0 auto; }
+.b7-calc .calc-key{ min-width:48px; }

@@ -32,7 +32,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Stimmt das?', 'Fehler antippen', 'Warum falsch?', 'Überschlags-Schnellcheck', 'Überschlag rechnen', 'Fallen stellen'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Stimmt das?', 'Fehler antippen', 'Warum falsch?', 'Überschlags-Schnellcheck', 'Überschlag rechnen', 'Fallen stellen', 'Rechner oder Kopf?'], 'Standard: 7 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=F');
   ok(!(await page.locator('.mode-title').allTextContents()).includes('Überschlags-Schnellcheck'), 'F-Profil: keine Übung mit Zeit');
@@ -173,6 +173,38 @@ async function run(browser, name) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
+
+  section('W-B7: Rechner oder Kopf? (sortieren, Tippfehler-Fallen, mit dem Rechner rechnen)');
+  { const c2 = await newContext(browser), p2 = await newPage(c2), pg = p2;
+    const st = async q => { await pg.goto(URL0 + q); if (await pg.locator('.stage.is-example').count()) await pg.locator('.bubble-actions .btn').click(); };
+    const tk = () => pg.evaluate(() => { const t = LA.shell.task; return { kind: t.kind, solution: t.solution, data: JSON.parse(JSON.stringify(t.data)), choices: (t.choices || []).map(c => ({ value: c.value, label: c.label })) }; });
+    const sk = async (q, pred) => { for (let seed = 1; seed <= 300; seed++) { await st(q + '&seed=' + seed); const x = await tk(); if (pred(x)) return x; } throw new Error('nicht gefunden'); };
+    const ch = (x, v) => pg.locator('.choice', { hasText: x.choices.find(c => c.value === v).label }).first().click();
+    let x = await sk('?embed=1&profil=S&modus=rechner&stufe=5', y => y.kind === 'sortieren' && y.solution === 'rech');
+    eq(x.choices.length, 4, 'vier Rechenwege zur Wahl');
+    if (full) await shotAll(pg, 'rechner_sortieren');
+    await ch(x, 'rech');
+    ok((await pg.locator('.bubble-text').textContent()).startsWith('Richtig'), 'große Malaufgabe: mit dem Rechner');
+    x = await sk('?embed=1&profil=S&modus=rechner&stufe=5', y => y.kind === 'pruefen' && y.solution === 'nein');
+    ok((await pg.locator('.b7-shown').textContent()).length > 0, 'Rechneranzeige mit dem (falschen) Ergebnis');
+    if (full) await shotAll(pg, 'rechner_pruefen');
+    await ch(x, 'ja');
+    eq(await pg.evaluate(() => LA.shell.round.st.err), ['RECHNER_UNGEPRUEFT'], 'Tippfehler übernommen → RECHNER_UNGEPRUEFT');
+    await ch(x, 'nein');
+    ok((await pg.locator('.bubble-text').textContent()).includes('Richtig wäre'), 'Tippfehler erkannt');
+    x = await sk('?embed=1&profil=S&modus=rechner&stufe=5', y => y.kind === 'rechnen' && y.data.t.op === '·');
+    const calcKey = k => pg.locator('.calc-key', { hasText: new RegExp('^' + k.replace(/[+·−]/g, m => '\\' + m) + '$') }).first().click();
+    for (const dgt of String(x.data.t.a)) await calcKey(dgt);
+    await pg.locator('.calc-key[aria-label="mal"]').click();
+    for (const dgt of String(x.data.t.b)) await calcKey(dgt);
+    await pg.locator('.calc-key[aria-label="ist gleich"]').click();
+    eq(await pg.evaluate(() => LA.app.lastCalc.result), x.solution, 'der Rechner rechnet ' + x.data.t.a + ' · ' + x.data.t.b);
+    if (full) await shotAll(pg, 'rechner_rechnen');
+    for (const dgt of String(x.solution)) await pg.locator('.np-key', { hasText: new RegExp('^' + dgt + '$') }).click();
+    await pg.locator('.np-ok').click();
+    ok((await pg.locator('.bubble-text').textContent()).startsWith('Richtig'), 'Ergebnis eingetragen');
+    eq(pg.errors, [], 'keine Fehler in der Konsole');
+    await c2.close(); }
 
   section('Ganze Runde, Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);

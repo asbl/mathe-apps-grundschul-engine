@@ -1,6 +1,6 @@
 # B7 Rechendetektiv und Überschlag
 
-Datei: `dist/b7_rechendetektiv.html` · Klassen 2–3 · Komponenten: `scheme`, `cover`
+Datei: `dist/b7_rechendetektiv.html` · Klassen 2–4 · Komponenten: `calculator` (Q9), `scheme`, `cover`
 
 ## Übungsformen
 
@@ -13,8 +13,9 @@ Datei: `dist/b7_rechendetektiv.html` · Klassen 2–3 · Komponenten: `scheme`, 
 | 5 | `ueberschlag` Überschlag rechnen | beide Zahlen runden (Zehner bzw. Hunderter) und rechnen | 1–2 | alle |
 | 6 | `fallen` Fallen stellen 👥 | Kind A tippt absichtlich ein falsches Ergebnis; die App erkennt den typischen Fehler, Kind B wählt den Grund | – | alle |
 | 7 | `forscher` Fehler-Fuchs 🦊 | Fehler vorhersagen („Welches Ergebnis schreibt das Kind hin?“) · Begründe den Fehler · Finde alle falschen Rechnungen · derselbe Fehler in einer anderen Rechnung · Finde alle Ergebnisse, die nicht stimmen können | 2 | Fuchs |
+| 8 | `rechner` Rechner oder Kopf? | Aufgaben sortieren (im Kopf · halbschriftlich · schriftlich · Rechner) · Rechnerergebnis mit Überschlag prüfen (Tippfehler-Fallen: Ziffer vergessen, Ziffer doppelt, falsche Rechenart) · mit dem Rechner (Q9) rechnen | 5 | alle |
 
-Stufen (`stufe=`): 1 bis 100, in Schritten gerechnet · 2 bis 1000, in Schritten gerechnet · 3 schriftlich plus und minus · 4 Mal und Geteilt.
+Stufen (`stufe=`): 1 bis 100, in Schritten gerechnet · 2 bis 1000, in Schritten gerechnet · 3 schriftlich plus und minus · 4 Mal und Geteilt · 5 Klasse 4: Rechner oder Kopf? (bis 1 000 000). Überschlag: jede Zahl auf ihre höchste Stelle, genau in der Mitte aufrunden (wie A12). Neuer Fehlercode `RECHNER_UNGEPRUEFT`: falsches Rechnerergebnis ohne Prüfung übernommen.
 
 ## Fehlermodelle
 

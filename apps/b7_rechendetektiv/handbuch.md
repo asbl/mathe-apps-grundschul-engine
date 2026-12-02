@@ -22,5 +22,8 @@ Beide Zahlen werden auf Zehner oder Hunderter gerundet, dann wird gerechnet. Der
 ## Übung: fallen
 Ein Partnerspiel: Kind A tippt absichtlich ein falsches Ergebnis, so wie es ein Kind mit einem typischen Fehler täte. Die App erkennt den Fehler, Kind B nennt den Grund. Wer Fehler gezielt einbauen kann, hat das Verfahren verstanden.
 
+## Übung: rechner
+Rechner oder Kopf? (Klasse 4): Die Kinder entscheiden, wie eine Aufgabe am besten gerechnet wird – im Kopf, halbschriftlich, schriftlich oder mit dem Taschenrechner. Rechnerergebnisse werden mit dem Überschlag geprüft; eingebaute Tippfehler (eine Ziffer vergessen oder doppelt getippt) zeigen, warum man dem Rechner nicht blind vertraut.
+
 ## Übung: forscher
 Fehler-Fuchs: Welches Ergebnis schreibt ein Kind mit einem bestimmten Fehler hin? Warum entsteht der Fehler? Welche Rechnungen sind falsch? Welche Ergebnisse können gar nicht stimmen? Die Kinder sagen Fehler vorher, verallgemeinern und begründen.
