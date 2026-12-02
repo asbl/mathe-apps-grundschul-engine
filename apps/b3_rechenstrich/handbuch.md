@@ -2,7 +2,7 @@
 Der Rechenstrich ist eine Notationshilfe für halbschriftliches Rechnen: ein leerer Strich, auf dem Sprünge als Bögen eingezeichnet werden, ohne genaue Maßstäbe. Die App unterstützt mehrere Strategien: schrittweise (erst Zehner, dann Einer), Hilfsaufgabe (+ 30 − 1), Ergänzen (Minus als Unterschied) und geschicktes Vereinfachen. Jeder richtige Weg zählt. Ziel ist flexibles Rechnen bis 100 und 1000, bei dem die Kinder Wege bewusst wählen.
 
 ## Unterricht
-Der Übergang vom Zahlenstrahl (App A5) zum Rechenstrich wird in der ersten Übung ausdrücklich gezeigt. Empfohlen ist die Reihenfolge: „Vom Zahlenstrahl zum Rechenstrich“, „Schrittweise“, „Mein Weg“ und dann „Welcher Weg passt?“. „Geschickt rechnen“ ist für Kinder gedacht, die den Standardweg sicher beherrschen. Rechenwege eignen sich als Gesprächsanlass: Kinder vergleichen ihre Sprünge an der Tafel.
+Der Übergang vom Zahlenstrahl (App A5) zum Rechenstrich wird in der ersten Übung ausdrücklich gezeigt. Empfohlen ist die Reihenfolge: „Vom Zahlenstrahl zum Rechenstrich“, „Schrittweise“, „Mein Weg“ und dann „Welcher Weg passt?“. „Geschickt rechnen“ ist für Kinder gedacht, die den Standardweg sicher beherrschen. In Klasse 4 führen die Stufen 9 bis 11 den Rechenstrich bis 1 000 000 fort: über den Tausender und mit glatten großen Zahlen (340 000 + 70 000). Rechenwege eignen sich als Gesprächsanlass: Kinder vergleichen ihre Sprünge an der Tafel.
 
 ## Übung: strahl
 Das Kind springt am Zahlenstrahl von 0 bis 100. Darunter zeigt der leere Rechenstrich denselben Weg. So wird verständlich, dass der Rechenstrich eine vereinfachte Skizze des Strahls ist.

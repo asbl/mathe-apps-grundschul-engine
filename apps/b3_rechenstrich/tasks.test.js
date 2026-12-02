@@ -17,6 +17,11 @@ const inRange = (x, max, min) => assert.ok(Number.isInteger(x) && x >= (min == n
 function taskOk(t, level) {
   const plus = t.op === '+', ua = t.a % 10, ub = t.b % 10;
   assert.ok(plus || t.op === '−'); assert.strictEqual(t.r, plus ? t.a + t.b : t.a - t.b);
+  if (level >= 9) {                                         // W-B3 Klasse 4: große Zahlen
+    const top = { 9: 10000, 10: 100000, 11: 1000000 }[level], big = top / 10, u = { 9: 10, 10: 100, 11: 10000 }[level];
+    inRange(t.a, top - 1, big + 1); inRange(t.r, top - 1, 1); assert.ok(t.a % u === 0 && t.b % u === 0, 'glatte Zahlen der Stufe'); assert.ok(t.a % (10 * u) !== 0);
+    return t.op + (Math.floor(t.a / big) !== Math.floor(t.r / big) ? 'x' : '');
+  }
   const max = level === 7 ? 999 : 99;
   inRange(t.a, max, 1); inRange(t.b, max, 1); inRange(t.r, max, level === 2 ? 0 : 1);
   const cross = plus ? ua + ub > 10 : ua < ub;
@@ -35,7 +40,7 @@ function wayOk(w, start, end) {
   for (const j of w.jumps) { assert.ok(j.sign === 1 || j.sign === -1); assert.ok(j.size > 0); assert.strictEqual(c + j.sign * j.size, j.to, 'Sprung stimmt'); c = j.to; }
   assert.strictEqual(c, end, 'Weg endet am Ergebnis');
 }
-const lineOk = text => { const m = /^(\d+)((?: [+−]\d+ → \d+)+)$/.exec(text); if (!m) return null; let c = +m[1], ok = true; for (const s of m[2].trim().split(/ (?=[+−])/)) { const q = /^([+−])(\d+) → (\d+)$/.exec(s); if (c + (q[1] === '+' ? 1 : -1) * +q[2] !== +q[3]) ok = false; c = +q[3]; } return { ok, start: +m[1], end: c, jumps: m[2].trim().split(/ (?=[+−])/).length }; };
+const lineOk = text => { text = String(text).replace(/(\d)\u202F(?=\d{3})/g, '$1'); const m = /^(\d+)((?: [+−]\d+ → \d+)+)$/.exec(text); if (!m) return null; let c = +m[1], ok = true; for (const s of m[2].trim().split(/ (?=[+−])/)) { const q = /^([+−])(\d+) → (\d+)$/.exec(s); if (c + (q[1] === '+' ? 1 : -1) * +q[2] !== +q[3]) ok = false; c = +q[3]; } return { ok, start: +m[1], end: c, jumps: m[2].trim().split(/ (?=[+−])/).length }; };
 
 const VERIFY = {
   strahl(t, level) { const d = t.data, c = taskOk(d.t, level); wayOk(d.w, d.t.a, d.t.r); assert.strictEqual(t.wide, true); return c + d.w.jumps.length; },

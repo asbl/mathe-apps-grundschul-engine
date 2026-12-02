@@ -3,15 +3,15 @@
   "file": "b3_rechenstrich.html",
   "title": "Rechenstrich",
   "subtitle": "Plus und Minus bis 100 und 1000 in Schritten",
-  "klassen": [2, 3],
+  "klassen": [2, 3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "numberline", "openline", "placevalue"],
   "related": ["a5", "b4", "b7"],
   "modes": [
     {"id": "strahl", "title": "Vom Zahlenstrahl zum Rechenstrich", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "schritt", "title": "Schrittweise", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 7], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "meinweg", "title": "Mein Weg", "phase": 4, "ab": "II", "levels": [3, 4, 5, 7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schritt", "title": "Schrittweise", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 7, 9, 10, 11], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "meinweg", "title": "Mein Weg", "phase": 4, "ab": "II", "levels": [3, 4, 5, 7, 9, 10, 11], "profiles": ["F", "S", "Fuchs"]},
     {"id": "passt", "title": "Welcher Weg passt?", "phase": 2, "ab": "II", "levels": [3, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "geschickt", "title": "Geschickt rechnen", "phase": 4, "ab": "II", "levels": [8], "profiles": ["S", "Fuchs"]},
     {"id": "ergaenzen", "title": "Ergänzen am Strich", "phase": 2, "ab": "I-II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
@@ -26,7 +26,10 @@
     {"id": 5, "title": "Zweistellig mit Übergang (47 + 28)", "zr": 100},
     {"id": 6, "title": "Ergänzen (38 + _ = 75)", "zr": 100},
     {"id": 7, "title": "Bis 1000", "zr": 1000},
-    {"id": 8, "title": "Geschickt rechnen (47 + 29)", "zr": 100}
+    {"id": 8, "title": "Geschickt rechnen (47 + 29)", "zr": 100},
+    {"id": 9, "title": "Bis 10 000: über den Tausender (3750 + 480)", "zr": 10000},
+    {"id": 10, "title": "Bis 100 000 (34 500 + 2 700)", "zr": 100000},
+    {"id": 11, "title": "Bis 1 000 000: glatte Zahlen (340 000 + 70 000)", "zr": 1000000}
   ],
   "settings": {"material": false},
   "settingsInfo": {

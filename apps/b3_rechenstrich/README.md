@@ -7,8 +7,8 @@ Datei: `dist/b3_rechenstrich.html` · Klassen 2–3 · Komponenten: `openline`, 
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
 | 1 | `strahl` Vom Zahlenstrahl zum Rechenstrich | am Strahl 0–100 springen; der leere Rechenstrich darunter zeigt denselben Weg | 1–3 | alle |
-| 2 | `schritt` Schrittweise | Bögen und Sprünge vorgegeben, Zielzahlen eintragen (F-Profil: Einer am Zehner geteilt) | 1–5, 7 | alle |
-| 3 | `meinweg` Mein Weg | Sprünge selbst zeichnen und beschriften; jeder richtige Weg zählt | 3–5, 7 | alle |
+| 2 | `schritt` Schrittweise | Bögen und Sprünge vorgegeben, Zielzahlen eintragen (F-Profil: Einer am Zehner geteilt); Stufen 9–11 Stellenwert für Stellenwert | 1–5, 7, 9–11 | alle |
+| 3 | `meinweg` Mein Weg | Sprünge selbst zeichnen und beschriften; jeder richtige Weg zählt | 3–5, 7, 9–11 | alle |
 | 4 | `passt` Welcher Weg passt? | drei gezeichnete Wege, alle richtigen antippen | 3, 5 | alle |
 | 5 | `geschickt` Geschickt rechnen | Aufgaben wie 47 + 29; Lob nennt die Zahl der Sprünge, lange Wege zählen mit Tipp | 8 | Standard, Fuchs |
 | 6 | `ergaenzen` Ergänzen am Strich | `38 + _ = 75` und Minus als Ergänzen: Weg zeichnen, Sprungsumme eintragen | 6 | alle |
@@ -16,7 +16,12 @@ Datei: `dist/b3_rechenstrich.html` · Klassen 2–3 · Komponenten: `openline`, 
 | 8 | `forscher` Wege vergleichen 🦊 | Finde alle richtigen Wege · Begründe das Verändern · gegensinnig verändern · Hilfsaufgabe · kürzester richtiger Weg | 7 | Fuchs |
 
 Stufen (`stufe=`): 1 ZE ± Z · 2 ZE ± E ohne Übergang · 3 ZE ± E mit Übergang · 4 ZE ± ZE ohne · 5 ZE ± ZE mit · 6 Ergänzen ·
-7 bis 1000 · 8 geschickt rechnen.
+7 bis 1000 · 8 geschickt rechnen · 9 bis 10 000 (über den Tausender, 3750 + 480) · 10 bis 100 000 · 11 bis 1 000 000 mit glatten Zahlen (340 000 + 70 000) (W-B3, Klasse 4).
+
+## W-B3 große Zahlen
+
+- Zahlen am Rechenstrich, Sprungbeschriftung, Begleitnotation und Lob nach Q1 (`LA.fmt`, 340 000). Die Beschriftungen bekommen mehr Abstand, wenn die Zahlen lang sind.
+- Prüfung unverändert: Jeder mathematisch richtige Weg zählt (`judge`), auch bei großen Zahlen.
 
 ## Der Rechenstrich
 

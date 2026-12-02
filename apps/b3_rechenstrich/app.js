@@ -26,14 +26,30 @@
       if (plus) { const ua = rng.int(2, 9), ta = rng.int(1, 6); a = 10 * ta + ua; b = 10 * rng.int(1, 8 - ta) + rng.int(11 - ua, 9); }
       else { const ua = rng.int(1, 8), ta = rng.int(3, 9); a = 10 * ta + ua; b = 10 * rng.int(1, ta - 2) + rng.int(ua + 1, 9); }
     } else if (level === 7) { if (plus) { a = rng.int(120, 780); b = rng.int(110, 999 - a); } else { a = rng.int(320, 990); b = rng.int(110, a - 10); } }
+    else if (level >= 9) return genBig(level, rng, op);
     else {                                                  // Stufe 8: zweite Zahl knapp unter einem Zehner (Hilfsaufgabe)
       b = 10 * rng.int(1, 4) + rng.pick([8, 9]);
       if (plus) { do { a = rng.int(12, 98 - b); } while (a % 10 < 2 || a % 10 > 7); } else { do { a = rng.int(b + 12, 99); } while (a % 10 >= b % 10); }
     }
     return { op, a, b, r: plus ? a + b : a - b, w: W(op) };
   }
+  /** W-B3 Klasse 4: Stufe 9 bis 10 000 (über den Tausender, Tausenderfreunde) · 10 bis 100 000 · 11 bis 1 000 000 (glatte Zahlen, 340 000 + 70 000) */
+  function genBig(level, rng, op) {
+    const plus = op === '+', u = level === 9 ? 10 : level === 10 ? 100 : 10000, top = level === 9 ? 10000 : level === 10 ? 100000 : 1000000, big = level === 9 ? 1000 : level === 10 ? 10000 : 100000;
+    for (;;) {
+      const a = u * rng.int(Math.ceil(big / u) + 1, top / u - 1);
+      const b = level === 11 ? u * rng.int(1, 9) * (rng.chance(0.4) ? 10 : 1) : u * rng.int(11, 99) + (level === 9 && rng.chance(0.25) ? 0 : 0);
+      const r = plus ? a + b : a - b;
+      if (r <= 0 || r >= top || a % (10 * u) === 0) continue;
+      if (Math.floor(a / big) === Math.floor(r / big) && rng.chance(0.75)) continue;      // meist über den Tausender (Zehntausender, Hunderttausender)
+      return { op, a, b, r, w: W(op), big: true };
+    }
+  }
+  /** Stellenwerte von b, größter zuerst (4300 → 4000, 300) */
+  const placeParts = b => { const out = []; let p = 1; while (p * 10 <= b) p *= 10; for (; p >= 1; p /= 10) { const d = Math.floor(b / p) % 10; if (d) out.push(d * p); } return out; };
   /** üblicher Weg „erst die Hunderter, dann die Zehner, dann die Einer“ (F-Profil: Einer am Zehner teilen) */
   function stdSteps(t, lp) {
+    if (t.big) return placeParts(t.b).map(x => sgn(t.op) * x);      // große Zahlen: Stellenwert für Stellenwert
     const s = sgn(t.op), parts = [Math.floor(t.b / 100) * 100, Math.floor(t.b % 100 / 10) * 10].filter(x => x), e = t.b % 10, u = (t.a + s * (t.b - e)) % 10;
     if (e) {
       const cross = s > 0 ? u + e > 10 : u < e && u !== 0, x = s > 0 ? 10 - u : u;
@@ -71,12 +87,13 @@
   /** Begleitnotation: jeder fertige Sprung als Gleichung */
   function notes(f) {
     const v = f.getState(), out = []; let c = v.start;
-    for (const j of v.jumps) { if (c != null && j.size != null && j.to != null) out.push(c + (j.sign > 0 ? ' + ' : ' − ') + j.size + ' = ' + j.to); c = j.to; }
+    for (const j of v.jumps) { if (c != null && j.size != null && j.to != null) out.push(LA.fmt(c) + (j.sign > 0 ? ' + ' : ' − ') + LA.fmt(j.size) + ' = ' + LA.fmt(j.to)); c = j.to; }
     return out;
   }
   /** Eingabe mit Ziffernblock in die Lücken des Rechenstrichs (und in ein zusätzliches Ergebnisfeld). Antwort: { start, jumps, ans } */
   function lineInput(entry, f, submit, opts) {
     opts = opts || {};
+    const t = cur && cur.task ? cur.task.data.t : null;
     const extra = opts.extra || null;
     let onExtra = false, locked = false;
     const list = h('ol', { class: 'b3-notes', 'aria-label': T('notes.label') });
@@ -84,7 +101,7 @@
     cur.notes = list;
     cur.wrap.append(list);                                 // Begleitnotation unter dem Rechenstrich
     const np = new LA.Numpad(entry, {
-      maxLen: 3,
+      maxLen: t && t.big ? 7 : 3,
       onChange: text => { if (onExtra) { extra.textContent = text; extra.closest('.b3-term').classList.remove('fb-ok', 'fb-again'); } else f.write(text); cur.wrap.classList.remove('fb-ok', 'fb-again'); },
       onOk: () => {
         if (f.o.mode === 'draw' && !f.jumps.length) return LA.shell.toast(T('draw.first'));
@@ -118,7 +135,7 @@
     cur.zone.append(bar);
   }
   const showWay = (f, w) => { f.setInteractive(false); return f.animateSolution([{ clear: true }, { start: w.start }].concat(w.jumps.map(j => ({ jump: j })))); };
-  const vars = (t, more) => Object.assign({}, t, more);
+  const vars = (t, more) => Object.assign({}, t, t.big ? { a: LA.fmt(t.a), b: LA.fmt(t.b), r: LA.fmt(t.r) } : {}, more);
 
   /* =====================================================================================================
      1  Vom Zahlenstrahl zum Rechenstrich (P1, AB I): am Strahl springen, der Rechenstrich zeigt denselben Weg
@@ -175,7 +192,7 @@
       const bad = w.jumps.findIndex((j, i) => !ans.jumps[i] || ans.jumps[i].to !== j.to);
       if (bad < 0) return res(true);
       const got = ans.jumps[bad] ? ans.jumps[bad].to : null, prev = bad ? w.jumps[bad - 1].to : t.a, j = w.jumps[bad];
-      return res(false, got === prev - j.sign * j.size ? 'RICHTUNG' : got != null && Math.abs(got - j.to) === 10 ? 'Z±10' : 'SPRUNG_FALSCH', { bad });
+      return res(false, got === prev - j.sign * j.size ? 'RICHTUNG' : got != null && Math.abs(got - j.to) === 10 ? 'Z±10' : 'SPRUNG_FALSCH', { bad });      // gilt unverändert auch für große Zahlen
     },
     brief: ans => ans.jumps.map(j => j.to).join(' '),
     solve: task => task.solution,
@@ -183,6 +200,7 @@
     praise: task => T('st.ok.' + task.data.t.w, task.data.vars),
     render(stage, task, ctx) {
       const d = task.data, c = mount(stage, ctx), low = h('div', { class: 'b3-line' });
+      c.task = task;
       c.wrap.append(low);
       c.f = line(low, { start: d.t.a, jumps: d.w.jumps.map(j => ({ sign: j.sign, size: j.size, to: null })), mode: 'fill' });
       if (ctx.settings.material && d.t.r <= 999 && d.t.a <= 999) {      // Material-Brücke: zeigt immer die zuletzt eingetragene Zahl
@@ -221,6 +239,7 @@
       label: task => (opts.short ? 'Geschickt: ' : 'Mein Weg: ') + task.data.t.a + ' ' + task.data.t.op + ' ' + task.data.t.b,
       render(stage, task, ctx) {
         const c = mount(stage, ctx), low = h('div', { class: 'b3-line' });
+        c.task = task;
         c.wrap.append(low);
         c.f = line(low, { start: task.data.t.a, mode: 'draw' });
         drawBar(c.f);

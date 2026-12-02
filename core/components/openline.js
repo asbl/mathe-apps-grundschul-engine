@@ -29,7 +29,7 @@
       return { ok: start != null && bad < 0, bad, end: jumps.length ? jumps[jumps.length - 1].to : start, sum };
     }
     /** Weg als Text: „47 +30 → 77 +5 → 82“ */
-    static text(start, jumps) { return String(start) + jumps.map(j => ' ' + (j.sign > 0 ? '+' : '−') + j.size + ' → ' + j.to).join(''); }
+    static text(start, jumps) { const f = v => (typeof v === 'number' ? LA.fmt(v) : String(v)); return f(start) + jumps.map(j => ' ' + (j.sign > 0 ? '+' : '−') + f(j.size) + ' → ' + f(j.to)).join(''); }
     /** Weg aus einer Liste von Sprüngen (mit Vorzeichen) ab start – für Lösungen und Bilder */
     static path(start, steps) { let cur = start; return steps.map(d => { cur += d; return { sign: d < 0 ? -1 : 1, size: Math.abs(d), to: cur }; }); }
 
@@ -63,7 +63,8 @@
       const act = this.o.interactive && this.o.mode !== 'none', xs = OpenLine.layout(this.jumps), slotMode = this.o.mode !== 'none';
       const min = Math.min(...xs), max = Math.max(...xs), W = Math.max(max - min + 2 * PAD, 240), X = x => x - min + PAD;
       // Beschriftungen dürfen sich nicht überdecken (z. B. bei einem Rücksprung): jede bekommt die erste freie Zeile
-      const need = slotMode ? 80 : 50, rows = (list, x) => { let r = 0; while (list.some(o => o.r === r && Math.abs(o.x - x) < need)) r++; list.push({ x, r }); return r; };
+      const longest = Math.max(1, ...[this.start].concat(this.jumps.map(j => j.to), this.jumps.map(j => j.size)).filter(v => v != null).map(v => LA.fmt(v).length));
+      const need = Math.max(slotMode ? 80 : 50, longest * 17), rows = (list, x) => { let r = 0; while (list.some(o => o.r === r && Math.abs(o.x - x) < need)) r++; list.push({ x, r }); return r; };
       const numRows = [], sizeRows = [], geo = this.jumps.map((j, i) => { const a = X(xs[i]), b = X(xs[i + 1]), w = Math.abs(b - a); return { a, b, w, h: Math.min(64, 30 + w * 0.22) }; });
       const startRow = rows(numRows, X(xs[0])), toRow = geo.map(q => rows(numRows, q.b)), sizeRow = geo.map(q => rows(sizeRows, (q.a + q.b) / 2));
       const step = slotMode ? 66 : 30;                      // Zeilenabstand: Lücken sind höher als Zahlen
@@ -86,11 +87,11 @@
         if (slot) el.addEventListener('click', () => this.setActive(id));
         this.pic.append(el);
       };
-      put('start', X(xs[0]), numY(startRow), v => String(v), LA.t('ol.start'), 'ol-at');
+      put('start', X(xs[0]), numY(startRow), v => LA.fmt(v), LA.t('ol.start'), 'ol-at');
       this.jumps.forEach((j, i) => {
         const q = geo[i];
-        put('s' + i, (q.a + q.b) / 2, sizeY(q, sizeRow[i]), v => (j.sign > 0 ? '+' : '−') + v, LA.t(j.sign > 0 ? 'ol.size.plus' : 'ol.size.minus', { i: i + 1 }), 'ol-size' + (j.sign > 0 ? '' : ' ol-minus'));
-        put('t' + i, q.b, numY(toRow[i]), v => String(v), LA.t('ol.to', { i: i + 1 }), 'ol-at');
+        put('s' + i, (q.a + q.b) / 2, sizeY(q, sizeRow[i]), v => (j.sign > 0 ? '+' : '−') + LA.fmt(v), LA.t(j.sign > 0 ? 'ol.size.plus' : 'ol.size.minus', { i: i + 1 }), 'ol-size' + (j.sign > 0 ? '' : ' ol-minus'));
+        put('t' + i, q.b, numY(toRow[i]), v => LA.fmt(v), LA.t('ol.to', { i: i + 1 }), 'ol-at');
       });
       this.host.classList.toggle('is-static', !act);
       this.live.textContent = this.start == null ? LA.t('ol.live.empty') : LA.t('ol.live', { text: OpenLine.text(this.start, this.jumps.filter(j => j.size != null && j.to != null)) });

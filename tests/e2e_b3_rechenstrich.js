@@ -250,6 +250,30 @@ async function run(browser, name) {
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
+  section('W-B3: Rechenstrich bis 10 000, 100 000, 1 000 000');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  for (const lv of [9, 10, 11]) {
+    t = await seek(page, '?embed=1&profil=S&modus=schritt&stufe=' + lv, x => x.data.w.jumps.length >= (lv === 11 ? 1 : 2));
+    const w = t.data.w.jumps;
+    const want = w.map(j => (j.sign > 0 ? '+' : '−') + String(j.size).replace(/\B(?=(\d{3})+(?!\d))/g, j.size >= 10000 ? '\u202F' : ''));
+    eq(await page.locator('.ol-num.ol-size').allTextContents(), want, 'Stufe ' + lv + ': Sprungbeschriftung nach Q1');
+    const vals = {}; w.forEach((j, i) => { vals['t' + i] = j.to; });
+    for (const [id, v] of Object.entries(vals)) { await page.locator('.ol-slot[data-id="' + id + '"]').click(); await keys(page, v); }
+    if (full && lv === 11) await shotAll(page, 'gross_schritt');
+    await page.locator('.np-ok').click();
+    ok((await bubble(page)).startsWith('Richtig'), 'Stufe ' + lv + ': ' + t.data.t.a + ' ' + t.data.t.op + ' ' + t.data.t.b + ' = ' + t.data.t.r);
+    if (t.data.t.r >= 10000) ok((await page.locator('.ol-num.ol-at').allTextContents()).some(x => x.includes('\u202F')), 'Zielzahlen mit schmalem Leerzeichen');
+  }
+  t = await seek(page, '?embed=1&profil=S&modus=meinweg&stufe=10', () => true);
+  const dd = t.data;
+  await page.locator('.b3-right, .b3-left').first().waitFor();
+  await page.locator(dd.t.op === '+' ? '.b3-right' : '.b3-left').click();
+  for (const [id, v] of Object.entries({ s0: dd.t.b, t0: dd.t.r })) { await page.locator('.ol-slot[data-id="' + id + '"]').click(); await keys(page, v); }
+  await page.locator('.np-ok').click();
+  ok((await bubble(page)).startsWith('Richtig'), 'eigener Weg mit einem Sprung zählt (jeder richtige Weg zählt)');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  await ctx.close();
+
   section('Einstellungen, Auswertung, Speichern');
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
