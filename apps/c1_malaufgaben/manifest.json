@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "groups"],
+  "related": ["c2", "c3", "c4"],
   "modes": [
     {"id": "gleich", "title": "Gleich viele machen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "gruppen", "title": "Gruppen legen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
@@ -36,12 +37,12 @@
   },
   "competences": [
     {"id": "gruppen", "title": "Gleiche Gruppen herstellen und legen", "modes": ["gleich", "gruppen", "legen"],
-     "hefte": {"standard": ["K2 „Mal und Geteilt: Grundlagen“ S. ?"], "F": ["K2F „Mal und Geteilt: Grundlagen“ S. ?"]}},
+     "hefte": {"standard": ["K2.gleich_viele_plus_und_mal S. ?", "K2.malaufgaben_in_bildern S. ?", "K2.verteilen_und_aufteilen S. ?"], "F": ["K2.gleich_viele_plus_und_mal S. ?", "K2.malaufgaben_in_bildern S. ?", "K2.verteilen_und_aufteilen S. ?"]}},
     {"id": "term", "title": "Plus- und Malaufgabe zu Bildern finden, Tauschaufgaben sehen", "modes": ["bild", "passt", "tausch"],
-     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": ["K2F „Einmaleins: Malaufgaben verstehen“ S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": ["K2.malaufgaben_verstehen S. ?"]}},
     {"id": "geschichte", "title": "Rechengeschichten zu Malaufgaben", "modes": ["geschichte"],
-     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": []}},
     {"id": "forschen", "title": "Zerlegungen in gleiche Gruppen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Einmaleins: Malaufgaben verstehen“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": []}}
   ]
 }

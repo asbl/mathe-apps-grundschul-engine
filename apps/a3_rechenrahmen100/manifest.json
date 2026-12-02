@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "abacus"],
+  "related": ["a2", "a6", "b3"],
   "modes": [
     {"id": "frei", "title": "Freies Schieben", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
     {"id": "stelle", "title": "Stelle ein", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -48,14 +49,14 @@
   },
   "competences": [
     {"id": "einstellen100", "title": "Zahlen bis 100 als Zehner und Einer einstellen", "modes": ["stelle"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?", "K3-1 S. ?"], "F": ["K2 „Zahlen bis 100“ F S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.wiederholung_rechnen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
     {"id": "ablesen100", "title": "Zahlen bis 100 ablesen, Zahlendreher vermeiden", "modes": ["wieviele", "dreher"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2 „Zahlen bis 100“ F S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
     {"id": "nachbarzehner", "title": "Nachbarzehner bestimmen, zum Zehner und bis 100 ergänzen", "modes": ["nachbar", "ergaenzen"],
-     "hefte": {"standard": ["K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-3 S. ?"], "F": ["K2 „Zahlenstrahl und Ordnen“ F S. ?"]}},
+     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.zahlenstrahl_und_ordnen S. ?"]}},
     {"id": "rechnen100", "title": "Plus und Minus bis 100 am Rahmen (erst Zehner, dann Einer), Analogien nutzen", "modes": ["rechnen", "analogie"],
-     "hefte": {"standard": ["K2 „Rechnen ohne Überschreiten“ S. ?", "K2 „Rechnen mit Überschreiten“ S. ?"], "F": ["K2 „Rechnen ohne Überschreiten“ F S. ?"]}},
+     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K2.rechnen_ohne_ueberschreiten S. ?"]}},
     {"id": "forschen", "title": "Griffe am Hunderter-Rahmen untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": []}}
   ]
 }

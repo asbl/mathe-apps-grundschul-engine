@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "dotfield"],
+  "related": ["c1", "c3", "c5"],
   "modes": [
     {"id": "erkunden", "title": "Malwinkel erkunden", "phase": 1, "ab": "I", "free": true, "levels": [6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zeige", "title": "Zeige die Aufgabe", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
@@ -37,12 +38,12 @@
   },
   "competences": [
     {"id": "feld", "title": "Malaufgaben am Punktefeld zeigen und ablesen", "modes": ["zeige", "siehst"],
-     "hefte": {"standard": ["K2 „Einmaleins: Punktefelder“ S. ?", "K3-11 S. ?"], "F": ["K2F „Einmaleins: Punktefelder“ S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_in_bildern S. ?", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.malaufgaben_in_bildern S. ?"]}},
     {"id": "ableiten", "title": "Schwere Aufgaben aus Kernaufgaben ableiten (Zerlegen, Nachbaraufgaben)", "modes": ["kern", "zerlegen", "nachbar", "augenzu"],
-     "hefte": {"standard": ["K2 „Einmaleins: schwere aus leichten Aufgaben“ S. ?", "K3-11 S. ?"], "F": ["K2F „Einmaleins: Nachbaraufgaben“ S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"]}},
     {"id": "reihen", "title": "Einmaleinsreihen über Kernaufgaben", "modes": ["reihe"],
-     "hefte": {"standard": ["K2 „Einmaleins: Reihen“ S. ?"], "F": ["K2F „Einmaleins: Reihen“ S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_2_10_5 S. ?", "K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"], "F": ["K2.einmaleins_2_10_5 S. ?", "K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"]}},
     {"id": "forschen", "title": "Muster im Einmaleins untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["Fuchs K2-4 S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.mal_forscher S. ?"], "F": []}}
   ]
 }

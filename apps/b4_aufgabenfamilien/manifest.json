@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["a4", "b3", "b2"],
   "modes": [
     {"id": "familie", "title": "Familie vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "pfeil", "title": "Pfeilbild umkehren", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -33,14 +34,14 @@
   },
   "competences": [
     {"id": "familie", "title": "Tausch- und Umkehraufgaben in Aufgabenfamilien", "modes": ["familie", "pfeil", "fremd", "quartett"],
-     "hefte": {"standard": ["K1-14 S. ?", "K2 „Aufgabenfamilien“ S. ?"], "F": ["K1-14F S. ?", "K2F „Aufgabenfamilien“ S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.aufgabenfamilien_und_sachaufgaben S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.aufgabenfamilien_und_sachaufgaben S. ?"]}},
     {"id": "ergaenzen", "title": "Ergänzen", "modes": ["ergaenzen"],
-     "hefte": {"standard": ["K1-7 S. ?", "K2 „Ergänzen, Vermindern, Unterschied“ S. ?"], "F": ["K1-7F S. ?"]}},
+     "hefte": {"standard": ["K1.wiederholung_bis_10 S. ?", "K2.ergaenzen_und_unterschied S. ?"], "F": ["K1.wiederholung_bis_10 S. ?"]}},
     {"id": "unterschied", "title": "Unterschied als Vergleich bestimmen", "modes": ["unterschied"],
-     "hefte": {"standard": ["K1-14 S. ?", "K2 „Ergänzen, Vermindern, Unterschied“ S. ?"], "F": ["K1-14F S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.ergaenzen_und_unterschied S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?"]}},
     {"id": "geschichte", "title": "Rechengeschichten und Aufgaben zuordnen", "modes": ["geschichte"],
-     "hefte": {"standard": ["K1-10 S. ?"], "F": ["K1-10F S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
     {"id": "forschen", "title": "Aufgabenfamilien untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Aufgabenfamilien“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.aufgabenfamilien_und_sachaufgaben S. ?"], "F": []}}
   ]
 }

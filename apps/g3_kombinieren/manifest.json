@@ -7,6 +7,7 @@
   "leitidee": "Daten und Zufall",
   "layout": "side",
   "components": ["cover", "combi"],
+  "related": ["g2", "g1", "c1"],
   "modes": [
     {"id": "finde", "title": "Finde alle", "phase": 1, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ordne", "title": "Ordne und ergänze", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -27,12 +28,12 @@
   },
   "competences": [
     {"id": "finden", "title": "Alle Möglichkeiten systematisch finden", "modes": ["finde", "ordne", "duell"],
-     "hefte": {"standard": ["K2 „Kombinieren“ S. ?", "K3-35 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "zaehlen", "title": "Anzahl der Möglichkeiten bestimmen und begründen", "modes": ["wieviele"],
-     "hefte": {"standard": ["K3-35 S. ?", "Fuchs K3-5 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
     {"id": "reihenfolge", "title": "Mit und ohne Reihenfolge unterscheiden", "modes": ["reihenfolge"],
-     "hefte": {"standard": ["K2 „Kombinieren“ S. ?", "Fuchs K2-5 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "FK2.alle_moeglichkeiten_zufall S. ?"], "F": []}},
     {"id": "forschen", "title": "Anzahlen vorhersagen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["Fuchs K2-5 S. ?", "Fuchs K3-5 S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
   ]
 }

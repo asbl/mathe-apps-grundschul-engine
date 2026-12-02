@@ -4,7 +4,7 @@ const assert = require('assert');
 const path = require('path');
 const core = f => require(path.join(__dirname, '..', 'core', f));
 globalThis.LA_DATA = { manifest: {}, texts: require('../core/texts.json'), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'scorm.js'].forEach(core);
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'scorm.js', 'hefte.js'].forEach(core);
 const LA = globalThis.LA;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
@@ -43,7 +43,8 @@ test('rng: mulberry32 ist reproduzierbar, Grenzen stimmen', () => {
 
 test('embed: URL-Parameter', () => {
   const p = LA.embed.parse('?profil=F&modus=blitz&stufe=4&runde=5&embed=1&lock=1&seed=abc');
-  assert.deepStrictEqual(p, { profil: 'F', modus: 'blitz', stufe: 4, runde: 5, embed: true, lock: true, seed: 'abc', werkzeug: false });
+  assert.deepStrictEqual(p, { profil: 'F', modus: 'blitz', stufe: 4, runde: 5, embed: true, lock: true, seed: 'abc', werkzeug: false, nichtleser: false, klasse: null });
+  assert.deepStrictEqual([LA.embed.parse('?nichtleser=1&klasse=1').nichtleser, LA.embed.parse('?klasse=1').klasse, LA.embed.parse('?klasse=7').klasse], [true, 1, null]);
   assert.strictEqual(LA.embed.parse('?profil=fuchs').profil, 'Fuchs');
   assert.strictEqual(LA.embed.parse('?profil=x&runde=99&stufe=abc').profil, null);
   assert.strictEqual(LA.embed.parse('?runde=99').runde, null);
@@ -280,6 +281,89 @@ test('scorm: Arbeitsstand bleibt unter 4000 Zeichen und lässt sich wiederherste
   LA.scorm.finish(); assert.strictEqual(LA.scorm.active, false);
   LA.data.build = {}; delete globalThis.API;
   assert.strictEqual(LA.scorm.init(), false);                          // normale HTML-Datei: SCORM bleibt aus
+});
+
+/* ---------- Erweiterung 1.1 ---------- */
+test('Q1 fmt: Dreiergruppen ab fünf Stellen mit U+202F', () => {
+  const N = '\u202F';
+  assert.deepStrictEqual([0, 7, 999, 4000, 9999, 40000, 40500, 999999, 1000000].map(LA.fmt), ['0', '7', '999', '4000', '9999', '40' + N + '000', '40' + N + '500', '999' + N + '999', '1' + N + '000' + N + '000']);
+  assert.strictEqual(LA.fmt('12345'), '12' + N + '345');
+  assert.strictEqual(LA.fmt(-12345), '−12' + N + '345');
+  assert.strictEqual(LA.fmt('1234,5'), '1234,5');
+  assert.strictEqual(LA.unfmt('40' + N + '000'), '40000');
+  assert.deepStrictEqual(LA.PLACES, ['E', 'Z', 'H', 'T', 'ZT', 'HT', 'M']);
+});
+test('Q1 Vorlesen großer Zahlen in Gruppen', () => {
+  const N = '\u202F';
+  assert.strictEqual(LA.speech.sayNumber(743209), 'siebenhundertdreiundvierzigtausend, zweihundertneun');
+  assert.strictEqual(LA.speech.sayNumber(40000), 'vierzigtausend');
+  assert.strictEqual(LA.speech.sayNumber(1000000), 'eine Million');
+  assert.strictEqual(LA.speech.sayable('40' + N + '500 + 4000 = 44' + N + '500'), 'vierzigtausend, fünfhundert plus 4000 gleich vierundvierzigtausend, fünfhundert');
+  assert.strictEqual(LA.speech.sayable('3,25 € und 999'), '3,25 € und 999');
+  for (let k = 0; k < 2000; k++) { const n = 10000 + Math.floor(k * 494.99); const w = LA.speech.sayNumber(n).replace(', ', ''); assert.strictEqual(w, LA.speech.zahlwort(n), String(n)); }
+});
+test('Q4 Heftverweise über Themen-IDs', () => {
+  LA.data.hefte = { 'K1.zahlen_zerlegen': { klasse: 1, heft: '13', alt: '1', titel: 'Zahlen zerlegen und ergänzen' }, 'FK1.gleich_waage': { klasse: 1, heft: '3', reihe: 'Fuchs', titel: 'Gleich & Waage' } };
+  assert.strictEqual(LA.hefte.label('K1.zahlen_zerlegen S. ?'), 'K1-13 „Zahlen zerlegen und ergänzen“');
+  assert.strictEqual(LA.hefte.label('K1.zahlen_zerlegen S. 4', true), 'K1-13F „Zahlen zerlegen und ergänzen“ S. 4');
+  assert.strictEqual(LA.hefte.label('FK1.gleich_waage'), 'Fuchs K1-3 „Gleich & Waage“');
+  assert.strictEqual(LA.hefte.label('K2 „Geld“ S. ?'), 'K2 „Geld“ S. ?');            // Klartext bleibt
+  const all = require('../core/hefte.json');
+  assert.ok(Object.keys(all).length >= 190 && all['K4.schriftlich_multiplizieren_einstellig'].heft === '15');
+  for (const f of require('fs').readdirSync(path.join(__dirname, '..', 'apps'))) {
+    const m = require('../apps/' + f + '/manifest.json');
+    for (const c of m.competences) for (const refs of Object.values(c.hefte || {})) for (const r of refs) assert.ok(all[r.split(' ')[0]], f + ': ' + r);
+  }
+});
+test('Stufen: Anzeige-Reihenfolge über „order“, Klassenfilter (Q5)', () => {
+  const m = { modes: [{ id: 'a' }], levels: [{ id: 1, zr: 20 }, { id: 2, zr: 100 }, { id: 3, zr: 1000 }, { id: 4, klasse: 4 }, { id: 9, order: -1, klasse: 1 }] };
+  assert.deepStrictEqual(LA.engine.levels(m, 'a').map(l => l.id), [9, 1, 2, 3, 4]);
+  assert.deepStrictEqual(LA.engine.levelsForKlasse(LA.engine.levels(m, 'a'), 1).map(l => l.id), [9, 1]);
+  assert.deepStrictEqual(LA.engine.levelsForKlasse(LA.engine.levels(m, 'a'), 4).map(l => l.id), [3, 4]);
+  assert.deepStrictEqual(LA.engine.levelsForKlasse(LA.engine.levels(m, 'a'), null).length, 5);
+  assert.deepStrictEqual(LA.engine.levels({ modes: [{ id: 'a' }], levels: [{ id: 2 }, { id: 1 }] }, 'a').map(l => l.id), [2, 1]);   // ohne order: wie im Manifest
+});
+test('Q2/Q5 Profile: Klasse und Nichtleser-Modus', () => {
+  LA.storage.init('qtest', null); LA.profiles.load();
+  const a = LA.profiles.add({ name: 'Ali', lp: 'F', klasse: 1 }), b = LA.profiles.add({ name: 'Bea', klasse: '3' }), c = LA.profiles.add({ name: 'Cem', klasse: 9 });
+  assert.deepStrictEqual([a.klasse, b.klasse, c.klasse], [1, 3, undefined]);
+  assert.deepStrictEqual([LA.profiles.noread(a), LA.profiles.noread(b), LA.profiles.noread(c)], [true, false, false]);
+  LA.profiles.update(a.id, { noread: false }); assert.strictEqual(LA.profiles.noread(a), false);
+  LA.profiles.update(a.id, { noread: null }); assert.strictEqual(LA.profiles.noread(a), true);
+  LA.profiles.settings.noreadK1 = false; assert.strictEqual(LA.profiles.noread(a), false); LA.profiles.settings.noreadK1 = true;
+  LA.profiles.update('gast', { klasse: 1 }); assert.deepStrictEqual([LA.profiles.guest().klasse, LA.profiles.noread(LA.profiles.guest())], [1, true]);
+  const ex = LA.profiles.exportAll(false); LA.profiles.root.profiles = [];
+  LA.profiles.importAll(ex); assert.deepStrictEqual(LA.profiles.list().map(p => [p.name, p.klasse || null]), [['Ali', 1], ['Bea', 3], ['Cem', null]]);
+});
+test('Q2 Texte mit Vorlese-Fassung', () => {
+  LA.data.texts = Object.assign({}, LA.data.texts, { 'x.a': { text: 'Hallo {name}!', spoken: 'Hallo {name}, tippe hier.' }, 'x.b': 'Nur Text' });
+  assert.deepStrictEqual([LA.t('x.a', { name: 'Ali' }), LA.ts('x.a', { name: 'Ali' }), LA.ts('x.b')], ['Hallo Ali!', 'Hallo Ali, tippe hier.', 'Nur Text']);
+});
+
+test('Q6 Mess-Modul: Längen, Winkel, senkrecht/parallel, Raster', () => {
+  core('components/measure.js'); const M = LA.Measure;
+  const s = (ax, ay, bx, by) => ({ a: { x: ax, y: ay }, b: { x: bx, y: by } });
+  assert.strictEqual(M.dist({ x: 0, y: 0 }, { x: 30, y: 40 }), 50);
+  assert.strictEqual(Math.round(M.angle({ x: 10, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 10 })), 90);
+  assert.strictEqual(Math.round(M.angle({ x: 10, y: 0 }, { x: 0, y: 0 }, { x: -10, y: 0.0001 })), 180);
+  assert.ok(M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 20, 30)));
+  assert.ok(M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 21.2, 30)));          // 1,7° daneben: in der Toleranz von 2°
+  assert.ok(!M.isPerpendicular(s(0, 0, 50, 0), s(20, -10, 22, 30)));
+  assert.ok(M.isParallel(s(0, 0, 50, 0), s(60, 20, 0, 20.5)));
+  assert.ok(M.isParallel(s(0, 0, 10, 10), s(5, 0, 15, 10)) && !M.isParallel(s(0, 0, 10, 10), s(0, 0, 10, 0)));
+  assert.strictEqual(Math.round(M.direction(s(10, 0, 0, 0))), 0);
+  assert.strictEqual(M.distToLine({ x: 5, y: 20 }, s(0, 0, 50, 0)), 20);
+  assert.deepStrictEqual([M.fmtLen(65), M.fmtLen(60), M.fmtLen(4.6)], ['6,5 cm', '6 cm', '0,5 cm']);
+  assert.deepStrictEqual(M.snap({ x: 12.4, y: 7.6 }, 'karo', true), { x: 10, y: 10 });
+  assert.deepStrictEqual(M.snap({ x: 12.4, y: 7.6 }, 'karo', false), { x: 12, y: 8 });
+  assert.deepStrictEqual(M.snap({ x: 14, y: 6 }, 'punkt', true), { x: 10, y: 10 });
+  assert.strictEqual(M.scale.calibrated, false);
+});
+test('Q9 Taschenrechner: Rechnen und Anzeige', () => {
+  core('components/calculator.js'); const C = LA.Calculator;
+  assert.deepStrictEqual([C.compute(4805, '+', 195), C.compute(10, '−', 25), C.compute(999, '·', 1001), C.compute(7, ':', 2), C.compute(1, ':', 3), C.compute(5, ':', 0), C.compute(999999, '·', 99999)],
+    [5000, -15, 999999, 3.5, 0.3333, null, null]);
+  assert.deepStrictEqual([C.show(45000), C.show(3.5), C.show(null), C.show(-15)], ['45\u202F000', '3,5', 'Fehler', '−15']);
 });
 
 console.log(n + ' Tests bestanden (Kern).');

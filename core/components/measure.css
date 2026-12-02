@@ -1,0 +1,14 @@
+.ms-wrap{ display:flex; flex-direction:column; gap:.3rem; max-width:100%; overflow:auto; }
+.ms-sheet{ touch-action:none; display:block; border-radius:.4rem; box-shadow:0 0 0 .1rem var(--line); }
+.ms-paper{ fill:#fff; }
+.ms-grid{ stroke:#b9d3e8; stroke-width:.15; fill:none; }
+.ms-dot{ fill:#7f9bb3; }
+.ms-seg{ stroke:var(--ink); stroke-width:.5; stroke-linecap:round; }
+.ms-seg.is-given{ stroke:#2b6cb0; }
+.ms-seg.is-draft{ stroke:var(--accent-d); stroke-dasharray:1.5 1; }
+.ms-pt{ fill:var(--accent-d); }
+.ms-len, .ms-name{ font-size:3.2px; fill:var(--ink); font-family:inherit; }
+.ms-name{ font-weight:700; }
+.ms-note{ margin:0; color:var(--mute); font-size:.95rem; }
+.ms-cal-bar{ height:2.2rem; margin:.6rem 0; border-radius:.4rem; background:repeating-linear-gradient(90deg, var(--accent-soft) 0 9px, var(--accent) 9px 10px); box-shadow:0 0 0 .12rem var(--accent-d) inset; }
+.ms-cal-out{ min-width:10rem; }

@@ -48,12 +48,20 @@
 
     get fixedProfile() { return shell.params.embed || LA.scorm.active; },
     get lp() { return shell.session ? shell.session.lp : (shell.params.profil || 'S'); },
+    /** Q2: Kind kann noch nicht lesen → alles wird vorgelesen, Knöpfe zeigen Symbole. */
+    get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
+    get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
+    /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
+    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF); },
+    makeSession(p) {
+      return { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null,
+        noread: shell.params.nichtleser || LA.profiles.noread(p), klasse: shell.params.klasse || p.klasse || null };
+    },
     save() { const s = shell.session; if (s) LA.profiles.saveData(s.profile.id, s.pdata); },
 
     selectProfile(p) {
-      const pdata = LA.profiles.loadData(p.id);
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata, guestDefault: p.guest ? LA.profiles.root.guestLp : null };
-      if (LA.scorm.restore(pdata)) shell.save();
+      shell.session = shell.makeSession(p);
+      if (LA.scorm.restore(shell.session.pdata)) shell.save();
       if (!p.guest) { LA.profiles.root.last = p.id; LA.profiles.save(); }
       const modes = shell.modes();
       if (shell.missingSetting()) return shell.showSetup(shell.missingSetting());
@@ -77,10 +85,10 @@
       const ls = shell.levels(modeId), s = shell.session;
       if (!ls.length) return (LA.engine.levels(shell.manifest, modeId)[0] || { id: 1 }).id;
       const want = shell.params.stufe != null && !s.levelChosen ? shell.params.stufe : s.pdata.cur[modeId];
-      return (ls.find(l => l.id === want) || ls[0]).id;
+      return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
-      return Object.assign({ lp: shell.lp, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
+      return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
         level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn) }, extra);
     },
 
@@ -89,6 +97,7 @@
       opts = opts || {};
       const m = shell.manifest, s = shell.session, slim = shell.params.embed || shell.params.werkzeug;
       document.body.dataset.lp = shell.lp;
+      document.body.classList.toggle('noread', shell.noread);
       const left = h('div', { class: 'top-left' });
       if (opts.back) left.append(LA.iconBtn('back', t('top.back'), opts.back, 'top-btn'));
       left.append(h('h1', { class: 'top-title', text: m.title }));
@@ -113,6 +122,7 @@
       }, 'top-btn sound');
       snd.setAttribute('aria-pressed', String(LA.feedback.soundOn));
       right.append(snd);
+      if (!slim && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
       if (!slim) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
       if (!slim) {
         if (document.fullscreenEnabled) right.append(LA.iconBtn('fullscreen', t('top.full'), () => {
@@ -131,6 +141,29 @@
       el.textContent = text; el.hidden = false;
       clearTimeout(shell._toast);
       shell._toast = setTimeout(() => { el.hidden = true; }, 3200);
+    },
+
+    /** Q7: „Mehr dazu“ – passende Nachbar-Apps (Manifest „related“), Links relativ zum selben Ordner. */
+    showRelated() {
+      const list = h('ul', { class: 'related-list' }, (LA.data.related || []).map(r => h('li', {},
+        h('a', { class: 'related-link', href: r.file + (shell.lp !== 'S' ? '?profil=' + shell.lp : ''), text: r.title }), r.subtitle ? h('span', { class: 'related-sub', text: r.subtitle }) : null)));
+      shell.dialog({ title: t('top.more'), text: t('more.text'), body: list, cls: 'related-dlg', actions: [{ label: t('dlg.close'), primary: true, esc: true }] });
+      if (shell.noread) LA.speech.speak(t('more.text') + ' ' + (LA.data.related || []).map(r => r.title).join(', '));
+    },
+    /** Q3: Bildnachweis (ⓘ im Startbildschirm und im Lehrkraftbereich), wenn die App Bilder von symbole.urff.app nutzt. */
+    creditsNode() {
+      const sy = LA.data.symbole || {};
+      const ids = Object.keys(sy);
+      if (!ids.length) return null;
+      const a = (href, text) => h('a', { href, text, target: '_blank', rel: 'noopener' });
+      const changes = [...new Set(ids.flatMap(i => sy[i].changes || []))];
+      return h('div', { class: 'credits' },
+        h('p', {}, 'Bilder: ', a('https://symbole.urff.app', 'symbole.urff.app'), ' · ', a('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0')),
+        changes.length ? h('p', { class: 't-mute', text: 'Änderungen: ' + changes.join(', ') + '.' }) : null,
+        h('p', { class: 't-mute', text: 'Verwendete Symbole: ' + ids.map(i => sy[i].word + (sy[i].attribution ? ' (' + sy[i].attribution + ')' : '')).join(', ') + '.' }));
+    },
+    showCredits() {
+      shell.dialog({ title: t('info.title'), body: shell.creditsNode(), cls: 'adult credits-dlg', actions: [{ label: t('dlg.close'), primary: true, esc: true }] });
     },
 
     /** Einfacher Dialog. actions: [{label, primary, onclick, esc}] – onclick liefert false, um offen zu bleiben. */
@@ -234,18 +267,25 @@
       shell.round = null;
       let sel = modes.find(m => m.id === s.pdata.lastMode) || modes[0];
       const hello = s.profile.guest ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
+      const helloSpoken = s.noread ? LA.ts(s.profile.guest ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
+      let armed = null;                                         // Q2: erstes Tippen liest vor, zweites Tippen startet
       shell.currentText = () => hello;
       const coach = shell.coach = new LA.feedback.Coach(shell.lp);
       const tiles = h('div', { class: 'mode-list', role: 'radiogroup', 'aria-label': t('home.modes') });
       const levelBox = h('div', { class: 'level-pick' });
-      const go = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: t('home.go'), onclick: () => sel && shell.startRound(sel.id, shell.levelFor(sel.id)) });
+      const go = LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => sel && shell.startRound(sel.id, shell.levelFor(sel.id)) }), t('home.go'), 'play');
+      let moreLevels = false;
 
       const draw = () => {
         shell.linkSel = sel ? { modeId: sel.id, level: shell.levelFor(sel.id) } : null;   // Vorauswahl für Link und QR-Code
         tiles.replaceChildren(...modes.map(m => {
           const offered = LA.engine.offered(shell.manifest, s.pdata, m.id, shell.levelFor(m.id));
           const b = h('button', { type: 'button', class: 'mode-tile' + (m === sel ? ' is-sel' : '') + (offered ? '' : ' is-done'), role: 'radio', 'aria-checked': String(m === sel),
-            onclick: () => { sel = m; draw(); } }, h('span', { class: 'mode-title', text: m.title }));
+            onclick: () => {
+              if (s.noread && armed === m) return shell.startRound(m.id, shell.levelFor(m.id));
+              sel = m; armed = m; draw();
+              if (s.noread) LA.speech.speak(m.spoken || m.title);
+            } }, s.noread ? h('span', { class: 'mode-sym', html: LA.icon(shell.modeIcon(m)) }) : null, h('span', { class: 'mode-title', text: m.title }));
           const meta = h('span', { class: 'mode-meta' });
           if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span>' + t('home.partner') + '</span>' }));
           if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span>' + t('home.timed') + '</span>' }));
@@ -256,20 +296,33 @@
         levelBox.replaceChildren();
         if (sel && !shell.params.lock) {
           const ls = shell.levels(sel.id), cur = shell.levelFor(sel.id);
+          // Q5: Stufen der eigenen Klasse und eine darunter; „Mehr Stufen“ zeigt alle (Förderung und Forderung)
+          const near = LA.engine.levelsForKlasse(ls, s.klasse);
+          const shown = moreLevels || near.length === ls.length || !near.length ? ls : ls.filter(l => near.includes(l) || l.id === cur);
           if (ls.length > 1) {
             levelBox.append(h('span', { class: 'level-label', id: 'lvl-label', text: t('home.level') }),
-              h('div', { class: 'level-row', role: 'radiogroup', 'aria-labelledby': 'lvl-label' }, ls.map((l, i) => h('button', {
+              h('div', { class: 'level-row', role: 'radiogroup', 'aria-labelledby': 'lvl-label' }, shown.map(l => h('button', {
                 type: 'button', class: 'level-btn' + (l.id === cur ? ' is-sel' : ''), role: 'radio', 'aria-checked': String(l.id === cur),
-                onclick: () => { s.pdata.cur[sel.id] = l.id; s.levelChosen = true; shell.save(); draw(); }
-              }, h('b', { text: String(i + 1) }), h('span', { text: l.title })))));
+                onclick: () => { s.pdata.cur[sel.id] = l.id; s.levelChosen = true; shell.save(); draw(); if (s.noread) LA.speech.speak(t('home.level') + ' ' + (ls.indexOf(l) + 1)); }
+              }, h('b', { text: String(ls.indexOf(l) + 1) }), h('span', { text: l.title })))),
+              ...(shown.length < ls.length ? [h('button', { type: 'button', class: 'btn btn-small level-more', text: t('home.level.more'), onclick: () => { moreLevels = true; draw(); } })] : []));
           }
         }
         go.disabled = !sel;
       };
       draw();
-      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)));
+      const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
+      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
       shell.setScreen('home', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
-      coach.say(modes.length ? hello : t('home.none'), { speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
+      coach.say(modes.length ? hello : t('home.none'), { speak: shell.autoSpeak(), spoken: helloSpoken });
+    },
+
+    /** Bildsymbol einer Übung für Nichtleser: Feld „icon“ im Manifest, sonst nach Phase (Handeln, Bild, Vorstellung, Automatisieren). */
+    modeIcon(m) {
+      if (m.icon && LA.icon(m.icon)) return m.icon;
+      if ((m.profiles || []).length === 1 && m.profiles[0] === 'Fuchs') return 'fox';
+      if (m.partner) return 'partner';
+      return ({ 1: 'hand', 2: 'eye', 3: 'cloud', 4: 'bolt' })[m.phase] || 'play';
     },
 
     onHelp() {
@@ -345,8 +398,8 @@
       shell.mode.render(shell.stage, task, shell.ctx());
       const sol = (task.hints || []).find(x => x.stage === 2) || {};
       if (shell.mode.applyHint) shell.mode.applyHint(sol, task, shell.ctx());
-      shell.coach.say(sol.text || t('round.solution'), { state: 'point', kind: 'hint', speak: LA.profiles.settings.autoSpeakF,
-        actions: [{ label: t('round.example.go'), primary: true, onclick: () => shell.nextTask() }] });
+      shell.coach.say(sol.text || t('round.solution'), { state: 'point', kind: 'hint', speak: LA.profiles.settings.autoSpeakF || shell.noread, spoken: sol.spoken,
+        actions: [{ label: t('round.example.go'), primary: true, icon: 'play', onclick: () => shell.nextTask() }] });
       // Ziffernblock zeigt schon, wo die Zahl später getippt wird (noch nicht bedienbar)
       shell.entry.replaceChildren();
       shell.markEntry(task);
@@ -386,7 +439,7 @@
       if (task.rep && !wasRepeat) shell.coach.say(t('round.repeat'), { state: 'point' });
       shell.buildInput(task);
       shell.markEntry(task);
-      if (r.lp === 'F' && s.autoSpeakF) LA.speech.speak(task.say || task.prompt);
+      if (shell.autoSpeak()) LA.speech.speak(task.spoken || task.say || task.prompt);
     },
 
     buildInput(task) {
@@ -416,11 +469,11 @@
     markEntry(task) { const r = shell.main.querySelector('.round'); if (r) { r.classList.toggle('has-pad', task.answerType !== 'component'); r.classList.toggle('is-wide', !!task.wide); } },     // task.wide: breites Material, Eingabe darunter
 
     /** Nach der Rückmeldung: großer Knopf „Weiter“ bzw. „Verstanden“. */
-    confirm(label, fn) {
+    confirm(label, fn, icon) {
       if (shell.inp.lock) shell.inp.lock();
-      if (shell.numpad) return shell.numpad.confirm(label, fn);
+      if (shell.numpad) return shell.numpad.confirm(label, fn, icon);
       for (const b of shell.choiceBtns || []) b.disabled = true;
-      const b = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: label, onclick: fn });
+      const b = LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: fn }), label, icon || 'play');
       shell.confirmBox.replaceChildren(b);
       b.focus({ preventScroll: true });
     },
@@ -444,27 +497,27 @@
         mark('ok');
         shell.stage.classList.add('fb-ok');
         const praise = res.check.praise || (mode.praise && mode.praise(task, ctx)) || t('round.ok', null, shell.round.stepIndex);
-        coach.say(praise, { state: 'ok', kind: 'ok' });
+        coach.say(praise, { state: 'ok', kind: 'ok', spoken: res.check.praiseSpoken });
         LA.feedback.tone();
         shell.confirm(t('round.next'), () => shell.afterTask());
         if (mode.afterOk) mode.afterOk(task, ctx, shell.round.last, res);
       } else if (res.result === 'again') {
         mark('again'); retry();
-        coach.say(t('round.again'), { state: 'think', kind: 'again' });
+        coach.say(t('round.again'), { state: 'think', kind: 'again', spoken: LA.ts('round.again') });
       } else if (res.result === 'hint1') {
         if (res.check) { mark('again'); retry(); }
         const hi = hint(1);
         shell.stage.classList.add('has-hint');
         if (mode.applyHint) mode.applyHint(hi, task, ctx);
-        coach.say(hi.text || t('round.hint'), { state: 'point', kind: 'hint', speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
+        coach.say(hi.text || t('round.hint'), { state: 'point', kind: 'hint', speak: shell.autoSpeak(), spoken: hi.spoken });
       } else if (res.result === 'solution') {
         shell.busy = true;
         const hi = hint(2);
         shell.stage.classList.add('has-hint', 'has-solution');
         if (mode.applyHint) mode.applyHint(hi, task, ctx);
         if (inp.solution) inp.solution(task);
-        coach.say(hi.text || t('round.solution'), { state: 'point', kind: 'hint', speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
-        shell.confirm(t('round.understood'), () => shell.afterTask());
+        coach.say(hi.text || t('round.solution'), { state: 'point', kind: 'hint', speak: shell.autoSpeak(), spoken: hi.spoken });
+        shell.confirm(t('round.understood'), () => shell.afterTask(), 'check');
       }
     },
 
@@ -478,7 +531,7 @@
         if ((fb && shell.app.modes[fb]) || lower != null) {
           const material = fb && shell.app.modes[fb];
           if (shell.numpad) shell.numpad.off();
-          shell.coach.say(t(material ? 'easier.material' : 'easier.ask'), { state: 'think', speak: r.lp === 'F', actions: [
+          shell.coach.say(t(material ? 'easier.material' : 'easier.ask'), { state: 'think', speak: r.lp === 'F' || shell.noread, actions: [
             { label: t(material ? 'easier.material.yes' : 'easier.yes'), primary: true, onclick: () => material ? shell.startRound(fb, r.level) : shell.startRound(r.modeId, lower) },
             { label: t('easier.no'), onclick: () => shell.nextTask() }] });
           return;
@@ -516,13 +569,13 @@
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.down.yes'), onclick: () => shell.startRound(r.modeId, adv.down) }));
       }
       const buttons = h('div', { class: 'result-actions' },
-        h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), text: t('result.again'), onclick: () => shell.startRound(r.modeId, r.level) }),
-        locked ? null : h('button', { type: 'button', class: 'btn', text: t('result.other'), onclick: () => shell.showHome() }));
+        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
+        locked ? null : LA.symLabel(h('button', { type: 'button', class: 'btn', onclick: () => shell.showHome() }), t('result.other'), 'home'));
       const node = h('section', { class: 'screen result' },
         h('div', { class: 'result-card' }, h('h2', { text: t('result.title') }), stars, h('p', { class: 'result-count', text: count }), advice.childNodes.length ? advice : null, buttons),
         coach.el);
       shell.setScreen('result', node, locked && shell.fixedProfile ? {} : { back: () => shell.showHome() });
-      coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: r.lp === 'F' && set.autoSpeakF });
+      coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: shell.autoSpeak() });
       if (sum.stars >= 2) LA.feedback.tone();
     },
 
@@ -550,7 +603,7 @@
       shell.showProfiles();
     },
     selectProfileQuiet(p) {
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null };
+      shell.session = shell.makeSession(p);
       shell.showHome();
     }
   };

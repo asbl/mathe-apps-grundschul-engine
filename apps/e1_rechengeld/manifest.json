@@ -7,6 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "money"],
+  "related": ["e6", "b5", "a8"],
   "modes": [
     {"id": "wieviel", "title": "Wie viel Geld?", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "lege", "title": "Lege den Betrag", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -35,14 +36,14 @@
   },
   "competences": [
     {"id": "betrag", "title": "Geldbeträge bestimmen und legen", "modes": ["wieviel", "lege", "tauschen"],
-     "hefte": {"standard": ["K1-16 S. ?", "K2 „Geld“ S. ?"], "F": ["K1-16F S. ?"]}},
+     "hefte": {"standard": ["K1.euro_bis_20 S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K1.euro_bis_20 S. ?"]}},
     {"id": "einkaufen", "title": "Einkaufen und Rückgeld", "modes": ["reicht", "einkaufen", "rueckgeld", "kaufladen"],
-     "hefte": {"standard": ["K1-17 S. ?", "K2 „Geld“ S. ?", "K3-28 S. ?"], "F": ["K1-17F S. ?"]}},
+     "hefte": {"standard": ["K1.cent_und_einkaufen S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?", "K3.geld_kommazahlen S. ?"], "F": ["K1.cent_und_einkaufen S. ?"]}},
     {"id": "komma", "title": "Kommaschreibweise bei Geld", "modes": ["komma"],
-     "hefte": {"standard": ["K3-27 S. ?", "K3-29 S. ?"], "F": ["K3-27F S. ?"]}},
+     "hefte": {"standard": ["K3.geld_kommaschreibweise S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.geld_kommaschreibweise S. ?"]}},
     {"id": "schaetzen", "title": "Preise schätzen (Stützpunktwissen)", "modes": ["schaetzen"],
-     "hefte": {"standard": ["K2 „Geld“ S. ?"], "F": ["K2F „Geld“ S. ?"]}},
+     "hefte": {"standard": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"]}},
     {"id": "forschen", "title": "Möglichkeiten systematisch finden (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Geld“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": []}}
   ]
 }

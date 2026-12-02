@@ -7,6 +7,7 @@
   "leitidee": "Muster und Strukturen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["d2", "d3", "a4"],
   "modes": [
     {"id": "hoch", "title": "Von unten nach oben", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "luecken", "title": "Lücken überall", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -31,12 +32,12 @@
   },
   "competences": [
     {"id": "rechnen", "title": "Zahlenmauern berechnen", "modes": ["hoch"],
-     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?", "K2 „Plus und Minus“ S. ?"], "F": ["K1-11F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?", "K2.wiederholung_zehner_und_einer S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?"]}},
     {"id": "ergaenzen", "title": "Lücken in Zahlenmauern ergänzen", "modes": ["luecken", "bauer"],
-     "hefte": {"standard": ["K1-13 S. ?", "K2 „Plus und Minus“ S. ?"], "F": ["K1-13F S. ?"]}},
+     "hefte": {"standard": ["K1.minus_mit_zehneruebergang S. ?", "K2.wiederholung_zehner_und_einer S. ?"], "F": ["K1.minus_mit_zehneruebergang S. ?"]}},
     {"id": "untersuchen", "title": "Veränderungen und Zielzahlen untersuchen", "modes": ["wenn", "ziel", "alle"],
-     "hefte": {"standard": ["K2 „Plus und Minus“ S. ?"], "F": ["K2F „Plus und Minus“ S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?"], "F": ["K2.wiederholung_zehner_und_einer S. ?"]}},
     {"id": "forschen", "title": "Zählzahlen der Grundsteine (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
   ]
 }

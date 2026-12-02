@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 230"><title>Flasche</title><g stroke="#081725" stroke-width="7" stroke-linejoin="round">
+<path fill="#95cfee" d="M92 56H137V65C137 68 141 68 147 72Q159 80 159 96V179Q159 201 136 202H94Q71 201 71 180V98Q71 78 86 70Q92 68 92 65Z" />
+<path fill="#256da8" d="M87 35Q87 28 114 28Q142 28 142 35V53Q142 60 114 60Q87 60 87 53Z" />
+<ellipse fill="#3284be" cx="114.5" cy="34.4" rx="26.5" ry="6.5" stroke-width="4.5" />
+</g><path d="M89.5 95V173" stroke="#fff" stroke-width="8.5" stroke-linecap="round" /></svg>

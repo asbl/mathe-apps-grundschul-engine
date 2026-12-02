@@ -6,6 +6,7 @@
   "klassen": [1, 2],
   "leitidee": "Zahlen und Operationen",
   "components": ["cover", "tokenfield"],
+  "related": ["a2", "a4", "b1"],
   "modes": [
     {"id": "frei", "title": "Freies Legen", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
     {"id": "lege", "title": "Lege die Zahl", "phase": 1, "ab": "I", "levels": [1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -47,16 +48,16 @@
   },
   "competences": [
     {"id": "anzahl20", "title": "Anzahlen bis 20 strukturiert erfassen", "modes": ["wieviele", "blitz"],
-     "hefte": {"standard": ["K1-3 S. ?", "K1-4 S. ?"], "F": ["K1-3F S. ?", "K1-4F S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"]}},
     {"id": "darstellen20", "title": "Zahlen bis 20 strukturiert legen", "modes": ["lege"],
-     "hefte": {"standard": ["K1-3 S. ?", "K1-4 S. ?"], "F": ["K1-4F S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?"]}},
     {"id": "zerlegen", "title": "Zerlegungen sehen und als Plusaufgabe schreiben", "modes": ["zerlegen", "passt"],
-     "hefte": {"standard": ["K1-1 S. ?", "K1-7 S. ?"], "F": ["K1-1F S. ?", "K1-7F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlen_zerlegen S. ?", "K1.wiederholung_bis_10 S. ?"], "F": ["K1.zahlen_zerlegen S. ?", "K1.wiederholung_bis_10 S. ?"]}},
     {"id": "zehnerfreunde", "title": "Zehnerfreunde: bis 10 und bis 20 ergänzen", "modes": ["freunde"],
-     "hefte": {"standard": ["K1-1 S. ?", "K1-10 S. ?"], "F": ["K1-1F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlen_zerlegen S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.zahlen_zerlegen S. ?"]}},
     {"id": "plusminus", "title": "Plus und Minus am Feld legen, Verdoppeln", "modes": ["plusminus", "doppel"],
-     "hefte": {"standard": ["K1-7 S. ?", "K1-11 S. ?"], "F": ["K1-7F S. ?", "K1-11F S. ?"]}},
+     "hefte": {"standard": ["K1.wiederholung_bis_10 S. ?", "K1.plus_mit_zehneruebergang S. ?"], "F": ["K1.wiederholung_bis_10 S. ?", "K1.plus_mit_zehneruebergang S. ?"]}},
     {"id": "forschen", "title": "Zerlegungen systematisch untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1-1 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.zahlen_zerlegen S. ?"], "F": []}}
   ]
 }

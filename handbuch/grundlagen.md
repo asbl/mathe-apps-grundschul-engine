@@ -25,6 +25,10 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 - `runde=…` legt die Zahl der Aufgaben je Runde fest.
 - `embed=1` blendet Profilauswahl und Menü aus, etwa zum Einbetten in eine andere Seite.
 - `werkzeug=1` öffnet nur das freie Werkzeug der App, zum Beispiel für die digitale Tafel.
+- `nichtleser=1` liest alles vor und zeigt Symbole statt Wörter, etwa für Links in Heften der Klasse 1.
+- `klasse=1` bis `klasse=4` zeigt zuerst die Stufen dieser Klasse.
+
+**Mehr dazu:** Der Knopf mit den vier Kästchen oben in der Kopfzeile schlägt passende andere Apps vor. Die Links funktionieren, wenn alle Apps im selben Ordner liegen, also in der Online-Fassung und im heruntergeladenen Gesamtpaket.
 
 ## So ist jede App aufgebaut
 Nach dem Start wählt das Kind sein Tier (sein Profil) oder tippt auf „Gast“. Ein Gast wählt danach, wie er üben möchte: Kleine Schritte, Standard oder Forscher. Auf der Startseite der App wählt das Kind eine Übung und eine Stufe und tippt auf „Los“. Eine Runde besteht aus mehreren Aufgaben, oben zeigen Punkte den Fortschritt. Am Ende gibt es eine kurze Rückmeldung und bis zu drei Sterne für den eigenen Fortschritt. Aufgaben, die nur mit Hilfe gelöst wurden, kommen am Ende der Runde noch einmal in veränderter Form.
@@ -94,15 +98,17 @@ Am Ende einer Runde schlägt die App die nächste Stufe vor, wenn von den letzte
 ## Der Bereich für Lehrkräfte
 **Zugang:** Das Zahnrad oben rechts drei Sekunden gedrückt halten und eine kleine Einmaleinsaufgabe lösen. Das ist eine Kindersicherung, kein Passwortschutz.
 
-**Reiter „Kinder“:** Kinder mit Vornamen oder Spitznamen anlegen (keine Nachnamen), Tiersymbol und Lernprofil wählen, Stufen freigeben oder sperren. Hier wird auch das Lernprofil für Gäste festgelegt.
+**Reiter „Kinder“:** Kinder mit Vornamen oder Spitznamen anlegen (keine Nachnamen), Tiersymbol, Lernprofil und Klasse wählen, Stufen freigeben oder sperren. Hier wird auch das Lernprofil für Gäste festgelegt. Mit der Klasse zeigt der Startbildschirm zuerst die Stufen dieser Klasse und der Klasse darunter; „Mehr Stufen“ zeigt alle.
 
-**Reiter „Auswertung“:** Für jedes Kind die Einstufung je Kompetenz, der Verlauf und die häufigsten Fehlertypen mit Beispielen. Dazu Verweise auf passende Heftseiten zum Wiederholen.
+**Kinder, die noch nicht lesen:** Für Kinder der Klasse 1 ist „liest noch nicht“ automatisch angehakt; das lässt sich je Kind ändern. Dann liest die App jede Aufgabe und jede Rückmeldung vor, Knöpfe zeigen Symbole (▶ los, ✓ fertig, ↺ noch einmal), und die Übungen haben Bilder: Das erste Tippen sagt, was die Übung ist, das zweite startet sie. Dafür braucht das Gerät eine deutsche Vorlesestimme. Fehlt sie, zeigt der Bereich für Lehrkräfte, wie man sie installiert.
+
+**Reiter „Auswertung“:** Für jedes Kind die Einstufung je Kompetenz, der Verlauf und die häufigsten Fehlertypen mit Beispielen. Dazu Verweise auf passende Hefte zum Wiederholen, mit aktueller Heftnummer und Titel. Hat die Lehrkraft Sprachaufnahmen erlaubt, stehen hier auch die aufgenommenen Begründungen zum Anhören und Löschen.
 
 **Reiter „Klasse“:** Alle Kinder und Kompetenzen in einer Übersicht.
 
 **Reiter „Einstellungen“:** Aufgaben je Runde, Vorlesen und Ton, Ziffernblock links oder rechts, Spiele mit Zeit erlauben, Freigabe des Aufstiegs im Profil „Kleine Schritte“, einzelne Übungen ein- oder ausschalten. Dazu kommen die Einstellungen der jeweiligen App, etwa Kugelfarben am Rechenrahmen oder das Verfahren der schriftlichen Subtraktion.
 
-**Reiter „Daten“:** Auswertung als CSV-Tabelle exportieren, alles als Sicherung speichern, die Klassenliste exportieren und in eine andere App übernehmen, Ergebnisse oder alles zurücksetzen.
+**Reiter „Daten“:** Bildnachweis (bei Apps mit Bildern von symbole.urff.app), Auswertung als CSV-Tabelle exportieren, alles als Sicherung speichern, die Klassenliste exportieren und in eine andere App übernehmen, Ergebnisse oder alles zurücksetzen.
 
 Die Einstellungen gelten für das Gerät und den Browser. Wer mehrere Tablets nutzt, legt die Klassenliste einmal an und überträgt sie mit „Nur Klassenliste“ auf die anderen Geräte und in andere Apps.
 
@@ -115,7 +121,7 @@ Jede App protokolliert für jede Aufgabe, ob sie ohne Hilfe, mit Hilfe oder gar 
 Grundlage sind die letzten 20 Aufgaben je Kompetenz. Bei weniger als 10 Aufgaben steht „noch zu wenig Daten“. Manche Apps erfassen außerdem Beobachtungen bei richtigen Antworten, etwa dass ein Kind Kugeln einzeln schiebt statt in Gruppen. Das ist ein Hinweis auf zählendes Rechnen.
 
 ## Datenschutz
-Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand.
+Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand. Sprachaufnahmen sind ausgeschaltet, bis die Lehrkraft sie erlaubt. Sie bleiben auf dem Gerät, werden nie exportiert und nicht an eine Lernplattform übertragen.
 
 ## Zeichen in diesem Handbuch
 Bei jeder Spielvariante stehen kurze Angaben:

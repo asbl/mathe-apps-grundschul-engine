@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "towers"],
+  "related": ["a5", "a7", "a8"],
   "modes": [
     {"id": "mehr", "title": "Wer hat mehr?", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "gleich", "title": "Gleich viele machen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -33,14 +34,14 @@
   },
   "competences": [
     {"id": "vergleichen", "title": "Mengen und Zahlen vergleichen, Zeichen setzen", "modes": ["mehr", "gleich", "zeichen", "duell"],
-     "hefte": {"standard": ["K1-2 S. ?", "K1-15 S. ?"], "F": ["K1-2F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.zahlenreihe S. ?"]}},
     {"id": "gerade", "title": "Gerade und ungerade Zahlen über Paare erkennen", "modes": ["paare"],
-     "hefte": {"standard": ["K1-6 S. ?"], "F": ["K1-6F S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
     {"id": "ordnungszahl", "title": "Ordnungszahlen verwenden", "modes": ["ordnung"],
-     "hefte": {"standard": ["K1-6 S. ?"], "F": ["K1-6F S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
     {"id": "ordnen", "title": "Zahlen der Größe nach ordnen", "modes": ["ordnen"],
-     "hefte": {"standard": ["K1-6 S. ?"], "F": ["K1-6F S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
     {"id": "forschen", "title": "Gerade, ungerade und Ungleichungen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1-15 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": []}}
   ]
 }

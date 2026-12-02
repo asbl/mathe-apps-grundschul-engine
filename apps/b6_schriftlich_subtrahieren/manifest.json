@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "scheme"],
+  "related": ["b5", "a8", "b7"],
   "modes": [
     {"id": "material", "title": "Verstehen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -39,12 +40,12 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Das Verfahren verstehen (Material, Sprechweise)", "modes": ["material", "begleitet"],
-     "hefte": {"standard": ["K3-8 S. ? (Abziehen)", "K3-9 S. ? (Ergänzen)"], "F": ["K3-8F S. ?", "K3-9F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ? (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen S. ? (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"]}},
     {"id": "verfahren", "title": "Schriftlich subtrahieren", "modes": ["selbst", "nullen", "duell"],
-     "hefte": {"standard": ["K3-8 S. ? (Abziehen)", "K3-9 S. ? (Ergänzen)"], "F": ["K3-8F S. ?", "K3-9F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ? (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen S. ? (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"]}},
     {"id": "pruefen", "title": "Probe rechnen und Fehler finden", "modes": ["probe", "detektiv"],
-     "hefte": {"standard": ["K3-8 S. ?", "K3-9 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"], "F": []}},
     {"id": "forschen", "title": "Zahlenmuster beim Subtrahieren (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
   ]
 }

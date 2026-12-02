@@ -7,6 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "ruler"],
+  "related": ["e5", "e6", "f6"],
   "modes": [
     {"id": "messen", "title": "Messen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zeichnen", "title": "Strecke zeichnen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -31,12 +32,12 @@
   },
   "competences": [
     {"id": "messen", "title": "Längen messen und Strecken zeichnen", "modes": ["messen", "zeichnen", "einstellen"],
-     "hefte": {"standard": ["K2 „Längen messen“ S. ?", "K2 „cm/mm“ S. ?", "K3-23 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.laengen_messen S. ?", "K2.zentimeter_und_millimeter S. ?", "K3.plaene_und_flaechen S. ?"], "F": []}},
     {"id": "vorstellen", "title": "Längen vergleichen und schätzen (Stützpunkte)", "modes": ["ordnen", "schaetzen", "duell"],
-     "hefte": {"standard": ["K2 „Meter“ S. ?", "K3-32 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.meter S. ?", "K3.laengen S. ?"], "F": []}},
     {"id": "umwandeln", "title": "Längen umwandeln und mit Längen rechnen", "modes": ["umwandeln", "raetsel"],
-     "hefte": {"standard": ["K3-32 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.laengen S. ?"], "F": []}},
     {"id": "forschen", "title": "Mit Längen forschen (Fermi-Aufgaben)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-32 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.laengen S. ?"], "F": []}}
   ]
 }

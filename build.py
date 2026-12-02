@@ -25,7 +25,7 @@ WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fa
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
-                "numpad", "inputs", "embed", "scorm", "teacher", "qr", "link", "shell"]
+                "numpad", "inputs", "embed", "scorm", "hefte", "recorder", "teacher", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 400 * 1024, 800 * 1024
 
@@ -100,8 +100,43 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
 
     mascots = {p.stem: svg_inline(p) for p in sorted((ASSETS / "svg").glob("*.svg"))}
     icons = {p.stem: svg_inline(p) for p in sorted((ASSETS / "svg" / "icons").glob("*.svg"))}
+    all_hefte = json.loads(read(CORE / "hefte.json"))
+    used = {r.split()[0] for c in manifest["competences"] for refs in c.get("hefte", {}).values() for r in refs}
+    unknown = sorted(u for u in used if re.match(r"^F?K\d\.", u) and u not in all_hefte)
+    if unknown:
+        raise SystemExit(f"{app}/manifest.json: unbekannte Heft-Themen: {', '.join(unknown)} (core/hefte.json)")
+    related = []
+    for rid in manifest.get("related", []):                 # Q7: „Mehr dazu“ – Titel der Nachbar-Apps (Dateien im selben Ordner)
+        rm = next((json.loads(read(f)) for f in sorted(APPS.glob("*/manifest.json")) if json.loads(read(f))["id"] == rid), None)
+        if rm is None:
+            raise SystemExit(f"{app}/manifest.json: related nennt unbekannte App {rid}")
+        related.append({"id": rm["id"], "file": rm["file"], "title": rm["title"], "subtitle": rm.get("subtitle", "")})
+    symbole = {}                                            # Q3: nur freigegebene Bilder, die die App nennt (manifest „symbole“)
+    if manifest.get("symbole"):
+        sm = json.loads(read(ASSETS / "symbole" / "manifest.json"))
+        total = 0
+        for sid in manifest["symbole"]:
+            e = sm.get(sid)
+            if not e:
+                raise SystemExit(f"{app}/manifest.json: Symbol {sid} fehlt in assets/symbole/manifest.json")
+            if e.get("approved") is not True:
+                print(f"HINWEIS {app}: Symbol {sid} ist noch nicht freigegeben – die App nutzt ihre eigene Zeichnung")
+                continue
+            f = ASSETS / "symbole" / e["file"]
+            raw = f.read_bytes()
+            if len(raw) > 15 * 1024:
+                raise SystemExit(f"{app}: Symbol {sid} ist größer als 15 KB")
+            total += len(raw)
+            mime = "image/svg+xml" if f.suffix == ".svg" else "image/png"
+            symbole[sid] = {"word": e["word"], "src": f"data:{mime};base64,{base64.b64encode(raw).decode()}", "changes": e.get("changes", []),
+                            "attribution": e.get("attribution", "symbole.urff.app"), "mirror": e.get("mirror")}
+        if total > 150 * 1024:
+            raise SystemExit(f"{app}: Bilder zusammen {total // 1024} KB, erlaubt sind 150 KB")
     data = {
         "manifest": manifest,
+        "related": related,
+        "symbole": symbole,
+        "hefte": {k: v for k, v in all_hefte.items() if k in used},
         "texts": texts,
         "assets": {"mascots": mascots, "icons": icons},
         "build": {"version": VERSION, "date": date.today().isoformat(), "scorm": scorm, "web": WEB},
@@ -153,8 +188,13 @@ def write_texts(app: str) -> Path:
     for title, path in (("App-Texte (apps/%s/texts.json)" % app, APPS / app / "texts.json"), ("Gemeinsame Texte aller Apps (core/texts.json)", CORE / "texts.json")):
         lines += [title, "-" * len(title)]
         for key, val in json.loads(read(path)).items():
+            spoken = None
+            if isinstance(val, dict):                      # Q2: { text, spoken } – Vorlese-Fassung für Nichtleser
+                val, spoken = val.get("text"), val.get("spoken")
             for v in (val if isinstance(val, list) else [val]):
                 lines.append(f"[{key}]  {v}")
+            for v in (spoken if isinstance(spoken, list) else [spoken] if spoken else []):
+                lines.append(f"[{key} · vorgelesen]  {v}")
         lines.append("")
     manifest = json.loads(read(APPS / app / "manifest.json"))
     lines += ["Titel im Manifest", "-----------------", f"[title]  {manifest['title']}", f"[subtitle]  {manifest.get('subtitle', '')}"]

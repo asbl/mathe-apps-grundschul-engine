@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "geoboard"],
+  "related": ["f5", "f4", "f2"],
   "modes": [
     {"id": "frei", "title": "Frei spannen", "phase": 1, "ab": "I", "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "nachspannen", "title": "Nachspannen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -34,14 +35,14 @@
   },
   "competences": [
     {"id": "spannen", "title": "Figuren spannen und nachspannen", "modes": ["frei", "nachspannen", "diktat"],
-     "hefte": {"standard": ["K1-23 S. ?", "K2 „Geobrett“ S. ?"], "F": ["K1-23F S. ?"]}},
+     "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen_und_geobrett S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
     {"id": "formen", "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)", "modes": ["formen"],
-     "hefte": {"standard": ["K1-23 S. ?", "K2 „Geobrett“ S. ?", "K3-23 S. ?"], "F": ["K1-23F S. ?"]}},
+     "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen_und_geobrett S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
     {"id": "spiegeln", "title": "Figuren an einer Achse spiegeln", "modes": ["spiegeln"],
-     "hefte": {"standard": ["K2 „Geobrett“ S. ?", "K3-24 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.flaechen_und_geobrett S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
     {"id": "flaechen", "title": "Flächen vergleichen", "modes": ["flaechen"],
-     "hefte": {"standard": ["K3-23 S. ?", "K3-24 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
     {"id": "forschen", "title": "Figuren am Geobrett untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-23 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?"], "F": []}}
   ]
 }

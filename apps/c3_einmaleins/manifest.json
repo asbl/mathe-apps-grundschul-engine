@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "dotfield", "multable"],
+  "related": ["c1", "c2", "c4"],
   "modes": [
     {"id": "tafel", "title": "Meine Tafel", "phase": 1, "ab": "I", "free": true, "levels": [5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "blitz", "title": "Tägliche Blitzrunde", "phase": 4, "ab": "I", "size": 10, "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
@@ -41,12 +42,12 @@
   },
   "competences": [
     {"id": "auswendig", "title": "Einmaleinssätze auswendig (Blitzrechnen)", "modes": ["blitz", "reihe"],
-     "hefte": {"standard": ["K2 „Einmaleins-Tafel“ S. 3", "K3-11 S. ?"], "F": ["K2F „Einmaleins-Tafel“ S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_tafel S. 3", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.einmaleins_tafel S. ?"]}},
     {"id": "umkehr", "title": "Umkehraufgaben und Geteilt", "modes": ["umkehr"],
-     "hefte": {"standard": ["K3-12 S. ?"], "F": ["K3-12F S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_wiederholen S. ?"], "F": ["K3.dividieren_wiederholen S. ?"]}},
     {"id": "struktur", "title": "Aufbau der Einmaleins-Tafel nutzen", "modes": ["puzzle", "detektiv"],
-     "hefte": {"standard": ["K2 „Einmaleins-Tafel“ S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.einmaleins_tafel S. ?"], "F": []}},
     {"id": "forschen", "title": "Muster in der Tafel untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-11 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.einmaleins_wiederholen S. ?"], "F": []}}
   ]
 }

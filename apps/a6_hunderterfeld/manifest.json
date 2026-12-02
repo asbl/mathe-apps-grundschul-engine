@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "pointfield"],
+  "related": ["a3", "a7", "c2"],
   "modes": [
     {"id": "zeigen", "title": "Zahl zeigen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -31,12 +32,12 @@
   },
   "competences": [
     {"id": "darstellen", "title": "Zahlen bis 100 im Hunderterfeld zeigen und erfassen", "modes": ["zeigen", "wieviele"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2F „Zahlen bis 100“ S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
     {"id": "ergaenzen", "title": "Bis 100 ergänzen", "modes": ["bis100"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": ["K2F „Zahlen bis 100“ S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
     {"id": "rechnen", "title": "Im Hunderterfeld rechnen und zerlegen", "modes": ["rechnen", "zerlegen"],
-     "hefte": {"standard": ["K2 „Rechnen ohne Überschreiten“ S. ?", "K2 „Rechnen mit Überschreiten“ S. ?"], "F": ["K2F „Rechnen ohne Überschreiten“ S. ?"]}},
+     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K2.rechnen_ohne_ueberschreiten S. ?"]}},
     {"id": "forschen", "title": "Abdeckungen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Zahlen bis 100“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": []}}
   ]
 }

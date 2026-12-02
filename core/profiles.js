@@ -39,6 +39,9 @@
         roundF: 5, roundS: 8, roundFuchs: 6,
         speech: true, autoSpeakF: true, sound: false, numpadSide: 'right',
         timedModes: true, fConfirmLevelUp: false, modesOff: [],
+        noreadK1: true,          // Q2/X6: Profile der Klasse 1 automatisch im Nichtleser-Modus, bis die Lehrkraft es abschaltet
+        recordings: false,       // Q8/X6: Sprachaufnahmen für Begründungen (aus)
+        guestKlasse: null, guestNoread: null,
         app: Object.assign({}, m.settings || {})
       };
     },
@@ -55,10 +58,13 @@
     get settings() { return profiles.root.settings; },
     list() { return profiles.root.profiles; },
     get(id) { return id === 'gast' ? profiles.guest() : profiles.root.profiles.find(p => p.id === id) || null; },
-    guest() { return { id: 'gast', name: 'Gast', animal: 'gast', lp: profiles.root.guestLp, locked: [], guest: true }; },
+    guest() { const s = profiles.root.settings; return { id: 'gast', name: 'Gast', animal: 'gast', lp: profiles.root.guestLp, locked: [], guest: true, klasse: s.guestKlasse || null, noread: s.guestNoread }; },
+    /** Q2: Nichtleser-Modus – ausdrücklich gesetzt (true/false) oder automatisch für Klasse 1 (Einstellung noreadK1). */
+    noread(p) { if (!p) return false; if (p.noread === true || p.noread === false) return p.noread; return p.klasse === 1 && profiles.settings.noreadK1 !== false; },
+    cleanKlasse: k => { k = parseInt(k, 10); return k >= 1 && k <= 4 ? k : null; },
 
     cleanName: s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20),
-    add({ name, animal, lp, id }) {
+    add({ name, animal, lp, id, klasse, noread }) {
       name = profiles.cleanName(name);
       if (!name) return null;
       const p = {
@@ -66,18 +72,28 @@
         name, animal: ANIMALS.some(a => a.id === animal) ? animal : ANIMALS[profiles.root.profiles.length % ANIMALS.length].id,
         lp: LP[lp] ? lp : 'S', locked: []
       };
+      const k = profiles.cleanKlasse(klasse);
+      if (k) p.klasse = k;
+      if (noread === true || noread === false) p.noread = noread;
       profiles.root.profiles.push(p);
       profiles.save();
       return p;
     },
     update(id, patch) {
-      if (id === 'gast') { if (patch.lp) profiles.root.guestLp = patch.lp; profiles.save(); return profiles.guest(); }
+      if (id === 'gast') {
+        if (patch.lp) profiles.root.guestLp = patch.lp;
+        if ('klasse' in patch) profiles.root.settings.guestKlasse = profiles.cleanKlasse(patch.klasse);
+        if ('noread' in patch) profiles.root.settings.guestNoread = patch.noread === true || patch.noread === false ? patch.noread : null;
+        profiles.save(); return profiles.guest();
+      }
       const p = profiles.get(id);
       if (!p) return null;
       if (patch.name != null) { const n = profiles.cleanName(patch.name); if (n) p.name = n; }
       if (patch.animal) p.animal = patch.animal;
       if (patch.lp && LP[patch.lp]) p.lp = patch.lp;
       if (patch.locked) p.locked = patch.locked;
+      if ('klasse' in patch) { const k = profiles.cleanKlasse(patch.klasse); if (k) p.klasse = k; else delete p.klasse; }
+      if ('noread' in patch) { if (patch.noread === true || patch.noread === false) p.noread = patch.noread; else delete p.noread; }
       profiles.save();
       return p;
     },
@@ -116,8 +132,11 @@
         const name = profiles.cleanName(p.name);
         if (!name) continue;
         let mine = profiles.root.profiles.find(q => q.id === p.id) || profiles.root.profiles.find(q => q.name === name);
-        if (!mine) { mine = profiles.add({ name, animal: p.animal, lp: p.lp, id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }); added++; }
-        else profiles.update(mine.id, { animal: p.animal, lp: p.lp });
+        const extra = {};
+        if (p.klasse != null) extra.klasse = p.klasse;
+        if (p.noread === true || p.noread === false) extra.noread = p.noread;
+        if (!mine) { mine = profiles.add(Object.assign({ name, animal: p.animal, lp: p.lp, id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }, extra)); added++; }
+        else profiles.update(mine.id, Object.assign({ animal: p.animal, lp: p.lp }, extra));
         if (sameApp && obj.data && obj.data[p.id] && mine) { LA.storage.save(mine.id, LA.storage.migrate(obj.data[p.id])); data++; }
       }
       if (sameApp && obj.settings) {

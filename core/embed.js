@@ -18,7 +18,9 @@
       embed: flag('embed'),
       lock: flag('lock'),
       seed: q.get('seed') || null,
-      werkzeug: flag('werkzeug')
+      werkzeug: flag('werkzeug'),
+      nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
+      klasse: int('klasse', 1, 4)
     };
   }
 

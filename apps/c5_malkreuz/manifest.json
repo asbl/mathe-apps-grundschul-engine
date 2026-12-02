@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["c2", "c3", "c4"],
   "modes": [
     {"id": "rechteck", "title": "Rechteck zerlegen", "phase": 1, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "malkreuz", "title": "Malkreuz füllen", "phase": 2, "ab": "I", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -34,12 +35,12 @@
   },
   "competences": [
     {"id": "mal", "title": "Halbschriftlich multiplizieren (Malkreuz)", "modes": ["rechteck", "malkreuz", "kleckse"],
-     "hefte": {"standard": ["K3-16 S. ?", "K3-17 S. ?"], "F": ["K3-16F S. ?"]}},
+     "hefte": {"standard": ["K3.halbschriftlich_multiplizieren S. ?", "K3.halbschriftlich_dividieren S. ?"], "F": ["K3.halbschriftlich_multiplizieren S. ?"]}},
     {"id": "zehner", "title": "Mit 10, 100 und Zehnerzahlen multiplizieren", "modes": ["zehner"],
-     "hefte": {"standard": ["K3-14 S. ?"], "F": ["K3-14F S. ?"]}},
+     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},
     {"id": "teilen", "title": "Halbschriftlich dividieren (geschickt zerlegen)", "modes": ["teilen", "notiz", "wettstreit"],
-     "hefte": {"standard": ["K3-17 S. ?", "K3-18 S. ?"], "F": ["K3-17F S. ?"]}},
+     "hefte": {"standard": ["K3.halbschriftlich_dividieren S. ?", "K3.halbschriftlich_dividieren_mit_rest S. ?"], "F": ["K3.halbschriftlich_dividieren S. ?"]}},
     {"id": "forschen", "title": "Zerlegungen begründen und vergleichen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-4 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.nachbarzahlen S. ?"], "F": []}}
   ]
 }

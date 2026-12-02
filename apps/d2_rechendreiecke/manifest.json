@@ -7,6 +7,7 @@
   "leitidee": "Muster und Strukturen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["d1", "d4", "d3"],
   "modes": [
     {"id": "plaettchen", "title": "Plättchen legen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "aussen", "title": "Außenzahlen berechnen", "phase": 4, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -30,12 +31,12 @@
   },
   "competences": [
     {"id": "rechnen", "title": "Im Rechendreieck addieren und ergänzen", "modes": ["plaettchen", "aussen", "luecken", "tausch"],
-     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
     {"id": "umkehr", "title": "Umkehraufgaben lösen (nur außen gegeben)", "modes": ["nuraussen"],
-     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
     {"id": "struktur", "title": "Veränderungen vorhersagen (Was passiert, wenn …?)", "modes": ["wenn"],
-     "hefte": {"standard": ["K2-3 S. ?", "K3-3 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
     {"id": "forschen", "title": "Strukturen im Rechendreieck begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
   ]
 }

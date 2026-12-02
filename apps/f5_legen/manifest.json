@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "tiles"],
+  "related": ["f3", "f4", "f1"],
   "modes": [
     {"id": "umriss", "title": "Umriss auslegen", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wieviele", "title": "Wie viele Plättchen?", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -29,12 +30,12 @@
   },
   "competences": [
     {"id": "auslegen", "title": "Umrisse mit Plättchen auslegen", "modes": ["umriss", "tangram", "pentomino", "duell"],
-     "hefte": {"standard": ["K1-23 S. ?", "K2 „Auslegen“ S. ?", "K3-23 S. ?"], "F": ["K1-23F S. ?"]}},
+     "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
     {"id": "flaeche", "title": "Flächen mit Einheitsquadraten bestimmen und vergleichen", "modes": ["wieviele", "groesser"],
-     "hefte": {"standard": ["K2 „Flächen“ S. ?", "K3-23 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.flaechen S. ?", "K2.flaechen_und_geobrett S. ?", "K3.plaene_und_flaechen S. ?"], "F": []}},
     {"id": "zaehlen", "title": "Quadrate in Figuren zählen", "modes": ["quadrate"],
-     "hefte": {"standard": ["K3-20 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.wahrnehmung_und_freihandzeichnen S. ?"], "F": []}},
     {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["Fuchs K3-7 S. ?"], "F": []}}
+     "hefte": {"standard": ["FK3.raum_fuechse S. ?"], "F": []}}
   ]
 }

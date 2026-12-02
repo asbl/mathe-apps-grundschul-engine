@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "scheme"],
+  "related": ["b5", "b6", "b3"],
   "modes": [
     {"id": "stimmt", "title": "Stimmt das?", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "antippen", "title": "Fehler antippen", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -36,10 +37,10 @@
   },
   "competences": [
     {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["stimmt", "antippen", "warum", "fallen"],
-     "hefte": {"standard": ["K2 „Rechendetektiv“ S. ?", "K3-7 S. ?", "K3-9 S. ?"], "F": ["K2F „Rechendetektiv“ S. ?"]}},
+     "hefte": {"standard": ["K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?", "K3.schriftlich_addieren S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"], "F": ["K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"]}},
     {"id": "ueberschlag", "title": "Überschlagen und Ergebnisse prüfen", "modes": ["schnell", "ueberschlag"],
-     "hefte": {"standard": ["K3-29 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.geld_schriftlich_rechnen S. ?"], "F": []}},
     {"id": "forschen", "title": "Fehler vorhersagen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2-2 S. ?", "K3-2 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": []}}
   ]
 }

@@ -55,10 +55,10 @@
       this.state(opts.state || 'neutral');
       this.bubble.dataset.kind = opts.kind || 'info';
       this.textEl.textContent = text;
-      this.actions.replaceChildren(...(opts.actions || []).map(a => LA.h('button', { type: 'button', class: 'btn ' + (a.primary ? 'btn-primary' : ''), text: a.label, onclick: a.onclick })));
+      this.actions.replaceChildren(...(opts.actions || []).map(a => LA.symLabel(LA.h('button', { type: 'button', class: 'btn ' + (a.primary ? 'btn-primary' : ''), onclick: a.onclick }), a.label, a.icon)));
       this.bubble.hidden = false;
       this.bubble.classList.remove('pop'); void this.bubble.offsetWidth; this.bubble.classList.add('pop');
-      if (opts.speak) LA.speech.speak(text);
+      if (opts.speak || (opts.speak !== false && LA.shell && LA.shell.noread)) LA.speech.speak(opts.spoken || text);      // Q2: Nichtleser hören jede Rückmeldung
     }
     quiet() { this.state('neutral'); this.bubble.hidden = true; this.textEl.textContent = ''; this.actions.replaceChildren(); }
   }

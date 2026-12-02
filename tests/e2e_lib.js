@@ -51,9 +51,10 @@ async function openTeacher(page) {
 }
 const closeTeacher = page => page.locator('.t-head .btn').click();
 const tab = (page, name) => page.locator('.t-tab', { hasText: name }).click();
-async function addChild(page, name, lp) {
+async function addChild(page, name, lp, klasse) {
   await page.locator('.t-newname').fill(name);
-  await page.locator('.t-add select').selectOption(lp);
+  await page.locator('.t-add select[aria-label="Lernprofil des neuen Kindes"]').selectOption(lp);
+  if (klasse) await page.locator('.t-add select[aria-label="Klasse des neuen Kindes"]').selectOption(String(klasse));
   await page.locator('.t-add .btn-primary').click();
 }
 /* ---------- Layout-Prüfung: nichts abgeschnitten, nichts überlappt, Größen eingehalten ---------- */
@@ -127,7 +128,7 @@ async function main(app, run) {
   const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lernapps-e2e-'));
   try {
     console.log('\n=== Chromium ===');
-    await run(await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), 'Chromium', TMP);
+    await run(await pw.chromium.launch(Object.assign({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] }, process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})), 'Chromium', TMP);   // simuliertes Mikrofon (Q8)
     if (args.includes('--webkit')) {
       let browser = null;
       try { browser = await pw.webkit.launch(process.env.WEBKIT_PATH ? { executablePath: process.env.WEBKIT_PATH } : {}); }

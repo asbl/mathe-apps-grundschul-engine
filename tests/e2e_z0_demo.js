@@ -211,7 +211,7 @@ async function run(browser, name, tmp) {
   await tab(page, 'Auswertung');
   await page.locator('.t-body select').first().selectOption({ label: 'Mia' });
   ok((await page.locator('.t-comp').first().textContent()).includes('noch zu wenig Daten'), 'Mia: 7 Aufgaben → noch zu wenig Daten');
-  ok((await page.locator('.t-comp').first().textContent()).includes('Wiederholen: K1-4 S. ?'), 'Heftverweise aus dem Manifest werden angezeigt');
+  ok((await page.locator('.t-comp').first().textContent()).includes("Wiederholen: K1-16 „Zwanzigerfeld und Stellentafel“"), 'Heftverweise aus dem Manifest werden angezeigt');
   ok(await page.locator('.t-table tbody tr').count() >= 1, 'Fehlertypen werden aufgelistet');
   ok(/→ \d+/.test(await page.locator('.t-table tbody').textContent()), 'Fehlertypen mit Beispiel (Aufgabe → Antwort)');
   if (full) await shotAll(page, 'lehrkraft_auswertung');

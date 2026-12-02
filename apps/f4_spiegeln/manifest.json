@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "mirrorgrid"],
+  "related": ["f3", "f6", "f5"],
   "modes": [
     {"id": "zauber", "title": "Zauberspiegel", "phase": 1, "ab": "I", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ergaenzen", "title": "Spiegelbild ergänzen", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -35,14 +36,14 @@
   },
   "competences": [
     {"id": "spiegelbild", "title": "Spiegelbilder im Gitter erzeugen", "modes": ["zauber", "ergaenzen", "duell"],
-     "hefte": {"standard": ["K1-24 S. ?", "K2 „Symmetrie“ S. ?"], "F": ["K1-24F S. ?"]}},
+     "hefte": {"standard": ["K1.symmetrie_und_falten S. ?", "K2.symmetrie_und_spiegelbilder S. ?"], "F": ["K1.symmetrie_und_falten S. ?"]}},
     {"id": "achsen", "title": "Spiegelachsen erkennen und finden", "modes": ["symmetrisch"],
-     "hefte": {"standard": ["K2 „Symmetrie“ S. ?", "K3-24 S. ?"], "F": ["K2F „Symmetrie“ S. ?"]}},
+     "hefte": {"standard": ["K2.symmetrie_und_spiegelbilder S. ?", "K3.symmetrie_und_muster S. ?"], "F": ["K2.symmetrie_und_spiegelbilder S. ?"]}},
     {"id": "drehen", "title": "Spiegeln und Drehen unterscheiden", "modes": ["gespiegelt"],
-     "hefte": {"standard": ["K3-20 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.wahrnehmung_und_freihandzeichnen S. ?"], "F": []}},
     {"id": "faltschnitt", "title": "Faltschnitte vorhersagen", "modes": ["faltschnitt"],
-     "hefte": {"standard": ["K1-24 S. ?", "K3-24 S. ?"], "F": []}},
+     "hefte": {"standard": ["K1.symmetrie_und_falten S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
     {"id": "forschen", "title": "Symmetrie untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2-7 S. ?", "K3-7 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.rechenstrich S. ?", "K3.schriftlich_addieren S. ?"], "F": []}}
   ]
 }

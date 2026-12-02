@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["c3", "c1", "c5"],
   "modes": [
     {"id": "verteilen", "title": "Verteilen an Teller", "phase": 1, "ab": "I", "levels": [1, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "aufteilen", "title": "Aufteilen in Tüten", "phase": 1, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -32,14 +33,14 @@
   },
   "competences": [
     {"id": "vorstellung", "title": "Aufteilen und Verteilen handelnd lösen", "modes": ["verteilen", "aufteilen"],
-     "hefte": {"standard": ["K2 „Einmaleins“ S. ?", "K3-12 S. ?"], "F": ["K2F „Einmaleins“ S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?", "K3.dividieren_wiederholen S. ?"], "F": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"]}},
     {"id": "zuordnen", "title": "Aufteilen und Verteilen unterscheiden", "modes": ["zuordnen"],
-     "hefte": {"standard": ["K2 „Einmaleins“ S. ?"], "F": ["K2F „Einmaleins“ S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"], "F": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"]}},
     {"id": "denmal", "title": "Geteilt, denn mal (Umkehraufgaben)", "modes": ["denmal"],
-     "hefte": {"standard": ["K3-12 S. ?", "K3-15 S. ?"], "F": ["K3-12F S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_wiederholen S. ?", "K3.dividieren_durch_10_100_zehner_und_einerzahlen S. ?"], "F": ["K3.dividieren_wiederholen S. ?"]}},
     {"id": "rest", "title": "Dividieren mit Rest", "modes": ["rest", "restekoenig"],
-     "hefte": {"standard": ["K3-13 S. ?"], "F": ["K3-13F S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_mit_rest S. ?"], "F": ["K3.dividieren_mit_rest S. ?"]}},
     {"id": "forschen", "title": "Teiler untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-4 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.nachbarzahlen S. ?"], "F": []}}
   ]
 }

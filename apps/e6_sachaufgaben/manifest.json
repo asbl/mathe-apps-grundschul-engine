@@ -7,6 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["e1", "e2", "g1"],
   "modes": [
     {"id": "zuordnen", "title": "Bild – Text – Aufgabe", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wichtig", "title": "Was ist wichtig?", "phase": 2, "ab": "II", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
@@ -34,12 +35,12 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Situation, Angaben und Frage verstehen", "modes": ["zuordnen", "wichtig", "frage", "kapitaen", "skizze"],
-     "hefte": {"standard": ["K1-20 S. ?", "K2 „Sachaufgaben“ S. ?"], "F": ["K1-20F S. ?", "K2F „Sachaufgaben“ S. ?"]}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_mit_infotafeln S. ?"], "F": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_mit_infotafeln S. ?"]}},
     {"id": "loesen", "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)", "modes": ["fra", "zwei"],
-     "hefte": {"standard": ["K2 „Sachaufgaben“ S. ?", "K3-10 S. ?", "K3-19 S. ?"], "F": ["K2F „Sachaufgaben“ S. ?"]}},
+     "hefte": {"standard": ["K2.sachaufgaben_mit_infotafeln S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?", "K3.sachrechnen_mal_geteilt S. ?"], "F": ["K2.sachaufgaben_mit_infotafeln S. ?"]}},
     {"id": "erfinden", "title": "Rechengeschichten erfinden", "modes": ["erfinden"],
-     "hefte": {"standard": ["K1-20 S. ?"], "F": []}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?"], "F": []}},
     {"id": "forschen", "title": "Schätzen mit Annahmen (Forscher)", "modes": ["fermi"],
-     "hefte": {"standard": ["K3-34 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.sachrechnen_mit_groessen S. ?"], "F": []}}
   ]
 }

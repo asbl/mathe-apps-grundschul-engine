@@ -1,0 +1,8 @@
+{
+ "app": "z0",
+ "pid": "pmx5vmuvjf",
+ "storage": {
+  "ggs-lernapps:v1:z0:pmx5vmuvjf": "{\"v\":1,\"cur\":{\"tippen\":2},\"stars\":3,\"rounds\":1,\"log\":[{\"t\":1796200892,\"app\":\"z0\",\"mode\":\"tippen\",\"level\":2,\"task\":\"wort-7\",\"q\":\"sieben\",\"answer\":[7],\"ok\":true,\"tries\":1,\"hint\":0,\"ms\":0,\"err\":[],\"c\":\"zahlwort\"},{\"t\":1796200892,\"app\":\"z0\",\"mode\":\"tippen\",\"level\":2,\"task\":\"wort-18\",\"q\":\"achtzehn\",\"answer\":[18],\"ok\":true,\"tries\":1,\"hint\":0,\"ms\":1,\"err\":[],\"c\":\"zahlwort\"},{\"t\":1796200892,\"app\":\"z0\",\"mode\":\"tippen\",\"level\":2,\"task\":\"wort-20\",\"q\":\"zwanzig\",\"answer\":[20],\"ok\":true,\"tries\":1,\"hint\":0,\"ms\":0,\"err\":[],\"c\":\"zahlwort\"},{\"t\":1796200892,\"app\":\"z0\",\"mode\":\"tippen\",\"level\":2,\"task\":\"wort-6\",\"q\":\"sechs\",\"answer\":[6],\"ok\":true,\"tries\":1,\"hint\":0,\"ms\":0,\"err\":[],\"c\":\"zahlwort\"},{\"t\":1796200892,\"app\":\"z0\",\"mode\":\"tippen\",\"level\":2,\"task\":\"wort-19\",\"q\":\"neunzehn\",\"answer\":[19],\"ok\":true,\"tries\":1,\"hint\":0,\"ms\":0,\"err\":[],\"c\":\"zahlwort\"}],\"agg\":{},\"upReady\":{},\"lastMode\":\"tippen\"}",
+  "ggs-lernapps:v1:z0:profiles": "{\"v\":1,\"profiles\":[{\"id\":\"pmx5vmuvjf\",\"name\":\"Mia\",\"animal\":\"hase\",\"lp\":\"F\",\"locked\":[]}],\"settings\":{\"roundF\":5,\"roundS\":8,\"roundFuchs\":6,\"speech\":true,\"autoSpeakF\":true,\"sound\":false,\"numpadSide\":\"right\",\"timedModes\":true,\"fConfirmLevelUp\":false,\"modesOff\":[],\"app\":{\"wortTeile\":true}},\"guestLp\":\"S\",\"last\":\"pmx5vmuvjf\"}"
+ }
+}

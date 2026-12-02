@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "scheme"],
+  "related": ["b6", "a8", "b7"],
   "modes": [
     {"id": "material", "title": "Verstehen mit Material", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "begleitet", "title": "Begleitet rechnen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -38,14 +39,14 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Übertrag als Bündeln verstehen", "modes": ["material", "begleitet"],
-     "hefte": {"standard": ["K3-7 S. ?"], "F": ["K3-7F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
     {"id": "verfahren", "title": "Schriftlich addieren", "modes": ["selbst", "kleckse", "zielzahl"],
-     "hefte": {"standard": ["K3-7 S. ?", "K3-29 S. ?"], "F": ["K3-7F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
     {"id": "stellen", "title": "Stellengerecht untereinander schreiben", "modes": ["untereinander"],
-     "hefte": {"standard": ["K3-7 S. ?", "K3-29 S. ?"], "F": ["K3-7F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
     {"id": "ueberschlag", "title": "Mit dem Überschlag kontrollieren", "modes": ["ueberschlag"],
-     "hefte": {"standard": ["K3-7 S. ?"], "F": ["K3-7F S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
     {"id": "forschen", "title": "Ziffern geschickt anordnen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
   ]
 }

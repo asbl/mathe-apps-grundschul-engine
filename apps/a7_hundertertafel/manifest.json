@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "hundredchart"],
+  "related": ["a6", "a5", "a8"],
   "modes": [
     {"id": "erkunden", "title": "Erkunden", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "fuellen", "title": "Leere Tafel füllen", "phase": 2, "ab": "I", "levels": [1, 3, 5], "profiles": ["F", "S", "Fuchs"]},
@@ -38,12 +39,12 @@
   },
   "competences": [
     {"id": "ort", "title": "Zahlen in der Hundertertafel und im Tausenderbuch finden", "modes": ["fuellen", "puzzle"],
-     "hefte": {"standard": ["K2 „Hundertertafel“ S. ?", "K3-3 S. ?"], "F": ["K2F „Hundertertafel“ S. ?", "K3-3F S. ?"]}},
+     "hefte": {"standard": ["K2.hundertertafel S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.hundertertafel S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"]}},
     {"id": "nachbar", "title": "Nachbarschaften nutzen: ±1 und ±10 (Ausschnitte, Pfeilwege)", "modes": ["ausschnitt", "pfeile"],
-     "hefte": {"standard": ["K2 „Wiederholung“ S. ?", "K3-3 S. ?"], "F": ["K2F „Wiederholung“ S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.wiederholung_bis_20 S. ?"]}},
     {"id": "muster", "title": "Zahleigenschaften und Muster in der Tafel", "modes": ["raetsel", "muster"],
-     "hefte": {"standard": ["K2 „Wiederholung“ S. ?"], "F": ["K2F „Wiederholung“ S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?"], "F": ["K2.wiederholung_bis_20 S. ?"]}},
     {"id": "forschen", "title": "Tafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
   ]
 }

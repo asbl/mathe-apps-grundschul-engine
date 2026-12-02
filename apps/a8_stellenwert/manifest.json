@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "placevalue"],
+  "related": ["a7", "a5", "b5"],
   "modes": [
     {"id": "frei", "title": "Legen und Schreiben", "phase": 1, "ab": "I", "free": true, "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "buendeln", "title": "Bündel-Werkstatt", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -39,14 +40,14 @@
   },
   "competences": [
     {"id": "buendeln", "title": "Bündeln und Entbündeln: 10 Einer = 1 Zehner, 10 Zehner = 1 Hunderter", "modes": ["buendeln"],
-     "hefte": {"standard": ["K1-3 S. ?", "K2 „Zehnerzahlen und Bündeln“ S. ?", "K3-2 S. ?"], "F": ["K1-3F S. ?", "K3-2F S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": ["K1.zehner_und_einer S. ?", "K3.zahlen_bis_1000 S. ?"]}},
     {"id": "darstellen", "title": "Zahlen mit Material und in der Stellentafel darstellen", "modes": ["material", "arten"],
-     "hefte": {"standard": ["K1-4 S. ?", "K2 „Zahlen bis 100“ S. ?", "K3-2 S. ?"], "F": ["K1-4F S. ?", "K3-2F S. ?"]}},
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K2.zahlen_bis_100 S. ?", "K3.zahlen_bis_1000 S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K3.zahlen_bis_1000 S. ?"]}},
     {"id": "schreibweise", "title": "Stellenwert-Schreibweise lesen (Geheimschrift, Nullstellen)", "modes": ["geheim"],
-     "hefte": {"standard": ["K3-2 S. ?"], "F": ["K3-2F S. ?"]}},
+     "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": ["K3.zahlen_bis_1000 S. ?"]}},
     {"id": "veraendern", "title": "Plättchen verschieben, mal 10 und durch 10", "modes": ["verschieben", "mal10"],
-     "hefte": {"standard": ["K3-14 S. ?", "K3-15 S. ?"], "F": ["K3-14F S. ?"]}},
+     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?", "K3.dividieren_durch_10_100_zehner_und_einerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},
     {"id": "forschen", "title": "Stellentafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-2 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": []}}
   ]
 }

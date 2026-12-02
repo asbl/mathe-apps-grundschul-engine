@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "tokenfield", "numberhouse", "shakebox"],
+  "related": ["a1", "b4", "d1"],
   "modes": [
     {"id": "schuetteln", "title": "Schütteln und eintragen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "haus", "title": "Haus vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
@@ -38,12 +39,12 @@
   },
   "competences": [
     {"id": "zerlegen", "title": "Zahlen bis 10 zerlegen (Teil-Ganzes)", "modes": ["schuetteln", "haus", "versteckt"],
-     "hefte": {"standard": ["K1-1 S. ?", "K1-10 S. ?"], "F": ["K1-1F S. ?", "K1-10F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlen_zerlegen S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.zahlen_zerlegen S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
     {"id": "system", "title": "Zerlegungen ordnen und prüfen", "modes": ["ordnen", "falsch"],
-     "hefte": {"standard": ["K1-10 S. ?"], "F": ["K1-10F S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
     {"id": "freunde", "title": "Zehnerfreunde und Zwanzigerfreunde auswendig", "modes": ["blitz"],
-     "hefte": {"standard": ["K1-14 S. ?"], "F": ["K1-14F S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?"]}},
     {"id": "forschen", "title": "Zerlegungen untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1-10 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": []}}
   ]
 }

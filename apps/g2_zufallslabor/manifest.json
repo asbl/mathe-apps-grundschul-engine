@@ -7,6 +7,7 @@
   "leitidee": "Daten und Zufall",
   "layout": "side",
   "components": ["cover", "chart", "chance"],
+  "related": ["g3", "g1"],
   "modes": [
     {"id": "sicher", "title": "Sicher – möglich – unmöglich", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wahrscheinlicher", "title": "Was ist wahrscheinlicher?", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
@@ -31,12 +32,12 @@
   },
   "competences": [
     {"id": "einschaetzen", "title": "Wahrscheinlichkeiten einschätzen (sicher, möglich, unmöglich)", "modes": ["sicher", "wahrscheinlicher"],
-     "hefte": {"standard": ["K2 „Glücksrad, sicher/möglich/unmöglich“ S. ?", "K3-35 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "versuche", "title": "Zufallsversuche durchführen und auswerten", "modes": ["bauen", "vermuten", "labor", "rennen"],
-     "hefte": {"standard": ["K2 „Glücksrad“ S. ?", "K3-35 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "fair", "title": "Fairness von Spielen beurteilen", "modes": ["fair"],
-     "hefte": {"standard": ["K3-35 S. ?", "Fuchs K3-5 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
     {"id": "forschen", "title": "Augensummen und faire Spiele (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["Fuchs K2-5 S. ?", "Fuchs K3-5 S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
   ]
 }

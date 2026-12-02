@@ -7,6 +7,7 @@
   "leitidee": "Muster und Strukturen",
   "layout": "side",
   "components": ["cover"],
+  "related": ["d2", "d3", "d1"],
   "modes": [
     {"id": "fuellen", "title": "Zauberquadrat vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "legen", "title": "Zauberquadrat aus 1 bis 9 legen", "phase": 4, "ab": "II", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
@@ -30,12 +31,12 @@
   },
   "competences": [
     {"id": "zauber", "title": "Zauberquadrate füllen und prüfen", "modes": ["fuellen", "legen", "tausch"],
-     "hefte": {"standard": ["K2-1 S. ?", "K2-2 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
     {"id": "struktur", "title": "Zauberquadrate verändern (Was passiert, wenn …?)", "modes": ["wenn"],
-     "hefte": {"standard": ["K2-2 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
     {"id": "ziffern", "title": "Zahlen aus Ziffernkarten bilden (Stellenwert)", "modes": ["groesste", "ziel", "duell"],
-     "hefte": {"standard": ["K2-1 S. ?", "K3-2 S. ?", "K3-10 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K3.zahlen_bis_1000 S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?"], "F": []}},
     {"id": "forschen", "title": "Strukturen begründen und systematisch zählen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2-2 S. ?", "K3-2 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": []}}
   ]
 }

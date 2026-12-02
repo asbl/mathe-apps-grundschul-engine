@@ -7,6 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "calendar"],
+  "related": ["e2", "g1", "e6"],
   "modes": [
     {"id": "ordnen", "title": "Wochentage ordnen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "gestern", "title": "Gestern, heute, morgen", "phase": 4, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
@@ -30,12 +31,12 @@
   },
   "competences": [
     {"id": "woche", "title": "Wochentage ordnen; gestern, heute, morgen", "modes": ["ordnen", "gestern"],
-     "hefte": {"standard": ["K1-18 S. ?", "K2 „Kalender und Wochentage“ S. ?"], "F": ["K1-18F S. ?"]}},
+     "hefte": {"standard": ["K1.kalender_und_tagesablauf S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.kalender_und_tagesablauf S. ?"]}},
     {"id": "jahr", "title": "Monate und Jahreszeiten im Jahreskreis", "modes": ["monate", "geburtstage"],
-     "hefte": {"standard": ["K1-18 S. ?"], "F": ["K1-18F S. ?"]}},
+     "hefte": {"standard": ["K1.kalender_und_tagesablauf S. ?"], "F": ["K1.kalender_und_tagesablauf S. ?"]}},
     {"id": "datum", "title": "Datum lesen, finden und Tage zählen", "modes": ["datum", "tage", "raetsel"],
-     "hefte": {"standard": ["K2 „Kalender und Wochentage“ S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.uhrzeit_und_kalender S. ?"], "F": []}},
     {"id": "forschen", "title": "Kalender untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Kalender und Wochentage“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.uhrzeit_und_kalender S. ?"], "F": []}}
   ]
 }

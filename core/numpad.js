@@ -26,6 +26,7 @@
       if (this.o.comma) this.digits.push(key(',', '', () => this.type(','), 'Komma'));
       else this.keys.append(h('span', { class: 'np-gap' }));
       this.ok = key(this.o.okLabel, 'np-ok', () => this.submit());
+      LA.symLabel(this.ok, this.o.okLabel, 'check');
       this.el = h('div', { class: 'numpad' }, this.display, this.keys);
       container.append(this.el);
       this._key = e => this.onKey(e);
@@ -62,14 +63,14 @@
       if (this.o.onOk) this.o.onOk(this.value, this.text);
     }
     /** Eingabemodus: Ziffern aktiv, OK prüft. */
-    input() { this.mode = 'input'; this.ok.textContent = this.o.okLabel; this.render(); }
+    input() { this.mode = 'input'; LA.symLabel(this.ok, this.o.okLabel, 'check'); this.render(); }
     /** Bestätigungsmodus: nur die große Taste ist aktiv und trägt label („Weiter“, „Verstanden“). */
-    confirm(label, fn) { this.mode = 'confirm'; this.onConfirm = fn; this.ok.textContent = label; this.render(); this.ok.focus({ preventScroll: true }); }
+    confirm(label, fn, icon) { this.mode = 'confirm'; this.onConfirm = fn; LA.symLabel(this.ok, label, icon || 'play'); this.render(); this.ok.focus({ preventScroll: true }); }
     off() { this.mode = 'off'; this.render(); }
     /** Rückmeldefarbe der Anzeige: 'ok' (grün), 'again' (orange) oder '' */
     mark(kind) { this.display.classList.remove('fb-ok', 'fb-again'); if (kind) this.display.classList.add('fb-' + kind); }
     render() {
-      this.display.textContent = this.text;
+      this.display.textContent = LA.fmt ? LA.fmt(this.text) : this.text;      // ab fünf Stellen gruppiert (Q1)
       this.display.classList.toggle('np-empty', !this.text);
       const inp = this.mode === 'input';
       for (const b of this.digits) b.disabled = !inp;

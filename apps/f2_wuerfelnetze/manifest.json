@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "net"],
+  "related": ["f1", "f5", "f4"],
   "modes": [
     {"id": "istnetz", "title": "Ist das ein Würfelnetz?", "phase": 3, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ergaenzen", "title": "Ergänze das Netz", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -32,12 +33,12 @@
   },
   "competences": [
     {"id": "netz", "title": "Würfelnetze erkennen und ergänzen", "modes": ["istnetz", "ergaenzen", "jagd"],
-     "hefte": {"standard": ["K2 „Würfelnetze“ S. ?", "K3-21 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
     {"id": "gegenueber", "title": "Gegenüberliegende Flächen im Netz finden", "modes": ["gegenueber"],
-     "hefte": {"standard": ["K2 „Würfelnetze“ S. ?", "K3-21 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
     {"id": "wuerfel", "title": "Spielwürfel: Augensumme 7 und Kippen", "modes": ["spielwuerfel", "kippweg"],
-     "hefte": {"standard": ["K3-21 S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
     {"id": "forschen", "title": "Würfelnetze untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-7 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
   ]
 }

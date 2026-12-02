@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">
+  <title>Eimer</title>
+  <defs>
+    <linearGradient id="orange" x2=".5" y2="1">
+      <stop stop-color="#ff8a2e" />
+      <stop offset="1" stop-color="#ff7c22" />
+    </linearGradient>
+    <linearGradient id="blau" gradientUnits="userSpaceOnUse" x2="6" y2="145">
+      <stop stop-color="#3483c9" />
+      <stop offset="1" stop-color="#286aab" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#orange)" stroke="#09192b" stroke-width="10.5" stroke-linejoin="round">
+    <path d="M83 185 H301 L279 309 Q276 327 251 331 Q192 344 135 332 Q110 327 107 311Z" />
+    <path d="M69 166 C68 150 81 145 103 142 C144 132 235 132 283 142 C307 146 315 153 315 167 C315 184 303 189 283 194 C232 206 151 207 101 194 C81 190 68 184 69 166Z" />
+  </g>
+  <path d="M91 158 C94 101 137 57 193 57 C250 57 291 102 295 158" fill="none" stroke="#09192b" stroke-width="31" stroke-linecap="round" />
+  <path d="M91 158 C94 101 137 57 193 57 C250 57 291 102 295 158" fill="none" stroke="url(#blau)" stroke-width="11.5" stroke-linecap="round" />
+</svg>

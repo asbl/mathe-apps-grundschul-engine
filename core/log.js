@@ -102,7 +102,7 @@
         const errs = log.errorStats(pdata, manifest).slice(0, 3).map(e => e.title + ' (' + e.n + '×)').join(', ');
         for (const c of log.competenceStats(pdata, manifest)) {
           lines.push([profile.name, profile.lp, c.title, c.n, c.ok0, c.pct, c.recentPct, CLASSES[c.cls].label, c.avgSec == null ? '' : String(c.avgSec).replace('.', ','), errs,
-            (c.hefte.standard || []).join(', '), (c.hefte.F || []).join(', ')]);
+            LA.hefte.list(c.hefte.standard).join(', '), LA.hefte.list(c.hefte.F, true).join(', ')]);
         }
       }
       return '﻿' + lines.map(l => l.map(cell).join(';')).join('\r\n') + '\r\n';

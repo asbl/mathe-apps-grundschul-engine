@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "plustable"],
+  "related": ["b1", "d3", "b4"],
   "modes": [
     {"id": "doppel", "title": "Verdoppeln und Halbieren", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "helfer", "title": "Welche Aufgabe hilft?", "phase": 4, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -33,14 +34,14 @@
   },
   "competences": [
     {"id": "doppel", "title": "Verdoppeln und Halbieren", "modes": ["doppel"],
-     "hefte": {"standard": ["K1-10 S. ?", "K1-12 S. ?"], "F": ["K1-10F S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?", "K1.halbieren S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
     {"id": "ableiten", "title": "Aufgaben aus Kernaufgaben ableiten (Nachbaraufgaben)", "modes": ["helfer", "memory"],
-     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?", "K1-10 S. ?"], "F": ["K1-8F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.plus_im_zweiten_zehner S. ?"]}},
     {"id": "analogie", "title": "Analogien nutzen (kleine Aufgabe hilft)", "modes": ["leiter"],
-     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?"], "F": ["K1-9F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?"], "F": ["K1.minus_im_zweiten_zehner S. ?"]}},
     {"id": "tafel", "title": "1+1-Tafel kennen und Muster nutzen", "modes": ["tafel", "muster", "leuchtturm"],
-     "hefte": {"standard": ["K1-15 S. ?"], "F": ["K1-15F S. ?"]}},
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
     {"id": "forschen", "title": "Ableitungen in der Tafel untersuchen (Forscher)", "modes": ["netz"],
-     "hefte": {"standard": ["K1-15 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": []}}
   ]
 }

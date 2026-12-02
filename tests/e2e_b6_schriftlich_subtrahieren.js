@@ -52,6 +52,7 @@ async function run(browser, name) {
   eq([await page.locator('.setup-option').count(), await page.locator('.setup-open').count()], [0, 1], 'falsche Antwort auf die Rechenfrage: keine Auswahl');
   await page.locator('.setup-open').click();
   await page.locator('.gate-input').fill(String(await page.evaluate(() => LA.shell.setupAnswer))); await page.locator('.dialog .btn-primary').click();
+  await page.locator('.setup-option').first().waitFor();
   eq(await page.locator('.setup-option').allTextContents(), ['Abziehen mit Entbündeln (wechseln, durchstreichen)', 'Ergänzen mit Erweitern (Übertrag unten)'], 'nach der Rechenfrage: Wahl zwischen den beiden Verfahren');
   if (full) await shotAll(page, 'setup_wahl');
   await page.locator('.setup-option').first().click();

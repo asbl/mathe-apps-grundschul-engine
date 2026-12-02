@@ -35,9 +35,19 @@
     return s;
   }
 
+  /** Q1: große Zahl in natürlichen Gruppen mit kurzer Pause vorlesen: 743 209 → „siebenhundertdreiundvierzigtausend, zweihundertneun“. */
+  function sayNumber(n) {
+    n = Math.round(Number(n));
+    if (!(n >= 10000 && n < 1000000) || n % 1000 === 0) return zahlwort(n);
+    const t = Math.floor(n / 1000), r = n % 1000;
+    return below1000(t, true, true) + 'tausend, ' + below1000(r, false, false);
+  }
+
   /** Rechenzeichen und Lücken so umschreiben, dass die Sprachausgabe sie sinnvoll spricht. */
   function sayable(text) {
     return String(text)
+      .replace(/(\d)[\u202F\u00A0](?=\d{3}(?!\d))/g, '$1')            // gruppierte Zahlen (40 000) zusammenziehen
+      .replace(/(^|[^\d,])(\d{5,7})(?![\d,])/g, (m, a, n) => a + sayNumber(n))   // ab fünf Stellen: Zahlwort in Gruppen
       .replace(/_{2,}/g, ' Lücke ')
       .replace(/\s*[·×]\s*/g, ' mal ')
       .replace(/(\d)\s*:\s*(\d)/g, '$1 geteilt durch $2')
@@ -52,7 +62,7 @@
 
   const synth = g.speechSynthesis;
   const speech = {
-    zahlwort, sayable,
+    zahlwort, sayable, sayNumber,
     supported: !!(synth && g.SpeechSynthesisUtterance),
     available: false,       // true, sobald eine deutsche Stimme gefunden ist
     enabled: true,          // Einstellung der Lehrkraft

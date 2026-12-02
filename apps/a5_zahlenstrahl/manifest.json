@@ -6,6 +6,7 @@
   "klassen": [1, 2, 3],
   "leitidee": "Zahlen und Operationen",
   "components": ["cover", "numberline"],
+  "related": ["a7", "a3", "b3"],
   "modes": [
     {"id": "frei", "title": "Zahlenstrahl erkunden", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ablesen", "title": "Zahl ablesen", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5, 6], "profiles": ["F", "S", "Fuchs"]},
@@ -40,14 +41,14 @@
   },
   "competences": [
     {"id": "lage", "title": "Zahlen am Zahlenstrahl ablesen und eintragen", "modes": ["ablesen", "setzen"],
-     "hefte": {"standard": ["K1-2 S. ?", "K1-5 S. ?", "K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-3 S. ?"], "F": ["K1-5F S. ?", "K2 „Zahlenstrahl und Ordnen“ F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?"]}},
     {"id": "nachbarn", "title": "Nachbarzahlen, Nachbarzehner, Nachbarhunderter; Zahlen ordnen", "modes": ["nachbarn", "ordnen"],
-     "hefte": {"standard": ["K1-5 S. ?", "K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-4 S. ?"], "F": ["K1-5F S. ?", "K3-4F S. ?"]}},
+     "hefte": {"standard": ["K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?", "K3.nachbarzahlen S. ?"], "F": ["K1.vergleichen S. ?", "K3.nachbarzahlen S. ?"]}},
     {"id": "schritte", "title": "In Schritten zählen, Rechnen als Springen", "modes": ["schritte", "springen"],
-     "hefte": {"standard": ["K1-2 S. ?", "K1-5 S. ?", "K2 „Plus und Minus bis 100“ S. ?"], "F": ["K1-2F S. ?", "K2 „Plus und Minus bis 100“ F S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.vergleichen S. ?", "K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"], "F": ["K1.zahlenreihe S. ?", "K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"]}},
     {"id": "schaetzen", "title": "Zahlen am leeren Strahl schätzen, Zahlenrätsel lösen", "modes": ["schaetzen", "raetsel"],
-     "hefte": {"standard": ["K2 „Zahlenstrahl und Ordnen“ S. ?", "K3-10 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?"], "F": []}},
     {"id": "forschen", "title": "Skalen erschließen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-3 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
   ]
 }

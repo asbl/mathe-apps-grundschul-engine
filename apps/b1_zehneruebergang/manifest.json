@@ -7,6 +7,7 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "tokenfield", "abacus", "numberline"],
+  "related": ["a2", "b2", "a1"],
   "modes": [
     {"id": "zeig", "title": "Zeig es mir", "phase": 1, "ab": "I", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zerlege", "title": "Zerlege richtig", "phase": 2, "ab": "I", "levels": [1, 3, 4], "profiles": ["F", "S", "Fuchs"]},
@@ -38,12 +39,12 @@
   },
   "competences": [
     {"id": "zerlegen", "title": "Zum Zehner ergänzen und die zweite Zahl passend zerlegen", "modes": ["zerlege", "bruecke"],
-     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?"], "F": ["K1-11F S. ?", "K1-13F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"]}},
     {"id": "schritte", "title": "In Schritten über den Zehner rechnen (plus und minus)", "modes": ["zeig", "schritt", "augenzu"],
-     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?", "K2 „Rechnen mit Überschreiten“ S. ?"], "F": ["K1-11F S. ?", "K2F „Rechnen mit Überschreiten“ S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K2.rechnen_mit_ueberschreiten S. ?"]}},
     {"id": "strategie", "title": "Eigene Rechenwege nutzen und Aufgaben ableiten", "modes": ["wie", "kette"],
-     "hefte": {"standard": ["K2 „Rechnen mit Überschreiten“ S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten S. ?"], "F": []}},
     {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2 „Rechnen mit Überschreiten“ S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten S. ?"], "F": []}}
   ]
 }

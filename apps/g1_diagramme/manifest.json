@@ -7,6 +7,7 @@
   "leitidee": "Daten und Zufall",
   "layout": "side",
   "components": ["cover", "chart"],
+  "related": ["g2", "e6", "g3"],
   "modes": [
     {"id": "zaehlen", "title": "Zählen mit Strichliste", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "uebertragen", "title": "Strichliste – Diagramm", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -28,12 +29,12 @@
   },
   "competences": [
     {"id": "erfassen", "title": "Daten mit Strichliste erfassen (Fünferbündel)", "modes": ["zaehlen", "umfrage"],
-     "hefte": {"standard": ["K1-20 S. ?", "K2 „Strichlisten“ S. ?"], "F": ["K1-20F S. ?"]}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_und_kombinieren S. ?"], "F": ["K1.sachaufgaben_und_daten S. ?"]}},
     {"id": "darstellen", "title": "Daten in Tabelle und Diagramm darstellen", "modes": ["uebertragen", "skala"],
-     "hefte": {"standard": ["K2 „Kästchendiagramm“ S. ?", "K2 „Säulendiagramm“ S. ?", "K3-35 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "lesen", "title": "Diagramme lesen und prüfen", "modes": ["lesen", "fehler"],
-     "hefte": {"standard": ["K2 „Säulendiagramm“ S. ?", "K3-35 S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "forschen", "title": "Diagramme vergleichen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3-35 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?"], "F": []}}
   ]
 }

@@ -166,11 +166,29 @@
     Round, Leitner,
     stars: pct => (pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0),
 
-    /** Stufen eines Modus (Manifest: mode.levels = [IDs] schränkt ein, sonst alle). */
+    /** Stufen eines Modus (Manifest: mode.levels = [IDs] schränkt ein, sonst alle). Reihenfolge der Anzeige: Feld „order“
+        (neue Stufen können so vor alten stehen, ohne dass sich IDs ändern), sonst Reihenfolge im Manifest. */
     levels(manifest, modeId) {
       const mode = (manifest.modes || []).find(m => m.id === modeId) || {};
-      const all = manifest.levels || [];
+      const all = engine.orderedLevels(manifest);
       return mode.levels ? all.filter(l => mode.levels.includes(l.id)) : all;
+    },
+    orderedLevels(manifest) {
+      const all = manifest.levels || [];
+      if (!all.some(l => l.order != null)) return all;
+      return all.map((l, i) => [l.order != null ? l.order : i, i, l]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    },
+    /** Klassenstufe einer Stufe (Q5): Feld „klasse“, sonst aus dem Zahlenraum geschätzt (bis 20: 1, 100: 2, 1000: 3, darüber 4). */
+    levelKlasse(l) {
+      if (!l) return null;
+      if (l.klasse != null) return l.klasse;
+      if (l.zr == null || typeof l.zr !== 'number') return null;
+      return l.zr <= 20 ? 1 : l.zr <= 100 ? 2 : l.zr <= 1000 ? 3 : 4;
+    },
+    /** Q5: Stufen der eigenen Klasse und der Klasse darunter (ohne Klassenangabe: alle). */
+    levelsForKlasse(levels, klasse) {
+      if (!klasse) return levels;
+      return levels.filter(l => { const k = engine.levelKlasse(l); return k == null || (k <= klasse && k >= klasse - 1); });
     },
     /** Modi, die ein Kind sehen darf (Lernprofil, Einstellungen der Lehrkraft, keine Zeitspiele im F-Profil). */
     modesFor(manifest, lp, settings) {

@@ -6,6 +6,7 @@
   "klassen": [1, 2],
   "leitidee": "Zahlen und Operationen",
   "components": ["cover", "abacus"],
+  "related": ["a1", "a3", "b1"],
   "modes": [
     {"id": "frei", "title": "Freies Schieben", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
     {"id": "stelle", "title": "Stelle ein", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -40,14 +41,14 @@
   },
   "competences": [
     {"id": "einstellen20", "title": "Zahlen bis 20 mit einem Griff einstellen", "modes": ["stelle"],
-     "hefte": {"standard": ["K1-3 S. ?", "K1-4 S. ?"], "F": ["K1-3F S. ?", "K1-4F S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"]}},
     {"id": "ablesen20", "title": "Zahlen bis 20 am Rechenrahmen ablesen", "modes": ["wieviele"],
-     "hefte": {"standard": ["K1-4 S. ?"], "F": ["K1-4F S. ?"]}},
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?"]}},
     {"id": "rechnen20", "title": "Plus und Minus am Rechenrahmen, Zehnerübergang über die volle Stange", "modes": ["plusminus", "sagmir", "doppelt"],
-     "hefte": {"standard": ["K1-8 S. ?", "K1-9 S. ?", "K1-11 S. ?", "K1-13 S. ?"], "F": ["K1-11F S. ?", "K1-13F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?", "K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"]}},
     {"id": "vorstellung20", "title": "Rechnen in der Vorstellung (Rahmen verdeckt)", "modes": ["augenzu"],
-     "hefte": {"standard": ["K1-11 S. ?", "K1-13 S. ?"], "F": ["K1-11F S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?"]}},
     {"id": "forschen", "title": "Griffe untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1-4 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?"], "F": []}}
   ]
 }
