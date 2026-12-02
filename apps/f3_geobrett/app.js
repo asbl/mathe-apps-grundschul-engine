@@ -64,7 +64,10 @@
   /** Antwort der Bau-Aufgaben: die erste geschlossene Figur (oder null) */
   const answer = () => { const v = cur.b.getValue(); return { fig: v.figures[0] || null, open: !!v.open }; };
   const doneInput = (entry, submit, getAnswer, onLock) => LA.inputs.done(entry, submit, getAnswer, { markEl: cur.wrap, onLock: () => { cur.locked = true; if (cur.b) cur.b.setInteractive(false); if (onLock) onLock(); } });
-  const info = fig => { const c = G.classify(fig); return c ? T('info', { name: T('name.' + c.name), n: c.n, a: G.fmtArea(c.area2) }) : T('info.cross'); };
+  /** Umfang in Kästchenlängen, wenn alle Seiten waagerecht oder senkrecht sind; sonst null (schräge Seiten: nicht in ganzen Kästchen messbar) */
+  const perimeter = fig => { const q = G.corners(fig), n = q.length; let p = 0; for (let i = 0; i < n; i++) { const a = q[i], b = q[(i + 1) % n]; if (a[0] !== b[0] && a[1] !== b[1]) return null; p += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); } return p; };
+  const umfang = fig => { const p = perimeter(fig); return p == null ? T('info.u.schraeg') : T('info.u', { p }); };
+  const info = fig => { const c = G.classify(fig); return c ? T('info', { name: T('name.' + c.name), n: c.n, a: G.fmtArea(c.area2) }) + ' · ' + umfang(fig) : T('info.cross'); };
   const briefFig = ans => (ans && ans.fig ? info(ans.fig) + ' (' + str(G.corners(ans.fig)) + ')' : ans && ans.open ? 'Figur nicht geschlossen' : 'keine Figur');
   const playSolution = fig => { cur.b.setInteractive(false); cur.b.animateSolution([{ clear: true }, { band: { pts: fig, color: 0 } }]); };
 
@@ -342,5 +345,60 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { frei: { free: frei }, nachspannen, formen, spiegeln, flaechen, diktat: { free: diktat }, forscher }, FORMS, paras, squareSizes, triangles, straight, poly };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-F3): Gleiche Fläche – anderer Umfang (Brücke F8)
+     ===================================================================================================== */
+  /** Vorlagen mit waagerechten und senkrechten Seiten (Fläche in Kästchen, Umfang); zu jeder gibt es auf dem 5er-Brett
+      eine Figur mit gleicher Fläche und anderem Umfang */
+  const GF = [
+    [[0, 0], [2, 0], [2, 2], [0, 2]], [[0, 0], [4, 0], [4, 1], [0, 1]], [[0, 0], [3, 0], [3, 2], [0, 2]], [[0, 0], [2, 0], [2, 3], [0, 3]],
+    [[0, 0], [4, 0], [4, 2], [0, 2]], [[0, 0], [3, 0], [3, 3], [0, 3]], [[0, 0], [1, 0], [1, 2], [3, 2], [3, 3], [0, 3]], [[0, 0], [2, 0], [2, 1], [3, 1], [3, 3], [0, 3]],
+    [[0, 0], [3, 0], [3, 1], [1, 1], [1, 3], [0, 3]], [[0, 0], [2, 0], [2, 2], [3, 2], [3, 3], [0, 3]]
+  ];
+  /** Musterlösung: anderes Rechteck oder Treppenform gleicher Fläche (auf dem 5er-Brett, Umfang anders) */
+  function otherFig(fig) {
+    const a2 = G.area2(fig), A = a2 / 2, p = perimeter(fig), cand = [];
+    for (let w = 1; w <= 4; w++) for (let hh = 1; hh <= 4; hh++) if (w * hh === A) cand.push([[0, 0], [w, 0], [w, hh], [0, hh]]);
+    for (let w = 2; w <= 4; w++) for (let hh = 2; hh <= 4; hh++)           // Rechteck, an einer Ecke ein Rechteck weggenommen
+      for (let cw = 1; cw < w; cw++) for (let ch = 1; ch < hh; ch++) if (w * hh - cw * ch === A) cand.push([[0, 0], [w - cw, 0], [w - cw, ch], [w, ch], [w, hh], [0, hh]]);
+    return cand.find(c => perimeter(c) !== p) || null;
+  }
+  const gleichflaeche = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const base = rng.pick(GF), fig = G.norm(G.rotate(base, rng.int(0, 3))), sol = otherFig(fig);
+        if (!sol) continue;
+        const v = { a: G.fmtArea(G.area2(fig)), p: perimeter(fig), p2: perimeter(sol) };
+        return { key: 'gf' + str(fig), prompt: T('gf.p', v), data: { fig, n: 5, a2: G.area2(fig), p: perimeter(fig), vars: v }, answerType: 'component', solution: sol,
+          hints: [hint(1, 'gf.h1', v, {}), hint(2, 'gf.h2', v, { show: true })], meta: { ab: 'II', competence: 'umfang' } };
+      }
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (!ans || !ans.fig) return res(false, ans && ans.open ? 'FIGUR_OFFEN' : undefined);
+      if (!G.simple(ans.fig)) return res(false);
+      const p = perimeter(ans.fig);
+      if (G.area2(ans.fig) !== d.a2) return res(false, 'FLAECHE_UNGLEICH');
+      if (p == null) return res(false, 'UMFANG_SCHRAEG');
+      return p === d.p ? res(false, 'UMFANG_GLEICH') : res(true);
+    },
+    brief: briefFig,
+    solve: task => ({ fig: task.solution, open: false }),
+    label: task => 'Gleiche Fläche ' + task.data.vars.a + ', Umfang nicht ' + task.data.p,
+    praise: (task, ctx) => T('gf.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data, a = host(), b = host(), out = h('p', { class: 'f3-live', 'aria-live': 'polite' });
+      mount(stage, ctx);
+      cur.wrap.append(panel(T('template'), a, h('p', { class: 'f3-live', text: info(d.fig) })), panel(T('yours'), b, out));
+      show(a, d.fig, d.n, BLUE);
+      cur.b = board(b, { n: d.n, single: true });
+      const upd = () => { const v = cur.b.getValue(), f = v.figures[0]; out.textContent = f ? info(f) : T('gf.leer'); };
+      cur.b.on('change', upd); upd();
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, answer),
+    applyHint(hi, task) { if ((hi.action || {}).show) playSolution(task.solution); },
+    resultText: resultText('gleichflaeche')
+  };
+
+  LA.app = { modes: { frei: { free: frei }, nachspannen, formen, spiegeln, flaechen, diktat: { free: diktat }, forscher, gleichflaeche }, FORMS, paras, squareSizes, triangles, straight, poly, perimeter, otherFig, GF };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

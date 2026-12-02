@@ -15,13 +15,17 @@
     {"id": "spielwuerfel", "title": "Spielwürfel-Netz", "phase": 3, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "kippweg", "title": "Kipp-Weg", "phase": 3, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "jagd", "title": "Netz-Jagd", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Netz-Fuchs", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Netz-Fuchs", "ab": "III", "levels": [4], "profiles": ["Fuchs"]},
+    {"id": "quader", "title": "Quadernetze", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kippen", "title": "Wo ist der Stern?", "phase": 3, "ab": "III", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "hexominos", "title": "Hexomino-Galerie", "ab": "III", "free": true, "levels": [4], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Netze mit einer Vierer-Reihe", "zr": 20},
     {"id": 2, "title": "Alle Würfelnetze", "zr": 20},
     {"id": 3, "title": "Spielwürfel: gegenüber zusammen 7", "zr": 20},
-    {"id": 4, "title": "Würfel kippen", "zr": 20}
+    {"id": 4, "title": "Würfel kippen", "zr": 20},
+    {"id": 5, "title": "Quadernetze", "zr": 20, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
@@ -29,16 +33,19 @@
     "NETZ_NICHT_ERKANNT": "erkennt ein Würfelnetz nicht",
     "GEGENUEBER_NACHBAR": "wählt als Gegenseite ein Nachbarfeld im Netz",
     "AUGEN_SUMME": "Augenzahlen gegenüberliegender Flächen ergeben nicht 7",
-    "KIPPEN_RICHTUNG": "kippt den Würfel in die Gegenrichtung"
+    "KIPPEN_RICHTUNG": "kippt den Würfel in die Gegenrichtung",
+    "KANTEN_LAENGE": "Kanten passen beim Falten nicht zusammen (Quadernetz)"
   },
   "competences": [
     {"id": "netz", "title": "Würfelnetze erkennen und ergänzen", "modes": ["istnetz", "ergaenzen", "jagd"],
      "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
     {"id": "gegenueber", "title": "Gegenüberliegende Flächen im Netz finden", "modes": ["gegenueber"],
      "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
-    {"id": "wuerfel", "title": "Spielwürfel: Augensumme 7 und Kippen", "modes": ["spielwuerfel", "kippweg"],
+    {"id": "wuerfel", "title": "Spielwürfel: Augensumme 7 und Kippen", "modes": ["spielwuerfel", "kippweg", "kippen"],
      "hefte": {"standard": ["K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
-    {"id": "forschen", "title": "Würfelnetze untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
+    {"id": "forschen", "title": "Würfelnetze untersuchen (Forscher)", "modes": ["forscher", "hexominos"],
+     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}},
+    {"id": "quader", "title": "Quadernetze erkennen (Kantenlängen beim Falten)", "modes": ["quader"],
+     "hefte": {"standard": ["K4.koerper_und_raeumliches_denken S. ?"], "F": ["K4.koerper_und_raeumliches_denken S. ?"]}}
   ]
 }

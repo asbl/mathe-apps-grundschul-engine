@@ -14,7 +14,11 @@ Datei: `dist/f2_wuerfelnetze.html` · Klassen 2–3 · Komponenten: `net` (neu),
 | 6 | `jagd` Netz-Jagd 👥 | abwechselnd ein neues der 11 Netze legen; „Falten und prüfen“ erkennt gedrehte und gespiegelte Netze | – | alle |
 | 7 | `forscher` Netz-Fuchs 🦊 | Finde alle Würfelnetze unter 6 Figuren · Finde alle Lagen desselben Netzes · Begründe, warum eine Figur kein Netz ist · Anzahl der Netze mit Vierer-/Dreier-Reihe (mit Probierfeld) · Augensumme an einer Würfelecke · verdeckte Augen im Würfelturm | 4 | Fuchs |
 
-Stufen (`stufe=`): 1 Netze mit einer Vierer-Reihe · 2 alle Würfelnetze · 3 Spielwürfel · 4 Würfel kippen.
+| 8 | `quader` Quadernetze | Quader a × b × c und Netz: richtig · Kanten passen nicht · Flächen überlappen (Erweiterung 1.1, W-F2) | 5 | alle |
+| 9 | `kippen` Wo ist der Stern? | Würfel mit Stern über ein Wegraster kippen, Lage des Sterns vorhersagen (oben, unten, vorn, hinten, links, rechts) | 4 | alle |
+| – | `hexominos` Hexomino-Galerie 🦊 | alle 35 Sechslinge: Würfelnetze antippen, prüfen (gleich unter Drehung und Spiegelung) | 4 | Fuchs |
+
+Stufen (`stufe=`): 1 Netze mit einer Vierer-Reihe · 2 alle Würfelnetze · 3 Spielwürfel · 4 Würfel kippen · 5 Quadernetze (neu, Kl. 4).
 
 ## Würfelnetze (`LA.Net`)
 
@@ -40,7 +44,8 @@ Stufen (`stufe=`): 1 Netze mit einer Vierer-Reihe · 2 alle Würfelnetze · 3 Sp
 - `NETZ_NICHT_ERKANNT`: erkennt ein Würfelnetz nicht.
 - `GEGENUEBER_NACHBAR`: wählt oder färbt als Gegenseite ein Nachbarfeld.
 - `AUGEN_SUMME`: gegenüberliegende Augenzahlen ergeben nicht 7.
-- `KIPPEN_RICHTUNG`: Ergebnis wie beim Kippen in die Gegenrichtung.
+- `KIPPEN_RICHTUNG`: Ergebnis wie beim Kippen in die Gegenrichtung (auch „Wo ist der Stern?“).
+- `KANTEN_LAENGE` (neu): Quadernetz, bei dem beim Falten Kanten verschiedener Länge aufeinandertreffen.
 
 Die App-Karte nennt für F2 keine Fehlercodes; diese fünf sind aus den Übungsformen abgeleitet.
 
@@ -50,5 +55,6 @@ Die App-Karte nennt für F2 keine Fehlercodes; diese fünf sind aus den Übungsf
   in der Netz-Jagd und im Probierfeld der Forscheraufgabe.
 - Der Würfel kippt im Kipp-Weg ohne Drehanimation: Nach jedem Schritt wird die neue Lage gezeigt.
 - Die Lage der Augenbilder (zum Beispiel die Richtung der 2, 3 und 6) wird nicht mitgedreht.
+- Quadernetze entstehen aus einer Viererreihe (Mantel) mit Deckel und Boden; sie werden durch Nachrechnen der Kanten geprüft, nicht in 3D gefaltet. Kippfolgen gibt es nur mit dem Würfel, nicht mit Quadern (deren Standfläche sich beim Kippen ändert).
 - „Finde alle 11 Netze“ ist als Netz-Jagd umgesetzt (auch allein spielbar); die Forscheraufgaben fragen Teilmengen ab.
 - Heftseiten sind Platzhalter (T16).

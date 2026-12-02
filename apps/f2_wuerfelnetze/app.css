@@ -61,3 +61,21 @@
   .f2-panel{ gap:.2rem; }
   .f2-fold{ min-height:2.6rem; }
 }
+
+/* Erweiterung 1.1: Quadernetze, Kippfolgen, Hexomino-Galerie */
+.f2-qnet, .f2-qbox, .f2-kcube{ max-width:100%; height:auto; }
+.f2-qgrid{ stroke:#dbe6ef; stroke-width:1; }
+.f2-qface{ fill:#fde7b3; stroke:#7a4b0c; stroke-width:2.5; }
+.f2-qface.is-deckel, .f2-qface.is-boden{ fill:#cfe6fb; stroke:#1d4f80; }
+.f2-qface.is-bad{ fill:#fecaca; stroke:#b91c1c; }
+.f2-qb-front, .f2-kc-front{ fill:#fde7b3; stroke:#22262a; stroke-width:2; }
+.f2-qb-top, .f2-kc-top{ fill:#fff4d6; stroke:#22262a; stroke-width:2; }
+.f2-qb-side, .f2-kc-side{ fill:#e9c98a; stroke:#22262a; stroke-width:2; }
+.f2-star{ fill:#dc2626; }
+.f2-hexo{ display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.4rem; }
+.f2-hexgrid{ display:grid; grid-template-columns:repeat(7, auto); gap:.35rem; }
+.f2-hex{ min-width:3.4rem; min-height:3.4rem; padding:.2rem; display:grid; place-items:center; }
+.f2-hex rect{ fill:#fde7b3; stroke:#7a4b0c; stroke-width:1; }
+.f2-hex[aria-pressed="true"]{ box-shadow:0 0 0 .22rem var(--accent-d); border-color:var(--accent-d); }
+.f2-hex.is-net rect{ fill:#bbf7d0; stroke:#166534; }
+.f2-hex.is-no{ opacity:.55; }

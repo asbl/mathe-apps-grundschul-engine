@@ -15,12 +15,14 @@
     {"id": "spiegeln", "title": "Spiegeln an einer Achse", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "flaechen", "title": "Flächen vergleichen", "phase": 3, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "diktat", "title": "Geobrett-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Geobrett-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Geobrett-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]},
+    {"id": "gleichflaeche", "title": "Gleiche Fläche – anderer Umfang", "phase": 1, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Figuren mit geraden Seiten", "zr": 20},
     {"id": 2, "title": "Figuren mit schrägen Seiten", "zr": 20},
-    {"id": 3, "title": "Drehen, Spiegeln, Flächen", "zr": 20}
+    {"id": 3, "title": "Drehen, Spiegeln, Flächen", "zr": 20},
+    {"id": 4, "title": "Fläche und Umfang", "zr": 20, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
@@ -31,9 +33,14 @@
     "FORM_EIGENSCHAFT": "Eckenzahl stimmt, aber die Eigenschaft der Form nicht (rechte Winkel, Seitenlängen, Fläche)",
     "SPIEGEL_VERSCHOBEN": "Figur verschoben statt gespiegelt",
     "SPIEGEL_ABSTAND": "Spiegelbild im falschen Abstand zur Achse",
-    "FLAECHE_AUSDEHNUNG": "hält die Figur mit der größeren Ausdehnung für die größere"
+    "FLAECHE_AUSDEHNUNG": "hält die Figur mit der größeren Ausdehnung für die größere",
+    "FLAECHE_UNGLEICH": "gespannte Figur hat nicht dieselbe Fläche",
+    "UMFANG_GLEICH": "gespannte Figur hat denselben Umfang wie die Vorlage",
+    "UMFANG_SCHRAEG": "schräge Seiten: Umfang nicht in ganzen Kästchen messbar"
   },
   "competences": [
+    {"id": "umfang", "title": "Gleiche Fläche, anderer Umfang (Geobrett)", "modes": ["gleichflaeche"],
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
     {"id": "spannen", "title": "Figuren spannen und nachspannen", "modes": ["frei", "nachspannen", "diktat"],
      "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen_und_geobrett S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
     {"id": "formen", "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)", "modes": ["formen"],

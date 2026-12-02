@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Frei spannen', 'Nachspannen', 'Formen spannen', 'Spiegeln an einer Achse', 'Flächen vergleichen', 'Geobrett-Diktat'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Frei spannen', 'Nachspannen', 'Formen spannen', 'Spiegeln an einer Achse', 'Flächen vergleichen', 'Geobrett-Diktat', 'Gleiche Fläche – anderer Umfang'], 'Standard: 7 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Geobrett-Fuchs'), 'Fuchs: Geobrett-Fuchs');
@@ -163,7 +163,7 @@ async function run(browser, name) {
   await page.locator('.gb-color').nth(1).click();
   await span(page, [[3, 1], [4, 3], [2, 4]]);
   let fr = await page.evaluate(() => LA.app.free);
-  eq([fr.infos.map(i => i.name), fr.bands.map(b => b.color), await page.locator('.f3-list li').allTextContents()], [['quadrat', 'dreieck'], [0, 1], ['Rot: Quadrat · 4 Ecken · 4 Kästchen', 'Blau: Dreieck · 3 Ecken · 2½ Kästchen']], 'zwei Figuren in zwei Farben mit Form, Ecken und Fläche');
+  eq([fr.infos.map(i => i.name), fr.bands.map(b => b.color), await page.locator('.f3-list li').allTextContents()], [['quadrat', 'dreieck'], [0, 1], ['Rot: Quadrat · 4 Ecken · 4 Kästchen · Umfang 8 Kästchenlängen', 'Blau: Dreieck · 3 Ecken · 2½ Kästchen · Umfang: schräge Seiten, nicht in ganzen Kästchen messbar']], 'zwei Figuren in zwei Farben mit Form, Ecken, Fläche und Umfang (W-F3)');
   if (full) await shotAll(page, 'frei');
   // Gummi antippen: auswählen, Farbe ändern, löschen
   const tapBand = async () => { const p0 = await peg(page, [0, 0]).boundingBox(), p1 = await peg(page, [1, 1]).boundingBox(); await page.mouse.click((p0.x + p0.width / 2 + p1.x + p1.width / 2) / 2, (p0.y + p0.height / 2 + p1.y + p1.height / 2) / 2); };
@@ -200,6 +200,20 @@ async function run(browser, name) {
   await go();
   eq([(await dk()).phase, await say(), await page.locator('.f3-go').textContent()], ['done', 'Die Figuren sind gleich. Jetzt tauscht ihr die Rollen.', 'Neue Figur'], 'gleiche Figur wird erkannt');
   if (full) await shotAll(page, 'diktat_gleich');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-F3): Gleiche Fläche – anderer Umfang');
+  let tg = await seek(page, '?embed=1&profil=S&modus=gleichflaeche&stufe=4', x => x.data.p === 8);
+  ok((await page.locator('.f3-live').first().textContent()).includes('Umfang 8'), 'Vorlage mit Fläche und Umfang: ' + await page.locator('.f3-live').first().textContent());
+  await span(page, tg.data.fig, '.f3-panel:last-child');
+  ok((await page.locator('.f3-live').last().textContent()).includes('Umfang 8'), 'eigene Figur: Fläche und Umfang live');
+  if (full) await shotAll(page, 'gleichflaeche');
+  await done(page);
+  eq(await errs(page), ['UMFANG_GLEICH'], 'gleiche Figur: UMFANG_GLEICH');
+  tg = await seek(page, '?embed=1&profil=S&modus=gleichflaeche&stufe=4', x => x.data.p === 8);
+  await span(page, tg.solution, '.f3-panel:last-child');
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'gleiche Fläche, anderer Umfang gespannt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

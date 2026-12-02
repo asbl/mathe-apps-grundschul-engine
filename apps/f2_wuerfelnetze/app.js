@@ -361,5 +361,142 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { istnetz, ergaenzen, gegenueber, spielwuerfel, kippweg, jagd: { free: jagd }, forscher }, nets, nonNets, rollAll };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-F2): Quadernetze · Kippfolgen mit markierter Fläche · Hexomino-Galerie (Fuchs)
+     ===================================================================================================== */
+  const NS = 'http://www.w3.org/2000/svg';
+  /** Quadernetz aus einer Viererreihe: Mantel vorn (a × b), rechts (c × b), hinten (a × b), links (c × b);
+      Deckel und Boden (a × c) hängen an Mantelflächen i bzw. j – an einer c-breiten Fläche um 90° gedreht (c breit, a hoch).
+      flaw: 'kante' (ein Deckel nicht gedreht – Kanten passen nicht) · 'reihe' (Mantel a, a, c, c – Kanten passen nicht) · 'gleich' (beide Deckel oben – überlappt) */
+  function cuboidNet(a, b, c, i, j, flaw) {
+    const widths = flaw === 'reihe' ? [a, a, c, c] : [a, c, a, c], xs = []; let x = 0;
+    for (const w of widths) { xs.push(x); x += w; }
+    const capH = k => (widths[k] === a ? c : a), top = { k: i, w: widths[i], h: capH(i) }, bot = { k: j, w: widths[j], h: capH(j) };
+    if (flaw === 'kante') { top.h = widths[i] === a ? a : c; top.w = widths[i]; top.bad = true; }      // Deckel nicht gedreht: Seite passt nicht zur Mantelkante
+    const H = Math.max(top.h, flaw === 'gleich' ? 0 : 0), rects = [];
+    const y0 = top.h;
+    widths.forEach((w, k) => rects.push({ x: xs[k], y: y0, w, h: b, f: 'mantel' }));
+    rects.push({ x: xs[top.k], y: y0 - top.h, w: top.w, h: top.h, f: 'deckel', bad: !!top.bad });
+    if (flaw === 'gleich') rects.push({ x: xs[bot.k], y: y0 - bot.h, w: bot.w, h: bot.h, f: 'boden', bad: true });
+    else rects.push({ x: xs[bot.k], y: y0 + b, w: bot.w, h: bot.h, f: 'boden' });
+    void H;
+    return rects;
+  }
+  /** Prüfung durch Nachrechnen: Netz ist ein Quadernetz, wenn der Mantel abwechselnd a- und c-breit ist, Deckel und Boden
+      an verschiedenen Seiten hängen und ihre an der Mantelkante liegende Seite gleich lang wie die Kante ist und die andere Seite
+      die Tiefe hat (a ↔ c). Ergebnis: 'ok' · 'KANTEN_LAENGE' · 'NETZ_UEBERLAPPT' */
+  function judgeCuboid(rects, a, b, c) {
+    const m = rects.filter(r => r.f === 'mantel').sort((p, q) => p.x - q.x), caps = rects.filter(r => r.f !== 'mantel');
+    const y0 = m[0].y, ys = caps.map(r => (r.y < y0 ? 'oben' : 'unten'));
+    if (ys[0] === ys[1]) return 'NETZ_UEBERLAPPT';
+    for (let k = 0; k < 4; k++) if (m[k].w === m[(k + 1) % 4].w && a !== c) return 'KANTEN_LAENGE';
+    for (const r of caps) { const host = m.find(q => q.x === r.x); if (!host || r.w !== host.w || r.h !== (host.w === a ? c : a)) return 'KANTEN_LAENGE'; }
+    return 'ok';
+  }
+  const QF = ['ok', 'ok', 'kante', 'reihe', 'gleich'];
+  const quader = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const a = rng.int(2, 3), c = rng.pick([1, 2, 3].filter(x => x !== a)), b = rng.int(1, 2), flaw = rng.pick(lp === 'F' ? ['ok', 'ok', 'kante', 'gleich'] : QF), i = rng.int(0, 3), j = rng.int(0, 3);
+        const rects = cuboidNet(a, b, c, i, j, flaw === 'ok' ? null : flaw), sol = judgeCuboid(rects, a, b, c);
+        const H = Math.max(...rects.map(r => r.y + r.h)) - Math.min(...rects.map(r => r.y));
+        if (H > 9) continue;
+        const v = { a, b, c };
+        return { key: 'qu' + a + b + c + i + j + flaw, kind: sol, prompt: T('qu.p', v), data: { a, b, c, rects, flaw, vars: v }, answerType: 'choice', solution: sol,
+          choices: ['ok', 'KANTEN_LAENGE', 'NETZ_UEBERLAPPT'].map(x => ({ value: x, label: T('qu.' + x) })),
+          hints: [hint(1, 'qu.h1', v, {}), hint(2, 'qu.h2.' + sol, v, { show: true })], meta: { ab: 'II', competence: 'quader' } };
+      }
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, ans === 'ok' ? task.solution : 'NETZ_NICHT_ERKANNT')),
+    solve: task => task.solution,
+    label: task => 'Quadernetz ' + task.data.a + ' × ' + task.data.b + ' × ' + task.data.c + ': ' + task.solution,
+    praise: task => T('qu.ok.' + task.solution, task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const u = 28, minY = Math.min(...d.rects.map(r => r.y)), W = Math.max(...d.rects.map(r => r.x + r.w)), H = Math.max(...d.rects.map(r => r.y + r.h)) - minY;
+      const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'f2-qnet'); svg.setAttribute('viewBox', `-4 -4 ${W * u + 8} ${H * u + 8}`); svg.setAttribute('width', W * u + 8); svg.setAttribute('height', H * u + 8); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('qu.netz'));
+      let s = '';
+      for (let x = 0; x <= W; x++) s += `<line class="f2-qgrid" x1="${x * u}" y1="0" x2="${x * u}" y2="${H * u}"/>`;
+      for (let y = 0; y <= H; y++) s += `<line class="f2-qgrid" x1="0" y1="${y * u}" x2="${W * u}" y2="${y * u}"/>`;
+      d.rects.forEach((r, k) => { s += `<rect class="f2-qface is-${r.f}" data-k="${k}" x="${r.x * u}" y="${(r.y - minY) * u}" width="${r.w * u}" height="${r.h * u}"/>`; });
+      svg.innerHTML = s;
+      // Quader schräg von vorn: a breit, b hoch, c tief
+      const box = document.createElementNS(NS, 'svg'), k = 30, dx = d.c * k * 0.5, dy = d.c * k * 0.4, bw = d.a * k, bh = d.b * k;
+      box.setAttribute('class', 'f2-qbox'); box.setAttribute('viewBox', `-4 -4 ${bw + dx + 8} ${bh + dy + 8}`); box.setAttribute('width', bw + dx + 8); box.setAttribute('height', bh + dy + 8); box.setAttribute('role', 'img'); box.setAttribute('aria-label', T('qu.box', d.vars));
+      box.innerHTML = `<polygon class="f2-qb-top" points="0,${dy} ${dx},0 ${bw + dx},0 ${bw},${dy}"/><polygon class="f2-qb-side" points="${bw},${dy} ${bw + dx},0 ${bw + dx},${bh} ${bw},${bh + dy}"/><rect class="f2-qb-front" x="0" y="${dy}" width="${bw}" height="${bh}"/>`;
+      cur.wrap.append(panel(T('qu.quader', d.vars), box), panel(T('qu.netz'), svg));
+      cur.qnet = svg;
+    },
+    applyHint(hi, task) { if ((hi.action || {}).show) task.data.rects.forEach((r, k) => { if (r.bad) { const el = cur.qnet.querySelector(`[data-k="${k}"]`); if (el) el.classList.add('is-bad'); } }); },
+    resultText: resultText('quader')
+  };
+
+  /** Kippfolge: Würfel mit einem Stern auf einer Fläche über einen Weg kippen – wo ist der Stern? */
+  const POS = ['U', 'D', 'S', 'N', 'E', 'W'];
+  const where = (o, f) => POS.find(k => o[k] === f);
+  const kippen = {
+    generate(level, lp, rng) {
+      const n = lp === 'F' ? rng.int(1, 2) : lp === 'S' ? rng.int(2, 3) : rng.int(3, 4), o = rng.pick(N.dieStates()), startPos = rng.pick(['U', 'S', 'E']), f = o[startPos];
+      for (;;) {
+        const dirs = [], path = [[0, 0]];
+        while (dirs.length < n) { const d = rng.pick(['E', 'W', 'N', 'S']), p = path[path.length - 1], q = [p[0] + N.DIRS[d][0], p[1] + N.DIRS[d][1]]; if (path.some(c => K(c) === K(q))) continue; dirs.push(d); path.push(q); }
+        const [w, hh] = N.size(path); if (w > 4 || hh > 3) continue;
+        const states = [o]; for (const d of dirs) states.push(N.roll(states[states.length - 1], d));
+        const sol = where(states[states.length - 1], f), wrong = where(rollAll(o, dirs.map(d => OPP[d])), f);
+        if (sol === startPos && lp !== 'F') continue;
+        const words = dirs.map(d => T('dir.' + d)), v = { start: T('pos.' + startPos), weg: words.length > 1 ? words.slice(0, -1).join(', ') + ' ' + T('und') + ' ' + words[words.length - 1] : words[0], s: T('pos.' + sol), folge: states.map(st => T('pos.' + where(st, f))).join(' → ') };
+        return { key: 'kp' + startPos + o.U + o.S + o.E + dirs.join(''), kind: sol, prompt: T('kp.p', v), data: { o, f, startPos, dirs, origin: path, wrong, vars: v }, answerType: 'choice', solution: sol,
+          choices: POS.map(x => ({ value: x, label: T('pos.' + x) })), hints: [hint(1, 'kp.h1', v, {}), hint(2, 'kp.h2', v, {})], meta: { ab: 'III', competence: 'wuerfel' } };
+      }
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, ans === task.data.wrong ? 'KIPPEN_RICHTUNG' : undefined)),
+    solve: task => task.solution,
+    label: task => 'Kippfolge: Stern ' + task.data.startPos + ', Weg ' + task.data.dirs.map(d => ARROW[d]).join(' ') + ' → ' + task.solution,
+    praise: task => T('kp.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const k = 64, dx = 30, dy = 24, cube = document.createElementNS(NS, 'svg');
+      cube.setAttribute('class', 'f2-kcube'); cube.setAttribute('viewBox', `-4 -4 ${k + dx + 8} ${k + dy + 8}`); cube.setAttribute('width', k + dx + 8); cube.setAttribute('height', k + dy + 8); cube.setAttribute('role', 'img'); cube.setAttribute('aria-label', T('kp.aria', d.vars));
+      const star = (cx, cy, r) => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; p += (cx + rr * Math.cos(a)).toFixed(1) + ',' + (cy + rr * Math.sin(a)).toFixed(1) + ' '; } return `<polygon class="f2-star" points="${p}"/>`; };
+      const at = { U: [k / 2 + dx / 2, dy / 2], S: [k / 2, dy + k / 2], E: [k + dx / 2, dy / 2 + k / 2] }[d.startPos];
+      cube.innerHTML = `<polygon class="f2-kc-top" points="0,${dy} ${dx},0 ${k + dx},0 ${k},${dy}"/><polygon class="f2-kc-side" points="${k},${dy} ${k + dx},0 ${k + dx},${k} ${k},${k + dy}"/><rect class="f2-kc-front" x="0" y="${dy}" width="${k}" height="${k}"/>` + star(at[0], at[1], d.startPos === 'S' ? 18 : 11);
+      const mx = Math.min(...d.origin.map(c => c[0])), my = Math.min(...d.origin.map(c => c[1])), cells = d.origin.map(c => [c[0] - mx, c[1] - my]), [w, hh] = N.size(cells);
+      const map = h('div', { class: 'f2-map', style: '--f2-cols:' + w, role: 'img', 'aria-label': T('way') + ': ' + d.vars.weg });
+      for (let y = 0; y < hh; y++) for (let x = 0; x < w; x++) { const i = cells.findIndex(c => c[0] === x && c[1] === y); map.append(h('span', { class: 'f2-step' + (i < 0 ? ' is-void' : i === 0 ? ' is-start' : '') }, i < 0 ? '' : i < d.dirs.length ? ARROW[d.dirs[i]] : '★?')); }
+      cur.wrap.append(panel(T('kp.wuerfel'), cube), panel(T('way'), map));
+    },
+    resultText: resultText('kippen')
+  };
+
+  /** Hexomino-Galerie (Fuchs): Welche der 35 Hexominos sind Würfelnetze? Antippen, dann prüfen. */
+  function hexominos(box, ctx) {
+    box.classList.add('f2-free', 'f2-hexo');
+    const all = N.hexominoes(), say = h('p', { class: 'prompt', 'aria-live': 'polite', text: T('hx.p') }), grid = h('div', { class: 'f2-hexgrid' }), out = h('p', { class: 'f2-state', 'aria-live': 'polite' }), ctrl = h('div', { class: 'f2-palette' });
+    const picked = new Set(), btns = [];
+    box.append(say, grid, out, ctrl);
+    const u = 9;
+    all.forEach((cells, i) => {
+      const [w, hh] = N.size(cells), svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', `-1 -1 ${w * u + 2} ${hh * u + 2}`); svg.setAttribute('width', w * u + 2); svg.setAttribute('height', hh * u + 2); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = cells.map(c => `<rect x="${c[0] * u}" y="${c[1] * u}" width="${u}" height="${u}"/>`).join('');
+      const b = h('button', { type: 'button', class: 'btn f2-hex', 'aria-pressed': 'false', 'aria-label': T('hx.aria', { n: i + 1 }), onclick: () => { if (st.checked) return; if (picked.has(i)) picked.delete(i); else picked.add(i); b.setAttribute('aria-pressed', picked.has(i) ? 'true' : 'false'); count(); } }, svg);
+      btns.push(b); grid.append(b);
+    });
+    const st = { checked: false };
+    const count = () => { out.textContent = T('hx.zahl', { n: picked.size }); LA.app.hexo = { picked: [...picked], checked: st.checked }; };
+    const check = () => {
+      st.checked = true; let right = 0, wrong = 0;
+      all.forEach((c, i) => { const net = N.isNet(c), p = picked.has(i); btns[i].classList.add(net ? 'is-net' : 'is-no'); if (p && net) right++; if (p && !net) wrong++; });
+      const v = { r: right, f: wrong, m: 11 - right };
+      out.textContent = T(right === 11 && !wrong ? 'hx.alle' : 'hx.ergebnis', v);
+      LA.app.hexo = { picked: [...picked], checked: true, right, wrong };
+      ctrl.replaceChildren(h('button', { type: 'button', class: 'btn f2-hxnew', text: T('hx.neu'), onclick: () => { st.checked = false; picked.clear(); btns.forEach(b => { b.classList.remove('is-net', 'is-no'); b.setAttribute('aria-pressed', 'false'); }); ctrl.replaceChildren(btnCheck); count(); } }));
+    };
+    const btnCheck = h('button', { type: 'button', class: 'btn btn-primary f2-hxcheck', text: T('hx.pruefen'), onclick: check });
+    ctrl.append(btnCheck);
+    LA.shell.currentText = () => say.textContent;
+    count();
+  }
+
+  LA.app = { modes: { istnetz, ergaenzen, gegenueber, spielwuerfel, kippweg, jagd: { free: jagd }, forscher, quader, kippen, hexominos: { free: hexominos } }, nets, nonNets, rollAll, cuboidNet, judgeCuboid };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

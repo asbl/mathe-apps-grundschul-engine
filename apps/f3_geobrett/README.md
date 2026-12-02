@@ -14,7 +14,11 @@ Datei: `dist/f3_geobrett.html` · Klassen 1–3 · Komponenten: `geoboard` (neu)
 | 6 | `diktat` Geobrett-Diktat 👥 | Kind 1 merkt sich die Figur und beschreibt, Kind 2 spannt; Vergleichen deckt auf | – | alle |
 | 7 | `forscher` Geobrett-Fuchs 🦊 | verschieden große Quadrate auf dem Brett (auch schräge) · verschiedene Dreiecke auf dem 3 × 3-Brett · Fläche einer schrägen Figur · Finde alle Quadrate · Begründe: Quadrat oder nicht · Finde alle gleich großen Figuren | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Figuren mit geraden Seiten · 2 Figuren mit schrägen Seiten · 3 Drehen, Spiegeln, Flächen.
+| 8 | `gleichflaeche` Gleiche Fläche – anderer Umfang | Vorlage mit geraden Seiten; eine Figur gleicher Fläche, aber anderen Umfangs spannen; Fläche und Umfang live (Erweiterung 1.1, W-F3) | 4 | alle |
+
+Stufen (`stufe=`): 1 Figuren mit geraden Seiten · 2 Figuren mit schrägen Seiten · 3 Drehen, Spiegeln, Flächen · 4 Fläche und Umfang (neu, Kl. 4).
+
+Anzeige (W-F3): Zu jeder geschlossenen Figur nennt die App Form, Ecken, Fläche in Kästchen (mit halben Kästchen) und den Umfang in Kästchenlängen – bei schrägen Seiten „nicht in ganzen Kästchen messbar“.
 Profil F: Brett 4 × 4 in Stufe 1, Dreiecke in Stufe 2, beim Spiegeln und Vergleichen nur gerade Seiten.
 
 ## Geobrett (`LA.Geoboard`)
@@ -37,6 +41,8 @@ Profil F: Brett 4 × 4 in Stufe 1, Dreiecke in Stufe 2, beim Spiegeln und Vergle
 - Im Browsertest wird ein schräg stehendes Quadrat als Quadrat anerkannt.
 
 ## Diagnose
+
+- Neu (W-F3): `FLAECHE_UNGLEICH` (andere Fläche gespannt), `UMFANG_GLEICH` (gleicher Umfang wie die Vorlage), `UMFANG_SCHRAEG` (schräge Seiten, Umfang nicht in Kästchenlängen).
 
 - `FIGUR_OFFEN`: Gummi nicht geschlossen.
 - `FIGUR_GEDREHT` / `FIGUR_GESPIEGELT`: beim Nachspannen richtige Form, aber gedreht oder spiegelverkehrt.

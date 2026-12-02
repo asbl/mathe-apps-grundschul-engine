@@ -24,3 +24,12 @@ Ein Partnerspiel: Die Kinder legen abwechselnd ein neues der 11 Würfelnetze. �
 
 ## Übung: forscher
 Netz-Fuchs: Welche Figuren zeigen dasselbe Netz, nur gedreht oder gespiegelt? Warum ist eine Figur kein Netz? Wie viele Netze haben eine Viererreihe? Welche Augensumme hat eine Würfelecke? Die Kinder finden alle Lösungen und begründen.
+
+## Übung: quader
+Quadernetze (Kl. 4): Passt das Netz zum Quader? Gleiche Flächen kommen paarweise vor, beim Falten müssen gleich lange Kanten aufeinandertreffen, Deckel und Boden hängen auf verschiedenen Seiten.
+
+## Übung: kippen
+Ein Würfel mit Stern wird über ein Wegraster gekippt: Wo ist der Stern am Ende? Gut mit einem echten Würfel und Klebepunkt nachzuprüfen.
+
+## Übung: hexominos
+Für Füchse: Unter allen 35 Sechslingen die 11 Würfelnetze finden. Die App erkennt gedrehte und gespiegelte Lagen als gleich.

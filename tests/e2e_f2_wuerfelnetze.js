@@ -35,10 +35,10 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Ist das ein Würfelnetz?', 'Ergänze das Netz', 'Gegenüber', 'Spielwürfel-Netz', 'Kipp-Weg', 'Netz-Jagd'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Ist das ein Würfelnetz?', 'Ergänze das Netz', 'Gegenüber', 'Spielwürfel-Netz', 'Kipp-Weg', 'Netz-Jagd', 'Quadernetze', 'Wo ist der Stern?'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
-  ok((await page.locator('.mode-title').allTextContents()).includes('Netz-Fuchs'), 'Fuchs: Netz-Fuchs');
+  ok((await page.locator('.mode-title').allTextContents()).includes('Netz-Fuchs') && (await page.locator('.mode-title').allTextContents()).includes('Hexomino-Galerie'), 'Fuchs: Netz-Fuchs und Hexomino-Galerie');
 
   section('1 Ist das ein Würfelnetz?');
   t = await seek(page, '?embed=1&profil=S&modus=istnetz&stufe=2', x => !x.data.yes);
@@ -217,6 +217,35 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'jagd_alle');
   await go();
   eq([(await jg()).found.length, await page.locator('.f2-mini').count()], [0, 0], 'Neue Jagd beginnt von vorn');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1: Quadernetze, Wo ist der Stern?, Hexomino-Galerie');
+  t = await seek(page, '?embed=1&profil=S&modus=quader&stufe=5', x => x.solution === 'KANTEN_LAENGE');
+  eq(await page.locator('.f2-qface').count(), 6, 'Quadernetz mit 6 Flächen');
+  if (full) await shotAll(page, 'quader');
+  await choose(page, t, 'ok');
+  eq(await errs(page), ['KANTEN_LAENGE'], 'falsches Netz für richtig gehalten: KANTEN_LAENGE');
+  await choose(page, t, t.solution);
+  ok((await bubble(page)).startsWith('Richtig erkannt'), 'Kanten passen nicht');
+  t = await seek(page, '?embed=1&profil=S&modus=quader&stufe=5', x => x.solution === 'ok');
+  await choose(page, t, 'ok');
+  ok((await bubble(page)).startsWith('Richtig.'), 'gültiges Quadernetz erkannt');
+  t = await seek(page, '?embed=1&profil=S&modus=kippen&stufe=4', x => x.data.wrong !== x.solution);
+  eq(await page.locator('.f2-star').count(), 1, 'Würfel mit Stern');
+  if (full) await shotAll(page, 'kippen');
+  await choose(page, t, t.data.wrong);
+  eq(await errs(page), ['KIPPEN_RICHTUNG'], 'in die Gegenrichtung gekippt');
+  await choose(page, t, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Stern gefunden: ' + await bubble(page));
+  await page.goto(URL0 + '?embed=1&profil=Fuchs&modus=hexominos');
+  eq(await page.locator('.f2-hex').count(), 35, '35 Hexominos');
+  const netIdx = await page.evaluate(() => LA.Net.hexominoes().map((c, i) => (LA.Net.isNet(c) ? i : -1)).filter(i => i >= 0));
+  for (const i of netIdx) await page.locator('.f2-hex').nth(i).click();
+  await page.locator('.f2-hex').nth([...Array(35).keys()].find(i => !netIdx.includes(i))).click();
+  if (full) await shotAll(page, 'hexominos');
+  await page.locator('.f2-hxcheck').click();
+  const hx = await page.evaluate(() => LA.app.hexo);
+  eq([hx.right, hx.wrong, await page.locator('.f2-hex.is-net').count()], [11, 1, 11], '11 Netze richtig, 1 falsch markiert, grün sind genau 11');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

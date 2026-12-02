@@ -138,9 +138,33 @@ const VERIFY = {
     return k;
   }
 };
+/* Erweiterung 1.1: Quadernetze (Flächenpaare, Deckel und Boden gegenüber, Kanten) und Kippfolgen (Drehung von Vektoren wie oben) */
+VERIFY.quader = (t) => {
+  const d = t.data, r = d.rects, man = r.filter(x => x.f === 'mantel').sort((p, q) => p.x - q.x), caps = r.filter(x => x.f !== 'mantel');
+  const dims = r.map(x => [x.w, x.h].sort().join('x')).sort(), want = [[d.a, d.b], [d.a, d.b], [d.c, d.b], [d.c, d.b], [d.a, d.c], [d.a, d.c]].map(x => x.sort().join('x')).sort();
+  const sameSide = (caps[0].y < man[0].y) === (caps[1].y < man[0].y);
+  const capsFit = caps.every(c => { const host = man.find(m => m.x === c.x); return host && c.w === host.w && (c.y < man[0].y ? c.y + c.h === man[0].y : c.y === man[0].y + d.b); });
+  const alt = man.every((m, i) => m.w !== man[(i + 1) % 4].w), ok = JSON.stringify(dims) === JSON.stringify(want) && !sameSide && capsFit && alt;
+  assert.strictEqual(t.solution === 'ok', ok, 'Quadernetz nachgeprüft: ' + JSON.stringify(r));
+  if (!ok) assert.strictEqual(t.solution, sameSide ? 'NETZ_UEBERLAPPT' : 'KANTEN_LAENGE');
+  assert.notStrictEqual(d.a, d.c);
+  if (t.solution !== 'ok') assert.strictEqual(M.quader.check(t, 'ok').errorCode, t.solution);
+  return t.solution + (d.a * 10 + d.c) % 4;
+};
+const POS3 = { U: [0, 0, 1], D: [0, 0, -1], S: [0, 1, 0], N: [0, -1, 0], E: [1, 0, 0], W: [-1, 0, 0] };
+const posAfter = (start, dirs) => { let v = POS3[start]; for (const d of dirs) v = TURN[d](v); return Object.keys(POS3).find(k => POS3[k].join() === v.join()); };
+VERIFY.kippen = (t, level, lp) => {
+  const d = t.data; okDie(d.o); int(d.dirs.length, { F: 1, S: 2, Fuchs: 3 }[lp], { F: 2, S: 3, Fuchs: 4 }[lp]);
+  assert.strictEqual(t.solution, posAfter(d.startPos, d.dirs), 'Stern durch Drehen im Raum verfolgt');
+  assert.strictEqual(d.wrong, posAfter(d.startPos, d.dirs.map(x => ({ E: 'W', W: 'E', N: 'S', S: 'N' }[x]))));
+  assert.ok(['U', 'S', 'E'].includes(d.startPos), 'Stern auf einer sichtbaren Fläche');
+  if (lp !== 'F') assert.notStrictEqual(t.solution, d.startPos);
+  if (d.wrong !== t.solution) assert.strictEqual(M.kippen.check(t, d.wrong).errorCode, 'KIPPEN_RICHTUNG');
+  return t.solution;
+};
 const NETS3D = NT.hexominoes().filter(isNet3d);
-const COMP = { istnetz: 'netz', ergaenzen: 'netz', gegenueber: 'gegenueber', spielwuerfel: 'wuerfel', kippweg: 'wuerfel', forscher: 'forschen' };
-const LIMIT = {};
+const COMP = { istnetz: 'netz', ergaenzen: 'netz', gegenueber: 'gegenueber', spielwuerfel: 'wuerfel', kippweg: 'wuerfel', forscher: 'forschen', quader: 'quader', kippen: 'wuerfel' };
+const LIMIT = { quader: 0.3, kippen: 0.36 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -228,7 +252,7 @@ test('Spielwürfel: 24 Lagen, Kippen', () => {
   // gleiche Drehrichtung aller Würfel: 1, 2, 3 liegen an einer Ecke immer in derselben Reihenfolge
   const chir = o => { const v = dieVec(o), at = n => v.find(x => x[1] === n)[0], a = at(1), b = at(2), c = at(3); return a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]); };
   assert.strictEqual(new Set(states.map(chir)).size, 1);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NETZ_UEBERLAPPT', 'NETZ_NICHT_ERKANNT', 'GEGENUEBER_NACHBAR', 'AUGEN_SUMME', 'KIPPEN_RICHTUNG'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NETZ_UEBERLAPPT', 'NETZ_NICHT_ERKANNT', 'GEGENUEBER_NACHBAR', 'AUGEN_SUMME', 'KIPPEN_RICHTUNG', 'KANTEN_LAENGE'].includes(c));
 });
 
 test('Forscher: sechs Aufgabenarten', () => {

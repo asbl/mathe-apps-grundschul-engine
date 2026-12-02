@@ -104,8 +104,19 @@ const SQUARES = {};
 for (const n of [3, 4, 5]) { const sizes = new Set(); for (let x = 0; x < n; x++) for (let y = 0; y < n; y++) for (let dx = 1; dx < n; dx++) for (let dy = 0; dy < n; dy++) { const q = [[x, y], [x + dx, y + dy], [x + dx - dy, y + dy + dx], [x - dy, y + dx]]; if (q.every(v => v[0] >= 0 && v[1] >= 0 && v[0] < n && v[1] < n)) { assert.strictEqual(art(q), 'quadrat'); sizes.add(dx * dx + dy * dy); } } SQUARES[n] = sizes.size; }
 /* verschiedene Dreiecke auf dem 3 × 3-Brett: nach den drei Seitenlängen sortiert (deckungsgleich = gleiche Seitenlängen) */
 const TRIANGLES3 = (() => { const pegs = [], seen = new Set(); for (let y = 0; y < 3; y++) for (let x = 0; x < 3; x++) pegs.push([x, y]); for (const a of pegs) for (const b of pegs) for (const c of pegs) { if ((b[0] - a[0]) * (c[1] - a[1]) === (b[1] - a[1]) * (c[0] - a[0])) continue; seen.add([d2(a, b), d2(b, c), d2(a, c)].sort((p, q) => p - q).join()); } return seen.size; })();
-const COMP = { nachspannen: 'spannen', formen: 'formen', spiegeln: 'spiegeln', flaechen: 'flaechen', forscher: 'forschen' };
-const LIMIT = { flaechen: 0.36 };
+/* Erweiterung 1.1 (W-F3): gleiche Fläche, anderer Umfang – Umfang unabhängig als Summe waagerechter und senkrechter Seiten */
+const umfang3 = p => { let u = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; if (a[0] !== b[0] && a[1] !== b[1]) return null; u += Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]); } return u; };
+const flaeche3 = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+VERIFY.gleichflaeche = (t) => {
+  const d = t.data, sol = t.solution; okFig(d.fig, 5); okFig(sol, 5);
+  assert.strictEqual(flaeche3(sol), flaeche3(d.fig), 'gleiche Fläche'); assert.notStrictEqual(umfang3(sol), umfang3(d.fig), 'anderer Umfang'); assert.strictEqual(d.p, umfang3(d.fig));
+  const chk = f => M.gleichflaeche.check(t, { fig: f, open: false });
+  assert.strictEqual(chk(d.fig).errorCode, 'UMFANG_GLEICH', 'Vorlage selbst: gleicher Umfang');
+  assert.strictEqual(chk([[0, 0], [1, 0], [1, 1], [0, 1]]).errorCode, flaeche3(d.fig) === 1 ? 'UMFANG_GLEICH' : 'FLAECHE_UNGLEICH');
+  return 'a' + flaeche3(d.fig) + 'p' + d.p;
+};
+const COMP = { nachspannen: 'spannen', formen: 'formen', spiegeln: 'spiegeln', flaechen: 'flaechen', forscher: 'forschen', gleichflaeche: 'umfang' };
+const LIMIT = { flaechen: 0.36, gleichflaeche: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -206,7 +217,19 @@ test('Forscher: sechs Aufgabenarten, Anzahlen', () => {
   // alle Quadrate auf dem 5 × 5-Brett (auch schräge): 50
   let all = 0; for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) for (let dx = 1; dx < 5; dx++) for (let dy = 0; dy < 5; dy++) if ([[x, y], [x + dx, y + dy], [x + dx - dy, y + dy + dx], [x - dy, y + dx]].every(v => v[0] >= 0 && v[1] >= 0 && v[0] < 5 && v[1] < 5)) all++;
   assert.strictEqual(all, 50);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['FIGUR_OFFEN', 'FIGUR_GESPIEGELT', 'FIGUR_GEDREHT', 'FORM_ECKEN', 'FORM_EIGENSCHAFT', 'SPIEGEL_VERSCHOBEN', 'SPIEGEL_ABSTAND', 'FLAECHE_AUSDEHNUNG'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['FIGUR_OFFEN', 'FIGUR_GESPIEGELT', 'FIGUR_GEDREHT', 'FORM_ECKEN', 'FORM_EIGENSCHAFT', 'SPIEGEL_VERSCHOBEN', 'SPIEGEL_ABSTAND', 'FLAECHE_AUSDEHNUNG', 'FLAECHE_UNGLEICH', 'UMFANG_GLEICH', 'UMFANG_SCHRAEG'].includes(c));
+});
+
+test('W-F3: Umfang nur bei geraden Seiten; schräge Seiten werden erkannt', () => {
+  assert.strictEqual(A.perimeter([[0, 0], [3, 0], [3, 2], [0, 2]]), 10);
+  assert.strictEqual(A.perimeter([[0, 0], [1, 0], [1, 2], [3, 2], [3, 3], [0, 3]]), 12);
+  assert.strictEqual(A.perimeter([[0, 0], [2, 0], [1, 2]]), null, 'Dreieck mit schrägen Seiten');
+  const t = M.gleichflaeche.generate(4, 'S', LA.rng.mulberry32(3));
+  assert.strictEqual(M.gleichflaeche.check(t, { fig: [[0, 0], [2, 0], [1, 2]], open: false }).errorCode, GB.area2([[0, 0], [2, 0], [1, 2]]) === t.data.a2 ? 'UMFANG_SCHRAEG' : 'FLAECHE_UNGLEICH');
+  // schräg, aber gleiche Fläche: Parallelogramm mit Fläche der Vorlage
+  const A2 = t.data.a2 / 2, par = [[0, 0], [A2 / 2, 0], [A2 / 2 + 1, 2], [1, 2]];
+  if (Number.isInteger(A2 / 2) && A2 / 2 + 1 <= 4) assert.strictEqual(M.gleichflaeche.check(t, { fig: par, open: false }).errorCode, 'UMFANG_SCHRAEG');
+  for (const f of A.GF) assert.ok(A.otherFig(f), 'zu jeder Vorlage gibt es eine Lösung');
 });
 
 console.log(n + ' Tests bestanden (f3_geobrett).');

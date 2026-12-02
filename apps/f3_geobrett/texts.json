@@ -102,5 +102,13 @@
   "res.formen.3": "Stark! Du kennst die Formen.",
   "res.spiegeln.3": "Stark! Du spiegelst Figuren an der Achse.",
   "res.flaechen.3": "Stark! Du vergleichst Flächen.",
-  "res.forscher.3": "Stark geforscht! Du kennst dich am Geobrett aus."
+  "res.forscher.3": "Stark geforscht! Du kennst dich am Geobrett aus.",
+  "info.u": "Umfang {p} Kästchenlängen",
+  "info.u.schraeg": "Umfang: schräge Seiten, nicht in ganzen Kästchen messbar",
+  "gf.p": "Die Vorlage hat die Fläche {a} und den Umfang {p}. Spanne eine Figur mit gleicher Fläche, aber anderem Umfang. Nur gerade Seiten!",
+  "gf.leer": "Spanne eine Figur.",
+  "gf.h1": "Gleich viele Kästchen, aber anders angeordnet: lang und schmal hat einen größeren Umfang, kompakt einen kleineren.",
+  "gf.h2": "Zum Beispiel diese Figur: Fläche {a}, Umfang {p2}.",
+  "gf.ok": "Richtig. Gleiche Fläche ({a}), aber anderer Umfang.",
+  "res.gleichflaeche.3": "Stark! Gleiche Fläche heißt nicht gleicher Umfang."
 }

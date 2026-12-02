@@ -24,3 +24,6 @@ Ein Partnerspiel: Kind 1 schaut sich die Figur an, deckt sie zu und beschreibt s
 
 ## Übung: forscher
 Geobrett-Fuchs: Wie viele verschieden große Quadrate gibt es auf dem Brett, auch schräge? Wie viele verschiedene Dreiecke auf dem 3 × 3-Brett? Ist die Figur ein Quadrat? Welche Figuren sind gleich groß wie die blaue? Die Kinder finden alle Lösungen und begründen.
+
+## Übung: gleichflaeche
+Fläche und Umfang (Kl. 4, Brücke zu F8): Zur Vorlage eine Figur mit gleicher Fläche, aber anderem Umfang spannen. Fläche und Umfang werden live angezeigt; bei schrägen Seiten ist der Umfang „nicht in ganzen Kästchen messbar“.
