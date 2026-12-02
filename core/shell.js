@@ -287,8 +287,8 @@
               if (s.noread) LA.speech.speak(m.spoken || m.title);
             } }, s.noread ? h('span', { class: 'mode-sym', html: LA.icon(shell.modeIcon(m)) }) : null, h('span', { class: 'mode-title', text: m.title }));
           const meta = h('span', { class: 'mode-meta' });
-          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span>' + t('home.partner') + '</span>' }));
-          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span>' + t('home.timed') + '</span>' }));
+          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.partner') + '</span>', title: t('home.partner') }));
+          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.timed') + '</span>', title: t('home.timed') }));
           if (!offered) meta.append(h('span', { class: 'tag', html: LA.icon('check') + '<span>' + t('home.done') + '</span>' }));
           if (meta.childNodes.length) b.append(meta);
           return b;
@@ -312,7 +312,7 @@
       };
       draw();
       const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
-      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
+      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (modes.length > 12 ? ' is-lots' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
       shell.setScreen('home', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
       coach.say(modes.length ? hello : t('home.none'), { speak: shell.autoSpeak(), spoken: helloSpoken });
     },

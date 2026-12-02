@@ -5,18 +5,19 @@
   "subtitle": "Zahlen bis 20 legen und sehen",
   "klassen": [1, 2],
   "leitidee": "Zahlen und Operationen",
-  "components": ["cover", "tokenfield"],
+  "components": ["cover", "tokenfield", "zahlbilder"],
   "related": ["a2", "a4", "b1"],
   "modes": [
     {"id": "frei", "title": "Freies Legen", "phase": 1, "ab": "-", "free": true, "levels": [], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "lege", "title": "Lege die Zahl", "phase": 1, "ab": "I", "levels": [1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "blitz", "title": "Blitzblick", "phase": 3, "ab": "I", "timed": true, "partner": false, "levels": [1, 2, 4], "profiles": ["S", "Fuchs"]},
+    {"id": "lege", "title": "Lege die Zahl", "phase": 1, "ab": "I", "levels": [8, 9, 1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviele", "title": "Wie viele?", "phase": 2, "ab": "I", "levels": [9, 1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "blitz", "title": "Blitzblick", "phase": 3, "ab": "I", "timed": true, "partner": false, "levels": [9, 1, 2, 4], "profiles": ["S", "Fuchs"]},
     {"id": "zerlegen", "title": "Zerlegen sehen", "phase": 2, "ab": "I", "levels": [1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "freunde", "title": "Zehnerfreunde", "phase": 1, "ab": "I", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "plusminus", "title": "Plus und Minus legen", "phase": 1, "ab": "I", "levels": [6, 7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "doppel", "title": "Verdoppeln", "phase": 1, "ab": "I", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "passt", "title": "Passt das?", "phase": 2, "ab": "II", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bilder", "title": "Eine Zahl – viele Bilder", "spoken": "Eine Zahl, viele Bilder. Finde alle Bilder zur Zahl.", "phase": 2, "ab": "II", "levels": [9, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "memory", "title": "Memory", "phase": 3, "ab": "I", "free": true, "partner": true, "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Zahl-Duell", "phase": 3, "ab": "I", "free": true, "partner": true, "timed": true, "levels": [2, 4], "profiles": ["S", "Fuchs"]},
     {"id": "forscher", "title": "Lege anders", "ab": "II-III", "levels": [2, 4], "profiles": ["Fuchs"]}
@@ -28,7 +29,9 @@
     {"id": 4, "title": "Zwanzigerfeld bis 20", "zr": 20},
     {"id": 5, "title": "Zwanzigerfeld, beliebige Lage", "zr": 20},
     {"id": 6, "title": "Plus und Minus ohne Zehnerübergang", "zr": 20},
-    {"id": 7, "title": "Plus und Minus mit Zehnerübergang", "zr": 20}
+    {"id": 7, "title": "Plus und Minus mit Zehnerübergang", "zr": 20},
+    {"id": 8, "title": "Rechenstreifen bis 5", "zr": 5, "order": -2},
+    {"id": 9, "title": "Rechenstreifen bis 10", "zr": 10, "order": -1}
   ],
   "settings": {"field": "20", "colors": "rot-blau", "flashMs": 1200, "fillRule": "row"},
   "settingsInfo": {
@@ -49,7 +52,7 @@
   "competences": [
     {"id": "anzahl20", "title": "Anzahlen bis 20 strukturiert erfassen", "modes": ["wieviele", "blitz"],
      "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"]}},
-    {"id": "darstellen20", "title": "Zahlen bis 20 strukturiert legen", "modes": ["lege"],
+    {"id": "darstellen20", "title": "Zahlen bis 20 strukturiert legen", "modes": ["lege", "bilder"],
      "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?"]}},
     {"id": "zerlegen", "title": "Zerlegungen sehen und als Plusaufgabe schreiben", "modes": ["zerlegen", "passt"],
      "hefte": {"standard": ["K1.zahlen_zerlegen S. ?", "K1.wiederholung_bis_10 S. ?"], "F": ["K1.zahlen_zerlegen S. ?", "K1.wiederholung_bis_10 S. ?"]}},

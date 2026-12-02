@@ -7,12 +7,12 @@
   'use strict';
   const LA = g.LA = g.LA || {};
   const C = 64, PAD = 12, R = 24;
-  const GAP = { '5': 0, '10': 0, '20': 20, 'd10': 48 };
+  const GAP = { '5': 0, '10': 0, '20': 20, 'd10': 48, strip: 20, strip2: 20 };       // strip: Rechenstreifen 1 × 10, strip2: zwei Streifen (W-A1)
   const NS = 'http://www.w3.org/2000/svg';
 
   class TokenField {
     /* ---------- Rechnen ohne DOM (auch für Generatoren und Tests) ---------- */
-    static dims(field) { return { cols: field === '5' || field === '10' ? 5 : 10, rows: field === '5' ? 1 : 2, size: field === '5' ? 5 : field === '10' ? 10 : 20 }; }
+    static dims(field) { return { cols: field === '5' || field === '10' ? 5 : 10, rows: field === '5' || field === 'strip' ? 1 : 2, size: field === '5' ? 5 : field === '10' || field === 'strip' ? 10 : 20 }; }
     /** Füllreihenfolge: 'row' = erst die obere Reihe, 'frame' = erst das erste Zehnerfeld (2×5-Block). */
     static order(field, rule) {
       const { cols, rows } = TokenField.dims(field), out = [];
@@ -57,7 +57,7 @@
       else s += `<rect class="tf-frame" x="${PAD - 5}" y="${PAD - 5}" width="${G.w - 2 * PAD + 10}" height="${G.rows * C + 10}" rx="12"/>`;
       for (let i = 0; i < G.cols * G.rows; i++) {
         const cx = G.x(i % G.cols), cy = G.y(Math.floor(i / G.cols));
-        s += `<rect class="tf-cell" data-i="${i}" x="${cx + 3}" y="${cy + 3}" width="${C - 6}" height="${C - 6}" rx="9"/>`;
+        s += `<rect class="tf-cell${field === 'strip' || field === 'strip2' ? (i % 10 < 5 ? ' is-a' : ' is-b') : ''}" data-i="${i}" x="${cx + 3}" y="${cy + 3}" width="${C - 6}" height="${C - 6}" rx="9"/>`;      // Rechenstreifen: Farbwechsel nach 5
       }
       for (let i = 0; i < cells.length; i++) if (cells[i]) s += TokenField.tokenMarkup(G, i, cells[i], col, crossed[i]);
       return s;

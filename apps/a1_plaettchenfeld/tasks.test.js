@@ -14,7 +14,7 @@ const N = 10000;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const zr = id => manifest.levels.find(l => l.id === id).zr;
-const FIELD = { 1: '5', 2: '10', 3: '10', 4: '20', 5: '20', 6: '20', 7: '20' };
+const FIELD = { 1: '5', 2: '10', 3: '10', 4: '20', 5: '20', 6: '20', 7: '20', 8: 'strip', 9: 'strip' };
 const count = cells => cells.filter(Boolean).length;
 const inRange = (x, max, min) => assert.ok(Number.isInteger(x) && x >= (min == null ? 0 : min) && x <= max, `Zahl ${x} außerhalb ${min == null ? 0 : min}…${max}`);
 
@@ -84,9 +84,18 @@ const VERIFY = {
     if (k === 'anders') { inRange(d.n, max, 4); assert.strictEqual(d.r + d.b, d.n); assert.ok(d.r >= 1 && d.b >= 1); assert.ok(!M.forscher.check(t, { cells: TF.layout(d.field, d.r, d.b) }).ok, 'gleiche Aufteilung darf nicht gelten'); assert.ok(!M.forscher.check(t, { cells: TF.layout(d.field, d.n, 0) }).ok, 'eine Farbe darf nicht gelten'); }
     assert.ok(['II', 'III'].includes(t.meta.ab));
     return k;
+  },
+  bilder(t, level, lp) {
+    const d = t.data; inRange(d.n, 10, 1); assert.strictEqual(d.cards.length, lp === 'F' ? 4 : 6);
+    assert.deepStrictEqual(t.solution, d.cards.map((c, i) => (c.n === d.n ? i : -1)).filter(i => i >= 0)); inRange(t.solution.length, 3, 2);
+    assert.strictEqual(new Set(d.cards.filter(c => c.n === d.n).map(c => c.kind)).size, t.solution.length, 'richtige Karten in verschiedenen Darstellungen');
+    assert.strictEqual(new Set(d.cards.map(c => c.kind + c.n)).size, d.cards.length);
+    for (const c of d.cards) { inRange(c.n, 10, 1); assert.ok(Math.abs(c.n - d.n) <= 2); }
+    assert.ok(!M.bilder.check(t, t.solution.slice(1)).ok);
+    return 'n' + d.n;
   }
 };
-const COMP = { lege: 'darstellen20', wieviele: 'anzahl20', blitz: 'anzahl20', zerlegen: 'zerlegen', freunde: 'zehnerfreunde', plusminus: 'plusminus', doppel: 'plusminus', passt: 'zerlegen', forscher: 'forschen' };
+const COMP = { bilder: 'darstellen20', lege: 'darstellen20', wieviele: 'anzahl20', blitz: 'anzahl20', zerlegen: 'zerlegen', freunde: 'zehnerfreunde', plusminus: 'plusminus', doppel: 'plusminus', passt: 'zerlegen', forscher: 'forschen' };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -208,6 +217,13 @@ test('Plättchenfeld: Belegung, Füllreihenfolge, Struktur', () => {
   const rng = LA.rng.mulberry32(1);
   for (let i = 0; i < 500; i++) { const k = rng.int(0, 20), c = TF.layout('20', k, 0, { mode: 'random', rng }); assert.strictEqual(c.filter(Boolean).length, k); }
   assert.ok(/<svg[^>]+tf-pic/.test(TF.picture('10', TF.layout('10', 3, 2))) && (TF.picture('10', TF.layout('10', 3, 2)).match(/tf-tok/g) || []).length === 5);
+});
+
+test('W-A1: Rechenstreifen und Zehnerfeld zeigen dieselbe Farbaufteilung; neue Stufen vor Stufe 1', () => {
+  for (let k = 1; k <= 10; k++) { const c = LA.app.splitCells(k); assert.deepStrictEqual(c.filter(x => x === 1).length, Math.min(5, k)); assert.deepStrictEqual(c.filter(x => x === 2).length, Math.max(0, k - 5)); }
+  assert.deepStrictEqual(TF.dims('strip'), { cols: 10, rows: 1, size: 10 }); assert.deepStrictEqual(TF.dims('strip2'), { cols: 10, rows: 2, size: 20 });
+  assert.deepStrictEqual(LA.engine.orderedLevels(manifest).map(l => l.id), [8, 9, 1, 2, 3, 4, 5, 6, 7], 'Rechenstreifen-Stufen zuerst, alte IDs unverändert');
+  for (let k = 1; k <= 10; k++) assert.ok(TF.isStructured('strip', TF.layout('strip', k, 0)));
 });
 
 console.log(n + ' Tests bestanden (a1_plaettchenfeld).');

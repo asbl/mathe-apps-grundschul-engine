@@ -21,3 +21,7 @@
 @keyframes tf-flip{ from{ transform:scaleX(.1); } }
 @keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+/* Rechenstreifen (W-A1): Felder 1–5 und 6–10 unterschiedlich getönt */
+.tf-cell.is-a{ fill:#fbe3e1; }
+.tf-cell.is-b{ fill:#e1eaf6; }

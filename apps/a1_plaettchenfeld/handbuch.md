@@ -39,3 +39,6 @@ Zwei Kinder sitzen sich am Tablet gegenüber; die obere Bildschirmhälfte ist ge
 
 ## Übung: forscher
 Forscheraufgaben (Anforderungsbereich II und III): alle Möglichkeiten finden, eine Zahl anders zu legen, begründen, warum etwas geht oder nicht geht, gleich viele Plättchen in beiden Reihen untersuchen. Die Kinder vermuten, prüfen und argumentieren mit dem Feld.
+
+## Übung: bilder
+Eine Zahl, viele Bilder: Zu einer Zahl passen mehrere Karten – Rechenstreifen, Zehnerfeld, Würfelbild und Fingerbild. Die Kinder tippen alle passenden an. Rechenstreifen und Zehnerfeld zeigen dieselbe Farbaufteilung: die ersten fünf Plättchen in der ersten Farbe, die übrigen in der zweiten. So wird sichtbar, dass beide Darstellungen dieselbe Fünferstruktur haben.

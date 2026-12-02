@@ -48,3 +48,11 @@ und erscheinen im Lehrkraftbereich bei den Fehlertypen. Kompetenzen und Heftverw
 - Bei „Plus und Minus legen“ und „Verdoppeln“ zählt das eingetippte Ergebnis; das Legen selbst wird nicht erzwungen.
 - Stufenvorrat ist bei kleinen Feldern begrenzt (z. B. Verdoppeln im Zehnerfeld: 5 Aufgaben) – in längeren Runden können sich Aufgaben wiederholen.
 - Im Zahl-Duell tippen die Kinder eine von vier Zahlen an (kein Ziffernblock), damit ein Tipp genügt.
+
+## Erweiterung 1.1 (W-A1)
+
+- Neue Feldform **Rechenstreifen** (`strip`, 1 × 10 mit Farbwechsel nach 5; `strip2` zwei Streifen) in `core/components/tokenfield.js`, gleiche Gesten wie die anderen Felder.
+- Neue Stufen mit neuer ID und `order` (vor Stufe 1): 8 „Rechenstreifen bis 5“ (Lege die Zahl), 9 „Rechenstreifen bis 10“ (Lege die Zahl, Wie viele?, Blitzblick, Eine Zahl – viele Bilder). Alle bisherigen Stufen-IDs und Adressen bleiben gültig.
+- Neuer Modus `bilder` **Eine Zahl – viele Bilder** (AB II, Stufen 9 und 2): Rechenstreifen, Zehnerfeld, Würfelbild, Fingerbild (Komponente `zahlbilder` aus A10). Streifen und Zehnerfeld zeigen dieselbe Farbaufteilung.
+- Mit 13 Übungen im Forscherprofil zeigt der Startbildschirm vier Spalten (Kern: `is-lots` ab 12 Übungen).
+

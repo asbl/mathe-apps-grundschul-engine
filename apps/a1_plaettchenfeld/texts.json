@@ -158,5 +158,12 @@
   "res.plusminus.3": "Stark! Du rechnest sicher am Feld.",
   "res.doppel.3": "Stark! Du kannst sicher verdoppeln.",
   "res.passt.3": "Stark! Du prüfst genau, ob Feld und Aufgabe passen.",
-  "res.forscher.3": "Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen."
+  "res.forscher.3": "Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen.",
+  "bilder.p": {"text": "Welche Bilder zeigen {n}? Tippe alle an.", "spoken": "Welche Bilder zeigen {n}? Es gibt mehrere. Tippe alle an. Tippe dann auf fertig."},
+  "bilder.group": "Bilder",
+  "bilder.card.strip": "Rechenstreifen", "bilder.card.ten": "Zehnerfeld", "bilder.card.dice": "Würfelbild", "bilder.card.hands": "Fingerbild",
+  "bilder.h1": "Zähle bei jedem Bild: Plättchen, Augen oder Finger. Fünf siehst du auf einen Blick.",
+  "bilder.h2": "Diese {k} Bilder zeigen {n}.",
+  "bilder.ok": "Richtig. Alle diese Bilder zeigen {n}.",
+  "res.bilder.3": "Du erkennst eine Zahl in vielen Bildern."
 }

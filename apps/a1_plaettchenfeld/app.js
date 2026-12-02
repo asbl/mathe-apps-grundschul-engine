@@ -10,7 +10,8 @@
   /* ---------- Stufen, Farben, kleine Helfer ---------- */
   const LV = {
     1: { field: '5', max: 5, lay: 'struct' }, 2: { field: '10', max: 10, lay: 'struct' }, 3: { field: '10', max: 10, lay: 'random' },
-    4: { field: '20', max: 20, lay: 'struct' }, 5: { field: '20', max: 20, lay: 'random' }, 6: { field: '20', max: 20 }, 7: { field: '20', max: 20 }
+    4: { field: '20', max: 20, lay: 'struct' }, 5: { field: '20', max: 20, lay: 'random' }, 6: { field: '20', max: 20 }, 7: { field: '20', max: 20 },
+    8: { field: 'strip', max: 5, lay: 'struct' }, 9: { field: 'strip', max: 10, lay: 'struct' }          // W-A1: Rechenstreifen (in der Anzeige vor Stufe 1)
   };
   const PALETTES = {
     'rot-blau': { c: ['#d0312d', '#3f72af'], n: ['rot', 'blau'] },
@@ -735,15 +736,61 @@
     next();
   }
 
+  /* =====================================================================================================
+     13  Eine Zahl – viele Bilder (W-A1, AB I/II): Rechenstreifen, Zehnerfeld, Würfelbild und Fingerbild zuordnen
+         Streifen und Zehnerfeld zeigen dieselbe Farbaufteilung: die ersten fünf in Farbe 1, die übrigen in Farbe 2.
+     ===================================================================================================== */
+  const BILD = ['strip', 'ten', 'dice', 'hands'];
+  /** Plättchen für Streifen und Zehnerfeld: 1–5 Farbe 1, 6–10 Farbe 2 (gleiche Aufteilung in beiden Feldern) */
+  const splitCells = n => Array.from({ length: 10 }, (_, i) => (i < n ? (i < 5 ? 1 : 2) : 0));
+  const bilder = {
+    generate(level, lp, rng) {
+      const n = pick(rng, 1, 10), total = lp === 'F' ? 4 : 6, k = lp === 'F' ? 2 : rng.int(2, 3);
+      const good = rng.shuffle(BILD.slice()).slice(0, k).map(kind => ({ kind, n }));
+      const near2 = [n - 2, n - 1, n + 1, n + 2].filter(m => m >= 1 && m <= 10), bad = [];
+      while (bad.length < total - k) { const m = rng.pick(near2), kind = rng.pick(BILD); if (!bad.some(c => c.kind === kind && c.n === m)) bad.push({ kind, n: m }); }
+      const cards = rng.shuffle(good.concat(bad)), sol = cards.map((c, i) => (c.n === n ? i : -1)).filter(i => i >= 0), vars = { n, k: sol.length };
+      return { key: 'bi' + n + ':' + cards.map(c => c.kind[0] + c.n).join(''), prompt: T('bilder.p', vars), data: { n, cards, vars }, answerType: 'component', solution: sol,
+        hints: hints([T('bilder.h1', vars), {}], [T('bilder.h2', vars), { show: true }]), meta: { ab: 'II', competence: 'darstellen20' } };
+    },
+    check(task, ans) {
+      const s = task.solution, a = (ans || []).slice().sort((x, y) => x - y);
+      if (a.length === s.length && a.every((x, i) => x === s[i])) return res(true);
+      return res(false, a.some(i => !s.includes(i) && Math.abs(task.data.cards[i].n - task.data.n) === 1) ? 'Z±1' : undefined);
+    },
+    brief: (ans, task) => (ans.length ? ans.map(i => task.data.cards[i].n).join(', ') : 'nichts gewählt'),
+    solve: task => task.solution.slice(),
+    label: task => 'Bilder zur ' + task.data.n + ' finden',
+    praise: task => T('bilder.ok', task.data.vars),
+    render(stage, task, ctx) {
+      colorKey = ctx.settings.colors;
+      const d = task.data, pal = palette(colorKey);
+      cur = { sel: [], wrap: h('div', { class: 'a1-bilder' }) };
+      const pic = c => {
+        if (c.kind === 'strip' || c.kind === 'ten') { const box = h('span', { class: 'a1-bpic' }); box.innerHTML = TF.picture(c.kind === 'strip' ? 'strip' : '10', splitCells(c.n), { colors: pal.c }); return box; }
+        return LA.Zahlbild.make(c.kind, c.n);
+      };
+      const btns = d.cards.map((c, i) => { const b = h('button', { type: 'button', class: 'a1-bcard a1-b-' + c.kind, 'aria-pressed': 'false', 'aria-label': T('bilder.card.' + c.kind) + ' ' + (i + 1) }, pic(c)); b.addEventListener('click', () => { if (cur.locked) return; cur.sel = cur.sel.includes(i) ? cur.sel.filter(x => x !== i) : cur.sel.concat(i); draw(); }); return b; });
+      const draw = () => { btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.sel.includes(i))); b.classList.toggle('is-sel', cur.sel.includes(i)); }); LA.app.sel = cur.sel.slice(); };
+      cur.draw = draw;
+      cur.wrap.append(h('div', { class: 'a1-bnum', role: 'img', 'aria-label': 'Zahl ' + d.n, text: String(d.n) }), h('div', { class: 'a1-bcards' + (d.cards.length === 4 ? ' is-four' : ''), role: 'group', 'aria-label': T('bilder.group') }, btns));
+      stage.append(cur.wrap);
+      draw();
+    },
+    input: (entry, task, submit) => LA.inputs.done(entry, submit, () => cur.sel.slice().sort((a, b) => a - b), { markEl: cur.wrap, onLock: () => { cur.locked = true; } }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.sel = task.solution.slice(); cur.locked = true; cur.draw(); } },
+    resultText: resultText('bilder')
+  };
+
   LA.app = {
-    LV, PALETTES, parts, pmCross, flash,                    // für Tests
+    LV, PALETTES, parts, pmCross, flash, splitCells,         // für Tests
     tool,
     modes: {
       frei: { free: tool },
       lege, wieviele, blitz, zerlegen, freunde, plusminus, doppel, passt,
       memory: { free: memory },
       duell: { free: duell },
-      forscher
+      forscher, bilder
     }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

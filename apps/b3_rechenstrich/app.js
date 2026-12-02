@@ -417,7 +417,7 @@
       p.at += d; p.cards[k] = deal();
       const js = p.f.getState().jumps.concat([{ sign: d < 0 ? -1 : 1, size: Math.abs(d), to: p.at }]).slice(-2), st = js.length ? js[0].to - js[0].sign * js[0].size : start;
       p.f.setState({ start: st, jumps: js });                // der Strich zeigt die letzten zwei Sprünge
-      if (p.at === goal) { won = true; LA.feedback.tone(); } else { turn = 1 - turn; if (panels[turn].cards.every(c => panels[turn].at + c < 0 || panels[turn].at + c > 100)) panels[turn].cards = panels[turn].cards.map(deal); }
+      if (p.at === goal) { won = true; LA.feedback.tone(); } else { turn = 1 - turn; while (panels[turn].cards.every(c => panels[turn].at + c < 0 || panels[turn].at + c > 100)) panels[turn].cards = panels[turn].cards.map(deal); }   // nie ohne legbare Karte
       draw();
     };
     const fresh = () => {

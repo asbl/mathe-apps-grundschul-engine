@@ -30,16 +30,17 @@ async function run(browser, name) {
 
   section('Startbildschirm: Übungen je Lernprofil');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Freies Legen', 'Lege die Zahl', 'Wie viele?', 'Blitzblick', 'Zerlegen sehen', 'Zehnerfreunde', 'Plus und Minus legen', 'Verdoppeln', 'Passt das?', 'Memory', 'Zahl-Duell'], 'Standard: 11 Übungen, keine Forscheraufgabe');
+  eq(await page.locator('.mode-title').allTextContents(), ['Freies Legen', 'Lege die Zahl', 'Wie viele?', 'Blitzblick', 'Zerlegen sehen', 'Zehnerfreunde', 'Plus und Minus legen', 'Verdoppeln', 'Passt das?', 'Eine Zahl – viele Bilder', 'Memory', 'Zahl-Duell'], 'Standard: 12 Übungen (mit W-A1), keine Forscheraufgabe');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=F');
   ok(!(await page.locator('.mode-title').allTextContents()).some(t => ['Blitzblick', 'Zahl-Duell', 'Lege anders'].includes(t)), 'F-Profil: keine Zeitspiele, keine Forscheraufgabe');
-  eq(await page.locator('.mode-title').count(), 9, 'F-Profil: 9 Übungen');
+  eq(await page.locator('.mode-title').count(), 10, 'F-Profil: 10 Übungen');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
-  eq(await page.locator('.mode-title').count(), 12, 'Fuchs-Profil: alle 12 Übungen');
+  eq(await page.locator('.mode-title').count(), 13, 'Fuchs-Profil: alle 13 Übungen');
   ok((await page.locator('.mode-title').allTextContents()).includes('Lege anders'), 'Fuchs-Profil: Forscheraufgabe „Lege anders“');
   await page.locator('.mode-tile', { hasText: 'Wie viele?' }).click();
-  eq(await page.locator('.level-btn').count(), 5, '„Wie viele?“ hat 5 Stufen');
+  eq(await page.locator('.level-btn').count(), 6, '„Wie viele?“ hat 6 Stufen (mit Rechenstreifen)');
+  eq(await page.locator('.level-btn').first().textContent(), '1Rechenstreifen bis 10', 'Rechenstreifen-Stufe steht vorn');
   if (full) await shotAll(page, 'start_Fuchs');
 
   section('Komponente Plättchenfeld: Darstellung und Gesten (Freies Legen)');
@@ -478,6 +479,24 @@ async function run(browser, name) {
   if (t.solution > 5 && t.solution < 15) ok(await page.locator('.tf-tok[data-i="10"]').count() === 1, 'Füllregel „erst das erste Zehnerfeld“ bestimmt die strukturierte Lage');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+  section('W-A1: Rechenstreifen und „Eine Zahl – viele Bilder“');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await start(page, '?embed=1&profil=S&modus=lege&stufe=9&seed=3');
+  let tw = await task(page);
+  eq([await page.locator('.tf-cell').count(), await page.locator('.tf-cell.is-a').count(), await page.locator('.tf-cell.is-b').count()], [10, 5, 5], 'Rechenstreifen: 10 Felder, Farbwechsel nach 5');
+  for (let i = 0; i < tw.data.n; i++) await page.locator('.tf-cell').nth(i).click();
+  await page.locator('.entry .btn-go:visible').click();
+  ok((await bubble(page)).length > 0 && !(await page.locator('.fb-again').count()), 'Zahl im Rechenstreifen gelegt: ' + await bubble(page));
+  if (full) await shotAll(page, 'rechenstreifen');
+  for (let seed = 1; seed < 200; seed++) { await start(page, '?embed=1&profil=S&modus=bilder&stufe=9&seed=' + seed); tw = await task(page); if (tw.data.n >= 7 && tw.data.cards.some(c => c.kind === 'strip' && c.n === tw.data.n) && tw.data.cards.some(c => c.kind === 'ten' && c.n === tw.data.n)) break; }
+  const split = await page.evaluate(n => [...document.querySelectorAll('.a1-bcard')].filter((b, i) => LA.shell.task.data.cards[i].n === n && ['strip', 'ten'].includes(LA.shell.task.data.cards[i].kind)).map(b => [b.querySelectorAll('.tf-c1').length, b.querySelectorAll('.tf-c2').length]), tw.data.n);
+  eq(split, [[5, tw.data.n - 5], [5, tw.data.n - 5]], 'Rechenstreifen und Zehnerfeld zeigen dieselbe Farbaufteilung (' + tw.data.n + ' = 5 + ' + (tw.data.n - 5) + ')');
+  for (const i of tw.solution) await page.locator('.a1-bcard').nth(i).click();
+  if (full) await shotAll(page, 'bilder');
+  await page.locator('.entry .btn-go:visible').click();
+  ok((await bubble(page)).startsWith('Richtig'), 'alle Bilder zur Zahl gefunden');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
   await browser.close();
 }

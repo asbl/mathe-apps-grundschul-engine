@@ -113,6 +113,10 @@ body.no-speech .speak{ display:none; }
 .home.is-many .mode-tile{ min-height:2.9rem; padding:.3rem .7rem; }
 .home.is-many .mode-title{ font-size:1.05rem; }
 .home.is-many .mode-tile{ flex-wrap:wrap; gap:.1rem .6rem; }
+.home.is-lots .mode-list{ grid-template-columns:repeat(auto-fill,minmax(10.4rem,1fr)); gap:.45rem; }   /* mehr als 12 Übungen (z. B. A1 Fuchs nach W-A1): vier Spalten */
+.home.is-lots .mode-tile{ min-height:2.6rem; }
+.home.is-lots .mode-meta{ flex:0 0 auto; flex-wrap:nowrap; padding-left:0; margin-left:auto; gap:.25rem; }
+.home.is-lots .tag{ padding:.1rem .3rem; }   /* Wörter „zu zweit“/„mit Zeit“ dann nur für Vorlesehilfen (sr-only, shell.js) */
 .home.is-many .mode-title{ flex:1 1 60%; }
 .home.is-many .mode-meta{ flex:1 1 100%; padding-left:1.8rem; }
 .home.is-many .level-pick{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; }
