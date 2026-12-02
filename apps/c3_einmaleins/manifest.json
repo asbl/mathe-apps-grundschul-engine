@@ -3,7 +3,7 @@
   "file": "c3_einmaleins.html",
   "title": "Einmaleins-Tafel",
   "subtitle": "Blitzrechnen mit Kartei, Umkehraufgaben, Tafel-Puzzle",
-  "klassen": [2, 3],
+  "klassen": [2, 3, 4],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "dotfield", "multable"],
@@ -17,6 +17,9 @@
     {"id": "bingo", "title": "Bingo", "phase": 4, "ab": "I", "free": true, "partner": true, "levels": [5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "rennen", "title": "Einmaleins-Rennen", "phase": 4, "ab": "I", "free": true, "partner": true, "timed": true, "levels": [5], "profiles": ["S", "Fuchs"]},
     {"id": "detektiv", "title": "Zahlen-Detektiv", "phase": 4, "ab": "II", "levels": [3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zehner", "title": "Zehnereinmaleins-Blitz", "phase": 4, "ab": "I", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stufen", "title": "Stufenzahlen-Blitz", "phase": 4, "ab": "I", "levels": [8], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zehnertafel", "title": "Zehner-Tafel", "phase": 1, "ab": "I", "free": true, "levels": [7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Tafel-Muster", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -25,7 +28,9 @@
     {"id": 3, "title": "Dazu die Reihen mit 4 und 8", "zr": 100},
     {"id": 4, "title": "Dazu die Reihen mit 3 und 6", "zr": 100},
     {"id": 5, "title": "Dazu die Reihen mit 9 und 7", "zr": 100},
-    {"id": 6, "title": "Geteilt", "zr": 100}
+    {"id": 6, "title": "Geteilt", "zr": 100},
+    {"id": 7, "title": "Zehnereinmaleins (7 · 80, 560 : 70)", "zr": 10000},
+    {"id": 8, "title": "Stufenzahlen (· 100, : 1000)", "zr": 1000000}
   ],
   "handbuchBild": {"rennen": {"settings": {"rennen": true}, "klicks": ["button:has-text(\"Los\")"]}},
   "settings": {"zeit": 4, "zeitF": false, "tausch": true, "rennen": false},
@@ -36,6 +41,7 @@
     "rennen": {"label": "Einmaleins-Rennen freischalten (Zeitspiel zu zweit)"}
   },
   "errorCodes": {
+    "NULLEN_FALSCH": "Anzahl der Nullen falsch (7 · 80 = 56 oder 5600)",
     "REIHE_VERWECHSELT": "Ergebnis aus der Nachbarreihe oder einen Schritt daneben",
     "ZAEHLT_REIHE": "braucht lange: sagt vermutlich die Reihe auf",
     "UMKEHR_FALSCH": "Umkehraufgabe: Zahlen der Aufgabe statt des fehlenden Faktors"
@@ -48,6 +54,8 @@
     {"id": "struktur", "title": "Aufbau der Einmaleins-Tafel nutzen", "modes": ["puzzle", "detektiv"],
      "hefte": {"standard": ["K2.einmaleins_tafel S. ?"], "F": []}},
     {"id": "forschen", "title": "Muster in der Tafel untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.einmaleins_wiederholen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.einmaleins_wiederholen S. ?"], "F": []}},
+    {"id": "zehner", "title": "Zehnereinmaleins und Stufenzahlen (eigene Kartei)", "modes": ["zehner", "stufen", "zehnertafel"],
+     "hefte": {"standard": ["K4.wiederholung_multiplizieren S. ?", "K4.wiederholung_dividieren S. ?", "K4.mit_stufenzahlen_multiplizieren_und_dividieren S. ?"], "F": ["K4.mit_stufenzahlen_multiplizieren_und_dividieren S. ?"]}}
   ]
 }

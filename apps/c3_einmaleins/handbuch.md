@@ -28,5 +28,14 @@ Das Einmaleins-Rennen für zwei Kinder an einem Gerät: geteilter Bildschirm, gl
 ## Übung: detektiv
 Welche Aufgaben haben das Ergebnis 24? Das Kind tippt alle passenden Felder in der leeren Tafel an. Das verbindet Einmaleins und Teiler.
 
+## Übung: zehner
+Zehnereinmaleins-Blitz (Klasse 4): 7 · 80, 40 · 30 und 560 : 70 werden auf das kleine Einmaleins zurückgeführt. Eine eigene Kartei sorgt dafür, dass unsichere Aufgaben öfter kommen – getrennt vom kleinen Einmaleins.
+
+## Übung: stufen
+Stufenzahlen-Blitz: mal und durch 10, 100 und 1000. Die Hilfe erinnert an die Stellentafel: Jede Ziffer rückt nach links oder rechts.
+
+## Übung: zehnertafel
+Zehner-Tafel: Die Sammeltafel zeigt, welche Aufgaben des Zehnereinmaleins schon sicher sind.
+
 ## Übung: forscher
 Tafel-Muster: Welche Ergebnisse einer Reihe sind gerade? Warum ist die Ziffernsumme in der 9er-Reihe immer 9? Welche Aufgaben haben keine Tauschaufgabe? Die Kinder finden Muster in der Tafel und begründen sie.

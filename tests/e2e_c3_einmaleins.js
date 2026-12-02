@@ -33,7 +33,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Meine Tafel', 'Tägliche Blitzrunde', 'Reihe üben', 'Umkehraufgaben', 'Tafel-Puzzle', 'Bingo', 'Einmaleins-Rennen', 'Zahlen-Detektiv'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Meine Tafel', 'Tägliche Blitzrunde', 'Reihe üben', 'Umkehraufgaben', 'Tafel-Puzzle', 'Bingo', 'Einmaleins-Rennen', 'Zahlen-Detektiv', 'Zehnereinmaleins-Blitz', 'Stufenzahlen-Blitz', 'Zehner-Tafel'], 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=F');
   ok(!(await page.locator('.mode-title').allTextContents()).includes('Einmaleins-Rennen'), 'F-Profil: kein Zeitspiel');
@@ -182,6 +182,32 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'rennen_gesperrt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-C3: Zehnereinmaleins und Stufenzahlen (eigene Kartei), Zehner-Tafel');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await page.goto(URL0);
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
+  await page.locator('.mode-tile', { hasText: 'Zehnereinmaleins-Blitz' }).click();
+  await page.locator('.btn-go').click();
+  if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
+  t = await task(page);
+  if (full) await shotAll(page, 'zehner');
+  await type(page, t.solution * 10);
+  eq(await errs(page), ['NULLEN_FALSCH'], 'eine Null zu viel → NULLEN_FALSCH');
+  await type(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig'), 'Zehnereinmaleins richtig');
+  const cards = await page.evaluate(() => Object.keys(LA.shell.session.pdata.leitner.cards));
+  ok(cards.length === 1 && cards[0].startsWith('z:'), 'eigene Karte im Kasten Zehnereinmaleins: ' + cards.join(', '));
+  await page.goto(URL0 + '?embed=1&profil=S&modus=zehnertafel&stufe=7');
+  eq(await page.locator('.c3-zcell').count(), 64, 'Zehner-Tafel: 64 Felder (2 · 20 bis 9 · 90)');
+  if (full) await shotAll(page, 'zehnertafel');
+  await page.goto(URL0 + '?embed=1&profil=S&modus=stufen&stufe=8&seed=2');
+  if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
+  t = await task(page);
+  await type(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig'), 'Stufenzahlen richtig: ' + await bubble(page));
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
   section('Sammeltafel über Sitzungen, Lehrkraftbereich, Einstellungen');

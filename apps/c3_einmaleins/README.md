@@ -14,9 +14,12 @@ Datei: `dist/c3_einmaleins.html` · Klassen 2–3 · Komponenten: `multable`, `d
 | 6 | `bingo` Bingo 👥 | zwei 3 × 3-Karten, die App ruft Aufgaben | – | alle |
 | 7 | `rennen` Einmaleins-Rennen ⏱👥 | geteilter Bildschirm, gleiche Aufgabe, bis 5 Punkte – nur wenn freigeschaltet | – | Standard, Fuchs |
 | 8 | `detektiv` Zahlen-Detektiv | alle Felder mit einem Ergebnis in der leeren Tafel antippen | 3–5 | alle |
+| 10 | `zehner` Zehnereinmaleins-Blitz | 7 · 80, 60 · 9, 40 · 30, 560 : 70 – eigener Leitner-Kasten (Karten `z:…`) | 7 | alle |
+| 11 | `stufen` Stufenzahlen-Blitz | · 10, · 100, · 1000, : 10, : 100, : 1000 – eigener Kasten (Karten `s:…`) | 8 | alle |
+| 12 | `zehnertafel` Zehner-Tafel | Sammeltafel 2 · 20 bis 9 · 90, gefärbt nach dem Fach | 7 | alle |
 | 9 | `forscher` Tafel-Muster 🦊 | Finde alle geraden Ergebnisse einer Reihe · Begründe die Ziffernsumme der 9er-Reihe · Ziffernsumme · Aufgaben ohne Tauschaufgaben · ungerade Ergebnisse | 5 | Fuchs |
 
-Stufen (`stufe=`), aufbauend wie in den Heften: 1 Reihen 2/5/10 · 2 dazu Quadrataufgaben · 3 dazu 4/8 · 4 dazu 3/6 · 5 dazu 9/7 · 6 Geteilt.
+Stufen (`stufe=`), aufbauend wie in den Heften: 1 Reihen 2/5/10 · 2 dazu Quadrataufgaben · 3 dazu 4/8 · 4 dazu 3/6 · 5 dazu 9/7 · 6 Geteilt · 7 Zehnereinmaleins · 8 Stufenzahlen (W-C3, Klasse 4). Die Kästen für Zehnereinmaleins und Stufenzahlen sind getrennt vom kleinen Einmaleins; dessen Fortschritt und Tafel ändern sich dadurch nicht (Abnahme, Logiktest). Neuer Fehlercode `NULLEN_FALSCH`.
 
 ## Kartei (Leitner, fünf Fächer)
 

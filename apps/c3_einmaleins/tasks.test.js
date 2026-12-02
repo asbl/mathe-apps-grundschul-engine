@@ -28,6 +28,19 @@ const drillCheck = fn => (t, level, lp) => {
   return 'r' + d.r;
 };
 const VERIFY = {
+  zehner(t) {
+    const q = t.data.q, [, type, r, c] = t.data.card.split(':').map((x, i) => (i >= 2 ? +x : x));
+    const want = { rz: [r, 10 * c, 10 * r * c, '·'], zr: [10 * r, c, 10 * r * c, '·'], zz: [10 * r, 10 * c, 100 * r * c, '·'], div: [10 * r * c, 10 * c, r, ':'] }[type];
+    assert.deepStrictEqual([q.a, q.b, q.p, q.op], want); assert.strictEqual(t.solution, q.op === '·' ? q.a * q.b : q.a / q.b);
+    assert.strictEqual(M.zehner.check(t, String(t.solution * 10)).errorCode, 'NULLEN_FALSCH');
+    return type + (r * c) % 3;
+  },
+  stufen(t) {
+    const q = t.data.q, [, type, a] = t.data.card.split(':'), f = Number(type.slice(1));
+    assert.strictEqual(t.solution, type[0] === 'm' ? Number(a) * f : Number(a)); assert.strictEqual(q.op === '·' ? q.a * q.b : q.a / q.b, t.solution);
+    assert.strictEqual(M.stufen.check(t, String(t.solution * 10)).errorCode, 'NULLEN_FALSCH');
+    return type;
+  },
   blitz: drillCheck(allowed),
   reihe: drillCheck(isNew),
   umkehr(t, level) {
@@ -59,7 +72,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { blitz: 'auswendig', reihe: 'auswendig', umkehr: 'umkehr', puzzle: 'struktur', detektiv: 'struktur', forscher: 'forschen' };
+const COMP = { zehner: 'zehner', stufen: 'zehner', blitz: 'auswendig', reihe: 'auswendig', umkehr: 'umkehr', puzzle: 'struktur', detektiv: 'struktur', forscher: 'forschen' };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -76,7 +89,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
         const sol = mode.solve(t), r = mode.check(t, sol);
         assert.ok(r.ok, 'check lehnt die Musterlösung ab: ' + t.key);
         const texts = [t.prompt, mode.label(t), r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label));
-        for (const x of texts) { assert.ok(typeof x === 'string' && x.length > 0 && !/[{}]|undefined|NaN|null/.test(x), `Text fehlerhaft (${t.key}): ${x}`); for (const m of x.match(/\d+ · \d+ = \d+(?!\d| ·)/g) || []) { const q = /(\d+) · (\d+) = (\d+)/.exec(m); assert.strictEqual(+q[1] * +q[2], +q[3], 'Rechnung im Text: ' + x); } }
+        for (const x of texts) { assert.ok(typeof x === 'string' && x.length > 0 && !/[{}]|undefined|NaN|null/.test(x), `Text fehlerhaft (${t.key}): ${x}`); for (const m of x.replace(/(\d)\u202F(?=\d{3})/g, '$1').match(/\d+ · \d+ = \d+(?!\d| ·)/g) || []) { const q = /(\d+) · (\d+) = (\d+)/.exec(m); assert.strictEqual(+q[1] * +q[2], +q[3], 'Rechnung im Text: ' + x); } }
         assert.deepStrictEqual(t.hints.map(h => h.stage), [1, 2]);
         if (mode.brief) assert.ok(String(mode.brief(sol, t)).length > 0);
         if (t.answerType === 'number') { assert.ok(String(t.solution).length <= t.maxLen); assert.ok(!mode.check(t, t.solution + 1).ok); }
@@ -140,6 +153,14 @@ test('Abnahme C3: Leitner-Logik, Zeitgrenze (im F-Profil standardmäßig aus), T
   assert.deepStrictEqual([lv['6:7'], lv['7:6'], lv['3:8'], lv['8:3'], lv['2:2']], [1, 1, 1, undefined, undefined], 'nur geübte Malaufgaben färben ein Feld');
   const L = new LA.engine.Leitner(pdata.leitner), d0 = LA.engine.Leitner.day();
   assert.deepStrictEqual([1, 2, 3, 4, 5].map(b => { L.cards.x = { b: b - 1 || 1, d: 0 }; if (b === 1) return (L.answer('x', false, false, d0), L.cards.x.d - d0); L.answer('x', true, true, d0); return L.cards.x.d - d0; }), [1, 2, 4, 8, 16], 'Wiedervorlage: täglich, nach 2, 4, 8 und 16 Tagen');
+  // W-C3 Abnahme: eigene Kästen für Zehnereinmaleins und Stufenzahlen; das kleine Einmaleins bleibt unverändert
+  const before = JSON.stringify(Object.fromEntries(Object.entries(pdata.leitner.cards).filter(([k]) => /^[md]:/.test(k))));
+  const rz = LA.rng.mulberry32(3);
+  for (let i = 0; i < 40; i++) for (const id of ['zehner', 'stufen']) { const t = M[id].generate(i % 2 ? 7 : 8, 'S', rz); M[id].render = M[id].render; M[id].onResult(t, { result: i % 3 ? 'ok' : 'again' }, { lp: 'S' }); }
+  const after = JSON.stringify(Object.fromEntries(Object.entries(pdata.leitner.cards).filter(([k]) => /^[md]:/.test(k))));
+  assert.strictEqual(after, before, 'Fortschritt im kleinen Einmaleins unverändert');
+  assert.ok(Object.keys(pdata.leitner.cards).some(k => k.startsWith('z:')) && Object.keys(pdata.leitner.cards).some(k => k.startsWith('s:')), 'Zehnereinmaleins und Stufenzahlen haben eigene Karten');
+  assert.ok(Object.keys(pdata.leitner.cards).filter(k => /^[zs]:/.test(k)).every(k => !/^[md]:/.test(k)));
   delete LA.shell;
 });
 
@@ -164,7 +185,7 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.ok(M.puzzle.check(t, '6:7').praise.includes('Das Ergebnis steht auch bei 7 · 6'));
   t = find('detektiv', 5, 'S', x => x.data.p === 24);
   assert.deepStrictEqual([t.solution, code(M.detektiv.check(t, ['3:8', '4:6', '6:4', '8:3'])), code(M.detektiv.check(t, ['3:8', '4:6', '6:4', '8:4'])), code(M.detektiv.check(t, ['3:8', '8:3']))], [['3:8', '4:6', '6:4', '8:3'], true, 'REIHE_VERWECHSELT', null]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['REIHE_VERWECHSELT', 'ZAEHLT_REIHE', 'UMKEHR_FALSCH'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['REIHE_VERWECHSELT', 'ZAEHLT_REIHE', 'UMKEHR_FALSCH', 'NULLEN_FALSCH'].includes(c));
 });
 
 test('Einmaleins-Tafel: Felder, Tauschfeld, Ergebnisse', () => {

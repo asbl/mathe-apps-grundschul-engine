@@ -356,9 +356,77 @@
   }
 
   /* ---------- Lehrkraftbereich: Stand der Kartei nachvollziehbar ---------- */
+  /* =====================================================================================================
+     W-C3  Zehnereinmaleins und Stufenzahlen (Klasse 4): eigene Leitner-Kästen (Schlüssel z:… und s:…), getrennt vom
+           kleinen Einmaleins (m:…, d:…) – dessen Fortschritt bleibt unverändert (Abnahme). Eigene Sammeltafel „Zehner-Tafel“.
+     ===================================================================================================== */
+  const F = n => LA.fmt(n);
+  const ZTYPES = ['rz', 'zr', 'zz', 'div'];
+  /** 7 · 80 (rz) · 60 · 9 (zr) · 40 · 30 (zz) · 560 : 70 (div) aus den Kernzahlen r, c */
+  function zTask(type, r, c) {
+    if (type === 'rz') return { a: r, b: 10 * c, p: 10 * r * c, op: '·', zeros: 1 };
+    if (type === 'zr') return { a: 10 * r, b: c, p: 10 * r * c, op: '·', zeros: 1 };
+    if (type === 'zz') return { a: 10 * r, b: 10 * c, p: 100 * r * c, op: '·', zeros: 2 };
+    return { a: 10 * r * c, b: 10 * c, p: r, op: ':', zeros: 0 };
+  }
+  const STYPES = ['m10', 'm100', 'm1000', 'd10', 'd100', 'd1000'];
+  function sTask(type, a) { const f = Number(type.slice(1)); return type[0] === 'm' ? { a, b: f, p: a * f, op: '·' } : { a: a * f, b: f, p: a, op: ':' }; }
+  const zKey = (type, r, c) => 'z:' + type + ':' + r + ':' + c, sKey = (type, a) => 's:' + type + ':' + a;
+  /** fällige Karte wählen (niedrige Fächer zuerst), ohne Kartei zufällig */
+  function chooseKey(keys, rng) {
+    const K = kartei(); if (!K) return rng.pick(keys);
+    const day = LA.engine.Leitner.day(), c = K.L.cards; for (const k of keys) K.L.add(k, day);
+    const order = rng.shuffle(keys).sort((x, y) => (c[x].d > day) - (c[y].d > day) || c[x].b - c[y].b);
+    return rng.pick(order.slice(0, 8));
+  }
+  function recordKey(key, task, r, lp, t0) {
+    if (task.carded) return; task.carded = true;
+    const K = kartei(); if (!K) return;
+    const ok = r.result === 'ok', lim = limit(lp), fast = ok && !task.slow && (lim == null || Date.now() - t0 < lim + 2000), day = LA.engine.Leitner.day();
+    K.L.answer(key, ok, fast, day); K.L.cards[key].t = 1;
+    K.s.pdata.leitner = K.L.toJSON(); LA.shell.save();
+  }
+  const ALLZ = []; for (const t of ZTYPES) for (let r = 2; r <= 9; r++) for (let c = 2; c <= 9; c++) ALLZ.push(zKey(t, r, c));
+  const ALLS = []; for (const t of STYPES) for (let a = 2; a <= 99; a++) ALLS.push(sKey(t, a));
+  function bigDrill(id, all, parse, h1) {
+    const mode = {
+      generate(level, lp, rng) {
+        const key = chooseKey(all, rng), q = parse(key), v = Object.assign({ a: F(q.a), b: F(q.b), p: F(q.p), op: q.op }, q.vars);
+        return { key: id + ':' + key, prompt: T('zb.q'), data: { card: key, q, vars: v }, answerType: 'number', solution: q.p, maxLen: 7,
+          hints: [hint(1, h1(q), v, {}), hint(2, 'zb.h2', v, {})], meta: { ab: 'I', competence: 'zehner' } };
+      },
+      check(task, ans) { const a = Number(LA.unfmt(ans)), p = task.solution; return a === p ? res(true) : res(false, a === p * 10 || a * 10 === p || a === p * 100 || a * 100 === p ? 'NULLEN_FALSCH' : undefined); },
+      solve: task => task.solution,
+      label: task => task.data.q.a + ' ' + task.data.q.op + ' ' + task.data.q.b,
+      praise: task => T('zb.ok', task.data.vars),
+      render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'c3-term', text: task.data.vars.a + ' ' + task.data.q.op + ' ' + task.data.vars.b + ' = ?' })); mode.t0 = Date.now(); mode.lp = ctx.lp; },
+      onResult(task, r, ctx) { if (r.result !== 'ok') task.slow = true; recordKey(task.data.card, task, r, ctx.lp, mode.t0); },
+      resultText() { const K = kartei(); if (!K) return null; return T('zb.res', { k: all.filter(k => K.L.cards[k] && K.L.cards[k].b >= 2).length, all: all.length }); }
+    };
+    return mode;
+  }
+  const zehner = bigDrill('z', ALLZ, key => { const [, t, r, c] = key.split(':'), q = zTask(t, +r, +c); q.vars = { r: +r, c: +c, k: (+r) * (+c), kern: t === 'div' ? F(q.a / 10) + ' : ' + (+c) : r + ' · ' + c }; q.type = t; return q; },
+    q => (q.type === 'div' ? 'zb.h1.div' : q.type === 'zz' ? 'zb.h1.zz' : 'zb.h1.z'));
+  const stufen = bigDrill('s', ALLS, key => { const [, t, a] = key.split(':'), q = sTask(t, +a); q.vars = { f: F(q.b), n: String(q.b).length - 1 }; q.type = t; return q; },
+    q => (q.op === '·' ? 'zb.h1.mal' : 'zb.h1.durch'));
+  /** Zehner-Tafel: Produkte 20 … 810 (r · c0), gefärbt nach dem Fach der Karte r · c0 */
+  function zehnertafel(box, ctx) {
+    box.classList.add('c3-free');
+    const s = LA.shell.session, cards = (s && s.pdata && s.pdata.leitner && s.pdata.leitner.cards) || {};
+    const say = h('p', { class: 'prompt', 'aria-live': 'polite', text: T('zt.p') }), grid = h('div', { class: 'c3-ztafel', role: 'grid' });
+    let colored = 0;
+    for (let r = 2; r <= 9; r++) for (let c = 2; c <= 9; c++) {
+      const card = cards[zKey('rz', r, c)], b = card && (card.t || card.b > 1) ? card.b : 0, lv = shade(b); if (lv) colored++;
+      grid.append(h('button', { type: 'button', class: 'c3-zcell mt-cell' + (lv ? ' mt-l' + lv : ''), 'aria-label': r + ' · ' + (10 * c) + ' = ' + (10 * r * c), text: String(10 * r * c), onclick: () => { say.textContent = T('zt.cell', { r, z: 10 * c, p: 10 * r * c }) + ' ' + (b ? T('ta.box', { b }) : T('ta.box0')); } }));
+    }
+    box.append(h('div', { class: 'c3-mat' }, grid), h('div', { class: 'c3-side' }, say, h('p', { class: 'c3-count', text: T('zt.count', { n: colored }) })));
+    LA.shell.currentText = () => say.textContent;
+    LA.app.zboard = { colored };
+  }
+
   function teacherView(box, pd) {
     const cards = (pd.leitner && pd.leitner.cards) || {}, day = LA.engine.Leitner.day(), count = [0, 0, 0, 0, 0, 0], due = [0, 0, 0, 0, 0, 0];
-    const keys = Object.keys(cards).filter(k => /^[md]:/.test(k));
+    const keys = Object.keys(cards).filter(k => /^[md]:/.test(k)), zkeys = Object.keys(cards).filter(k => /^[zs]:/.test(k));
     for (const k of keys) { count[cards[k].b]++; if (cards[k].d <= day) due[cards[k].b]++; }
     box.append(h('h3', { text: 'Leitner-Kartei' }));
     if (!keys.length) { box.append(h('p', { text: 'Noch keine Karten in der Kartei.' })); return; }
@@ -368,11 +436,16 @@
       h('tbody', {}, [1, 2, 3, 4, 5].map(b => h('tr', {}, h('td', { text: 'Fach ' + b + (b === 5 ? ' (sicher)' : '') }), h('td', { text: String(count[b]) }), h('td', { text: String(due[b]) })))))));
     const weak = keys.filter(k => cards[k].b === 1 && cards[k].t).slice(0, 12).map(k => { const p = k.split(':'); return p[0] === 'm' ? p[1] + ' · ' + p[2] : (p[1] * p[2]) + ' : ' + p[2]; });
     if (weak.length) box.append(h('p', { text: 'Zuletzt zurück in Fach 1: ' + weak.join(', ') }));
+    if (zkeys.length) {                                  // W-C3: eigene Kästen für Zehnereinmaleins und Stufenzahlen
+      const zc = [0, 0, 0, 0, 0, 0]; for (const k of zkeys) zc[cards[k].b]++;
+      box.append(h('h3', { text: 'Zehnereinmaleins und Stufenzahlen (eigene Kartei)' }), h('p', { text: [1, 2, 3, 4, 5].map(b => 'Fach ' + b + ': ' + zc[b]).join(' · ') }));
+    }
   }
 
   LA.app = {
     setSetting: (k, v) => { if (v === undefined) delete forced[k]; else forced[k] = v; }, newTasks, pool, limit, shade, levelsFrom, cardKey, record, helper,      // für Tests
     teacherView,
-    modes: { tafel: { free: tafel }, blitz, reihe, umkehr, puzzle, bingo: { free: bingo }, rennen: { free: rennen }, detektiv, forscher }
+    zTask, sTask, ALLZ, ALLS,
+    modes: { tafel: { free: tafel }, blitz, reihe, umkehr, puzzle, bingo: { free: bingo }, rennen: { free: rennen }, detektiv, forscher, zehner, stufen, zehnertafel: { free: zehnertafel } }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
