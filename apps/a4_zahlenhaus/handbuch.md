@@ -7,6 +7,8 @@ Passt zu den Zahlenhäusern der Arbeitshefte in Klasse 1 und zur Wiederholung in
 ## Übung: schuetteln
 Das Kind schüttelt die Box und trägt die entstandene Zerlegung ein. Steht sie schon im Haus, wählt es „Steht schon im Haus“. Nach und nach füllt sich das Haus. Das Kind erlebt, dass es nur endlich viele Zerlegungen gibt.
 
+Die erste Stufe „Hauszahlen 2 bis 5 mit Bildern“ ist für den Anfang und für Kinder, die noch nicht lesen: In der Box liegen Bilder (Äpfel, Enten, Bälle …) statt Plättchen, ein Gegenstand pro Bild. Aufträge und Hilfen werden vorgelesen. Danach geht es mit den Plättchen weiter, die von der Sache weg zur Struktur führen.
+
 ## Übung: haus
 In einem Haus fehlt ein Fenster; das Kind tippt die fehlende Zahl ein. Es nutzt dabei die Teil-Ganzes-Beziehung oder das Muster der Stockwerke. In Stufe 4 steht die 10 als ein Teil im Haus (10 und 4 sind 14). Das bereitet die Zahlen bis 20 vor.
 
@@ -14,7 +16,7 @@ In einem Haus fehlt ein Fenster; das Kind tippt die fehlende Zahl ein. Es nutzt 
 In der Box sind n Plättchen, eine Seite ist verdeckt. Wie viele liegen darunter? Das ist Ergänzen in der Vorstellung (Phase 3). Aufdecken dient der Selbstkontrolle.
 
 ## Übung: ordnen
-Die Stockwerke werden geordnet: Links soll es immer eins mehr werden. Oder eine Lücke in der geordneten Reihe wird gefüllt. Die Ordnung macht das Muster sichtbar (links eins mehr, rechts eins weniger) und hilft, keine Zerlegung zu vergessen.
+Die Stockwerke werden geordnet: Links soll es immer eins mehr werden. Oder eine Lücke in der geordneten Reihe wird gefüllt. Die Ordnung macht das Muster sichtbar (links eins mehr, rechts eins weniger) und hilft, keine Zerlegung zu vergessen. Die Hauszahl 2 kommt hier nicht vor: Mit drei Zerlegungen gibt es zu wenig zu ordnen.
 
 ## Übung: falsch
 Ein Stockwerk ist falsch; das Kind tippt es an. Prüfen statt Rechnen schult den Blick auf die Struktur und das Argumentieren: Warum passt 5 und 2 nicht ins Haus der 8?

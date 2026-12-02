@@ -52,7 +52,9 @@
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
     get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
     /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
-    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF); },
+    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
+    /** Stufe mit „vorlesen: true“ im Manifest (Stufen für Nichtleser, z. B. W-A4): Aufträge und Hilfen immer vorlesen */
+    levelSpeaks() { const r = shell.round, l = r && (LA.data.manifest.levels || []).find(x => x.id === r.level); return !!(l && l.vorlesen); },
     makeSession(p) {
       return { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null,
         noread: shell.params.nichtleser || LA.profiles.noread(p), klasse: shell.params.klasse || p.klasse || null };

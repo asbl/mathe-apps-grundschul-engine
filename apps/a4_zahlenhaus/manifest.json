@@ -7,15 +7,16 @@
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "tokenfield", "numberhouse", "shakebox"],
+  "symbole": ["apfel", "ball", "ente", "fisch", "stern", "herz", "auto", "kaefer"],
   "related": ["a1", "b4", "d1"],
   "modes": [
-    {"id": "schuetteln", "title": "Schütteln und eintragen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schuetteln", "title": "Schütteln und eintragen", "phase": 1, "ab": "I", "levels": [6, 1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "haus", "title": "Haus vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "versteckt", "title": "Versteckte Plättchen", "phase": 3, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "versteckt", "title": "Versteckte Plättchen", "phase": 3, "ab": "I", "levels": [6, 1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ordnen", "title": "Ordnen", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "falsch", "title": "Falsches Fenster", "phase": 4, "ab": "II", "levels": [1, 2, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "blitz", "title": "Zehnerfreunde-Blitz", "phase": 4, "ab": "I", "timed": true, "levels": [3, 5], "profiles": ["S", "Fuchs"]},
-    {"id": "raetsel", "title": "Hausnummer-Rätsel", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "raetsel", "title": "Hausnummer-Rätsel", "phase": 3, "ab": "II", "free": true, "partner": true, "levels": [6, 1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Zerlegungsforscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -23,7 +24,8 @@
     {"id": 2, "title": "Hauszahlen 6 bis 10", "zr": 10},
     {"id": 3, "title": "Zehnerfreunde", "zr": 10},
     {"id": 4, "title": "Bis 20 mit der 10", "zr": 20},
-    {"id": 5, "title": "Zwanzigerfreunde", "zr": 20}
+    {"id": 5, "title": "Zwanzigerfreunde", "zr": 20},
+    {"id": 6, "title": "Hauszahlen 2 bis 5 mit Bildern", "zr": 5, "order": -1, "vorlesen": true}
   ],
   "settings": {"tausch": "eigene", "feld": false},
   "settingsInfo": {

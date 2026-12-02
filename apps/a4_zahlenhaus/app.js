@@ -1,5 +1,6 @@
 /* A4 Zahlenhaus und Schüttelbox – App-Karte A4 in LERNAPPS.md.
-   Übungsformen: schuetteln · haus · versteckt · ordnen · falsch · blitz · raetsel (zu zweit) · forscher */
+   Übungsformen: schuetteln · haus · versteckt · ordnen · falsch · blitz · raetsel (zu zweit) · forscher
+   W-A4: Stufe 6 (vor Stufe 1) Hauszahlen 2 bis 5 mit Bildern statt Plättchen und vorgelesenen Aufträgen; Ordnen erst ab Hauszahl 3. */
 (function (g) {
   'use strict';
   const LA = g.LA, NH = LA.NumberHouse, SB = LA.ShakeBox, TF = LA.TokenField;
@@ -8,8 +9,18 @@
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
-  const hausN = (level, rng) => (level === 1 ? rng.int(2, 5) : level === 2 ? rng.int(6, 10) : level === 3 ? 10 : level === 4 ? rng.int(11, 20) : 20);
+  const hausN = (level, rng) => (level === 1 || level === 6 ? rng.int(2, 5) : level === 2 ? rng.int(6, 10) : level === 3 ? 10 : level === 4 ? rng.int(11, 20) : 20);
   const fl = s => ({ a: s[0], b: s[1] });
+
+  /* W-A4: Bilder statt Plättchen (Stufe 6). Ein Gegenstand pro Bild; Mehrzahl für Text und Ansage. */
+  const BILD = { apfel: 'Äpfel', ball: 'Bälle', ente: 'Enten', fisch: 'Fische', stern: 'Sterne', herz: 'Herzen', auto: 'Autos', kaefer: 'Marienkäfer' };
+  const BILD_IDS = Object.keys(BILD);
+  const isBild = level => level === 6;
+  /** Text mit Bild-Variante: in Stufe 6 der Schlüssel „….b“ mit {w} = Mehrzahl des Gegenstands */
+  const TB = (key, vars) => T(vars && vars.w ? key + '.b' : key, vars);
+  /** Optionen für die Schüttelbox: Bild (falls eingebettet) und Wort */
+  const boxPic = d => { if (!d.sym) return {}; const e = (LA.data && LA.data.symbole || {})[d.sym]; return e ? { img: e.src, word: BILD[d.sym] } : {}; };
+  const pickBild = (level, rng) => (isBild(level) ? rng.pick(BILD_IDS) : null);
 
   /* Einstellung der Lehrkraft: Tauschzerlegungen (3 | 4 und 4 | 3) zählen als gleiche Zerlegung */
   let forced = null;                                        // nur für Tests
@@ -68,10 +79,10 @@
       }
       house = rng.shuffle(house);
       // steht die geschüttelte Zerlegung schon im Haus? Bei Tauschzerlegungen entscheidet die Einstellung der Lehrkraft.
-      const dup = kind === 'dup' || (kind === 'tausch' && tausch()), vars = { n, a, b };
+      const sym = pickBild(level, rng), dup = kind === 'dup' || (kind === 'tausch' && tausch()), vars = { n, a, b, w: sym ? BILD[sym] : undefined };
       const h2 = kind === 'neu' ? 'sc.h2' : kind === 'dup' ? 'sc.h2.dup' : dup ? 'sc.h2.tausch' : 'sc.h2.tauschneu';
-      return { key: 'sc' + n + kind[0] + a + ':' + house.map(s => s[0]).join('.'), kind, prompt: T('sc.p'), data: { n, a, b, house, dup, vars }, answerType: 'slots', solution: dup ? 'dup' : [a, b],
-        hints: [hint(1, kind === 'neu' ? 'sc.h1' : 'sc.h1.dup', vars, { look: true }), hint(2, h2, vars, { show: true })], meta: { ab: 'I', competence: 'zerlegen' } };
+      return { key: 'sc' + n + kind[0] + a + ':' + house.map(s => s[0]).join('.') + (sym ? ':' + sym : ''), kind, prompt: T('sc.p'), data: { n, a, b, house, dup, vars, sym }, answerType: 'slots', solution: dup ? 'dup' : [a, b],
+        hints: [hint(1, kind === 'neu' ? (sym ? 'sc.h1.b' : 'sc.h1') : 'sc.h1.dup', vars, { look: true }), hint(2, h2, vars, { show: true })], meta: { ab: 'I', competence: 'zerlegen' } };
     },
     isDup: task => task.data.dup,
     check(task, ans) {
@@ -87,16 +98,16 @@
     label: task => 'Schütteln ' + task.data.n + ': ' + task.data.a + ' | ' + task.data.b + (task.kind === 'neu' ? '' : task.kind === 'dup' ? ' (schon im Haus)' : ' (Tauschzerlegung im Haus)'),
     render(stage, task, ctx) {
       const d = task.data;
-      mount(stage, ctx, { box: { n: d.n, motion: true, rng: ctx.rng }, house: { n: d.n, floors: d.house.map(fl) } });
+      mount(stage, ctx, { box: Object.assign({ n: d.n, motion: true, rng: ctx.rng }, boxPic(d)), house: { n: d.n, floors: d.house.map(fl) } });
       const shake = () => { SB.askMotion(); cur.box.shake(d.a, true); };
-      cur.shakeBtn = h('button', { type: 'button', class: 'btn btn-primary a4-shake', text: T('shake'), onclick: shake });
+      cur.shakeBtn = LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary a4-shake', onclick: shake }), T('shake'), 'hand');
       cur.zone.append(cur.shakeBtn);
       cur.box.on('motion', shake);
     },
     input(entry, task, submit) {
       const guard = () => { if (cur.box.getValue().shaken) return true; LA.shell.toast(T('shake.first')); return false; };
       const api = pairInput(entry, submit, guard), lock = api.lock, sol = api.solution;
-      const dupBtn = h('button', { type: 'button', class: 'btn a4-dup', text: T('sc.dup'), onclick: () => { if (guard()) submit('dup'); } });
+      const dupBtn = LA.symLabel(h('button', { type: 'button', class: 'btn a4-dup', onclick: () => { if (guard()) submit('dup'); } }), T('sc.dup'), 'home');
       entry.append(dupBtn);
       api.lock = () => { lock(); dupBtn.disabled = true; cur.shakeBtn.disabled = true; };
       api.solution = t => { if (!schuetteln.isDup(t)) sol(t); };
@@ -158,9 +169,9 @@
   const versteckt = {
     generate(level, lp, rng) {
       const n = hausN(level, rng), a = rng.int(0, n), b = n - a, side = rng.chance(0.7) ? 'rechts' : 'links';
-      const s = side === 'rechts' ? b : a, gv = n - s, vars = { n, a, b, s, g: gv };
-      return { key: 'vs' + n + '-' + a + side[0], kind: side, prompt: T('vs.p.' + side, vars), data: { n, a, b, s, g: gv, side, level, vars }, answerType: 'number', solution: s, maxLen: 2,
-        hints: [hint(1, 'vs.h1', vars, { field: true }), hint(2, 'vs.h2', vars, { reveal: true })], meta: { ab: 'I', competence: 'zerlegen' } };
+      const sym = pickBild(level, rng), s = side === 'rechts' ? b : a, gv = n - s, vars = { n, a, b, s, g: gv, w: sym ? BILD[sym] : undefined };
+      return { key: 'vs' + n + '-' + a + side[0] + (sym ? ':' + sym : ''), kind: side, prompt: TB('vs.p.' + side, vars), data: { n, a, b, s, g: gv, side, level, vars, sym }, answerType: 'number', solution: s, maxLen: 2,
+        hints: [hint(1, sym ? 'vs.h1.b' : 'vs.h1', vars, { field: !sym, look: true }), hint(2, 'vs.h2', vars, { reveal: true })], meta: { ab: 'I', competence: 'zerlegen' } };
     },
     check(task, ans) {
       const d = task.data, a = Number(ans);
@@ -172,14 +183,15 @@
     praise: task => T('vs.ok', task.data.vars),
     render(stage, task, ctx) {
       const d = task.data;
-      mount(stage, ctx, { box: { n: d.n, left: d.a, rng: ctx.rng } });
+      mount(stage, ctx, { box: Object.assign({ n: d.n, left: d.a, rng: ctx.rng }, boxPic(d)) });
       cur.box.cover(d.side === 'rechts' ? 'right' : 'left');
-      if (ctx.settings.feld) showField(d.g, 0);
+      if (ctx.settings.feld && !d.sym) showField(d.g, 0);
     },
     applyHint(hi, task) {
       const d = task.data, a = hi.action || {};
-      if (a.field) { showField(d.g, 0); cur.box.highlight(d.side === 'rechts' ? 'left' : 'right'); }
-      if (a.reveal) { cur.box.highlight(''); showField(d.side === 'rechts' ? d.a : d.b, d.s); cur.box.animateSolution([{ reveal: true }]); }
+      if (a.field) showField(d.g, 0);
+      if (a.look) cur.box.highlight(d.side === 'rechts' ? 'left' : 'right');
+      if (a.reveal) { cur.box.highlight(''); if (!d.sym) showField(d.side === 'rechts' ? d.a : d.b, d.s); cur.box.animateSolution([{ reveal: true }]); }
     },
     afterOk() { cur.box.animateSolution([{ reveal: true }]); },
     example: (level, lp, rng) => versteckt.generate(level, lp, rng),
@@ -191,7 +203,7 @@
      ===================================================================================================== */
   const ordnen = {
     generate(level, lp, rng) {
-      const n = hausN(level, rng), m = Math.min(n + 1, lp === 'F' ? 4 : lp === 'Fuchs' ? 6 : 5), start = rng.int(0, n + 1 - m);
+      const n = level === 1 ? rng.int(3, 5) : hausN(level, rng), m = Math.min(n + 1, lp === 'F' ? 4 : lp === 'Fuchs' ? 6 : 5), start = rng.int(0, n + 1 - m);
       const run = NH.splits(n).slice(start, start + m);
       if (rng.chance(0.6)) {
         let order; do { order = rng.shuffle(run); } while (NH.isSorted(order.map(fl)));
@@ -389,7 +401,7 @@
   function tool(box, ctx) {
     const tauschGleich = tausch();
     box.classList.add('a4-tool');
-    let n = ctx.level === 1 ? 5 : 10;
+    let n = ctx.level === 1 || ctx.level === 6 ? 5 : 10;
     const say = h('p', { class: 'prompt', 'aria-live': 'polite', text: T('tool.p') }), left = h('div', { class: 'a4-col' }), right = h('div', { class: 'a4-col' });
     let sb, house;
     const build = () => {
@@ -422,7 +434,7 @@
      ===================================================================================================== */
   function raetsel(box, ctx) {
     box.classList.add('a4-riddle');
-    const lo = ctx.level === 1 ? 2 : 6, hi = ctx.level === 1 ? 5 : 10;
+    const small = ctx.level === 1 || ctx.level === 6, lo = small ? 2 : 6, hi = small ? 5 : 10, sym = isBild(ctx.level) ? LA.rng.fair.pick(BILD_IDS) : null;
     let n = hi, p = 1, phase = 'start', side = 'rechts';
     const say = h('p', { class: 'prompt', 'aria-live': 'polite' }), ctrl = h('div', { class: 'a4-bar' }), holder = h('div', { class: 'a4-box' }), nLabel = h('span', { class: 'a4-n' });
     let sb = null;
@@ -438,7 +450,7 @@
       if (phase === 'done') { say.textContent = T('ra.done', { n, a, b, s }); ctrl.replaceChildren(btn(T('ra.again'), () => { p = 3 - p; fresh(); }, true)); }
       state();
     };
-    const fresh = () => { if (sb) sb.destroy(); sb = new SB(holder, { n, rng: LA.rng.fair }); sb.on('motion', shake); phase = 'start'; draw(); };
+    const fresh = () => { if (sb) sb.destroy(); sb = new SB(holder, Object.assign({ n, rng: LA.rng.fair }, boxPic({ sym }))); sb.on('motion', shake); phase = 'start'; draw(); };
     box.append(say, holder, ctrl);
     fresh();
     ctx.onLeave(() => sb.destroy());
@@ -446,7 +458,7 @@
   }
 
   LA.app = {
-    setTausch: v => { forced = v; }, cardKey, FAST_MS,          // für Tests
+    setTausch: v => { forced = v; }, cardKey, FAST_MS, BILD,    // für Tests
     tool,
     modes: { schuetteln, haus, versteckt, ordnen, falsch, blitz, raetsel: { free: raetsel }, forscher }
   };

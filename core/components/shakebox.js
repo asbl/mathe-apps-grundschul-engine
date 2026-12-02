@@ -1,5 +1,6 @@
 /* shakebox.js – Schüttelbox: Box mit n Plättchen und Trennwand. Schütteln verteilt die Plättchen zufällig nach links und rechts.
    Eine Seite (oder die ganze Box) kann abgedeckt werden. Schütteln per Knopf der App oder – falls vorhanden – per Bewegungssensor.
+   W-A4: statt Plättchen auch Bilder (symbole.urff.app, ein Gegenstand pro Bild): Optionen img (Bildadresse) und word (Mehrzahl fürs Vorlesen).
    Schnittstelle nach T3.1: getState, setState, getValue, setInteractive, cover, highlight, animateSolution, on, destroy. */
 (function (g) {
   'use strict';
@@ -13,14 +14,15 @@
     /** zufällige Zerlegung: linke Anzahl 0…n */
     static split(n, rng) { return rng.int(0, n); }
 
-    /** options: { n, left:null (noch nicht geschüttelt), color, rng, interactive:true, motion:true (Bewegungssensor nutzen) } */
+    /** options: { n, left:null (noch nicht geschüttelt), color, rng, interactive:true, motion:true (Bewegungssensor nutzen),
+                   img:null (Bild statt Plättchen), word:null (z. B. „Äpfel“ statt „Plättchen“ in der Ansage) } */
     constructor(container, options) {
-      this.o = Object.assign({ n: 5, left: null, color: '#d0312d', rng: LA.rng.fair, interactive: true, motion: true }, options);
+      this.o = Object.assign({ n: 5, left: null, color: '#d0312d', rng: LA.rng.fair, interactive: true, motion: true, img: null, word: null }, options);
       this.handlers = {};
       this.n = this.o.n; this.left = this.o.left; this.hidden = { left: false, right: false }; this.hl = null;
       this.pos = { left: [], right: [] };
       this.shakes = 0;
-      this.host = LA.h('div', { class: 'sb' });
+      this.host = LA.h('div', { class: 'sb' + (this.o.img ? ' sb-pics' : '') });
       this.live = LA.h('span', { class: 'sr-only', 'aria-live': 'polite' });
       this.pic = LA.h('div', { class: 'sb-pic' });
       this.host.append(this.pic, this.live);
@@ -44,7 +46,9 @@
     place() { this.pos = { left: ShakeBox.places(this.left, this.o.rng), right: ShakeBox.places(this.n - this.left, this.o.rng) }; }
     render() {
       const r = 15, cw = (HALF - 20) / COLS, ch = (H - 30) / ROWS;
-      const dots = (list, x0) => list.map(p => { const c = p % COLS, row = Math.floor(p / COLS), jx = ((p * 7) % 5 - 2) * 1.6, jy = ((p * 11) % 5 - 2) * 1.6; return `<circle class="sb-dot" cx="${x0 + 10 + cw * (c + 0.5) + jx}" cy="${15 + ch * (row + 0.5) + jy}" r="${r}" fill="${this.o.color}" stroke="rgba(0,0,0,.55)" stroke-width="2"/>`; }).join('');
+      const dots = (list, x0) => list.map(p => { const c = p % COLS, row = Math.floor(p / COLS), jx = ((p * 7) % 5 - 2) * 1.6, jy = ((p * 11) % 5 - 2) * 1.6, cx = x0 + 10 + cw * (c + 0.5) + jx, cy = 15 + ch * (row + 0.5) + jy;
+        if (this.o.img) return `<image class="sb-dot sb-img" href="${this.o.img}" x="${cx - 17}" y="${cy - 17}" width="34" height="34" preserveAspectRatio="xMidYMid meet"/>`;
+        return `<circle class="sb-dot" cx="${x0 + 10 + cw * (c + 0.5) + jx}" cy="${15 + ch * (row + 0.5) + jy}" r="${r}" fill="${this.o.color}" stroke="rgba(0,0,0,.55)" stroke-width="2"/>`; }).join('');
       const lid = (side, x0) => (this.hidden[side] ? `<g class="sb-lid sb-lid-${side}"><rect x="${x0 + 4}" y="4" width="${HALF + 2}" height="${H - 8}" rx="8" fill="#8a9299" stroke="#2f3437" stroke-width="3"/><text x="${x0 + 5 + HALF / 2}" y="${H / 2 + 16}" text-anchor="middle" font-size="48" font-weight="700" fill="#fff">?</text></g>` : '');
       const hl = side => (this.hl === side ? `<rect class="sb-hl" x="${side === 'left' ? 6 : W / 2 + 6}" y="6" width="${HALF - 2}" height="${H - 12}" rx="7" fill="none" stroke="#e08a00" stroke-width="6"/>` : '');
       this.pic.innerHTML = `<svg xmlns="${NS}" class="sb-svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
@@ -55,7 +59,8 @@
       </svg>`;
       this.host.classList.toggle('is-unshaken', this.left == null);
       const part = side => (this.hidden[side] ? LA.t('sb.hidden') : String(side === 'left' ? this.left : this.n - this.left));
-      this.live.textContent = this.left == null ? LA.t('sb.live.closed', { n: this.n }) : LA.t('sb.live', { n: this.n, left: part('left'), right: part('right') });
+      const live = this.left == null ? LA.t('sb.live.closed', { n: this.n }) : LA.t('sb.live', { n: this.n, left: part('left'), right: part('right') });
+      this.live.textContent = this.o.word ? live.replace('Plättchen', this.o.word) : live;
     }
 
     /* ----- Schnittstelle T3.1 ----- */

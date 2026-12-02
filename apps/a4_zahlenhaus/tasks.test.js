@@ -13,7 +13,7 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const inRange = (x, max, min) => assert.ok(Number.isInteger(x) && x >= (min == null ? 0 : min) && x <= max, `Zahl ${x} außerhalb ${min == null ? 0 : min}…${max}`);
 /* unabhängige Angabe: erlaubte Hauszahlen je Stufe */
-const HOUSE = { 1: [2, 5], 2: [6, 10], 3: [10, 10], 4: [11, 20], 5: [20, 20] };
+const HOUSE = { 1: [2, 5], 2: [6, 10], 3: [10, 10], 4: [11, 20], 5: [20, 20], 6: [2, 5] };
 const house = (x, level) => inRange(x, HOUSE[level][1], HOUSE[level][0]);
 const sums = (floors, x) => floors.every(f => f[0] + f[1] === x && f[0] >= 0 && f[1] >= 0);
 const uniq = list => new Set(list.map(String)).size === list.length;
@@ -214,6 +214,33 @@ test('Zahlenhaus und Schüttelbox: Rechnen', () => {
   for (let i = 0; i < 11000; i++) { const l = SB.split(10, rng); c[l]++; const p = SB.places(l, rng); assert.strictEqual(new Set(p).size, l); assert.ok(p.every(x => x >= 0 && x < 20)); }
   assert.ok(Math.min(...c) > 800 && Math.max(...c) < 1200, 'jede Zerlegung der 10 kommt beim Schütteln etwa gleich oft');
   assert.strictEqual(SB.places(20, rng).length, 20, 'bis zu 20 Plättchen auf einer Seite');
+});
+
+test('W-A4: Stufe 6 mit Bildern – vor Stufe 1, vorgelesen, ein Gegenstand pro Bild, Texte ohne „Plättchen“', () => {
+  const lv = LA.engine.orderedLevels(manifest);
+  assert.deepStrictEqual(lv.map(l => l.id), [6, 1, 2, 3, 4, 5], 'Stufe 6 steht vor Stufe 1');
+  assert.strictEqual(lv[0].vorlesen, true);
+  for (const id of manifest.symbole) assert.ok(LA.app.BILD[id], 'Mehrzahl für ' + id);
+  assert.deepStrictEqual(manifest.symbole.slice().sort(), Object.keys(LA.app.BILD).sort());
+  const ord = manifest.modes.find(m => m.id === 'ordnen');
+  assert.ok(!ord.levels.includes(6), 'kein Ordnen in Stufe 6');
+  for (const m of ['schuetteln', 'versteckt']) {
+    const rng = LA.rng.mulberry32(66), seen = new Set();
+    for (let i = 0; i < 2000; i++) {
+      const t = M[m].generate(6, 'F', rng), w = LA.app.BILD[t.data.sym];
+      assert.ok(w, 'Bild gewählt'); seen.add(t.data.sym);
+      for (const x of [t.prompt].concat(t.hints.map(h => h.text))) assert.ok(!/Plättchen/.test(x), 'Bildtext ohne Plättchen: ' + x);
+      if (m === 'versteckt' || t.hints[0].text.includes('Zähle')) assert.ok((t.prompt + t.hints[0].text).includes(w), 'Gegenstand wird genannt');
+    }
+    assert.strictEqual(seen.size, manifest.symbole.length, 'alle Bilder kommen vor');
+    const t1 = M[m].generate(1, 'F', LA.rng.mulberry32(3));
+    assert.ok(!t1.data.sym, 'Stufe 1 bleibt bei Plättchen');
+  }
+});
+
+test('W-A4: Ordnen nie mit Hauszahl 2 (zu wenig Zerlegungen)', () => {
+  const rng = LA.rng.mulberry32(2);
+  for (const lp of ['F', 'S', 'Fuchs']) for (let i = 0; i < 3000; i++) assert.ok(M.ordnen.generate(1, lp, rng).data.n >= 3);
 });
 
 test('Leitner-Kartei für den Blitz: sofort und schnell → weiter, falsch → Fach 1', () => {
