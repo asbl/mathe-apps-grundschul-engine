@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/numberline.js'].forEach(f => require(path.join(root, 'core', f)));
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/numberline.js', 'components/zahlbilder.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, NL = LA.NumberLine, M = LA.app.modes;
 const N = 10000;
@@ -14,24 +14,35 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const zr = id => manifest.levels.find(l => l.id === id).zr;
 const inRange = (x, max, min) => assert.ok(Number.isInteger(x) && x >= (min == null ? 0 : min) && x <= max, `Zahl ${x} außerhalb ${min == null ? 0 : min}…${max}`);
 /* unabhängige Angaben zum Strahl je Stufe: [kleinste Zahl, größte Zahl, Strichabstand, beschriftete Zahlen im Abstand] */
-const LINE = { 1: [0, 10, 1, 5], 2: [0, 20, 1, 5], 3: [0, 100, 1, 10], 4: [0, 100, 1, 50], 5: [0, 1000, 10, 100] };
-const lineOf = (level, d) => (level === 6 ? [d.cfg.min, d.cfg.min + 20, 1, 10] : LINE[level]);
+const LINE = { 1: [0, 10, 1, 5], 2: [0, 20, 1, 5], 3: [0, 100, 1, 10], 4: [0, 100, 1, 50], 5: [0, 1000, 10, 100], 8: [0, 10000, 100, 1000], 9: [0, 100000, 1000, 10000], 10: [0, 1000000, 10000, 100000] };
+const lineOf = (level, d) => (level === 6 ? [d.cfg.min, d.cfg.min + 20, 1, 10] : level === 11 ? [d.cfg.min, d.cfg.min + 20 * d.step, d.step, 10 * d.step] : LINE[level]);
 
 function onLine(t, level) {
   const d = t.data, [lo, hi, u, lab] = lineOf(level, d);
   assert.deepStrictEqual([d.cfg.min, d.cfg.max, d.cfg.unit], [lo, hi, u], 'Strahl passt zur Stufe');
   if (level === 6) { assert.strictEqual(lo % 10, 0); inRange(lo, 980, 100); }
+  if (level === 11) { assert.ok([1, 10, 100, 1000, 10000].includes(d.step)); assert.ok(lo > 0 && lo % (10 * d.step) === 0 && hi <= 1000000, 'Ausschnitt ohne Nullpunkt, höchstens bis 1 000 000'); }
+  if (level >= 8 && level <= 11) {                       // Fehlercodes große Zahlen (unabhängig nachgerechnet)
+    const mod = t.answerType === 'number' ? (a => M.ablesen.check(t, a)) : (a => M.setzen.check(t, { pos: a }));
+    assert.strictEqual(mod(d.n + u).errorCode, 'Z±1');
+    const sn = String(d.n), zi = sn.indexOf('0', 1);
+    if (zi > 0) assert.strictEqual(mod(Number(sn.slice(0, zi) + sn.slice(zi + 1))).errorCode, 'STELLE_FEHLT', 'Null-Stelle vergessen: ' + sn);
+    if (t.answerType !== 'number') { assert.ok(mod(d.n + u / 2).ok, 'Toleranz: halbe Schrittweite'); assert.ok(!mod(d.n + u).ok); }
+    for (const x of [d.vars.n, d.vars.base]) if (Number(LA.unfmt(x)) >= 10000) assert.ok(/\u202F/.test(x), 'Q1: große Zahl mit schmalem Leerzeichen');
+  }
   inRange(d.n, hi - u, lo + u); assert.strictEqual(d.n % u, 0, 'Zahl liegt auf einem Strich');
   assert.ok(d.n % lab !== 0, 'Zahl ist am Strahl nicht beschriftet');
   assert.strictEqual(d.base, d.n - d.n % lab); assert.strictEqual(d.base + d.rest, d.n);
   const hops = LA.app.hopsTo(d.base, d.n, u);
   assert.strictEqual(hops.length ? hops[hops.length - 1][1] : d.base, d.n, 'Sprünge der Hilfe enden auf der Zahl');
   hops.forEach((h, i) => { assert.ok(h[1] > h[0] && (h[1] - h[0]) % u === 0); if (i) assert.strictEqual(h[0], hops[i - 1][1]); });
-  return hi <= 20 ? d.n : d.n % 7;
+  return hi <= 20 ? d.n : level === 11 ? 's' + d.step + (d.n / u) % 3 : (d.n / u) % 7;
 }
 const VERIFY = {
   ablesen(t, level) { assert.strictEqual(t.solution, t.data.n); return onLine(t, level); },
-  setzen(t, level) { assert.strictEqual(t.solution, t.data.n); assert.ok(!M.setzen.check(t, { pos: null }).ok, 'ohne gesetztes Kärtchen nicht richtig'); return onLine(t, level); },
+  setzen(t, level) {
+    if (level === 12) { const d = t.data; inRange(d.n, 10, 1); assert.ok(d.pic && d.cfg.mode === 'row' && d.cfg.max === 10 && d.cfg.labels === 'major', 'Zahlenreihe bis 10, alle Zahlen beschriftet'); assert.strictEqual(t.solution, d.n); return d.n; }
+    assert.strictEqual(t.solution, t.data.n); assert.ok(!M.setzen.check(t, { pos: null }).ok, 'ohne gesetztes Kärtchen nicht richtig'); return onLine(t, level); },
   nachbarn(t, level) {
     const d = t.data, max = zr(level); inRange(d.n, max - 1, 1);
     const step = t.kind === 'zahl' ? 1 : t.kind === 'zehner' ? 10 : 100;
@@ -40,12 +51,24 @@ const VERIFY = {
     if (level === 2) assert.strictEqual(t.kind, 'zahl'); if (level === 3) assert.notStrictEqual(t.kind, 'hunderter');
     return t.kind + (d.n % 5);
   },
+  nachbarng(t, level) {
+    const d = t.data, max = zr(level), step = { tausender: 1000, zehntausender: 10000, hunderttausender: 100000 }[t.kind];
+    inRange(d.n, max - 1, step + 1); assert.ok(d.n % step !== 0);
+    const lo = Math.floor(d.n / step) * step; assert.deepStrictEqual(t.solution, [[lo, lo + step]]);
+    if (level === 8) assert.strictEqual(t.kind, 'tausender'); if (level === 9) assert.notStrictEqual(t.kind, 'hunderttausender');
+    assert.strictEqual(M.nachbarng.check(t, [[lo + step, lo]]).errorCode, 'NACHBAR_RICHTUNG');
+    if (step > 1000) { const s2 = step / 10, l2 = Math.floor(d.n / s2) * s2; if (l2 !== lo && l2 < d.n) assert.strictEqual(M.nachbarng.check(t, [[l2, l2 + s2]]).errorCode, 'SKALA_GROSS'); }
+    if (lo > 0) assert.strictEqual(M.nachbarng.check(t, [[lo / 10, lo + step]]).errorCode, 'STELLE_FEHLT');
+    return t.kind + (Math.floor(d.n / step) % 5);      // nach dem unteren Nachbarn
+  },
   ordnen(t, level) {
-    const d = t.data, [lo, hi, u] = LINE[level];
-    assert.strictEqual(d.vals.length, 5); assert.strictEqual(new Set(d.vals).size, 5);
+    const d = t.data, [lo, hi, u] = level === 12 ? [1, 10, 1] : LINE[level], k = d.vals.length;
+    if (level === 12) { assert.ok(d.pic && (k === 3 || k === 4), 'drei oder vier Bildkarten'); const s = t.solution; for (let i = 1; i < k; i++) assert.ok(s[i] - s[i - 1] >= 2, 'Bildkarten überlappen nicht'); }
+    else assert.strictEqual(k, 5);
+    assert.strictEqual(new Set(d.vals).size, k);
     for (const v of d.vals) { inRange(v, hi, lo); assert.strictEqual(v % u, 0); }
     assert.deepStrictEqual(t.solution, d.vals.slice().sort((x, y) => x - y));
-    const s = t.solution; for (let i = 1; i < 5; i++) assert.ok((s[i] - s[i - 1]) / (hi - lo) >= 0.065, 'Kärtchen liegen weit genug auseinander');
+    const s = t.solution; for (let i = 1; i < k; i++) assert.ok((s[i] - s[i - 1]) / (hi - lo) >= 0.065, 'Kärtchen liegen weit genug auseinander');
     return s.reduce((p, q) => p + q, 0) / u % 7;                 // Klasse: Kartensatz (Summe), nicht die kleinste Zahl
   },
   schritte(t, level, lp) {
@@ -97,7 +120,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { ablesen: 'lage', setzen: 'lage', nachbarn: 'nachbarn', ordnen: 'nachbarn', schritte: 'schritte', springen: 'schritte', schaetzen: 'schaetzen', raetsel: 'schaetzen', forscher: 'forschen' };
+const COMP = { nachbarng: 'nachbarn', ablesen: 'lage', setzen: 'lage', nachbarn: 'nachbarn', ordnen: 'nachbarn', schritte: 'schritte', springen: 'schritte', schaetzen: 'schaetzen', raetsel: 'schaetzen', forscher: 'forschen' };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -194,7 +217,7 @@ test('Prüffunktionen: Fehlertypen', () => {
   // Forscher
   t = find('forscher', 6, 'Fuchs', x => x.kind === 'schritt' && x.data.d === 20 && x.data.m === 3);
   assert.deepStrictEqual([20, 60, 10, 21, 30].map(a => code(M.forscher.check(t, a))), [true, 'SKALA', 'SKALA', 'Z±1', null]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NACHBAR_RICHTUNG', 'SKALA', 'Z±1', 'GROESSER_KLEINER'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NACHBAR_RICHTUNG', 'SKALA', 'Z±1', 'GROESSER_KLEINER', 'SKALA_GROSS', 'STELLE_FEHLT'].includes(c));
 });
 
 test('Zahlenstrahl: Striche, Einrasten, Sprünge', () => {
@@ -212,6 +235,15 @@ test('Zahlenstrahl: Striche, Einrasten, Sprünge', () => {
   assert.deepStrictEqual([NL.jumpLabel({ from: 47, to: 77 }), NL.jumpLabel({ from: 72, to: 68 })], ['+30', '−4']);
   assert.deepStrictEqual(LA.app.hopsTo(300, 380, 10), [[300, 350], [350, 360], [360, 370], [370, 380]]);
   assert.deepStrictEqual(LA.app.hopsTo(50, 77, 1).map(h => h[1] - h[0]), [10, 10, 5, 1, 1]);
+});
+
+test('W-A5 Stufe 12 (s0): Bildkarten bis 10 – erste Stufe, vorgelesen, nur bei Setzen und Ordnen', () => {
+  const lv = LA.engine.orderedLevels(manifest);
+  assert.strictEqual(lv[0].id, 12); assert.strictEqual(lv[0].vorlesen, true);
+  assert.deepStrictEqual(manifest.modes.filter(m => m.levels.includes(12)).map(m => m.id), ['setzen', 'ordnen']);
+  const rng = LA.rng.mulberry32(8), seen = new Set();
+  for (let i = 0; i < 3000; i++) seen.add(M.setzen.generate(12, 'F', rng).data.n);
+  assert.deepStrictEqual([...seen].sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'alle Zahlen 1 bis 10 kommen vor');
 });
 
 console.log(n + ' Tests bestanden (a5_zahlenstrahl).');

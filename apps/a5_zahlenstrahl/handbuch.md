@@ -13,6 +13,8 @@ Ein Pfeil zeigt auf eine Stelle; das Kind tippt die Zahl ein. Je nach Stufe sind
 ## Übung: setzen
 Ein Zahlkärtchen wird an die richtige Stelle gezogen oder getippt und rastet am Strich ein. Das Gegenstück zum Ablesen: Die Zahl wird in die Lage übersetzt.
 
+Zum Einstieg in Klasse 1 gibt es die Stufe „Zahlenreihe bis 10 mit Bildkarten“: Auf der Karte steht keine Zahl, sondern ein Würfelbild (ab 7 als Fünf und Rest). Das Kind bestimmt die Anzahl und legt die Karte an die passende Zahl der Zahlenreihe. So verbindet es Menge, Zahlwort und Lage in der Reihe. Aufträge und Hilfen werden vorgelesen. Beim Ordnen liegen drei oder vier Bildkarten bereit.
+
 ## Übung: nachbarn
 Vorgänger und Nachfolger, Nachbarzehner oder Nachbarhunderter einer Zahl: „_ < 22 < _“. Nachbarzahlen sind Grundlage für das Runden und Überschlagen und für die Orientierung im Zahlenraum.
 
@@ -33,6 +35,9 @@ Ein Partnerspiel: Kind A wählt verdeckt eine Zahl (oder die App wählt), Kind B
 
 ## Übung: raetsel
 Zahlenrätsel mit genau einer Lösung, zum Beispiel: „Ich liege zwischen 800 und 900, bin eine Zehnerzahl, bin kleiner als 860 und größer als 840.“ Die Kinder verknüpfen mehrere Bedingungen und lesen genau. Das schult auch das Textverständnis.
+
+## Übung: nachbarng
+Nachbarzahlen bei großen Zahlen für Klasse 4: Zwischen welchen Tausender-, Zehntausender- oder Hunderttausenderzahlen liegt eine Zahl? Der Strahl bis 10 000, 100 000 oder 1 000 000 zeigt die Lage. Die Übung bereitet das Runden vor (A12). Dazu gehören die Stufen 8 bis 11 beim Ablesen und Setzen: große Strahlen mit Zoom und Ausschnitte ohne Nullpunkt, bei denen die Kinder die Skala selbst erschließen.
 
 ## Übung: forscher
 Strahl-Detektiv mit Ausschnitten, auf denen nur zwei Zahlen stehen: Welche Zahl steht am Pfeil? Wie groß ist ein Schritt? Welche Zahlen stehen genau an einem Strich? Die Kinder erschließen die Skalierung und begründen ihre Schlüsse.

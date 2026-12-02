@@ -37,3 +37,5 @@
 .nl-card.is-active{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .16rem var(--star); }
 @keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.nl-card.is-pic{ display:inline-flex; align-items:center; justify-content:center; padding:.3rem .45rem; }
+.nl-card.is-pic svg{ display:block; height:2.9rem; width:auto; }

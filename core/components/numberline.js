@@ -41,7 +41,7 @@
       this.handlers = {};
       this.view = (this.o.view || [this.o.min, this.o.max]).slice();
       this.marks = {};            // id → Wert (gesetzte Kärtchen)
-      this.cards = [];            // [{id, label}] für das Werkzeug 'cards'/'pick'
+      this.cards = [];            // [{id, label, pic?, picAspect?}] für das Werkzeug 'cards'/'pick'; pic = SVG-Text einer Bildkarte (W-A5), picAspect = Breite/Höhe
       this.active = null;
       this.jumps = [];
       this.pointerMark = null;    // Pfeil „Welche Zahl?“
@@ -91,11 +91,20 @@
     }
     labelled(v, kind) {
       const L = this.o.labels, [a, b] = this.view;
+      if (this.extraLabels && this.labW && !this.row && (kind === 'major' || kind === 'mid')) {      // Hilfe bei großen Zahlen: so viel beschriften, wie Platz ist
+        const px = (W - 2 * PAD) / ((b - a) / this.unit);
+        return kind === 'mid' ? 5 * px >= this.labW : this.labEvery <= 1 || Math.round(v / (10 * this.unit)) % this.labEvery === 0;
+      }
       if (this.extraLabels && (this.row || kind === 'major' || kind === 'mid')) return true;      // Hilfe: Zwischenstriche beschriften (Zahlenreihe: alle Zahlen)
       if (L === 'none') return false;
       if (Array.isArray(L)) return L.includes(v);
       if (L === 'ends') return v === this.o.min || v === this.o.max;
-      if (this.o.zoom && kind !== 'major') { const px = (W - 2 * PAD) / ((b - a) / this.unit); return kind === 'mid' ? px >= 17 : px >= 46; }     // gezoomt: feinere Beschriftung, wenn Platz ist
+      if (this.o.zoom && kind !== 'major') {                 // gezoomt: feinere Beschriftung, wenn Platz ist
+        const px = (W - 2 * PAD) / ((b - a) / this.unit);
+        if (this.labW) return kind === 'mid' ? 5 * px >= this.labW : px >= this.labW;      // große Zahlen (W-A5): Platz nach Beschriftungsbreite
+        return kind === 'mid' ? px >= 17 : px >= 46;
+      }
+      if (this.labEvery > 1 && kind === 'major') return Math.round(v / (10 * this.unit)) % this.labEvery === 0;       // große Zahlen: nur jede 2. bzw. 5. Hauptmarke
       return kind === 'major';
     }
 
@@ -110,16 +119,23 @@
           if (this.labelled(v, v % 10 === 0 ? 'major' : v % 5 === 0 ? 'mid' : 'minor') || this.o.labels === 'major') s += `<text class="nl-num nl-rownum" x="${this.x(v)}" y="${YL + 9}" style="font-size:${Math.min(30, w * 0.62)}px">${v}</text>`;
         }
       } else {
+        // W-A5: ab fünfstelligen Zahlen wird nach der Breite der Beschriftung ausgedünnt, damit sich nichts überlappt (Abnahme)
+        this.labW = this.labEvery = 0;
+        if (Math.max(Math.abs(a), Math.abs(b)) >= 10000) {
+          this.labW = LA.fmt(Math.round(b)).length * 17 + 14;
+          const majorPx = (W - 2 * PAD) / ((b - a) / (10 * u));
+          this.labEvery = [1, 2, 5, 10].find(k => majorPx * k >= this.labW) || 10;
+        }
         s += `<line class="nl-axis" x1="${PAD - 26}" x2="${W - PAD + 18}" y1="${YL}" y2="${YL}"/><path class="nl-arrow" d="M${W - PAD + 30} ${YL}l-16 -9v18z"/>`;
         const tight = (W - 2 * PAD) / ((b - a) / u) * 5 < 64 && !this.o.plainTicks;
         if (this.o.ticks) for (const t of (this.o.plainTicks ? NumberLine.plainTicks(this.o.min, b, this.o.unit) : NumberLine.ticks(a, b, u))) {
           const len = t.kind === 'major' ? 24 : t.kind === 'mid' ? 16 : 9, x = this.x(t.v);
           s += `<line class="nl-tick nl-${t.kind}" x1="${x}" x2="${x}" y1="${YL - len}" y2="${YL + len}"/>`;
           // eng stehende Zwischenbeschriftung (z. B. Fünfziger am Strahl bis 1000) steht über dem Strahl, damit sich nichts überlappt
-          if (this.labelled(t.v, t.kind)) s += `<text class="nl-num${t.kind === 'major' ? '' : ' nl-small'}" x="${x}" y="${t.kind !== 'major' && tight ? YL - 30 : YL + 52}">${t.v}</text>`;
+          if (this.labelled(t.v, t.kind)) s += `<text class="nl-num${t.kind === 'major' ? '' : ' nl-small'}" x="${x}" y="${t.kind !== 'major' && tight ? YL - 30 : YL + 52}">${LA.fmt(t.v)}</text>`;
         } else for (const v of (Array.isArray(this.o.labels) ? this.o.labels : [this.o.min, this.o.max])) {
           const x = this.x(v);
-          s += `<line class="nl-tick nl-major" x1="${x}" x2="${x}" y1="${YL - 24}" y2="${YL + 24}"/><text class="nl-num" x="${x}" y="${YL + 52}">${v}</text>`;
+          s += `<line class="nl-tick nl-major" x1="${x}" x2="${x}" y1="${YL - 24}" y2="${YL + 24}"/><text class="nl-num" x="${x}" y="${YL + 52}">${LA.fmt(v)}</text>`;
         }
       }
       // Sprungbögen: größerer Sprung = breiterer und höherer Bogen
@@ -130,7 +146,13 @@
       });
       // gesetzte Kärtchen und Marken
       for (const id of Object.keys(this.marks)) {
-        const c = this.cards.find(k => k.id === id) || { label: '' }, x = this.x(this.marks[id]), y = YL - (this.row ? 46 : 30), lab = String(c.label), w = Math.max(44, 18 + lab.length * 17);
+        const c = this.cards.find(k => k.id === id) || { label: '' }, x = this.x(this.marks[id]), y = YL - (this.row ? 46 : 30), lab = typeof c.label === 'number' ? LA.fmt(c.label) : String(c.label), w = Math.max(44, 18 + lab.length * 17);
+        if (c.pic) {                                         // Bildkarte: Bild statt Zahl auf der Fahne
+          const ph = 54, pw = ph * (c.picAspect || 1), bw = pw + 10;
+          s += `<g class="nl-flag is-pic${this.active === id ? ' is-active' : ''}${c.cls ? ' ' + c.cls : ''}" data-id="${id}"><line x1="${x}" x2="${x}" y1="${y}" y2="${YL - (this.row ? 30 : 0)}"/><rect x="${x - bw / 2}" y="${y - ph - 10}" width="${bw}" height="${ph + 10}" rx="8"/>` +
+            c.pic.replace('<svg ', `<svg x="${x - pw / 2}" y="${y - ph - 5}" width="${pw}" height="${ph}" `) + '</g>';
+          continue;
+        }
         s += `<g class="nl-flag${this.active === id ? ' is-active' : ''}${c.cls ? ' ' + c.cls : ''}" data-id="${id}"><line x1="${x}" x2="${x}" y1="${y}" y2="${YL - (this.row ? 30 : 0)}"/><rect x="${x - w / 2}" y="${y - 40}" width="${w}" height="40" rx="8"/><text x="${x}" y="${y - 11}">${lab}</text></g>`;
       }
       if (this.pointerMark != null) { const x = this.x(this.pointerMark); s += `<g class="nl-pointer"><path d="M${x} ${YL - (this.row ? 36 : 28)}l-13 -26h26z"/><text x="${x}" y="${YL - (this.row ? 70 : 62)}">?</text></g>`; }
@@ -148,7 +170,7 @@
     renderTray() {
       const open = this.cards.filter(c => !(c.id in this.marks));
       this.tray.replaceChildren(...open.map(c => {
-        const b = LA.h('button', { type: 'button', class: 'nl-card' + (this.active === c.id ? ' is-active' : ''), text: String(c.label), 'data-id': c.id, 'aria-pressed': String(this.active === c.id) });
+        const b = LA.h('button', { type: 'button', class: 'nl-card' + (c.pic ? ' is-pic' : '') + (this.active === c.id ? ' is-active' : ''), text: c.pic ? null : String(c.label), html: c.pic || null, 'aria-label': c.pic ? c.picLabel || String(c.label) : null, 'data-id': c.id, 'aria-pressed': String(this.active === c.id) });
         // Ziehen aus der Ablage: Bewegung und Loslassen werden am Fenster verfolgt (die Ablage wird beim Setzen neu aufgebaut)
         b.addEventListener('pointerdown', e => {
           if (!this.o.interactive || this.dragCard) return;
@@ -265,7 +287,9 @@
       this.view = [a, a + span];
       if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); this.emit('view', this.view.slice()); });
     }
-    zoomBy(factor, center) { const [a, b] = this.view, c = center == null ? (a + b) / 2 : center, span = (b - a) / factor; this.setView(c - (c - a) / (b - a) * span, c - (c - a) / (b - a) * span + span); }
+    /** Zoomen um einen festen Punkt (Finger-Mittelpunkt, Mauszeiger): erst die Breite begrenzen, dann um den Punkt legen, damit er stehen bleibt */
+    zoomBy(factor, center) { const [a, b] = this.view, c = center == null ? (a + b) / 2 : center, span = this.spanClamp((b - a) / factor), k = (c - a) / (b - a); this.setView(c - k * span, c - k * span + span); }
+    spanClamp(span) { const { min, max } = this.o; return LA.clamp(span, Math.min(max - min, this.o.minSpan || 10), max - min); }
 
     /** Welcher Bogen liegt unter dem Punkt? (oberhalb des Strahls, nahe an der Bogenlinie oder ihrer Beschriftung) – sonst -1 */
     jumpAt(p) {
@@ -314,7 +338,7 @@
       if (Math.abs(p.x - gs.x0) > 6) gs.moved = true;
       if (this.pinch && this.pointers.size >= 2) {
         const [p1, p2] = [...this.pointers.values()], d = Math.abs((p1.cxNow != null ? p1.cxNow : p1.cx) - (p2.cxNow != null ? p2.cxNow : p2.cx)) || 1;
-        const [a, b] = this.pinch.view, span = (b - a) * this.pinch.d / d, c = this.pinch.c;
+        const [a, b] = this.pinch.view, span = this.spanClamp((b - a) * this.pinch.d / d), c = this.pinch.c;
         return this.setView(c - (c - a) / (b - a) * span, c - (c - a) / (b - a) * span + span);
       }
       if (gs.kind === 'place') this.setMark(this.active, this.snapAt(p), true);

@@ -9,8 +9,19 @@
   "range.20": "Zahlenreihe bis 20",
   "range.100": "Strahl bis 100",
   "range.1000": "Strahl bis 1000",
+  "range.10000": "bis 10 000",
+  "range.1000000": "bis 1 000 000",
+  "ng.p.tausender": "Zwischen welchen Tausenderzahlen liegt {n}?",
+  "ng.p.zehntausender": "Zwischen welchen Zehntausenderzahlen liegt {n}?",
+  "ng.p.hunderttausender": "Zwischen welchen Hunderttausenderzahlen liegt {n}?",
+  "ng.h1.tausender": "Schau auf die Tausenderstelle. Die Nachbartausender enden auf 000.",
+  "ng.h1.zehntausender": "Schau auf die Zehntausenderstelle. Die Nachbarzehntausender enden auf 0000.",
+  "ng.h1.hunderttausender": "Schau auf die Hunderttausenderstelle. Die Nachbarhunderttausender enden auf 00000.",
+  "ng.ok.tausender": "Richtig. {lo} und {hi} sind die Nachbartausender von {n}.",
+  "ng.ok.zehntausender": "Richtig. {lo} und {hi} sind die Nachbarzehntausender von {n}.",
+  "ng.ok.hunderttausender": "Richtig. {lo} und {hi} sind die Nachbarhunderttausender von {n}.",
+  "res.nachbarng.3": "Stark! Du findest Nachbarn auch bei großen Zahlen.",
   "free.hint": "Ziehe von einer Zahl zur anderen. So zeichnest du einen Sprung. Tippe auf einen Bogen, um ihn zu löschen.",
-
   "ab.p": "Welche Zahl steht am Pfeil?",
   "ab.h1.row": "Schau auf die farbigen Kästchen. Zähle von {base} weiter.",
   "ab.h1": "Schau auf die langen Striche. Zähle von {base} weiter.",
@@ -18,13 +29,11 @@
   "ab.h2.on": "Der Pfeil zeigt genau auf {n}.",
   "ab.ok": "Richtig. Von {base} noch {rest} weiter: {n}.",
   "ab.ok.on": "Richtig. Das ist {n}.",
-
   "se.p": "Setze das Kärtchen {n} an die richtige Stelle.",
   "se.h1.row": "Suche erst die {base}. Dann geht es noch {rest} weiter.",
   "se.h1": "Suche erst die {base} am langen Strich. Dann noch {rest} weiter.",
   "se.h2": "Von {base} noch {rest} weiter. Dort ist {n}.",
   "se.ok": "Richtig. Dort ist {n}.",
-
   "nb.p.zahl": "Welche Zahlen sind die Nachbarn von {n}?",
   "nb.p.zehner": "Zwischen welchen Zehnerzahlen liegt {n}?",
   "nb.p.hunderter": "Zwischen welchen Hunderterzahlen liegt {n}?",
@@ -35,12 +44,10 @@
   "nb.ok.zahl": "Richtig. {lo} ist der Vorgänger und {hi} der Nachfolger von {n}.",
   "nb.ok.zehner": "Richtig. {lo} und {hi} sind die Nachbarzehner von {n}.",
   "nb.ok.hunderter": "Richtig. {lo} und {hi} sind die Nachbarhunderter von {n}.",
-
   "or.p": "Setze alle Kärtchen an die richtige Stelle.",
   "or.h1": "Beginne mit der kleinsten Zahl. Sie liegt am weitesten links.",
   "or.h2": "So liegen die Zahlen der Größe nach: {list}.",
   "or.ok": "Richtig. Der Größe nach: {list}.",
-
   "sc.p.vor": "Zähle in {step}er-Schritten weiter.",
   "sc.p.rueck": "Zähle in {step}er-Schritten rückwärts.",
   "sc.h1.vor": "Immer {step} weiter. Nach {last} kommt {next}.",
@@ -48,7 +55,6 @@
   "sc.h2": "Die Schritte sind: {list}.",
   "sc.ok.vor": "Richtig. Immer {step} weiter: {list}.",
   "sc.ok.rueck": "Richtig. Immer {step} zurück: {list}.",
-
   "sp.p.plus": "Springe von {a} um {b} weiter. Zeichne die Sprünge.",
   "sp.p.minus": "Springe von {a} um {b} zurück. Zeichne die Sprünge.",
   "sp.p3.plus": "Der Strahl hat keine Zahlen. Start ist {a}. Wo landest du?",
@@ -61,7 +67,6 @@
   "sp.ok.1": "Richtig. {a} {op} {b} = {s}. Du bist mit einem Sprung angekommen.",
   "sp.ok.n": "Richtig. {a} {op} {b} = {s}. Du bist mit {k} Sprüngen angekommen.",
   "sp.ok.p3": "Richtig. {steps}",
-
   "sz.p": "Wo ist ungefähr {n}? Tippe auf den Strahl.",
   "sz.h1": "Die Mitte ist {mid}. Liegt {n} links oder rechts davon?",
   "sz.h2": "Hier ungefähr liegt {n}.",
@@ -69,7 +74,6 @@
   "sz.ok.0": "Genau getroffen!",
   "sz.ok.2": "Gut geschätzt. Du warst {d} daneben.",
   "sz.ok.3": "Du warst {d} daneben. Schau: Hier liegt {n}.",
-
   "rz.p": "Welche Zahl bin ich?",
   "rz.c.between": "Ich liege zwischen {A} und {B}.",
   "rz.c.gerade": "Ich bin gerade.",
@@ -81,7 +85,6 @@
   "rz.h1": "Lies einen Hinweis nach dem anderen. Welche Zahlen bleiben übrig?",
   "rz.h2": "Nur {n} passt zu allen Hinweisen.",
   "rz.ok": "Richtig. Nur {n} passt zu allen Hinweisen.",
-
   "fo.pfeil.p": "Am Strahl stehen nur {p} und {q}. Welche Zahl steht am Pfeil?",
   "fo.schritt.p": "Am Strahl stehen nur {p} und {q}. Wie groß ist ein Schritt von Strich zu Strich?",
   "fo.h1": "Von {p} bis {q} sind es {m} Schritte. Zusammen sind das {diff}.",
@@ -101,7 +104,6 @@
   "fo.mitte.h1": "Von {p} bis {q} sind es {diff}. Die Hälfte davon ist {half}.",
   "fo.mitte.h2": "{p} + {half} = {n}. Das ist die Mitte.",
   "fo.mitte.ok": "Richtig. {n} ist von {p} und von {q} gleich weit weg: je {half}.",
-
   "vs.set": "Kind {p}: Tippe auf deine Zahl. Kind {q} schaut weg.",
   "vs.hide": "Verstecken",
   "vs.app": "Die App wählt",
@@ -112,7 +114,6 @@
   "vs.found": "Gefunden! Es ist {n}. Du hast {k} Versuche gebraucht.",
   "vs.found.1": "Gefunden! Es ist {n}. Beim ersten Versuch!",
   "vs.again": "Noch einmal",
-
   "res.ablesen.3": "Stark! Du liest Zahlen am Strahl sicher ab.",
   "res.setzen.3": "Stark! Du findest jede Zahl am Strahl.",
   "res.nachbarn.3": "Stark! Du kennst die Nachbarn.",
@@ -121,5 +122,11 @@
   "res.springen.3": "Stark! Du rechnest mit Sprüngen.",
   "res.schaetzen.3": "Du hast geschätzt. Mit der Mitte als Hilfe wirst du immer genauer.",
   "res.raetsel.3": "Stark! Du löst Zahlenrätsel Schritt für Schritt.",
-  "res.forscher.3": "Stark geforscht! Du findest die Schritte am Strahl heraus."
+  "res.forscher.3": "Stark geforscht! Du findest die Schritte am Strahl heraus.",
+  "pic.card": "Bildkarte mit {n} Augen",
+  "se.p.b": "Lege die Bildkarte an die passende Zahl.",
+  "se.h1.b": "Zähle die Augen auf der Karte. Suche dann die Zahl.",
+  "se.h2.b": "Es sind {n} Augen. Die Karte gehört an die {n}.",
+  "or.p.b": "Lege alle Bildkarten an die passende Zahl.",
+  "or.h1.b": "Zähle bei jeder Karte die Augen. Die kleinste Zahl liegt links."
 }

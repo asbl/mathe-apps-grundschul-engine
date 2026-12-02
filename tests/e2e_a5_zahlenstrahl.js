@@ -33,7 +33,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zahlenstrahl erkunden', 'Zahl ablesen', 'Zahl setzen', 'Nachbarn', 'Ordnen', 'Schritte zählen', 'Springen = Rechnen', 'Schätzstrahl', 'Zahlen-Versteck', 'Welche Zahl ist gemeint?'], 'Standard: 10 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zahlenstrahl erkunden', 'Zahl ablesen', 'Zahl setzen', 'Nachbarn', 'Ordnen', 'Schritte zählen', 'Springen = Rechnen', 'Schätzstrahl', 'Zahlen-Versteck', 'Welche Zahl ist gemeint?', 'Nachbarzahlen groß'], 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Strahl-Detektiv'), 'Fuchs: Strahl-Detektiv');
@@ -193,6 +193,35 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'ordnen_richtig');
   await confirm(page); await finishRound(page);
 
+  section('W-A5 Stufe 12 (s0): Zahlenreihe bis 10 mit Bildkarten');
+  await start(page, '?embed=1&profil=S&modus=setzen&stufe=12&seed=3');
+  t = await task(page);
+  eq([await page.locator('.prompt').first().textContent(), await page.locator('.nl-card.is-pic svg.zb-dice').count(), await page.locator('.nl-card').getAttribute('aria-label')],
+    ['Lege die Bildkarte an die passende Zahl.', 1, `Bildkarte mit ${t.solution} Augen`], 'Bildkarte (Würfelbild) statt Zahlkärtchen');
+  eq(await page.locator('.nl-rownum').count(), 11, 'alle Zahlen 0 bis 10 stehen in der Reihe');
+  if (full) await shotAll(page, 's0_setzen');
+  const pc = await page.locator('.nl-card').boundingBox(), pg = await at(page, t.solution);
+  await page.mouse.move(pc.x + pc.width / 2, pc.y + pc.height / 2); await page.mouse.down(); await page.mouse.move(pg.x, pg.y - 20, { steps: 6 }); await page.mouse.move(pg.x, pg.y, { steps: 3 }); await page.mouse.up();
+  eq([await F(page, 'f.marks.c'), await page.locator('.nl-flag.is-pic svg').count()], [t.solution, 1], 'Bildkarte per Ziehen an die Zahl gelegt, Bild auf der Fahne');
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'richtig gelegt');
+  await confirm(page);
+  await start(page, '?embed=1&profil=S&modus=ordnen&stufe=12&seed=5');
+  t = await task(page);
+  eq(await page.locator('.nl-card.is-pic').count(), t.data.vals.length, 'Bildkarten zum Ordnen');
+  ok(t.data.vals.length === 4 && t.data.vals.every(v => v >= 1 && v <= 10), 'vier Karten mit 1 bis 10');
+  for (const v of t.data.vals) await clickAt(page, v);
+  if (full) await shotAll(page, 's0_ordnen');
+  const flags = await page.locator('.nl-flag.is-pic > rect').evaluateAll(r => r.map(e => e.getBoundingClientRect()).sort((a, b) => a.left - b.left));
+  ok(flags.every((r, i) => !i || r.left >= flags[i - 1].right - 1), 'gelegte Bildkarten überlappen nicht');
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig. Der Größe nach:'), 'alle Bildkarten richtig gelegt');
+  await confirm(page);
+  await page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await page.locator('.top .help').click();
+  ok((await page.evaluate(() => window.__said)).length > 0, 'Stufe 12 liest Hilfen vor (auch ohne Nichtleser-Profil)');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
   section('5 Schritte zählen');
   await start(page, '?embed=1&profil=S&modus=schritte&stufe=3&seed=2&runde=20');
   t = await until(page, x => x.data.dir === -1);
@@ -308,6 +337,70 @@ async function run(browser, name) {
   ok((await page.locator('.a5-say').textContent()).startsWith('Kind 2:'), 'Rollen werden getauscht');
   await page.locator('.a5-bar .btn', { hasText: 'Die App wählt' }).click();
   ok((await page.locator('.a5-say').textContent()).startsWith('Ich habe eine Zahl versteckt.'), 'allein spielbar: die App wählt');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-A5 Klasse 4: Strahl bis 10 000, 100 000, 1 000 000, Ausschnitte, Nachbarzahlen groß, Zoom');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  /** Abnahme: keine zwei Beschriftungen überlappen (alle sichtbaren Zahlen am Strahl) */
+  const overlap = () => page.evaluate(() => { const r = [...document.querySelectorAll('.nl-svg .nl-num')].map(e => e.getBoundingClientRect()).filter(b => b.width); for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) if (r[i].left < r[j].right - 1 && r[j].left < r[i].right - 1 && r[i].top < r[j].bottom - 1 && r[j].top < r[i].bottom - 1) return [r.length, i, j]; return [r.length, -1]; });
+  const seekB = async (q, pred) => { for (let seed = 1; seed <= 300; seed++) { await start(page, q + '&seed=' + seed); const x = await task(page); if (pred(x)) return x; } throw new Error('Aufgabe nicht gefunden'); };
+  for (const lv of [8, 9, 10, 11]) {
+    t = await seekB('?embed=1&profil=S&modus=ablesen&stufe=' + lv, x => String(x.solution).indexOf('0', 1) > 0);
+    const ov = await overlap();
+    ok(ov[1] === -1 && ov[0] >= 2, 'Stufe ' + lv + ': ' + ov[0] + ' Beschriftungen, keine überlappt');
+    const labs = await page.locator('.nl-svg .nl-num').allTextContents();
+    if (lv >= 9) ok(labs.some(x => /\d\u202F\d{3}/.test(x)), 'Q1: Beschriftung mit schmalem Leerzeichen (' + labs.slice(0, 3).join(' | ') + ')');
+    if (full && lv === 10) await shotAll(page, 'gross_ablesen');
+    const sn = String(t.solution), zi = sn.indexOf('0', 1);
+    await type(page, sn.slice(0, zi) + sn.slice(zi + 1));
+    eq(await errs(page), ['STELLE_FEHLT'], 'Stufe ' + lv + ': Null vergessen (' + sn + ') → STELLE_FEHLT');
+    await type(page, t.solution);
+    ok((await bubble(page)).startsWith('Richtig.'), 'Stufe ' + lv + ' abgelesen: ' + t.solution);
+  }
+  t = await seekB('?embed=1&profil=S&modus=ablesen&stufe=9', x => x.solution % 10000 !== 0);
+  await type(page, t.data.base + (t.solution - t.data.base) / 10);
+  eq(await errs(page), ['SKALA_GROSS'], 'Striche als Hunderter statt Tausender gelesen → SKALA_GROSS');
+  // Setzen mit Zoom: der Punkt unter dem Zoom-Mittelpunkt bleibt fest, keine Überlappung in jeder Zoomstufe
+  t = await seekB('?embed=1&profil=S&modus=setzen&stufe=10', x => x.solution > 200000 && x.solution < 800000);
+  const nlx = v => page.evaluate(v => LA.NumberLine.last.x(v), v);
+  await page.evaluate(n => LA.NumberLine.last.setMark('c', n), t.solution);
+  const x0 = await nlx(t.solution);
+  for (let i = 0; i < 4; i++) {
+    await page.locator('.a5-zone .btn', { hasText: 'Größer' }).click(); await page.waitForTimeout(60);
+    const ov = await overlap(); ok(ov[1] === -1, 'Zoomstufe ' + (i + 1) + ': ' + ov[0] + ' Beschriftungen, keine überlappt');
+    ok(Math.abs(await nlx(t.solution) - x0) < 1, 'Zoom um das Kärtchen: es bleibt an seiner Stelle');
+  }
+  if (full) await shotAll(page, 'gross_setzen_zoom');
+  const unitNow = await page.evaluate(() => LA.NumberLine.last.unit);
+  ok(unitNow < t.data.cfg.unit, 'gezoomt: feinere Striche (' + unitNow + ' statt ' + t.data.cfg.unit + ')');
+  await page.evaluate(n => LA.NumberLine.last.setMark('c', n), t.solution + t.data.cfg.unit / 2);
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Toleranz: halbe Schrittweite gilt noch als richtig');
+  // Erkunden bis 1 000 000: Mausrad-Zoom hält den Wert unter dem Zeiger fest, vier Zehnerpotenzen
+  await page.goto(URL0 + '?embed=1&profil=S&modus=frei');
+  await page.locator('.a5-bar .btn', { hasText: 'bis 1 000 000' }).click();
+  const box = await page.locator('.nl-svg').boundingBox(), px = box.x + box.width * 0.3, py = box.y + box.height * 0.6;
+  const valAt = () => page.evaluate(([x, y]) => { const f = LA.NumberLine.last, m = f.svg.getScreenCTM().inverse(), p = new DOMPoint(x, y).matrixTransform(m); return f.valueAt(p.x); }, [px, py]);
+  const w0 = await valAt();
+  await page.mouse.move(px, py);
+  let worst = 0, spans = [];
+  for (let i = 0; i < 60; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(25); const ov = await overlap(); if (ov[1] !== -1) worst++; }
+  await page.waitForTimeout(80);
+  spans.push(await page.evaluate(() => LA.NumberLine.last.view[1] - LA.NumberLine.last.view[0]));
+  ok(Math.abs(await valAt() - w0) <= 1000000 / 900, 'Mausrad-Zoom: Wert unter dem Zeiger bleibt fest, weniger als 1 Pixel der Ausgangsansicht (' + Math.round(w0) + ' → ' + Math.round(await valAt()) + ')');
+  eq(spans[0], 100, 'Zoom über vier Zehnerpotenzen: von 1 000 000 bis 100');
+  eq(worst, 0, 'in keiner Zoomstufe überlappen Beschriftungen');
+  if (full) await shotAll(page, 'gross_frei_zoom');
+  // Nachbarzahlen groß
+  t = await seekB('?embed=1&profil=S&modus=nachbarng&stufe=10', x => x.kind === 'hunderttausender');
+  if (full) await shotAll(page, 'nachbarn_gross');
+  await type(page, t.solution[0][1]); await type(page, t.solution[0][0]);
+  eq(await errs(page), ['NACHBAR_RICHTUNG'], 'Nachbarhunderttausender vertauscht → NACHBAR_RICHTUNG');
+  await page.locator('.slot').first().click(); await type(page, t.solution[0][0]);
+  await page.locator('.slot').nth(1).click(); await type(page, t.solution[0][1]);
+  ok((await bubble(page)).includes('Nachbarhunderttausender'), 'richtig: ' + await bubble(page));
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

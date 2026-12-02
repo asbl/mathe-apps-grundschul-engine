@@ -1,5 +1,6 @@
 /* A5 Zahlenstrahl (Zahlenreihe bis 20, Strahl bis 100 und 1000, Ausschnitte) – App-Karte A5 in LERNAPPS.md.
-   Übungsformen: frei · ablesen · setzen · nachbarn · ordnen · schritte · springen · schaetzen · versteck · raetsel · forscher */
+   Übungsformen: frei · ablesen · setzen · nachbarn · ordnen · schritte · springen · schaetzen · versteck · raetsel · forscher
+   W-A5 (Klasse 1): Stufe 12 „Zahlenreihe bis 10 mit Bildkarten“ (Spezifikation: s0) (vor Stufe 1) – Würfelbilder an die passende Zahl legen; wird vorgelesen. */
 (function (g) {
   'use strict';
   const LA = g.LA, NL = LA.NumberLine;
@@ -8,19 +9,34 @@
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
+  const isPic = level => level === 12;
+  /** W-A5 Klasse 4: Stufe 8 bis 10 000 · 9 bis 100 000 · 10 bis 1 000 000 · 11 Ausschnitte ohne Nullpunkt (Schritt 1 bis 10 000) */
+  const BIG = level => level >= 8 && level <= 11;
+  const F = n => LA.fmt(n);
+  /** Bildkarte: Würfelbild der Zahl (7–10 als zwei Würfel 5 + Rest) */
+  const picCard = (id, n) => ({ id, label: n, pic: LA.Zahlbild.dice(n).outerHTML, picAspect: n > 6 ? 2.1 : 1, picLabel: T('pic.card', { n }) });
 
   /* ---------- Strahl je Stufe ---------- */
   /** Einstellungen des Strahls: unit = Strichabstand, labelStep = Abstand der beschrifteten Zahlen (für Hilfen und Fehlertypen) */
   function lineCfg(level, lo, hideRowNumbers) {
+    if (level === 12) return { mode: 'row', min: 0, max: 10, unit: 1, labelStep: 5, labels: 'major' };            // Bildkarten: alle Zahlen stehen da
     if (level === 1) return { mode: 'row', min: 0, max: 10, unit: 1, labelStep: 5, labels: hideRowNumbers ? [0, 5, 10] : 'major' };
     if (level === 2) return { mode: 'row', min: 0, max: 20, unit: 1, labelStep: 5, labels: hideRowNumbers ? [0, 5, 10, 15, 20] : 'major' };
     if (level === 3) return { mode: 'line', min: 0, max: 100, unit: 1, labelStep: 10, labels: 'major' };
     if (level === 4) return { mode: 'line', min: 0, max: 100, unit: 1, labelStep: 50, labels: [0, 50, 100] };
     if (level === 5) return { mode: 'line', min: 0, max: 1000, unit: 10, labelStep: 100, labels: 'major' };
+    if (level >= 8 && level <= 10) { const max = 10 ** (level - 4), u = max / 100; return { mode: 'line', min: 0, max, unit: u, labelStep: 10 * u, labels: 'major' }; }
+    if (level === 11) { const step = hideRowNumbers || 1; return { mode: 'line', min: lo, max: lo + 20 * step, unit: step, labelStep: 10 * step, labels: 'major' }; }
     return { mode: 'line', min: lo, max: lo + 20, unit: 1, labelStep: 10, labels: 'major' };                 // Stufe 6: Ausschnitt
   }
   /** Zahl, die am Strahl nicht beschriftet ist (für Ablesen und Setzen) */
   function hiddenNumber(level, rng) {
+    if (BIG(level)) {                                       // große Zahlen: n auf einem Strich, aber nicht beschriftet
+      const step = level === 11 ? rng.pick([1, 10, 100, 1000, 10000]) : null, lo = level === 11 ? 10 * step * rng.int(1, Math.floor((1000000 - 20 * step) / (10 * step))) : 0, c = lineCfg(level, lo, step);
+      let n; do { n = c.min + c.unit * rng.int(1, (c.max - c.min) / c.unit - 1); } while (n % c.labelStep === 0);
+      const base = Math.floor(n / c.labelStep) * c.labelStep;
+      return { n, lo, cfg: c, base, rest: n - base, step };
+    }
     const lo = level === 6 ? 10 * rng.int(10, 97) : 0, c = lineCfg(level, lo, true);
     let n;
     do { n = c.min + c.unit * rng.int(1, (c.max - c.min) / c.unit - 1); } while (n % c.labelStep === 0 || (level === 3 && n % 10 === 0));
@@ -30,6 +46,15 @@
   function skala(n, a, c) { const base = Math.floor(n / c.labelStep) * c.labelStep, d = n - base; return a !== n && d !== 0 && ((d % 10 === 0 && a === base + d / 10) || a === base + d * 10); }
   const tickOff = (n, a, u) => Math.abs(a - n) === u;
   const lineError = (n, a, c) => (skala(n, a, c) ? 'SKALA' : tickOff(n, a, c.unit) ? 'Z±1' : undefined);
+  /** große Zahlen: Null-Stelle vergessen (40 500 → 4500) · Schrittweite falsch · ein Strich daneben */
+  function bigError(n, a, c) {
+    if (a === n || a == null || !isFinite(a)) return undefined;
+    const sn = String(n), sa = String(a);
+    if (a * 10 === n || (sa.length === sn.length - 1 && [...sn].some((ch, i) => ch === '0' && sn.slice(0, i) + sn.slice(i + 1) === sa))) return 'STELLE_FEHLT';
+    if (skala(n, a, c)) return 'SKALA_GROSS';
+    return tickOff(n, a, c.unit) ? 'Z±1' : undefined;
+  }
+  const errOf = (level, n, a, c) => (BIG(level) ? bigError(n, a, c) : lineError(n, a, c));
   /** Sprünge von base zu n in großen und kleinen Schritten (für die Hilfe „Figur springt den Weg“) */
   function hopsTo(base, n, u) { const out = []; let p = base; for (const s of [10 * u, 5 * u, u]) while (n - p >= s) { out.push([p, p + s]); p += s; } return out; }
 
@@ -53,11 +78,11 @@
      ===================================================================================================== */
   const ablesen = {
     generate(level, lp, rng) {
-      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: d.n, base: d.base, rest: d.rest };
-      return { key: 'ab' + level + '-' + d.n, prompt: T('ab.p'), data: Object.assign(d, { level, vars }), answerType: 'number', solution: d.n, maxLen: d.cfg.max >= 1000 ? 4 : 3,
+      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: F(d.n), base: F(d.base), rest: F(d.rest) };
+      return { key: 'ab' + level + '-' + d.n, prompt: T('ab.p'), data: Object.assign(d, { level, vars }), answerType: 'number', solution: d.n, maxLen: BIG(level) ? 7 : d.cfg.max >= 1000 ? 4 : 3,
         hints: [hint(1, row ? 'ab.h1.row' : 'ab.h1', vars, { labels: true }), hint(2, d.rest ? 'ab.h2' : 'ab.h2.on', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
     },
-    check(task, a) { a = Number(a); const d = task.data; return a === d.n ? res(true) : res(false, lineError(d.n, a, d.cfg)); },
+    check(task, a) { a = Number(LA.unfmt(a)); const d = task.data; return a === d.n ? res(true) : res(false, errOf(d.level, d.n, a, d.cfg)); },
     solve: task => task.solution,
     label: task => 'Ablesen: ' + task.data.n,
     praise: task => T(task.data.rest ? 'ab.ok' : 'ab.ok.on', task.data.vars),
@@ -76,16 +101,31 @@
      ===================================================================================================== */
   const setzen = {
     generate(level, lp, rng) {
-      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: d.n, base: d.base, rest: d.rest };
+      if (isPic(level)) {
+        const n = rng.int(1, 10), vars = { n, base: 0, rest: n };
+        return { key: 'se' + level + '-' + n, prompt: T('se.p.b', vars), data: { n, lo: 0, base: 0, rest: n, cfg: lineCfg(level), level, vars, pic: true }, answerType: 'component', solution: n, wide: true,
+          hints: [hint(1, 'se.h1.b', vars, {}), hint(2, 'se.h2.b', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
+      }
+      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: F(d.n), base: F(d.base), rest: F(d.rest) };
+      if (BIG(level) && level !== 11) Object.assign(d.cfg, { zoom: true, minSpan: d.cfg.unit * 10 });      // Zoom über vier Zehnerpotenzen; der Finger-Mittelpunkt bleibt fest
       return { key: 'se' + level + '-' + d.n, prompt: T('se.p', vars), data: Object.assign(d, { level, vars }), answerType: 'component', solution: d.n, wide: true,
         hints: [hint(1, row ? 'se.h1.row' : 'se.h1', vars, { labels: true }), hint(2, 'se.h2', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
     },
-    check(task, ans) { const d = task.data; if (ans.pos == null) return res(false); return ans.pos === d.n ? res(true) : res(false, lineError(d.n, ans.pos, d.cfg)); },
+    check(task, ans) {
+      const d = task.data;
+      if (ans.pos == null) return res(false);
+      if (BIG(d.level)) return Math.abs(ans.pos - d.n) <= d.cfg.unit / 2 ? res(true) : res(false, bigError(d.n, ans.pos, d.cfg));      // Toleranz: halbe Schrittweite des Strahls (auch gezoomt)
+      return ans.pos === d.n ? res(true) : res(false, lineError(d.n, ans.pos, d.cfg));
+    },
     brief: ans => (ans.pos == null ? '–' : ans.pos),
     solve: task => ({ pos: task.data.n }),
     label: task => 'Setzen: ' + task.data.n,
     praise: task => T('se.ok', task.data.vars),
-    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'pick' })); f.setCards([{ id: 'c', label: task.data.n }]); },
+    render(stage, task, ctx) {
+      const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'pick' }));
+      f.setCards([task.data.pic ? picCard('c', task.data.n) : { id: 'c', label: task.data.n }]);
+      if (task.data.cfg.zoom) cur.zone.append(h('button', { type: 'button', class: 'btn', text: T('tb.zoomin'), onclick: () => f.zoomBy(2, f.marks.c) }), h('button', { type: 'button', class: 'btn', text: T('tb.zoomout'), onclick: () => f.zoomBy(0.5, f.marks.c) }), h('button', { type: 'button', class: 'btn', text: T('tb.all'), onclick: () => f.setView(f.o.min, f.o.max) }));
+    },
     input: (entry, task, submit) => doneInput(entry, submit, () => ({ pos: cur.f.marks.c != null ? cur.f.marks.c : null })),
     applyHint(hi, task) {
       const f = cur.f, d = task.data, a = hi.action || {};
@@ -132,16 +172,52 @@
   };
 
   /* =====================================================================================================
+     12  Nachbarzahlen groß (W-A5, AB I): Nachbartausender, Nachbarzehntausender, Nachbarhunderttausender (Vorbereitung A12)
+     ===================================================================================================== */
+  const NG = { tausender: 1000, zehntausender: 10000, hunderttausender: 100000 };
+  const nachbarng = {
+    generate(level, lp, rng) {
+      const kinds = level === 8 ? ['tausender'] : level === 9 ? ['tausender', 'zehntausender'] : ['tausender', 'zehntausender', 'hunderttausender'], kind = rng.pick(kinds), step = NG[kind], max = 10 ** (level - 4);
+      let n; do { n = rng.int(step + 1, max - 1); if (rng.chance(0.4)) n -= n % (step / 10); } while (n % step === 0);
+      const lo = n - n % step, hi = lo + step, vars = { n: F(n), lo: F(lo), hi: F(hi) };
+      return { key: 'ng' + kind[0] + '-' + n, kind, prompt: T('ng.p.' + kind, vars), data: { n, lo, hi, step, level, vars, cfg: lineCfg(level) }, answerType: 'slots', solution: [[lo, hi]], wide: true,
+        hints: [hint(1, 'ng.h1.' + kind, vars, { point: true }), hint(2, 'nb.h2', vars, { flags: true })], meta: { ab: 'I', competence: 'nachbarn' } };
+    },
+    check(task, rows) {
+      const d = task.data, [lo, hi] = rows[0];
+      if (lo === d.lo && hi === d.hi) return res(true);
+      if (lo === d.hi && hi === d.lo) return res(false, 'NACHBAR_RICHTUNG');
+      if (lo * 10 === d.lo || hi * 10 === d.hi) return res(false, 'STELLE_FEHLT');
+      if (hi - lo !== d.step && lo < d.n && hi > d.n && [1, 10, 100, 1000, 10000, 100000].includes(hi - lo) && lo % (hi - lo) === 0) return res(false, 'SKALA_GROSS');      // Nachbarn mit der falschen Schrittweite
+      if (lo > d.n || hi < d.n) return res(false, 'GROESSER_KLEINER');
+      return res(false);
+    },
+    brief: rows => rows[0].join('/'),
+    solve: task => task.solution,
+    label: task => ({ tausender: 'Nachbartausender von ', zehntausender: 'Nachbarzehntausender von ', hunderttausender: 'Nachbarhunderttausender von ' }[task.kind]) + task.data.n,
+    praise: task => T('ng.ok.' + task.kind, task.data.vars),
+    render(stage, task, ctx) { const f = mount(stage, ctx, task.data.cfg); f.cards = [{ id: 'n', label: task.data.n, cls: 'is-target' }]; f.marks = { n: task.data.n }; f.active = null; f.render(); },
+    input: (entry, task, submit) => slotInput(entry, task, submit, [['_', '<', F(task.data.n), '<', '_']], 7),
+    applyHint(hi, task) {
+      const f = cur.f, d = task.data, a = hi.action || {};
+      if (a.point) f.highlight(d.n);
+      if (a.flags) { f.cards.push({ id: 'lo', label: d.lo, cls: 'is-ok' }, { id: 'hi', label: d.hi, cls: 'is-ok' }); f.marks.lo = d.lo; f.marks.hi = d.hi; f.highlight(''); }
+    },
+    example: (level, lp, rng) => nachbarng.generate(level, lp, rng),
+    resultText: resultText('nachbarng')
+  };
+
+  /* =====================================================================================================
      4  Ordnen (P1, AB I): 5 Zahlkärtchen in Reihenfolge auf den Strahl
      ===================================================================================================== */
   const ordnen = {
     generate(level, lp, rng) {
-      const c = lineCfg(level, 0, true), u = c.unit, gap = level === 2 ? 2 : level === 3 ? 7 : 70;
+      const c = lineCfg(level, 0, true), u = c.unit, gap = level === 2 || level === 12 ? 2 : level === 3 ? 7 : 70, pic = isPic(level), k = pic ? (lp === 'F' ? 3 : 4) : 5;
       let vals;
-      do { vals = Array.from({ length: 5 }, () => u * rng.int(0, c.max / u)); vals.sort((x, y) => x - y); } while (vals.some((v, i) => i > 0 && v - vals[i - 1] < gap) || vals.some(v => v % c.labelStep === 0 && level !== 2));
+      do { vals = Array.from({ length: k }, () => u * rng.int(pic ? 1 : 0, c.max / u)); vals.sort((x, y) => x - y); } while (vals.some((v, i) => i > 0 && v - vals[i - 1] < gap) || vals.some(v => v % c.labelStep === 0 && level !== 2 && !pic));
       const sorted = vals.slice(), order = rng.shuffle(vals), vars = { list: sorted.join(', ') };
-      return { key: 'or' + sorted.join('-'), prompt: T('or.p'), data: { vals: order, sorted, level, cfg: c, vars }, answerType: 'component', solution: sorted, wide: true,
-        hints: [hint(1, 'or.h1', vars, { labels: true }), hint(2, 'or.h2', vars, { place: true })], meta: { ab: 'I', competence: 'nachbarn' } };
+      return { key: 'or' + (pic ? 'b' : '') + sorted.join('-'), prompt: T(pic ? 'or.p.b' : 'or.p'), data: { vals: order, sorted, level, cfg: c, vars, pic }, answerType: 'component', solution: sorted, wide: true,
+        hints: [hint(1, pic ? 'or.h1.b' : 'or.h1', vars, { labels: !pic }), hint(2, 'or.h2', vars, { place: true })], meta: { ab: 'I', competence: 'nachbarn' } };
     },
     check(task, ans) {
       const d = task.data, pos = d.vals.map((v, i) => ans.marks['c' + i]);
@@ -156,7 +232,7 @@
     solve: task => ({ marks: Object.fromEntries(task.data.vals.map((v, i) => ['c' + i, v])) }),
     label: task => 'Ordnen: ' + task.data.vals.join(', '),
     praise: task => T('or.ok', task.data.vars),
-    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'cards' })); f.setCards(task.data.vals.map((v, i) => ({ id: 'c' + i, label: v }))); },
+    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'cards' })); f.setCards(task.data.vals.map((v, i) => (task.data.pic ? picCard('c' + i, v) : { id: 'c' + i, label: v }))); },
     input: (entry, task, submit) => doneInput(entry, submit, () => ({ marks: Object.assign({}, cur.f.marks) })),
     applyHint(hi, task) {
       const f = cur.f, d = task.data, a = hi.action || {};
@@ -409,7 +485,7 @@
     const build = () => {
       if (f) f.destroy();
       holder.replaceChildren();
-      const opts = range === '20' ? { mode: 'row', min: 0, max: 20 } : { mode: 'line', min: 0, max: +range, zoom: true, minSpan: range === '1000' ? 20 : 10 };
+      const opts = range === '20' ? { mode: 'row', min: 0, max: 20 } : { mode: 'line', min: 0, max: +range, zoom: true, minSpan: range === '1000' ? 20 : +range >= 10000 ? +range / 10000 : 10 };      // große Strahlen: Zoom über vier Zehnerpotenzen
       f = new NL(holder, Object.assign({ figure: ctx.settings.figur !== false ? figName(ctx.lp) : null, tool: mode }, opts));
       f.on('gesture', gs => { if (gs.kind === 'jump') { const j = f.jumps[f.jumps.length - 1]; f.setFigure(j.to); } });
       const sel = (b, on) => { b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', String(on)); };
@@ -424,7 +500,7 @@
       for (const b of top.children) { const on = b.dataset.range === range; b.classList.toggle('is-sel', on); b.setAttribute('aria-checked', String(on)); }
       LA.app.freeLine = f;
     };
-    for (const r of ['20', '100', '1000']) top.append(h('button', { type: 'button', class: 'btn', role: 'radio', 'data-range': r, text: T('range.' + r), onclick: () => { range = r; build(); } }));
+    for (const r of ['20', '100', '1000', '10000', '1000000']) top.append(h('button', { type: 'button', class: 'btn', role: 'radio', 'data-range': r, text: T('range.' + r), onclick: () => { range = r; build(); } }));
     box.append(top, holder, bar, note);
     ctx.onLeave(() => f && f.destroy());
     build();
@@ -486,6 +562,7 @@
   LA.app = {
     lineCfg, hiddenNumber, skala, hopsTo, jumpData, fits,      // für Tests
     tool,
-    modes: { frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher }
+    bigError, BIG,
+    modes: { nachbarng, frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
