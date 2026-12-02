@@ -1,0 +1,26 @@
+/* F8 Fläche und Umfang – Layout „side“ */
+.f8-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.f8-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f8-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f8-fig{ max-width:100%; height:auto; background:#fff; border-radius:.5rem; box-shadow:0 0 0 .1rem var(--line); touch-action:manipulation; }
+.f8-grid{ stroke:#c9dbea; stroke-width:1; }
+.f8-cell{ fill:#ffe7a8; stroke:#d4a83a; stroke-width:1; cursor:pointer; }
+.f8-cell.is-empty{ fill:#fff; stroke:#e5d3a3; }
+.f8-tile{ fill:#f59e0b; opacity:.75; pointer-events:none; }
+.f8-rand{ fill:none; stroke:#7c2d12; stroke-width:3; stroke-linejoin:round; pointer-events:none; }
+.f8-edge{ stroke:transparent; stroke-width:14; cursor:pointer; stroke-linecap:round; }
+.f8-edge.is-marked{ stroke:#2563eb; stroke-opacity:.85; stroke-width:7; }
+.f8-ant{ fill:#111827; stroke:#fff; stroke-width:2; }
+.f8-info{ margin:0; font-size:max(20px, 1.05rem); color:var(--mute); }
+.f8-two{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; align-items:flex-end; }
+.f8-mat.f8-two{ flex-direction:row; }
+.f8-cap{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.f8-cap figcaption{ font-size:max(20px, 1.2rem); font-weight:700; }
+.f8-sit{ padding:.6rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 1.6rem); font-weight:700; text-align:center; max-width:28rem; }
+.f8-free{ display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.5rem; }
+.f8-tools{ display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; }
+.f8-live{ font-weight:700; }
+.f8-score{ margin:0; font-size:max(20px, 1.1rem); }
+.f8-fig{ width:auto; max-height:52vh; }
+@media (orientation: portrait){ .round .f8-fig{ max-height:31vh; } }

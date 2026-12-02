@@ -7,7 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "measure", "geodreieck"],
-  "related": ["f3", "f4", "e4"],
+  "related": ["f3", "f4", "f8", "e4"],
   "modes": [
     {"id": "tour", "title": "Geodreieck kennenlernen", "phase": 1, "ab": "-", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "strecke", "title": "Strecke zeichnen", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},

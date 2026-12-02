@@ -1,0 +1,53 @@
+{
+  "id": "f8",
+  "file": "f8_flaeche_umfang.html",
+  "title": "Fläche und Umfang",
+  "subtitle": "Kästchen auslegen, Rand ablaufen, Rechtecke rechnen – Fläche und Umfang unterscheiden",
+  "klassen": [3, 4],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover"],
+  "related": ["f7", "f4", "e4"],
+  "modes": [
+    {"id": "auslegen", "title": "Auslegen und zählen", "phase": 1, "ab": "I", "levels": [1, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rand", "title": "Rand ablaufen", "phase": 1, "ab": "I", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "situation", "title": "Fläche oder Umfang?", "phase": 2, "ab": "II", "levels": [2, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "rechteck", "title": "Rechtecke rechnen", "phase": 2, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gleich", "title": "Gleiche Fläche – anderer Umfang", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wasPassiert", "title": "Was passiert, wenn …?", "phase": 3, "ab": "III", "levels": [6], "profiles": ["S", "Fuchs"]},
+    {"id": "schaetzen", "title": "cm² und m² schätzen", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "einheit", "title": "Welche Einheit?", "phase": 2, "ab": "I", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "werkstatt", "title": "Figuren-Werkstatt", "phase": 1, "ab": "-", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bauen", "title": "Bau-Wettstreit", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Umfang-Forscher", "ab": "III", "levels": [6], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Auslegen und zählen", "zr": 20},
+    {"id": 2, "title": "Umfang zählen", "zr": 20},
+    {"id": 3, "title": "Rechteck rechnen", "zr": 100},
+    {"id": 4, "title": "Zusammengesetzte Figuren", "zr": 100},
+    {"id": 5, "title": "cm² und m²", "zr": 1000},
+    {"id": 6, "title": "Fläche oder Umfang", "zr": 100}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "FLAECHE_UMFANG": "Fläche und Umfang verwechselt",
+    "ECKE_DOPPELT": "beim Umfang Ecken doppelt gezählt",
+    "RAND_KAESTCHEN": "Randkästchen statt Randlängen gezählt",
+    "EINHEIT_QUADRAT": "cm statt cm² (Längen- statt Flächeneinheit)"
+  },
+  "competences": [
+    {"id": "flaeche", "title": "Flächeninhalt durch Auslegen und Zählen bestimmen", "modes": ["auslegen", "werkstatt"],
+     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?", "K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+    {"id": "umfang", "title": "Umfang als Länge des Randes bestimmen", "modes": ["rand"],
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+    {"id": "rechnen", "title": "Fläche von Rechtecken berechnen (Reihen · Spalten)", "modes": ["rechteck"],
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+    {"id": "unterscheiden", "title": "Fläche und Umfang unterscheiden", "modes": ["situation", "gleich", "wasPassiert", "bauen"],
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+    {"id": "einheiten", "title": "cm² und m²: Einheiten und Stützpunkte", "modes": ["schaetzen", "einheit"],
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": []}},
+    {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK3.raum_fuechse S. ?", "FK4.raum_fuechse S. ?"], "F": []}}
+  ]
+}
