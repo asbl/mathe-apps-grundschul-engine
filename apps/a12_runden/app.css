@@ -1,0 +1,16 @@
+/* A12 Große Zahlen und Runden – Layout „side“ */
+.a12-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; min-width:0; }
+.a12-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a12-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a12-zone{ width:100%; display:flex; flex-wrap:wrap; justify-content:center; gap:.4rem; }
+.a12-zone:empty{ display:none; }
+.a12-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.2rem; font-weight:700; white-space:nowrap; }
+.a12-card{ max-width:26rem; padding:.6rem 1rem; border:.14rem solid var(--line); border-radius:.9rem; background:#fffdf0; font-size:1.4rem; font-weight:700; text-align:center; }
+.a12-why{ margin:0; padding:.4rem .8rem; border-radius:.6rem; background:var(--hintbg); font-size:1.15rem; }
+.nl-flag.is-ball rect{ rx:20px; fill:#f2b632; }
+.a12-duell{ display:flex; flex-direction:column; align-items:center; gap:.6rem; padding:.6rem; }
+.a12-built{ min-height:3rem; font-size:2.2rem; font-weight:700; letter-spacing:.06em; }
+.a12-cards{ display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem; }
+.a12-digit{ min-width:3.4rem; min-height:3.4rem; font-size:1.8rem; font-weight:700; }
+.a12-ctrl{ display:flex; gap:.6rem; }
+.a12-score{ margin:0; font-weight:700; }

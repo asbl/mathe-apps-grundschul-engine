@@ -1,0 +1,48 @@
+{
+  "id": "a12",
+  "file": "a12_runden.html",
+  "title": "Große Zahlen und Runden",
+  "subtitle": "Runden am Zahlenstrahl, Rundungsbereiche, Überschlag und Größenvorstellung bis zur Million",
+  "klassen": [3, 4],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": ["cover", "numberline"],
+  "related": ["a5", "a8", "b7"],
+  "modes": [
+    {"id": "kugel", "title": "Rollende Kugel", "phase": 1, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "runde", "title": "Runde auf …", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "bereich", "title": "Welche Zahlen werden zu …?", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Richtig gerundet?", "phase": 3, "ab": "II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sache", "title": "Runden im Alltag", "phase": 4, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ueberschlag", "title": "Überschlag-Schnellrunde", "phase": 4, "ab": "I-II", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "galerie", "title": "Millionen-Galerie", "phase": 2, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Rundungs-Duell", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Runden-Fuchs", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Auf Zehner bis 1000", "zr": 1000},
+    {"id": 2, "title": "Auf Hunderter bis 10 000", "zr": 10000},
+    {"id": 3, "title": "Auf Tausender bis 100 000", "zr": 100000},
+    {"id": 4, "title": "Beliebige Stelle bis 1 000 000", "zr": 1000000},
+    {"id": 5, "title": "Bereiche", "zr": 1000000},
+    {"id": 6, "title": "Sachsituationen", "zr": 1000000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "RUND_STELLE": "auf eine falsche Stelle gerundet",
+    "RUND_ABSCHNEIDEN": "immer abgerundet (Stellen abgeschnitten)",
+    "RUND_NULLEN": "Stellen rechts nicht auf 0 gesetzt (45 678 → 46 678)",
+    "RUND_MITTE": "genau in der Mitte nicht aufgerundet bzw. Bereichsgrenze an der Mitte falsch",
+    "RUND_KETTE": "schrittweise gerundet (4449 → 4450 → 4500)"
+  },
+  "competences": [
+    {"id": "runden", "title": "Runden als Entscheidung für den nächsten Nachbarn", "modes": ["kugel", "runde", "detektiv"],
+     "hefte": {"standard": ["K4.runden S. ?", "K4.zahlen_bis_1_000_000 S. ?"], "F": ["K4.runden S. ?"]}},
+    {"id": "bereich", "title": "Gerundete Zahlen als Bereich", "modes": ["bereich", "forscher"],
+     "hefte": {"standard": ["K4.runden S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": ["K4.runden S. ?"]}},
+    {"id": "anwenden", "title": "Runden im Alltag und beim Überschlag", "modes": ["sache", "ueberschlag", "duell"],
+     "hefte": {"standard": ["K4.runden_und_daten S. ?", "K4.rechnen_bis_1_000_000 S. ?"], "F": ["K4.runden_und_daten S. ?"]}},
+    {"id": "groesse", "title": "Größenvorstellung bis zur Million (Stützpunkte)", "modes": ["galerie"],
+     "hefte": {"standard": ["K4.zahlen_bis_1_000_000 S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": ["K4.zahlen_bis_1_000_000 S. ?"]}}
+  ]
+}
