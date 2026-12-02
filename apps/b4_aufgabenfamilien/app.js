@@ -11,7 +11,8 @@
   const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
   const near = (a, n) => (Math.abs(a - n) === 1 ? 'Z±1' : Math.abs(a - n) === 10 ? 'Z±10' : undefined);
   const eq = (x, op, y, z) => x + ' ' + op + ' ' + y + ' = ' + z;
-  const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000 };
+  const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000, 5: 10000, 6: 1000000 };
+  const F = n => LA.fmt(n);
   const NAMES = ['Lea', 'Tom', 'Mia', 'Ben', 'Ela', 'Jan'], THINGS = ['Murmeln', 'Karten', 'Sticker', 'Perlen'];
 
   /** Zahlen einer Familie [a, b, s] mit a + b = s. equal: 'no' (a ≠ b) · 'only' (a = b) · sonst beliebig */
@@ -21,7 +22,9 @@
       if (equal === 'only') { a = b = level === 1 ? rng.int(1, 5) : level === 2 ? rng.int(6, 10) : level === 3 ? (lp === 'F' ? 10 * rng.int(1, 5) : rng.int(11, 50)) : 10 * (lp === 'F' ? 10 * rng.int(1, 5) : rng.int(11, 50)); return [a, b, a + b]; }
       if (level === 1) { const s = rng.int(3, 10); a = rng.int(1, s - 1); b = s - a; }
       else if (level === 2) { const s = rng.int(11, 20); a = rng.int(2, Math.min(s - 2, lp === 'F' ? 10 : 18)); b = s - a; if (lp === 'F' && b > 10) continue; }
-      else {
+      else if (level >= 5) {                              // W-B4: bis 10 000 (Hunderter-Vielfache) und bis 1 000 000 (Zehntausender-Vielfache)
+        const u = level === 5 ? 100 : 10000, s = lp === 'F' ? 10 * rng.int(3, 10) : rng.int(31, 100); a = rng.int(lp === 'F' ? 1 : 12, (lp === 'F' ? s / 10 - 1 : s - 12)) * (lp === 'F' ? 10 : 1); b = s - a; if (a <= 0 || b <= 0) continue; if (lp !== 'F' && (a % 10 === 0 || b % 10 === 0)) continue; if (lp === 'Fuchs' && a % 10 + b % 10 < 10) continue; a *= u; b *= u;
+      } else {
         const u = level === 3 ? 1 : 10;
         if (lp === 'F') { const s = rng.int(3, 10); a = rng.int(1, s - 1) * 10 * u; b = s * 10 * u - a; }
         else { const s = rng.int(31, 100); a = rng.int(12, s - 12); b = s - a; const cross = a % 10 + b % 10 >= 10; if (lp === 'Fuchs' && !cross) continue; if (a % 10 === 0 || b % 10 === 0) continue; a *= u; b *= u; }
@@ -146,15 +149,15 @@
   }
   const ergaenzen = {
     generate(level, lp, rng) {
-      const [a, b, s] = fam(level, lp, rng), step = level === 4 ? 100 : 10, z = Math.ceil((a + 1) / step) * step, v = { a, b, s, z };
-      return { key: 'er' + a + ':' + s, prompt: T('er.p', v), data: { a, b, s, vars: v }, answerType: 'number', solution: b, maxLen: 4,
+      const [a, b, s] = fam(level, lp, rng), step = level === 4 ? 100 : level === 5 ? 1000 : level === 6 ? 100000 : 10, z = Math.ceil((a + 1) / step) * step, v = { a: F(a), b: F(b), s: F(s), z: F(z) };
+      return { key: 'er' + a + ':' + s, prompt: T('er.p', v), data: { a, b, s, vars: v }, answerType: 'number', solution: b, maxLen: level >= 5 ? 7 : 4,
         hints: [hint(1, level >= 3 && z < s && a % step ? 'er.h1.zehner' : 'er.h1', v, {}), hint(2, 'er.h2', v, { show: true })], meta: { ab: 'I', competence: 'ergaenzen' } };
     },
-    check(task, ans) { const a = Number(ans), d = task.data; return a === d.b ? res(true) : res(false, a === d.s || a === d.a + d.s ? 'ERG_ALS_ZIEL' : near(a, d.b)); },
+    check(task, ans) { const a = Number(LA.unfmt(ans)), d = task.data; return a === d.b ? res(true) : res(false, a === d.s || a === d.a + d.s ? 'ERG_ALS_ZIEL' : near(a, d.b)); },
     solve: task => task.solution,
     label: task => task.data.a + ' + _ = ' + task.data.s,
     praise: task => T('er.ok', task.data.vars),
-    draw(task, show) { const d = task.data; cur.wrap.replaceChildren(h('div', { class: 'b4-term', text: d.a + ' + ? = ' + d.s }), h('div', { class: 'b4-strips' }, strip(d.a, 'b4-red', d.s, '', show ? [d.a, d.s] : null), h('div', { class: 'b4-ends' }, h('span', { text: '0' }), h('span', { text: String(d.s) })))); },
+    draw(task, show) { const d = task.data; cur.wrap.replaceChildren(h('div', { class: 'b4-term', text: F(d.a) + ' + ? = ' + F(d.s) }), h('div', { class: 'b4-strips' }, strip(d.a, 'b4-red', d.s, '', show ? [d.a, d.s] : null), h('div', { class: 'b4-ends' }, h('span', { text: '0' }), h('span', { text: F(d.s) })))); },
     render(stage, task, ctx) { mount(stage, ctx); ergaenzen.draw(task, false); },
     applyHint(hi, task) { if ((hi.action || {}).show) ergaenzen.draw(task, true); },
     afterOk(task) { ergaenzen.draw(task, true); },
@@ -334,5 +337,48 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { familie, pfeil, ergaenzen, unterschied, fremd, geschichte, quartett: { free: quartett }, forscher }, fam, tasksOf, isFamily, QSETS };
+  /* =====================================================================================================
+     9  Freunde-Blitz (W-B4, AB I): Zehnerfreunde → Hunderterfreunde (37 + 63) → Tausenderfreunde (370 + 630) → bis 1 000 000,
+        mit Leitner-Kartei wie C3 (richtig und schnell → ein Fach weiter, falsch → Fach 1)
+     ===================================================================================================== */
+  /** Zielzahlen je Stufe: 1–2 Zehnerfreunde · 3 Hunderterfreunde · 4 Tausenderfreunde · 5 Tausender- und Zehntausenderfreunde (2450 + 7550) · 6 Hunderttausender- und Millionenfreunde */
+  const TARGETS = { 1: [10], 2: [10], 3: [100], 4: [1000], 5: [1000, 10000], 6: [100000, 1000000] };
+  /** Schritt der Karten: 10 → 1 · 100 → 1 · 1000 → 10 · 10 000 → 50 · 100 000 → 1000 · 1 000 000 → 5000 (je 9 bis 99 Karten) */
+  const STEP = { 10: 1, 100: 1, 1000: 10, 10000: 50, 100000: 1000, 1000000: 5000 };
+  let forcedNow = null;                                     // nur für Tests
+  const now = () => (forcedNow != null ? forcedNow : Date.now());
+  function kartei() { const s = LA.shell && LA.shell.session; return s && s.pdata ? { L: new LA.engine.Leitner(s.pdata.leitner), s } : null; }
+  const frKey = (T0, a) => 'fr:' + T0 + ':' + a;
+  const freunde = {
+    generate(level, lp, rng) {
+      const T0 = rng.pick(TARGETS[level]), st = STEP[T0], all = range(1, T0 / st - 1).map(k => k * st);
+      const K = kartei();
+      let a;
+      if (K) {                                              // fällige Karten zuerst, niedrige Fächer vor hohen
+        const day = LA.engine.Leitner.day(), c = K.L.cards; for (const x of all) K.L.add(frKey(T0, x), day);
+        const order = rng.shuffle(all).sort((x, y) => { const p = c[frKey(T0, x)], q = c[frKey(T0, y)]; return (p.d > day) - (q.d > day) || p.b - q.b; });
+        a = rng.pick(order.slice(0, 8));
+      } else a = rng.pick(all);
+      const b = T0 - a, v = { a: F(a), b: F(b), t: F(T0) };
+      return { key: 'fr' + T0 + ':' + a, kind: 't' + T0, prompt: T('fb.p', v), data: { a, b, T: T0, vars: v }, answerType: 'number', solution: b, maxLen: 7, t0: now(),
+        hints: [hint(1, 'fb.h1.' + (T0 <= 100 ? 'klein' : 'gross'), v, {}), hint(2, 'fb.h2', v, {})], meta: { ab: 'I', competence: 'ergaenzen' } };
+    },
+    check(task, ans) { const x = Number(LA.unfmt(ans)), d = task.data; return x === d.b ? res(true) : res(false, x === d.T || x === d.a ? 'ERG_ALS_ZIEL' : near(x, d.b)); },
+    solve: task => task.solution,
+    label: task => 'Freunde: ' + task.data.a + ' + _ = ' + task.data.T,
+    praise: task => T('fb.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'b4-term', text: F(task.data.a) + ' + ? = ' + F(task.data.T) })); task.t0 = now(); },
+    /** Kartei fortschreiben (einmal je Aufgabe, auch bei falscher Antwort) */
+    onResult(task, r) {
+      if (task.carded) return; task.carded = true;
+      const K = kartei(); if (!K) return;
+      const ok = r.result === 'ok', lp = LA.shell.lp, fast = ok && (lp === 'F' || now() - task.t0 < 5000), day = LA.engine.Leitner.day();
+      K.L.answer(frKey(task.data.T, task.data.a), ok, fast, day);
+      K.s.pdata.leitner = K.L.toJSON(); LA.shell.save();
+      LA.app.kartei = K.L.count();
+    },
+    resultText: resultText('freunde')
+  };
+
+  LA.app = { modes: { familie, pfeil, ergaenzen, unterschied, fremd, geschichte, quartett: { free: quartett }, forscher, freunde }, fam, tasksOf, isFamily, QSETS, TARGETS, STEP, setNow: v => { forcedNow = v; } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

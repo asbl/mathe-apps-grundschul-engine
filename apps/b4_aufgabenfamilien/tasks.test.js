@@ -13,13 +13,19 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
 
-const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000 };
+const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000, 5: 10000, 6: 1000000 };
 const calc = (x, op, y) => (op === '+' ? x + y : x - y);
 /* unabhängig: alle verschiedenen Plus- und Minusaufgaben mit den drei Zahlen */
 const family = (a, b, s) => [...new Set([`${a} + ${b} = ${s}`, `${b} + ${a} = ${s}`, `${s} − ${a} = ${b}`, `${s} − ${b} = ${a}`])];
-const nums = (level, lp, a, b, s) => { int(a, 1, ZR[level]); int(b, 1, ZR[level]); int(s, 2, ZR[level]); assert.strictEqual(a + b, s); if (level === 2) assert.ok(s > 10); if (level === 4) assert.ok(a % 10 === 0 && b % 10 === 0); if (lp === 'F' && level >= 3) assert.ok(a % (level === 3 ? 10 : 100) === 0); if (lp === 'Fuchs' && level >= 3 && a !== b) assert.ok((a / (level === 3 ? 1 : 10)) % 10 + (b / (level === 3 ? 1 : 10)) % 10 >= 10, 'Fuchs: mit Übergang'); };
+const nums = (level, lp, a, b, s) => { int(a, 1, ZR[level]); int(b, 1, ZR[level]); int(s, 2, ZR[level]); assert.strictEqual(a + b, s); if (level === 2) assert.ok(s > 10); if (level === 4) assert.ok(a % 10 === 0 && b % 10 === 0); if (level >= 5) { const u = level === 5 ? 100 : 10000; assert.ok(a % u === 0 && b % u === 0, 'glatte Zahlen der Stufe'); } const dv = { 3: 1, 4: 10, 5: 100, 6: 10000 }[level]; if (lp === 'F' && level >= 3) assert.ok(a % (10 * dv) === 0); if (lp === 'Fuchs' && level >= 3 && a !== b) assert.ok((a / dv) % 10 + (b / dv) % 10 >= 10, 'Fuchs: mit Übergang'); };
 
 const VERIFY = {
+  freunde(t, level) {
+    const d = t.data, want = { 1: [10], 3: [100], 4: [1000], 5: [1000, 10000], 6: [100000, 1000000] }[level];
+    assert.ok(want.includes(d.T)); assert.strictEqual(d.a + d.b, d.T); assert.strictEqual(t.solution, d.b); assert.ok(d.a > 0 && d.b > 0);
+    assert.strictEqual(d.a % LA.app.STEP[d.T], 0); assert.strictEqual(M.freunde.check(t, String(d.T)).errorCode, 'ERG_ALS_ZIEL');
+    return 't' + d.T + ':' + Math.floor(10 * d.a / d.T);
+  },
   familie(t, level, lp) {
     const d = t.data; nums(level, lp, d.a, d.b, d.s);
     const all = family(d.a, d.b, d.s), got = d.given.concat(d.miss).map(x => `${x[0]} ${x[1]} ${x[2]} = ${x[3]}`);
@@ -42,7 +48,8 @@ const VERIFY = {
   ergaenzen(t, level, lp) {
     const d = t.data; nums(level, lp, d.a, d.b, d.s); assert.strictEqual(t.solution, d.b);
     assert.strictEqual(M.ergaenzen.check(t, d.s).errorCode, 'ERG_ALS_ZIEL');
-    const v = d.vars; if (t.hints[0].text.includes('Gehe erst')) assert.ok(v.z > d.a && v.z < d.s && v.z % (level === 4 ? 100 : 10) === 0);
+    const v = d.vars, z = Number(LA.unfmt(v.z)); if (t.hints[0].text.includes('Gehe erst')) assert.ok(z > d.a && z < d.s && z % ({ 4: 100, 5: 1000, 6: 100000 }[level] || 10) === 0);
+    if (d.s >= 10000) assert.ok(/\u202F/.test(t.prompt), 'Q1: große Zahlen mit schmalem Leerzeichen');
     return 'b' + String(d.b)[0];
   },
   unterschied(t, level, lp) {
@@ -82,7 +89,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { familie: 'familie', pfeil: 'familie', ergaenzen: 'ergaenzen', unterschied: 'unterschied', fremd: 'familie', geschichte: 'geschichte', forscher: 'forschen' };
+const COMP = { freunde: 'ergaenzen', familie: 'familie', pfeil: 'familie', ergaenzen: 'ergaenzen', unterschied: 'unterschied', fremd: 'familie', geschichte: 'geschichte', forscher: 'forschen' };
 /* Klassen mit von Natur aus wenigen Werten: begründete Grenzen */
 const LIMIT = { familie: 0.36 /* F-Profil ab Stufe 3 rechnet nur mit glatten Zehnern */, pfeil: 0.30, fremd: 0.30, ergaenzen: 0.36, unterschied: 0.36 };
 const pools = {};
@@ -103,7 +110,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
         const texts = [t.prompt, mode.label(t), r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label));
         for (const x of texts) {
           assert.ok(typeof x === 'string' && x.length > 0 && !/[{}]|undefined|NaN|null/.test(x), `Text fehlerhaft (${t.key}): ${x}`);
-          for (const m of x.match(/\d+ [+−] \d+ = \d+(?! \+)/g) || []) { const q = /(\d+) ([+−]) (\d+) = (\d+)/.exec(m); assert.strictEqual(q[2] === '+' ? +q[1] + +q[3] : +q[1] - +q[3], +q[4], 'Rechnung im Text: ' + x); }
+          for (const m of x.replace(/(\d)\u202F(?=\d{3})/g, '$1').match(/\d+ [+−] \d+ = \d+(?! \+)/g) || []) { const q = /(\d+) ([+−]) (\d+) = (\d+)/.exec(m); assert.strictEqual(q[2] === '+' ? +q[1] + +q[3] : +q[1] - +q[3], +q[4], 'Rechnung im Text: ' + x); }
         }
         assert.deepStrictEqual(t.hints.map(h => h.stage), [1, 2]);
         if (mode.brief) assert.ok(String(mode.brief(sol, t)).length > 0);

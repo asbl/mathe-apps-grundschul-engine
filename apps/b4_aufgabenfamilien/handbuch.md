@@ -25,5 +25,8 @@ Zu einer Aufgabe wird die passende von drei Rechengeschichten gewählt. Die ande
 ## Übung: quartett
 Ein Partnerspiel mit zwölf offenen Karten aus drei Familien: Die Kinder sammeln abwechselnd die vier Aufgaben einer Familie. Dabei müssen sie Familien schnell erkennen.
 
+## Übung: freunde
+Freunde-Blitz: Welche Zahl ergänzt zu 10, 100, 1000 – und in Klasse 4 zu 10 000, 100 000 oder einer Million? Die Kinder üben die „Freunde“ blitzschnell; eine Kartei wie beim Einmaleins sorgt dafür, dass unsichere Aufgaben öfter wiederkommen.
+
 ## Übung: forscher
 Familien-Forscher: Warum hat die Familie von 4, 4 und 8 nur zwei Aufgaben? Finde alle Familien mit einer bestimmten Zahl. Welche dritten Zahlen passen zu zwei gegebenen? Die Kinder finden alle Lösungen und begründen Sonderfälle.

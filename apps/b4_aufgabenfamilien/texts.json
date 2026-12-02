@@ -20,6 +20,12 @@
   "er.h1.zehner": "Gehe erst von {a} bis {z}. Dann von {z} bis {s}.",
   "er.h2": "{a} + {b} = {s}. Es fehlen {b}.",
   "er.ok": "Richtig. {a} + {b} = {s}.",
+  "fb.p": "Freunde: {a} + ? = {t}",
+  "fb.h1.klein": "Welche Zahl fehlt bis {t}? Denk an die Zehnerfreunde.",
+  "fb.h1.gross": "Nutze die kleinen Freunde: Wie viel fehlt bis zum nächsten glatten Wert, dann bis {t}?",
+  "fb.h2": "{a} + {b} = {t}.",
+  "fb.ok": "Richtig. {a} und {b} sind Freunde: zusammen {t}.",
+  "res.freunde.3": "Stark! Du kennst die Freunde blitzschnell.",
 
   "un.p": "{n1} hat {a} {ding}. {n2} hat {b} {ding}. Wie groß ist der Unterschied?",
   "un.h1": "Vergleiche die Streifen. Wie viel länger ist der lange Streifen?",

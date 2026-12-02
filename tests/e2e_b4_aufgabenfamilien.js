@@ -31,7 +31,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Familie vervollständigen', 'Pfeilbild umkehren', 'Ergänzen', 'Unterschied', 'Wer gehört nicht zur Familie?', 'Rechengeschichte wählen', 'Familien-Quartett'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Familie vervollständigen', 'Pfeilbild umkehren', 'Ergänzen', 'Unterschied', 'Wer gehört nicht zur Familie?', 'Rechengeschichte wählen', 'Familien-Quartett', 'Freunde-Blitz'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Familien-Forscher'), 'Fuchs: Familien-Forscher');
@@ -183,6 +183,31 @@ async function run(browser, name) {
   eq((await st()).pts, [0, 0], 'neues Spiel');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-B4: Freunde-Blitz (Leitner) und Ergänzen bis 1 000 000');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  await page.goto(URL0);
+  await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
+  await page.locator('.mode-tile', { hasText: 'Freunde-Blitz' }).click();
+  if (await page.locator('.level-more').count()) await page.locator('.level-more').click();
+  await page.locator('.level-btn', { hasText: 'Bis 1 000 000' }).click();
+  await page.locator('.btn-go').click();
+  if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
+  t = await task(page);
+  ok([100000, 1000000].includes(t.data.T) && (await page.locator('.b4-term').textContent()).includes('\u202F'), 'Hunderttausender- oder Millionenfreunde mit Q1-Schreibweise: ' + await page.locator('.b4-term').textContent());
+  if (full) await shotAll(page, 'freunde');
+  await type(page, t.solution);
+  ok((await bubble(page)).includes('Freunde'), 'Freunde richtig: ' + await bubble(page));
+  eq(await page.evaluate(() => LA.app.kartei[2]), 1, 'Leitner: richtig und schnell → Fach 2');
+  const cards = await page.evaluate(() => Object.keys(LA.shell.session.pdata.leitner.cards).filter(k => k.startsWith('fr:')).length);
+  eq([cards, await page.evaluate(k => LA.shell.session.pdata.leitner.cards[k].b, 'fr:' + t.data.T + ':' + t.data.a)], [1, 2], 'geübte Karte in der Kartei gespeichert (Fach 2)');
+  await ctx.close();
+  ctx = await newContext(browser); page = await newPage(ctx);
+  t = await seek(page, '?embed=1&profil=S&modus=ergaenzen&stufe=6', () => true);
+  await type(page, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.') && (await bubble(page)).includes('\u202F'), 'Ergänzen bis 1 000 000: ' + await bubble(page));
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   await ctx.close();
 
   section('Ganze Runde, Lehrkraftbereich');
