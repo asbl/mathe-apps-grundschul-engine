@@ -26,6 +26,7 @@ const want = pred => manifests.filter(pred).map(m => m.id).sort();
   const open = async () => {
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 }, acceptDownloads: true, locale: 'de-DE' });
     await ctx.route('**/*', r => { const u = r.request().url(); if (u.startsWith('file:') || u.startsWith(ORIGIN)) return r.continue(); network.push(u); return r.abort(); });
+    await ctx.addInitScript(() => { try { sessionStorage.setItem('ggs-lernapps:regal:lehrkraft', '1'); } catch (e) { /* */ } });   // Lehrkraftansicht (Z0); die Kinderansicht prüft e2e_regal.js
     const page = await ctx.newPage();
     page.setDefaultTimeout(15000);
     page.on('pageerror', e => errors.push(e.message));

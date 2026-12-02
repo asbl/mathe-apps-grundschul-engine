@@ -75,15 +75,22 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 - `assets/` – Schrift „Lernapps Schrift“ (Teilmenge von Andika New Basic, OFL, siehe `assets/fonts/LIZENZ.txt`), Maskottchen (Eule grau, Eule lila, Fuchs; je 4 Zustände), Symbole.
 - `dist/` – fertige Dateien. `tests/` – Tests.
 
-## Übersichtsseite
+## Übersichtsseite: Lernapp-Regal (Z0)
 
-`dist/index.html` zeigt alle Apps mit Suche und Filtern (Klasse, Bereich). Jede App lässt sich von dort starten oder als HTML-Datei und als SCORM-Paket herunterladen; dazu gibt es zwei Sammel-ZIPs in `dist/pakete/`.
+`dist/index.html` ist das Lernapp-Regal mit zwei Ansichten:
+
+- **Kinderansicht** (Startseite): erst die Klasse wählen (wird auf dem Gerät gemerkt), dann große Kacheln mit Bild und Lautsprecher, Bereiche Zahlen · Rechnen · Mal und Geteilt · Geometrie · Größen · Knobeln (Zuordnung nach dem Kürzel, im Manifest mit `"regal": "geo"` überschreibbar). Die Links tragen `?klasse=…`. In Klasse 1 liest das erste Tippen den Namen vor, das zweite startet (Q2). `index.html#kinder=2` öffnet direkt die Kacheln der Klasse 2 (z. B. als QR-Code an der Tafel).
+- **Lehrkraftansicht**: Zahnrad „Lehrkräfte“ 3 Sekunden halten, dann Rechenaufgabe (wie T10). Karten mit Start, HTML, SCORM und Handbuch; **Tabelle mit Heftbezug** (aus `core/hefte.json`) und Lernwegen; Suche nach Stichwort oder Heftnummer („K2-15“ findet genau dieses Heft, auch das F-Heft); **Link-Generator** mit QR-Code (lokal erzeugt) für Übung, Stufe, Lernweg, Rundenlänge, `embed`, `lock`, `nichtleser` – angeboten werden nur Werte aus dem Manifest, `REGAL.validate(url)` prüft das. Links mit Filtern oder `#handbuch=…` öffnen direkt die Lehrkraftansicht.
+- Apps mit Manifest, aber ohne gebaute Datei erscheinen ausgegraut („kommt bald“). Das stellt der Build fest (`build.py --index`/`--all`); die Seite selbst greift nie aufs Netz zu.
+
+Dazu gibt es zwei Sammel-ZIPs in `dist/pakete/`.
 
 ```
 python3 build.py --all --scorm       # Apps, SCORM-Pakete, Übersichtsseite, Sammel-ZIPs
 node tests/vorschau.js               # Vorschaubilder dist/vorschau/*.jpg (braucht Playwright), danach:
 python3 build.py --index             # nur die Übersichtsseite neu schreiben
-node tests/e2e_index.js [--webkit]   # Test der Übersichtsseite
+node tests/e2e_index.js [--webkit]   # Test der Übersichtsseite (Lehrkraftansicht)
+node tests/e2e_regal.js [--webkit]   # Kinderansicht, Zugang, Tabelle, Heftsuche, Link-Generator, ausgegraute Apps
 ```
 
 - Für das Internet den ganzen Ordner `dist/` hochladen (ohne `texte/`, das sind die Gegenlese-Listen). Die Seite braucht keinen Server-Code.

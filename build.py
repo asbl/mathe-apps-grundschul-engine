@@ -245,17 +245,61 @@ def zip_files(zpath: Path, files: list[Path]) -> None:
             z.writestr(info, f.read_bytes())
 
 
+# Lernapp-Regal (Z0): Bereiche der Kinderansicht. Zuordnung nach dem Kürzel, im Manifest überschreibbar ("regal": "geo").
+KID_AREAS = [("zahl", "Zahlen"), ("rechnen", "Rechnen"), ("mal", "Mal und Geteilt"), ("geo", "Geometrie"), ("groessen", "Größen"), ("knobeln", "Knobeln")]
+KID_AREA_BY_LETTER = {"a": "zahl", "b": "rechnen", "c": "mal", "d": "knobeln", "e": "groessen", "f": "geo", "g": "knobeln"}
+LP_ALL = ["F", "S", "Fuchs"]
+
+
+def heft_labels(m: dict, all_hefte: dict) -> list[str]:
+    """Alle Heftverweise eines Manifests als Heftnummer mit Titel (wie core/hefte.js, ohne Seitenangabe), F- und Fuchs-Hefte eingeschlossen."""
+    out = []
+    for c in m.get("competences", []):
+        for kind, refs in c.get("hefte", {}).items():
+            for r in refs:
+                t = all_hefte.get(r.split()[0])
+                if not t:
+                    continue
+                nr = f"Fuchs K{t['klasse']}-{t['heft']}" if t.get("reihe") == "Fuchs" else f"K{t['klasse']}-{t['heft']}" + ("F" if kind == "F" else "")
+                lab = f"{nr} „{t['titel']}“"
+                if lab not in out:
+                    out.append(lab)
+    return out
+
+
+def link_data(m: dict) -> list[dict]:
+    """Übungsformen mit Stufen und Lernwegen für den Link-Generator (nur gültige Parameter, wie engine.levels)."""
+    levels = m.get("levels", [])
+    if any(l.get("order") is not None for l in levels):
+        levels = [x[2] for x in sorted(((l["order"] if l.get("order") is not None else i), i, l) for i, l in enumerate(levels))]
+    out = []
+    for mo in m["modes"]:
+        ls = [l for l in levels if l["id"] in mo["levels"]] if "levels" in mo else levels
+        out.append({"id": mo["id"], "title": mo["title"], "profiles": mo.get("profiles", LP_ALL), "free": bool(mo.get("free")),
+                    "partner": bool(mo.get("partner")), "levels": [{"id": l["id"], "title": l["title"]} for l in ls]})
+    return out
+
+
 def build_index() -> Path:
     """Übersichtsseite dist/index.html: alle gebauten Apps mit Filter, Start und Downloads (HTML, SCORM).
     Vorschaubilder kommen aus dist/vorschau/ (node tests/vorschau.js); ohne Bild zeigt die Karte das Kürzel.
     Die Handbuchtexte (apps/<app>/handbuch.md, handbuch/grundlagen.md) stehen bei jeder Karte zum Aufklappen."""
     import handbuch
     area_id = {title: aid for aid, title in AREAS}
+    all_hefte = json.loads(read(CORE / "hefte.json"))
     apps, htmls, zips = [], [], []
     for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
         m = json.loads(read(adir / "manifest.json"))
         out = DIST / m["file"]
-        if m.get("index") is False or not out.exists():       # Demo-Apps und noch nicht gebaute Apps stehen nicht in der Übersicht
+        if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
+            continue
+        kid = m.get("regal") or KID_AREA_BY_LETTER.get(m["id"][0])
+        if kid not in dict(KID_AREAS):
+            raise SystemExit(f"{adir.name}: unbekannter Regal-Bereich {kid!r}")
+        if not out.exists():                                  # noch nicht gebaut: im Regal ausgegraut, keine Karte zum Herunterladen
+            apps.append({"code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
+                         "area": area_id.get(m["leitidee"], "zahlen"), "kid": kid, "file": m["file"], "present": False,
+                         "hefte": heft_labels(m, all_hefte), "lp": [], "modes": [], "link": []})
             continue
         if m["leitidee"] not in area_id:
             raise SystemExit(f"{adir.name}: unbekannte Leitidee {m['leitidee']!r} (Übersichtsseite)")
@@ -268,7 +312,9 @@ def build_index() -> Path:
             modes.append({"title": mo["title"], "note": ", ".join(note)})
         apps.append({
             "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": m["klassen"],
-            "area": area_id[m["leitidee"]], "file": m["file"], "size": out.stat().st_size,
+            "area": area_id[m["leitidee"]], "kid": kid, "file": m["file"], "present": True, "size": out.stat().st_size,
+            "hefte": heft_labels(m, all_hefte), "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
+            "link": link_data(m),
             "scorm": f"scorm/{scorm.name}" if scorm.exists() else None, "scormSize": scorm.stat().st_size if scorm.exists() else 0,
             "shot": f"vorschau/{shot.name}" if shot.exists() else None,
             "partner": any(mo.get("partner") for mo in m["modes"]), "modes": modes,
@@ -282,8 +328,8 @@ def build_index() -> Path:
         if files:
             zip_files(DIST / "pakete" / name, files)
             bulk.append({"file": f"pakete/{name}", "label": label, "size": (DIST / "pakete" / name).stat().st_size})
-    data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps)], "apps": apps, "bulk": bulk,
-            "handbuch": handbuch.index_extra()}
+    data = {"areas": [{"id": aid, "title": title} for aid, title in AREAS if any(a["area"] == aid for a in apps if a["present"])], "apps": apps, "bulk": bulk,
+            "kidAreas": [{"id": aid, "title": title} for aid, title in KID_AREAS], "web": WEB, "handbuch": handbuch.index_extra()}
     parts = {
         "__VERSION__": VERSION,
         "__DATE__": date.today().strftime("%d.%m.%Y"),
@@ -291,12 +337,17 @@ def build_index() -> Path:
         "__FONT700__": b64(ASSETS / "fonts" / "andika-700.woff2"),
         "__OWL__": svg_inline(ASSETS / "svg" / "eule-grau.svg").replace(' role="img" aria-label="Eule"', ""),
         "__DATA__": js_json(data),
+        "__QR__": read(CORE / "qr.js"),
+        "__GEAR__": svg_inline(ASSETS / "svg" / "icons" / "gear.svg"),
+        "__SPEAKER__": svg_inline(ASSETS / "svg" / "icons" / "speaker.svg"),
+        "__QRICON__": svg_inline(ASSETS / "svg" / "icons" / "qr.svg"),
     }
     html = re.sub("|".join(map(re.escape, parts)), lambda mo: parts[mo.group(0)], read(CORE / "index_template.html"))
     out = DIST / "index.html"
     out.write_text(html, encoding="utf-8")
-    missing = sum(1 for a in apps if not a["shot"])
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps)} Apps" + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
+    missing = sum(1 for a in apps if a["present"] and not a["shot"])
+    absent = [a["code"] for a in apps if not a["present"]]
+    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
     return out
 
 
