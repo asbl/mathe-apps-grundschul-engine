@@ -7,7 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover"],
-  "related": ["f7", "f4", "e4"],
+  "related": ["f7", "f4", "f9", "e4"],
   "modes": [
     {"id": "auslegen", "title": "Auslegen und zählen", "phase": 1, "ab": "I", "levels": [1, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "rand", "title": "Rand ablaufen", "phase": 1, "ab": "I", "levels": [2, 4], "profiles": ["F", "S", "Fuchs"]},

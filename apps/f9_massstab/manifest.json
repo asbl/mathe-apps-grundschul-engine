@@ -1,0 +1,47 @@
+{
+  "id": "f9",
+  "file": "f9_massstab.html",
+  "title": "Maßstab und Pläne",
+  "subtitle": "Vergrößern und verkleinern im Gitter, Maßstab umrechnen, auf Plänen messen",
+  "klassen": [4],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover", "measure"],
+  "related": ["f8", "f7", "e4"],
+  "modes": [
+    {"id": "vergroessern", "title": "Vergrößern im Gitter", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "verkleinern", "title": "Verkleinern im Gitter", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "detektiv", "title": "Stimmt die Vergrößerung?", "phase": 2, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umrechnen", "title": "Maßstab umrechnen", "phase": 2, "ab": "I", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "messen", "title": "Wie weit ist es wirklich?", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "moebel", "title": "Möbel im Maßstab", "phase": 3, "ab": "II", "levels": [5], "profiles": ["S", "Fuchs"]},
+    {"id": "schatzkarte", "title": "Schatzkarte", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Maßstab-Forscher", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Vergrößern und verkleinern mit 2", "zr": 20},
+    {"id": 2, "title": "mit 3 und ½", "zr": 20},
+    {"id": 3, "title": "Maßstab 1 : 10 und 1 : 100", "zr": 1000},
+    {"id": 4, "title": "1 : 1000 bis 1 : 100 000", "zr": 1000000},
+    {"id": 5, "title": "Pläne", "zr": 10000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NUR_EINE_RICHTUNG": "nur in eine Richtung vergrößert oder verkleinert",
+    "ADDIERT_STATT_MULT": "zu jeder Länge addiert statt mit dem Faktor multipliziert",
+    "MASSSTAB_UMGEKEHRT": "Maßstab umgekehrt angewendet (geteilt statt mal oder umgekehrt)",
+    "EINHEIT": "Einheit nicht umgerechnet (z. B. cm statt m)"
+  },
+  "competences": [
+    {"id": "vergroessern", "title": "Figuren im Gitter vergrößern", "modes": ["vergroessern", "detektiv"],
+     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+    {"id": "verkleinern", "title": "Figuren im Gitter verkleinern", "modes": ["verkleinern"],
+     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+    {"id": "massstab", "title": "Maßstab lesen und umrechnen", "modes": ["umrechnen"],
+     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+    {"id": "plaene", "title": "Auf Plänen messen und Entfernungen bestimmen", "modes": ["messen", "moebel", "schatzkarte"],
+     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": []}},
+    {"id": "forschen", "title": "Vergrößern und Wachstum untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK4.groessen_profis S. ?"], "F": []}}
+  ]
+}

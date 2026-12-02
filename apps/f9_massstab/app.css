@@ -1,0 +1,41 @@
+/* F9 Maßstab und Pläne – Layout „side“ */
+.f9-mat{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.f9-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.f9-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.stage{ overflow:auto; justify-content:safe center; }
+.f9-mat.f9-pair{ flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-start; }
+.f9-cap{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.f9-cap figcaption{ font-size:max(20px, 1.1rem); font-weight:700; }
+.f9-grid{ max-width:100%; width:auto; height:auto; max-height:56vh; background:#fff; border-radius:.5rem; box-shadow:0 0 0 .1rem var(--line); touch-action:manipulation; }
+@media (orientation: portrait){ .round .f9-grid{ max-height:30vh; } }
+.f9-line{ stroke:#c9dbea; stroke-width:1; }
+.f9-poly{ fill:rgba(37, 99, 235, .18); stroke:#1d4ed8; stroke-width:3; stroke-linejoin:round; }
+.f9-poly.is-drawn{ fill:rgba(245, 158, 11, .25); stroke:#b45309; }
+.f9-poly.is-ghost{ fill:rgba(22, 163, 74, .12); stroke:#15803d; stroke-dasharray:6 4; }
+.f9-drawn{ fill:none; stroke:#b45309; stroke-width:3; stroke-linejoin:round; }
+.f9-pt{ fill:#b45309; }
+.f9-pt.is-first{ fill:#fff; stroke:#b45309; stroke-width:3; }
+.f9-hit{ fill:transparent; cursor:pointer; }
+.f9-tools{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; }
+.f9-tools .btn{ min-height:3rem; }
+.f9-info{ margin:0; font-size:max(20px, 1rem); color:var(--mute); text-align:center; max-width:24rem; }
+.f9-scale{ margin:0; padding:.4rem 1rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.8rem; background:#fff; font-size:max(20px, 1.3rem); font-weight:700; }
+.f9-bar{ display:flex; border:.14rem solid #374151; border-radius:.2rem; overflow:hidden; }
+.f9-bar-seg{ min-width:3.8rem; padding:.2rem .3rem; font-size:max(20px, .95rem); text-align:right; border-left:.14rem solid #374151; }
+.f9-bar-seg:nth-child(even){ background:#374151; color:#fff; }
+.f9-bar-seg:first-child{ min-width:1.4rem; border-left:0; }
+.f9-plan{ background:#f6f9ef; border-radius:.5rem; }
+.f9-plan .ms-paper{ fill:#f3f8ea; }
+.f9-plan .ms-seg.is-given{ stroke:#a16207; stroke-width:1.6; stroke-dasharray:2 1.2; }
+.f9-free{ display:flex; flex-direction:column; align-items:center; gap:.5rem; padding:.5rem; }
+.f9-map{ max-width:100%; height:auto; background:#f3f8ea; border-radius:.5rem; box-shadow:0 0 0 .1rem var(--line); }
+.f9-cellmap{ fill:transparent; stroke:#cfe0b5; stroke-width:1; cursor:pointer; }
+.f9-start{ fill:#16a34a; }
+.f9-weg{ fill:none; stroke:#b45309; stroke-width:4; stroke-dasharray:8 5; }
+.f9-x{ font-size:30px; font-weight:700; fill:#dc2626; text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+.f9-guess{ fill:none; stroke:#2563eb; stroke-width:4; }
+.f9-compass{ font-size:20px; font-weight:700; text-anchor:middle; }
+.f9-compass-arrow{ stroke:#111827; stroke-width:2.5; fill:none; }
+.f9-desc{ margin:0; font-size:max(20px, 1.2rem); font-weight:700; text-align:center; }
+.f9-dir{ min-width:7rem; }
+.f9-row{ align-items:center; }
