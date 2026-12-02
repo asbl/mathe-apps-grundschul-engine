@@ -220,6 +220,13 @@
       return out;
     },
 
+    /** Modusfreigabe (W-A9): mode.freigabe = [{ level, nach: [Modus-IDs] }] – die Stufe wird erst angeboten, wenn sie in allen
+        genannten Modi sicher ist (z. B. Relationszeichen erst, wenn „mehr/weniger/gleich viele“ als Wörter sitzen). */
+    released(manifest, pdata, modeId, level) {
+      const mode = (manifest.modes || []).find(m => m.id === modeId);
+      const rule = mode && (mode.freigabe || []).find(r => r.level === level);
+      return !rule || (!!pdata && rule.nach.every(id => engine.secure(pdata, id, level)));
+    },
     /** Ist eine Stufe in einem Modus sicher (letzte 10 Aufgaben, ≥ 8 ohne Hilfe)? */
     secure(pdata, modeId, level) {
       const last = LA.log.lastOf(pdata, modeId, level, 10);

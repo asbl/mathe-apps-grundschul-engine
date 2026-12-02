@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/towers.js'].forEach(f => require(path.join(root, 'core', f)));
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/towers.js', 'components/zahlbilder.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, TW = LA.Towers, M = LA.app.modes, A = LA.app;
 const N = 10000;
@@ -16,11 +16,21 @@ const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= m
 const texts = require('./texts.json');
 const cmp = (a, b) => (a < b ? '<' : a > b ? '>' : '=');
 const evenBy = n => { let pairs = 0, rest = n; while (rest >= 2) { rest -= 2; pairs++; } return { even: rest === 0, pairs }; };      // gerade über Paarbildung
-const lim = level => (level === 1 ? 10 : 20);
+const lim = level => (level === 1 ? 10 : level === 3 ? 6 : 20);
+const PL = Object.fromEntries(A.PICS);
+/* W-A9, Stufe 3: zwei Bildmengen 2 bis 6 mit verschiedenen Gegenständen */
+const picOk = d => { int(d.a, 2, 6); int(d.b, 2, 6); assert.ok(PL[d.pa] && PL[d.pb] && d.pa !== d.pb, 'zwei verschiedene Bilder'); assert.ok(manifest.symbole.includes(d.pa) && manifest.symbole.includes(d.pb)); };
 const evalTerm = s => { const m = /^(\d+) ([+−]) (\d+)$/.exec(s); return m ? (m[2] === '+' ? +m[1] + +m[3] : +m[1] - +m[3]) : Number(s); };
 const VERIFY = {
   mehr(t, level, lp) {
-    const d = t.data; int(d.a, 1, lim(level)); int(d.b, 1, lim(level)); assert.strictEqual(d.max, lim(level));
+    const d = t.data;
+    if (level === 3) {
+      picOk(d); const more = d.a > d.b ? 'A' : d.b > d.a ? 'B' : 'gleich';
+      assert.strictEqual(t.solution, more === 'gleich' ? 'gleich' : t.kind === 'mehr' ? more : (more === 'A' ? 'B' : 'A'), 'mehr oder weniger richtig gedeutet');
+      assert.deepStrictEqual(t.choices.map(c => c.label), [(t.kind === 'mehr' ? 'Mehr ' : 'Weniger ') + PL[d.pa], (t.kind === 'mehr' ? 'Mehr ' : 'Weniger ') + PL[d.pb], 'Gleich viele']);
+      for (const c of ['A', 'B', 'gleich']) assert.strictEqual(M.mehr.check(t, c).ok, c === t.solution);
+      return t.kind + t.solution + (d.struct ? 's' : 'v');
+    } int(d.a, 1, lim(level)); int(d.b, 1, lim(level)); assert.strictEqual(d.max, lim(level));
     assert.strictEqual(t.solution, d.a > d.b ? 'A' : d.b > d.a ? 'B' : 'gleich'); assert.ok(Math.abs(d.a - d.b) <= (lp === 'F' ? 5 : 3));
     if (level === 2) assert.strictEqual(d.layout, 'row'); if (lp === 'F' && level === 1) assert.strictEqual(d.layout, 'up');
     if (d.offset) { assert.ok(lp === 'Fuchs' && d.layout === 'row'); assert.ok(d.offset.includes(0) && Math.max(...d.offset) >= 1); }
@@ -36,7 +46,8 @@ const VERIFY = {
     return 'd' + Math.abs(d.a - d.b) + (d.a > d.b ? 'a' : 'b');      // Klasse: Unterschied und welcher Turm höher ist
   },
   zeichen(t, level, lp) {
-    const d = t.data; assert.strictEqual(evalTerm(d.l), d.lv); assert.strictEqual(evalTerm(d.r), d.rv); int(d.lv, 0, lim(level)); int(d.rv, 0, lim(level));
+    const d = t.data; if (level === 3) { assert.ok(d.pic && d.pic.a === d.lv && d.pic.b === d.rv, 'Bilder passen zu den Zahlen'); int(d.lv, 1, 6); int(d.rv, 1, 6); assert.ok(/^\d+$/.test(d.l + d.r)); assert.strictEqual(t.solution, cmp(d.lv, d.rv)); return t.solution + (d.lv + d.rv) % 2; }
+    assert.strictEqual(evalTerm(d.l), d.lv); assert.strictEqual(evalTerm(d.r), d.rv); int(d.lv, 0, lim(level)); int(d.rv, 0, lim(level));
     assert.strictEqual(t.solution, cmp(d.lv, d.rv)); if (lp === 'Fuchs') assert.ok(/[+−]/.test(d.l + d.r), 'Fuchs: mit Rechnung'); else assert.ok(/^\d+$/.test(d.l) && /^\d+$/.test(d.r));
     for (const s of ['<', '>', '=']) { const r = M.zeichen.check(t, s); assert.strictEqual(r.ok, s === t.solution); if (!r.ok) assert.strictEqual(r.errorCode, t.solution !== '=' && s !== '=' ? 'ZEICHEN_RICHTUNG' : undefined); }
     assert.ok(t.hints[1].text.includes(texts['sign.' + t.solution])); assert.strictEqual(d.towers, lp === 'F');
@@ -65,6 +76,15 @@ const VERIFY = {
     assert.ok(t.prompt.includes(d.down ? 'größte' : 'kleinste'));
     return (d.down ? 'ab' : 'auf') + want.reduce((s, x) => s + x, 0) % 5;      // Klasse: Richtung und Summe der Karten (Rest bei 5)
   },
+  zuordnen(t, level) {
+    const d = t.data, k = Math.min(d.a, d.b); picOk(d); assert.strictEqual(t.solution, k);
+    assert.ok(M.zuordnen.check(t, { pairs: Array.from({ length: k }, (_, i) => [k - 1 - i, i]) }).ok, 'jede vollständige Zuordnung zählt');
+    if (k > 1) assert.ok(!M.zuordnen.check(t, { pairs: [[0, 0]] }).ok, 'noch nicht fertig');
+    assert.ok(!M.zuordnen.check(t, { pairs: [[0, 0], [0, 1]] }).ok, 'ein Bild doppelt verbunden');
+    assert.strictEqual(t.kind, d.a === d.b ? 'gleich' : 'rest');
+    if (d.a !== d.b) assert.ok(M.zuordnen.praise(t).includes(Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PL[d.pa] : PL[d.pb]) + ' bleiben übrig'));
+    return t.kind + (d.a > d.b ? 'a' : 'b') + (d.struct ? 's' : 'v');
+  },
   forscher(t) {
     const d = t.data, k = t.kind;
     if (k === 'summe' || k === 'warum') {
@@ -78,7 +98,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { mehr: 'vergleichen', gleich: 'vergleichen', zeichen: 'vergleichen', paare: 'gerade', ordnung: 'ordnungszahl', ordnen: 'ordnen', forscher: 'forschen' };
+const COMP = { zuordnen: 'vergleichen', mehr: 'vergleichen', gleich: 'vergleichen', zeichen: 'vergleichen', paare: 'gerade', ordnung: 'ordnungszahl', ordnen: 'ordnen', forscher: 'forschen' };
 const LIMIT = { gleich: 0.36, zeichen: 0.36 };
 const pools = {};
 
@@ -137,6 +157,16 @@ test('Forscher: fünf Aufgabenarten', () => {
   const rng = LA.rng.mulberry32(3), kinds = new Set();
   for (let i = 0; i < 400; i++) kinds.add(M.forscher.generate(2, 'Fuchs', rng).kind);
   assert.deepStrictEqual([...kinds].sort(), ['gerade', 'passt', 'summe', 'warum', 'zwischen']);
+});
+
+test('W-A9: Stufe 3 zuerst und vorgelesen; Zeichen in Stufe 3 erst nach Freigabe (Wer hat mehr? sicher)', () => {
+  const lv = LA.engine.orderedLevels(manifest); assert.strictEqual(lv[0].id, 3); assert.strictEqual(lv[0].vorlesen, true);
+  const E = LA.engine, pd = { log: [] };
+  assert.ok(!E.released(manifest, pd, 'zeichen', 3), 'ohne sichere Wörter keine Zeichen in Stufe 3');
+  assert.ok(E.released(manifest, pd, 'zeichen', 1) && E.released(manifest, pd, 'mehr', 3), 'andere Stufen und Modi sind frei');
+  const t0 = 1800000000;
+  for (let i = 0; i < 10; i++) LA.log.add ? LA.log.add(pd, { t: t0 + i, app: 'a9', mode: 'mehr', level: 3, task: 'x' + i, ok: true, tries: 1, hint: 0 }) : pd.log.push({ t: t0 + i, app: 'a9', mode: 'mehr', level: 3, task: 'x' + i, ok: true, tries: 1, hint: 0 });
+  assert.ok(E.secure(pd, 'mehr', 3)); assert.ok(E.released(manifest, pd, 'zeichen', 3), 'nach 10 sicheren Aufgaben „Wer hat mehr?“ sind die Zeichen frei');
 });
 
 console.log(n + ' Tests bestanden (a9_vergleichen).');

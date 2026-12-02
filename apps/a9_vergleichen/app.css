@@ -84,3 +84,17 @@ button.a9-kid{ cursor:pointer; }
   .a9-kid{ width:3rem; }
   .a9-dhost{ min-height:14rem; }
 }
+
+/* W-A9: Bildmengen und Linien (Stufe 3) */
+.a9-pics{ display:block; width:min(100%, 34rem); height:auto; max-height:52vh; touch-action:none; }
+.a9-pichelp .a9-pics{ width:min(100%, 20rem); max-height:24vh; }
+.a9-pic-hit{ fill:transparent; stroke:none; }
+.a9-pics.is-link .a9-pic{ cursor:pointer; }
+.a9-pics.is-link .a9-pic-hit{ fill:#fff; stroke:var(--line); stroke-width:.4; }
+.a9-pic.is-sel .a9-pic-hit{ fill:var(--accent-soft); stroke:var(--accent-d); stroke-width:1; }
+.a9-pic.is-linked .a9-pic-hit{ stroke:var(--ok); stroke-width:.8; }
+.a9-pic.is-alone .a9-pic-hit{ fill:var(--hintbg); stroke:var(--hint); stroke-width:1; stroke-dasharray:1.5 1; }
+.a9-pic:focus-visible{ outline:none; }
+.a9-pic:focus-visible .a9-pic-hit{ stroke:var(--star); stroke-width:1.2; }
+.a9-lines line{ stroke:#22262a; stroke-width:.9; stroke-linecap:round; }
+.a9-pic-dot0{ fill:#2f6fd0; } .a9-pic-dot1{ fill:#2e9a4e; }

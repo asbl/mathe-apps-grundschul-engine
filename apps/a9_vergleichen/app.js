@@ -1,5 +1,7 @@
 /* A9 Vergleichen und Ordnen – App-Karte A9 in LERNAPPS.md.
-   Übungsformen: mehr · gleich · zeichen · paare · ordnung · ordnen · duell (zu zweit) · forscher */
+   Übungsformen: mehr · gleich · zeichen · paare · ordnung · ordnen · duell (zu zweit) · forscher · zuordnen
+   W-A9: Stufe 3 „bis 6 mit Bildern“ (vor Stufe 1): Bildmengen strukturiert und verstreut, Eins-zu-eins-Zuordnen durch Linien;
+   Relationszeichen in Stufe 3 erst nach Freigabe (Manifest mode.freigabe: „Wer hat mehr?“ sicher). */
 (function (g) {
   'use strict';
   const LA = g.LA, TW = LA.Towers;
@@ -10,7 +12,78 @@
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
   const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
   const NS = 'http://www.w3.org/2000/svg';
-  const top = level => (level === 1 ? 10 : 20);
+  const top = level => (level === 1 ? 10 : level === 3 ? 6 : 20);
+
+  /* ---------- W-A9: Bildmengen (Stufe 3) ---------- */
+  const PICS = [['apfel', 'Äpfel'], ['birne', 'Birnen'], ['ente', 'Enten'], ['fisch', 'Fische'], ['ball', 'Bälle'], ['stern', 'Sterne'], ['auto', 'Autos'], ['hase', 'Hasen']];
+  const PL = Object.fromEntries(PICS);
+  const isPic = level => level === 3;
+  const symSrc = id => { const e = (LA.data && LA.data.symbole || {})[id]; return e ? e.src : null; };
+  /** zwei Bildmengen (a, b ≥ 2) mit verschiedenen Gegenständen; want = 'A' (a > b) · 'B' · 'gleich' */
+  function picPair(rng, want) {
+    let a, b;
+    do { a = rng.int(2, 6); b = want === 'gleich' ? a : rng.int(2, 6); } while ((want === 'A' && a <= b) || (want === 'B' && b <= a));
+    const [pa, pb] = rng.shuffle(PICS.map(x => x[0])).slice(0, 2);
+    return { a, b, pa, pb, struct: rng.chance(0.5), seed: rng.int(1, 999999), vars: { a, b, wa: PL[pa], wb: PL[pb] } };
+  }
+  /** Bildfeld: Menge A oben, Menge B unten in einem SVG; Linien verbinden je ein Bild oben mit einem unten.
+      opts.link = true: Antippen (oder Ziehen) eines Bildes oben und eines unten zieht eine Linie; nochmal antippen löst sie. */
+  function picField(el, d, opts) {
+    const o = Object.assign({ link: false }, opts), W = 100, HH = 74, band = 26, rng = LA.rng.mulberry32(d.seed);
+    const place = (n, y0) => LA.Zahlbild.layout(n, d.struct ? 'row' : 'scatter', rng, { h: band, size: 13 }).map(p => ({ x: p.x, y: p.y + y0, s: p.s }));
+    const pos = [place(d.a, 2), place(d.b, HH - band - 2)];
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${HH}`); svg.setAttribute('class', 'a9-pics' + (o.link ? ' is-link' : ''));
+    svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('mp.label', d.vars));
+    const lines = document.createElementNS(NS, 'g'); lines.setAttribute('class', 'a9-lines');
+    svg.append(lines);
+    const els = [[], []], src = [symSrc(d.pa), symSrc(d.pb)];
+    pos.forEach((list, set) => list.forEach((p, i) => {
+      const gEl = document.createElementNS(NS, 'g');
+      gEl.setAttribute('class', 'a9-pic'); gEl.dataset.set = set; gEl.dataset.i = i;
+      gEl.setAttribute('transform', `translate(${p.x} ${p.y})`);
+      gEl.innerHTML = `<rect class="a9-pic-hit" x="${-p.s / 2 - 1}" y="${-p.s / 2 - 1}" width="${p.s + 2}" height="${p.s + 2}" rx="2"/>` +
+        (src[set] ? `<image href="${src[set]}" x="${-p.s / 2}" y="${-p.s / 2}" width="${p.s}" height="${p.s}" preserveAspectRatio="xMidYMid meet"/>` : `<circle r="${p.s * 0.42}" class="a9-pic-dot a9-pic-dot${set}"/>`);
+      if (o.link) { gEl.setAttribute('role', 'button'); gEl.setAttribute('tabindex', '0'); gEl.setAttribute('aria-label', (set ? PL[d.pb] : PL[d.pa]) + ' ' + (i + 1)); }
+      svg.append(gEl); els[set].push(gEl);
+    }));
+    el.append(svg);
+    const api = { svg, pairs: [], sel: null, locked: false };
+    const draw = () => {
+      lines.innerHTML = api.pairs.map(([i, j]) => { const p = pos[0][i], q = pos[1][j]; return `<line x1="${p.x}" y1="${p.y + p.s / 2}" x2="${q.x}" y2="${q.y - q.s / 2}"/>`; }).join('');
+      els.forEach((list, set) => list.forEach((e, i) => {
+        const linked = api.pairs.some(pr => pr[set] === i);
+        e.classList.toggle('is-linked', linked); e.classList.toggle('is-sel', !!api.sel && api.sel[0] === set && api.sel[1] === i);
+        e.classList.toggle('is-alone', !!api.showAlone && !linked);
+      }));
+      if (o.onChange) o.onChange(api.pairs.slice());
+    };
+    api.tap = (set, i) => {
+      if (api.locked) return;
+      const at = api.pairs.findIndex(pr => pr[set] === i);
+      if (at >= 0) { api.pairs.splice(at, 1); api.sel = null; }                        // verbundenes Bild antippen: Linie lösen
+      else if (api.sel && api.sel[0] !== set) { const pr = []; pr[set] = i; pr[api.sel[0]] = api.sel[1]; api.pairs.push(pr); api.sel = null; }
+      else api.sel = api.sel && api.sel[0] === set && api.sel[1] === i ? null : [set, i];
+      draw();
+    };
+    /** alle möglichen Paare der Reihe nach verbinden (Hilfe), übrig gebliebene Bilder markieren */
+    api.redraw = draw;
+    api.autoLink = () => { api.pairs = []; for (let k = 0; k < Math.min(d.a, d.b); k++) api.pairs.push([k, k]); api.sel = null; api.showAlone = true; draw(); };
+    if (o.link) {
+      let down = null;
+      const itemAt = e => { const t = (e.target.closest ? e.target : null); const g0 = t && t.closest('.a9-pic'); return g0 ? [+g0.dataset.set, +g0.dataset.i] : null; };
+      svg.addEventListener('pointerdown', e => { down = itemAt(e); });
+      svg.addEventListener('pointerup', e => {                                      // Ziehen von einem Bild zu einem Bild der anderen Menge
+        const hit = document.elementFromPoint(e.clientX, e.clientY), g1 = hit && hit.closest && hit.closest('.a9-pic'), up = g1 ? [+g1.dataset.set, +g1.dataset.i] : null;
+        if (down && up && down[0] !== up[0] && !api.locked) { api.sel = down; api.tap(up[0], up[1]); api.dragged = true; }
+        down = null;
+      });
+      svg.addEventListener('click', e => { if (api.dragged) { api.dragged = false; return; } const it = itemAt(e); if (it) api.tap(it[0], it[1]); });
+      svg.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const it = itemAt(e); if (it) { e.preventDefault(); api.tap(it[0], it[1]); } });
+    }
+    draw();
+    return api;
+  }
   const sign = (a, b) => (a < b ? '<' : a > b ? '>' : '=');
 
   /* ---------- Einstellung: Krokodilmaul ---------- */
@@ -56,6 +129,13 @@
      ===================================================================================================== */
   const mehr = {
     generate(level, lp, rng) {
+      if (isPic(level)) {                                     // Bildmengen: mehr oder weniger – die Wörter sicher machen
+        const ask = rng.pick(['mehr', 'weniger']), want = rng.pick(['A', 'B', 'gleich', 'A', 'B']), d = picPair(rng, want), v = d.vars;
+        const sol = want === 'gleich' ? 'gleich' : ask === 'mehr' ? want : (want === 'A' ? 'B' : 'A');
+        return { key: 'mp' + ask[0] + d.a + ':' + d.b + d.pa + d.pb + (d.struct ? 's' : 'v'), kind: ask, prompt: T('mp.p.' + ask), data: Object.assign(d, { ask, pic: true }), answerType: 'choice', solution: sol,
+          choices: [{ value: 'A', label: T('mp.' + ask, { w: v.wa }) }, { value: 'B', label: T('mp.' + ask, { w: v.wb }) }, { value: 'gleich', label: T('mp.gleich') }],
+          hints: [hint(1, 'mp.h1', v, {}), hint(2, 'mp.h2', v, { lines: true })], meta: { ab: 'I', competence: 'vergleichen' } };
+      }
       const max = top(level), want = rng.pick(['A', 'B', 'gleich', 'A', 'B']), row = level === 2 || (lp !== 'F' && rng.chance(0.4));
       for (;;) {
         const a = rng.int(level === 1 ? 1 : 6, max), b = want === 'gleich' ? a : rng.int(level === 1 ? 1 : 6, max);
@@ -68,10 +148,10 @@
     },
     check: (task, ans) => res(ans === task.solution),
     solve: task => task.solution,
-    label: task => 'Türme vergleichen: ' + task.data.a + ' und ' + task.data.b + (task.data.layout === 'row' ? ' (liegend' + (task.data.offset ? ', versetzt)' : ')') : ''),
-    praise: task => T('me.ok.' + task.solution, task.data.vars),
-    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.t = towers(cur.wrap, { heights: [d.a, d.b], names: [T('blue'), T('green')], max: d.max, layout: d.layout, offset: d.offset, small: d.max > 10 }); },
-    applyHint(hi, task) { const d = task.data; if ((hi.action || {}).mark && d.a !== d.b) { const big = d.a > d.b ? 0 : 1, lo = Math.min(d.a, d.b), hiN = Math.max(d.a, d.b); cur.t.highlight(range(lo, hiN - 1).map(k => [big, k])); } },
+    label: task => (task.data.pic ? 'Bildmengen (' + task.kind + '): ' + task.data.a + ' ' + PL[task.data.pa] + ' und ' + task.data.b + ' ' + PL[task.data.pb] : 'Türme vergleichen: ' + task.data.a + ' und ' + task.data.b + (task.data.layout === 'row' ? ' (liegend' + (task.data.offset ? ', versetzt)' : ')') : '')),
+    praise: task => (task.data.pic ? T(task.solution === 'gleich' ? 'mp.ok.gleich' : 'mp.ok', Object.assign({ x: task.solution === 'A' ? task.data.vars.wa : task.data.vars.wb, k: task.kind }, task.data.vars)) : T('me.ok.' + task.solution, task.data.vars)),
+    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); if (d.pic) { cur.p = picField(cur.wrap, d); return; } cur.t = towers(cur.wrap, { heights: [d.a, d.b], names: [T('blue'), T('green')], max: d.max, layout: d.layout, offset: d.offset, small: d.max > 10 }); },
+    applyHint(hi, task) { const d = task.data; if ((hi.action || {}).lines && cur.p) cur.p.autoLink(); if ((hi.action || {}).mark && d.a !== d.b) { const big = d.a > d.b ? 0 : 1, lo = Math.min(d.a, d.b), hiN = Math.max(d.a, d.b); cur.t.highlight(range(lo, hiN - 1).map(k => [big, k])); } },
     resultText: resultText('mehr')
   };
 
@@ -106,11 +186,11 @@
       const max = top(level), want = rng.pick(['<', '>', '=', '<', '>']);
       for (;;) {
         let l, r, lv, rv;
-        if (lp === 'Fuchs') { const x = rng.int(1, max - 1), y = rng.int(1, max - x), minus = rng.chance(0.4) && x > y; lv = minus ? x - y : x + y; l = x + (minus ? ' − ' : ' + ') + y; rv = want === '=' ? lv : rng.int(1, max); r = String(rv); if (rng.chance(0.5)) { [l, r] = [r, l]; [lv, rv] = [rv, lv]; } }
-        else { lv = rng.int(lp === 'F' ? 1 : 0, max); rv = want === '=' ? lv : rng.int(lp === 'F' ? 1 : 0, max); l = String(lv); r = String(rv); }
+        if (lp === 'Fuchs' && !isPic(level)) { const x = rng.int(1, max - 1), y = rng.int(1, max - x), minus = rng.chance(0.4) && x > y; lv = minus ? x - y : x + y; l = x + (minus ? ' − ' : ' + ') + y; rv = want === '=' ? lv : rng.int(1, max); r = String(rv); if (rng.chance(0.5)) { [l, r] = [r, l]; [lv, rv] = [rv, lv]; } }
+        else { const lo = lp === 'F' || isPic(level) ? 1 : 0; lv = rng.int(lo, max); rv = want === '=' ? lv : rng.int(lo, max); l = String(lv); r = String(rv); }
         if (sign(lv, rv) !== want) continue;
-        const v = { l, r, word: T('sign.' + want) };
-        return { key: 'ze' + l + '?' + r, prompt: T('ze.p'), data: { l, r, lv, rv, towers: lp === 'F', max, vars: v }, answerType: 'component', solution: want,
+        const v = { l, r, word: T('sign.' + want) }, pic = isPic(level) ? Object.assign(picPair(rng, 'gleich'), { a: lv, b: rv }) : null;
+        return { key: 'ze' + l + '?' + r + (pic ? 'p' : ''), prompt: T('ze.p'), data: { l, r, lv, rv, towers: lp === 'F' && !pic, max, vars: v, pic }, answerType: 'component', solution: want,
           hints: [hint(1, lp === 'Fuchs' ? 'ze.h1.gleich' : 'ze.h1', v, {}), hint(2, 'ze.h2', v, { show: true })], meta: { ab: 'I', competence: 'vergleichen' } };
       }
     },
@@ -127,6 +207,7 @@
       const tl = h('div', { class: 'a9-help' }), tr = h('div', { class: 'a9-help' }), up = d.towers && d.max <= 10;
       cur.wrap.append(h('div', { class: 'a9-compare' }, up ? tl : null, h('span', { class: 'a9-num', text: d.l }), cur.slot, h('span', { class: 'a9-num', text: d.r }), up ? tr : null));
       cur.signRow = h('div', { class: 'a9-signs', role: 'group', 'aria-label': T('ze.p') }); cur.wrap.append(cur.signRow);
+      if (d.pic) { const box = h('div', { class: 'a9-help a9-pichelp' }); cur.wrap.insertBefore(box, cur.signRow); cur.p = picField(box, d.pic); }      // Stufe 3: oben so viele Bilder wie links, unten wie rechts
       if (up) { towers(tl, { heights: [d.lv], colors: [0], max: d.max, small: true }); towers(tr, { heights: [d.rv], colors: [1], max: d.max, small: true }); }
       else if (d.towers) { const box = h('div', { class: 'a9-help' }); cur.wrap.append(box); towers(box, { heights: [d.lv, d.rv], colors: [0, 1], max: d.max, small: true, layout: 'row' }); }
     },
@@ -331,8 +412,36 @@
     resultText: resultText('forscher')
   };
 
+  /* =====================================================================================================
+     9  Eins-zu-eins zuordnen (W-A9, Stufe 3, P1): je ein Bild oben mit einem unten verbinden – was bleibt übrig?
+     ===================================================================================================== */
+  const zuordnen = {
+    generate(level, lp, rng) {
+      const want = rng.pick(['A', 'B', 'gleich', 'A', 'B']), d = picPair(rng, want), v = Object.assign({ k: Math.min(d.a, d.b), r: Math.abs(d.a - d.b), w: d.a > d.b ? d.vars.wa : d.vars.wb }, d.vars);
+      return { key: 'zu' + d.a + ':' + d.b + d.pa + d.pb + (d.struct ? 's' : 'v'), kind: want === 'gleich' ? 'gleich' : 'rest', prompt: T('zu.p'), data: Object.assign(d, { vars: v, pic: true }), answerType: 'component', solution: v.k,
+        hints: [hint(1, 'zu.h1', v, {}), hint(2, want === 'gleich' ? 'zu.h2.gleich' : 'zu.h2', v, { lines: true })], meta: { ab: 'I', competence: 'vergleichen' } };
+    },
+    /** Antwort: Liste der Paare [oben, unten]. Richtig, wenn jedes Bild höchstens einmal verbunden ist und keine Linie mehr möglich ist. */
+    check(task, ans) {
+      const d = task.data, pr = (ans && ans.pairs) || [];
+      const okPairs = pr.every(p => p[0] >= 0 && p[0] < d.a && p[1] >= 0 && p[1] < d.b) && new Set(pr.map(p => p[0])).size === pr.length && new Set(pr.map(p => p[1])).size === pr.length;
+      if (!okPairs) return res(false);
+      if (pr.length < task.solution) return { ok: false, obs: ['noch nicht alle verbunden'] };
+      return res(true);
+    },
+    brief: ans => ((ans && ans.pairs) || []).length + ' Linien',
+    solve: task => ({ pairs: Array.from({ length: task.solution }, (_, k) => [k, k]) }),
+    label: task => 'Zuordnen: ' + task.data.a + ' ' + PL[task.data.pa] + ' und ' + task.data.b + ' ' + PL[task.data.pb],
+    praise: task => T(task.kind === 'gleich' ? 'zu.ok.gleich' : 'zu.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.p = picField(cur.wrap, task.data, { link: true }); },
+    input: (entry, task, submit) => doneInput(entry, submit, () => ({ pairs: cur.p.pairs.map(p => p.slice()) }), () => { cur.p.locked = true; }),
+    applyHint(hi) { if ((hi.action || {}).lines) { cur.p.locked = true; cur.p.autoLink(); } },
+    afterOk() { cur.p.showAlone = true; cur.p.redraw(); },
+    resultText: resultText('zuordnen')
+  };
+
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
-    modes: { mehr, gleich, zeichen, paare, ordnung, ordnen, duell: { free: duell }, forscher }, sign, signSvg
+    modes: { mehr, gleich, zeichen, paare, ordnung, ordnen, duell: { free: duell }, forscher, zuordnen }, sign, signSvg, PICS
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

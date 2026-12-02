@@ -25,6 +25,8 @@ const choose = (page, t, value) => page.locator('.choice', { hasText: t.choices.
 const tw = page => page.evaluate(() => LA.Towers.last.getValue());
 const signBtn = (page, s) => page.locator(`.a9-signs .a9-sign[data-sign="${s}"]`);
 
+const PLW = id => ({ apfel: 'Äpfel', birne: 'Birnen', ente: 'Enten', fisch: 'Fische', ball: 'Bälle', stern: 'Sterne', auto: 'Autos', hase: 'Hasen' })[id];
+let ctx2;
 async function run(browser, name) {
   const full = name === 'Chromium';
   let ctx = await newContext(browser);
@@ -33,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Wer hat mehr?', 'Gleich viele machen', 'Zeichen setzen', 'Paare bilden: gerade oder ungerade', 'Wer steht wo?', 'Zahlen ordnen', 'Turm-Duell'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Wer hat mehr?', 'Gleich viele machen', 'Zeichen setzen', 'Paare bilden: gerade oder ungerade', 'Wer steht wo?', 'Zahlen ordnen', 'Turm-Duell', 'Linien ziehen'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Zahlen-Fuchs'), 'Fuchs: Zahlen-Fuchs');
@@ -186,6 +188,51 @@ async function run(browser, name) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
+
+  section('W-A9 Stufe 3: Bildmengen bis 6, Linien ziehen, Zeichen erst nach Freigabe');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const pic = (page, set, i) => page.locator(`.a9-pic[data-set="${set}"][data-i="${i}"]`);
+  t = await seek(page, '?embed=1&profil=S&modus=mehr&stufe=3', x => x.kind === 'weniger' && x.solution !== 'gleich');
+  d = t.data;
+  eq([await page.locator('.a9-pic[data-set="0"]').count(), await page.locator('.a9-pic[data-set="1"]').count(), await page.locator('.a9-pic image').count()], [d.a, d.b, d.a + d.b], 'zwei Bildmengen, ein Gegenstand pro Bild');
+  eq(await page.locator('.prompt').first().textContent(), 'Wo sind weniger?', 'Frage nach „weniger“');
+  if (full) await shotAll(page, 's0_mehr');
+  await choose(page, t, t.solution === 'A' ? 'B' : 'A');
+  eq(await bubble(page), AGAIN, '„mehr“ statt „weniger“ gewählt → noch einmal');
+  await choose(page, t, t.solution);
+  ok((await bubble(page)).startsWith('Richtig.') && (await bubble(page)).includes('weniger'), 'richtig: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=zuordnen&stufe=3', x => x.kind === 'rest' && Math.min(x.data.a, x.data.b) >= 3);
+  d = t.data;
+  const k = Math.min(d.a, d.b);
+  await pic(page, 0, 0).click(); await pic(page, 1, 0).click();
+  eq(await page.locator('.a9-lines line').count(), 1, 'oben und unten antippen → Linie');
+  await pic(page, 0, 0).click();
+  eq(await page.locator('.a9-lines line').count(), 0, 'verbundenes Bild antippen → Linie gelöst');
+  const a0 = await pic(page, 0, 1).boundingBox(), b0 = await pic(page, 1, 1).boundingBox();
+  await page.mouse.move(a0.x + a0.width / 2, a0.y + a0.height / 2); await page.mouse.down(); await page.mouse.move(b0.x + b0.width / 2, b0.y + b0.height / 2, { steps: 5 }); await page.mouse.up();
+  eq(await page.locator('.a9-lines line').count(), 1, 'Linie auch durch Ziehen');
+  await done(page);
+  eq(await bubble(page), AGAIN, 'noch nicht alle verbunden');
+  for (let i = 0; i < k; i++) if (i !== 1) { await pic(page, 0, i).click(); await pic(page, 1, i).click(); }
+  if (full) await shotAll(page, 's0_linien');
+  await done(page);
+  ok((await bubble(page)).includes(Math.abs(d.a - d.b) + ' ' + (d.a > d.b ? PLW(d.pa) : PLW(d.pb)) + ' bleiben übrig'), 'Lob nennt den Rest: ' + await bubble(page));
+  eq(await page.locator('.a9-pic.is-alone').count(), Math.abs(d.a - d.b), 'übrig gebliebene Bilder sind markiert');
+  // Modusfreigabe: Zeichen setzen bietet Stufe 3 erst an, wenn „Wer hat mehr?“ in Stufe 3 sicher ist
+  ctx2 = await newContext(browser); const p2 = await newPage(ctx2);
+  await p2.goto(URL0 + '?embed=1&profil=S');
+  const levelsOf = async (p, title) => { await p.locator('.mode-tile', { hasText: title }).click(); if (await p.locator('.level-more').count()) await p.locator('.level-more').click(); return p.locator('.level-btn span').allTextContents(); };
+  eq((await levelsOf(p2, 'Wer hat mehr?'))[0], 'bis 6 mit Bildern', '„Wer hat mehr?“ beginnt mit Stufe 3 (Bilder)');
+  ok(!(await levelsOf(p2, 'Zeichen setzen')).includes('bis 6 mit Bildern'), 'Zeichen setzen: Stufe 3 noch gesperrt');
+  await p2.evaluate(() => { const pd = LA.shell.session.pdata; for (let i = 0; i < 10; i++) LA.log.add(pd, { t: Math.floor(Date.now() / 1000) + i, app: 'a9', mode: 'mehr', level: 3, task: 'x' + i, ok: true, tries: 1, hint: 0 }); LA.shell.save(); LA.shell.showHome(); });
+  ok((await levelsOf(p2, 'Zeichen setzen')).includes('bis 6 mit Bildern'), 'nach 10 sicheren Aufgaben ist Stufe 3 bei den Zeichen frei');
+  await ctx2.close();
+  t = await seek(page, '?embed=1&profil=S&modus=zeichen&stufe=3', x => x.solution !== '=');
+  eq([await page.locator('.a9-pichelp .a9-pic[data-set="0"]').count(), await page.locator('.a9-pichelp .a9-pic[data-set="1"]').count()], [t.data.lv, t.data.rv], 'Link der Lehrkraft: Zeichen mit Bildern unter den Zahlen');
+  if (full) await shotAll(page, 's0_zeichen');
+  await signBtn(page, t.solution).click();
+  ok((await bubble(page)).startsWith('Richtig.'), 'Zeichen richtig');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('Ganze Runde, Lehrkraftbereich');
   ctx = await newContext(browser); page = await newPage(ctx);

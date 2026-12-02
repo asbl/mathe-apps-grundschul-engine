@@ -80,8 +80,9 @@
       return ms;
     },
     levels(modeId) {
-      const locked = shell.session.profile.locked || [];
-      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id));
+      const locked = shell.session.profile.locked || [], P = shell.params;
+      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
+        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || (P.modus === modeId && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;

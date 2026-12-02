@@ -6,21 +6,24 @@
   "klassen": [1],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
-  "components": ["cover", "towers"],
+  "components": ["cover", "towers", "zahlbilder"],
+  "symbole": ["apfel", "birne", "ente", "fisch", "ball", "stern", "auto", "hase"],
   "related": ["a5", "a7", "a8"],
   "modes": [
-    {"id": "mehr", "title": "Wer hat mehr?", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "mehr", "title": "Wer hat mehr?", "phase": 1, "ab": "I", "levels": [3, 1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "gleich", "title": "Gleich viele machen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "zeichen", "title": "Zeichen setzen", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeichen", "title": "Zeichen setzen", "phase": 4, "ab": "I", "levels": [3, 1, 2], "freigabe": [{"level": 3, "nach": ["mehr"]}], "profiles": ["F", "S", "Fuchs"]},
     {"id": "paare", "title": "Paare bilden: gerade oder ungerade", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ordnung", "title": "Wer steht wo?", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ordnen", "title": "Zahlen ordnen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Turm-Duell", "phase": 1, "ab": "I", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zuordnen", "title": "Linien ziehen", "spoken": "Linien ziehen. Verbinde immer zwei Bilder.", "phase": 1, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Zahlen-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "bis 10", "zr": 10},
-    {"id": 2, "title": "bis 20", "zr": 20}
+    {"id": 2, "title": "bis 20", "zr": 20},
+    {"id": 3, "title": "bis 6 mit Bildern", "zr": 6, "order": -1, "vorlesen": true}
   ],
   "handbuchBild": {"duell": {"klicks": ["button:has-text(\"würfelt\")"]}},
   "settings": {"krokodil": false},
@@ -33,7 +36,7 @@
     "ORDNUNG_KARDINAL": "Ordnungszahl als Anzahl gedeutet (der Dritte = drei Kinder)"
   },
   "competences": [
-    {"id": "vergleichen", "title": "Mengen und Zahlen vergleichen, Zeichen setzen", "modes": ["mehr", "gleich", "zeichen", "duell"],
+    {"id": "vergleichen", "title": "Mengen und Zahlen vergleichen, Zeichen setzen", "modes": ["mehr", "gleich", "zeichen", "duell", "zuordnen"],
      "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.zahlenreihe S. ?"]}},
     {"id": "gerade", "title": "Gerade und ungerade Zahlen über Paare erkennen", "modes": ["paare"],
      "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
