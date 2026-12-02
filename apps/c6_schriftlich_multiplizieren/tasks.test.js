@@ -32,8 +32,14 @@ function calcVerify(t, level, lp) {
   if (level === 4) assert.strictEqual(d.b % 10, 0);
   const w = written(d.a, d.b);
   assert.strictEqual(w.sum, d.p, 'Normalverfahren ergibt das Produkt');
-  const sol = t.solution, multi = String(d.b).length > 1;
-  if (multi) { assert.deepStrictEqual(sol.slice(0, -1), w.rows, 'Zeilen eingerückt (Wert mit Stellenwert)'); assert.strictEqual(sol[sol.length - 1], d.p); }
+  const sol = t.solution, multi = String(d.b).split('').filter(x => x !== '0').length > 1;      // · 40: eine Zeile (· 4, dann 0)
+  if (multi) {
+    // Zeile eingerückt: endet unter ihrer Ziffer, ohne angehängte Nullen (Wert = Zeilenwert : Stellenwert); mit Nullen wird auch angenommen
+    const bs = String(d.b);
+    assert.deepStrictEqual(sol.slice(0, -1), w.rows.map((r, j) => r / 10 ** (bs.length - 1 - j)), 'Zeilen eingerückt (ohne Nullen)'); assert.strictEqual(sol[sol.length - 1], d.p);
+    const mode = M[t.mode || 'selbst'];
+    if (t.data.multi && mode && mode.check && t.answerType === 'component' && !t.key.startsWith('ue')) assert.ok(mode.check(t, w.rows.concat([d.p])).ok, 'Zeilen mit Nullen werden auch angenommen');
+  }
   else assert.deepStrictEqual(sol, [d.p]);
   assert.ok(d.p <= 999999, 'bis 1 000 000');
   return 'p' + d.p % 7;
