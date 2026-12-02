@@ -16,12 +16,14 @@
     {"id": "tangram", "title": "Tangram-Figuren", "phase": 1, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "pentomino", "title": "Pentomino-Schachteln", "phase": 1, "ab": "III", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Lege-Duell", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "formen", "title": "Formen", "spoken": "Formen. Kreis, Dreieck und Viereck.", "phase": 1, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Flächen-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Quadrate und Dreiecke", "zr": 20},
     {"id": 2, "title": "Winkelsteine, Flächen, Tangram", "zr": 100},
-    {"id": 3, "title": "Tangram, Pentominos, Umfang", "zr": 100}
+    {"id": 3, "title": "Tangram, Pentominos, Umfang", "zr": 100},
+    {"id": 4, "title": "Kreis, Dreieck, Viereck", "zr": 10, "order": -1, "vorlesen": true}
   ],
   "settings": {},
   "errorCodes": {
@@ -36,6 +38,8 @@
     {"id": "zaehlen", "title": "Quadrate in Figuren zählen", "modes": ["quadrate"],
      "hefte": {"standard": ["K3.wahrnehmung_und_freihandzeichnen S. ?"], "F": []}},
     {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK3.raum_fuechse S. ?"], "F": []}}
+     "hefte": {"standard": ["FK3.raum_fuechse S. ?"], "F": []}},
+    {"id": "formen", "title": "Formen erkennen: Kreis, Dreieck, Viereck; Muster", "modes": ["formen"],
+     "hefte": {"standard": ["K1.flaechen_und_muster S. ?"], "F": ["K1.flaechen_und_muster S. ?"]}}
   ]
 }

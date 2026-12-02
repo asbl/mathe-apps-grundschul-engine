@@ -25,6 +25,21 @@ const inBoard = (target, w, h) => target.forEach(k => { const [x, y] = TL.unkey(
 const areaOf = type => TL.shape(type, 0, false).q.length / 4;
 const layChecks = (m, t) => { const d = t.data; assert.ok(m.check(t, { mask: d.target.slice(), overlap: 0 }).ok); assert.ok(!m.check(t, { mask: d.target.slice(), overlap: 1 }).ok, 'Überlappung gilt nicht'); assert.ok(!m.check(t, { mask: d.target.slice(1), overlap: 0 }).ok, 'Lücke gilt nicht'); assert.ok(!m.check(t, { mask: d.target.concat(TL.key(0, 30, 0)), overlap: 0 }).ok, 'Überstand gilt nicht'); assert.ok(!m.check(t, { mask: [], overlap: 0 }).ok); };
 const VERIFY = {
+  formen(t, level, lp) {
+    const d = t.data, kinds = d.forms.map(f => f.k);
+    for (const f of d.forms) assert.ok(A.FK.includes(f.k));
+    if (t.kind === 'ecken') { assert.strictEqual(t.solution, { kreis: 0, dreieck: 3, viereck: 4 }[d.k]); assert.ok(!M.formen.check(t, t.solution === 3 ? 4 : 3).ok); return 'e' + d.k; }
+    if (t.kind === 'muster') {
+      const u = { AB: 2, ABC: 3, AAB: 3, ABB: 3 }[d.typ]; assert.strictEqual(d.forms.length, 6);
+      for (let i = u; i < 6; i++) assert.strictEqual(d.forms[i].k, d.forms[i - u].k, 'Muster wiederholt sich');
+      assert.strictEqual(d.opts.a.k, d.forms[6 - u].k, 'richtige Fortsetzung'); assert.strictEqual(new Set(['a', 'b', 'c'].map(o => d.opts[o].k)).size, 3, 'drei verschiedene Formen zur Wahl');
+      assert.ok(!M.formen.check(t, 'b').ok && !M.formen.check(t, 'c').ok); return 'm' + d.order.indexOf('a');
+    }
+    assert.deepStrictEqual(t.solution, kinds.map((k, i) => (k === d.k ? i : -1)).filter(i => i >= 0)); int(t.solution.length, 2, lp === 'F' ? 3 : 4); assert.strictEqual(kinds.length, lp === 'F' ? 6 : 8);
+    assert.ok(!M.formen.check(t, t.solution.slice(1)).ok, 'nicht alle gefunden'); assert.ok(!M.formen.check(t, t.solution.concat(kinds.findIndex(k => k !== d.k))).ok, 'eine falsche Form dabei');
+    assert.ok(M.formen.check(t, t.solution.slice().reverse()).ok, 'Reihenfolge egal');
+    return 'f' + d.k;
+  },
   umriss(t, level, lp) {
     const d = t.data, types = d.sol.map(p => p.type); cover(d.sol, d.target); inBoard(d.target, d.w, d.h); layChecks(M.umriss, t);
     assert.strictEqual(d.target.length / 4, types.reduce((a, x) => a + areaOf(x), 0));
@@ -86,7 +101,7 @@ const EXT = {};
   }
   for (let n = 1; n <= 9; n++) { assert.strictEqual(EXT[n].max, 2 * n + 2); assert.strictEqual(EXT[n].min, 2 * Math.ceil(2 * Math.sqrt(n))); }
   for (const n of [10, 12]) EXT[n] = { max: 2 * n + 2, min: 2 * Math.ceil(2 * Math.sqrt(n)) }; }
-const COMP = { umriss: 'auslegen', wieviele: 'flaeche', groesser: 'flaeche', quadrate: 'zaehlen', tangram: 'auslegen', pentomino: 'auslegen', forscher: 'forschen' };
+const COMP = { formen: 'formen', umriss: 'auslegen', wieviele: 'flaeche', groesser: 'flaeche', quadrate: 'zaehlen', tangram: 'auslegen', pentomino: 'auslegen', forscher: 'forschen' };
 const LIMIT = { groesser: 0.45, quadrate: 0.6, tangram: 0.4, pentomino: 0.5, umriss: 0.5 };
 const pools = {};
 

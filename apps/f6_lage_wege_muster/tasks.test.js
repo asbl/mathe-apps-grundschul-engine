@@ -24,6 +24,16 @@ const man = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
 const DELTA = { links: [-1, 0], rechts: [1, 0], ueber: [0, -1], unter: [0, 1] };
 const sceneOk = items => { assert.strictEqual(new Set(items.map(i => i.x + ',' + i.y)).size, items.length, 'jedes Feld nur einmal'); assert.strictEqual(new Set(items.map(i => i.name)).size, items.length); items.forEach(i => { int(i.x, 0, 3); int(i.y, 0, 2); }); };
 const VERIFY = {
+  sehen(t, level, lp) {
+    const d = t.data, k = t.kind, sym = manifest.symbole;
+    if (k === 'gross') { assert.ok(sym.includes(d.sym)); const z = ['a', 'b', 'c'].map(o => d.opts[o]); assert.strictEqual(new Set(z).size, 3); for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) assert.ok(Math.abs(z[i] - z[j]) >= 0.2, 'Größen deutlich verschieden'); assert.strictEqual(d.opts.a, d.base); }
+    if (k === 'passt') { assert.strictEqual(d.items.length, 4); const g = Object.keys(A.GRUPPEN).filter(x => A.GRUPPEN[x].includes(d.odd)); assert.strictEqual(d.items.filter(x => A.GRUPPEN[d.gruppe].includes(x)).length, 3); assert.ok(!g.includes(d.gruppe)); assert.strictEqual(t.solution, d.odd); for (const x of d.items) assert.ok(sym.includes(x)); for (const x of d.items) if (x !== d.odd) assert.ok(!M.sehen.check(t, x).ok); }
+    if (k === 'blick') { assert.deepStrictEqual(d.opts.a, d.row.slice().reverse(), 'gegenüber: links und rechts vertauscht'); assert.strictEqual(M.sehen.check(t, 'b').errorCode, 'LINKS_RECHTS'); assert.ok(!d.row.includes('hase')); }
+    if (k === 'weg') { assert.deepStrictEqual(d.perm.slice().sort(), [0, 1, 2]); assert.ok(d.perm.every((p, i) => p !== i), 'kein Weg gerade hinunter'); assert.strictEqual(t.solution, d.perm[d.who]); for (const x of d.tiere.concat(d.ziele)) assert.ok(sym.includes(x)); assert.ok(/^Wohin führt der Weg von de[mr] /.test(t.prompt), t.prompt); }
+    if (k === 'gleich') { const keys = ['a', 'b', 'c'].map(o => A.patKey(d.opts[o])); assert.strictEqual(new Set(keys).size, 3); assert.strictEqual(keys[0], A.patKey(d.p)); }
+    if (k === 'gitter') { assert.strictEqual(t.solution, A.patKey(d.p)); assert.strictEqual(d.p.length, lp === 'F' ? 3 : 4); assert.ok(!M.sehen.check(t, '000000000').ok); }
+    return k + (d.order ? d.order.indexOf('a') : '');
+  },
   wo(t, level, lp) {
     const d = t.data, ref = d.items[0]; sceneOk(d.items);
     const at = r => d.items.find(i => i.x === ref.x + DELTA[r][0] && i.y === ref.y + DELTA[r][1]), target = at(d.r); assert.ok(target, 'an der gefragten Stelle liegt etwas');
@@ -83,7 +93,7 @@ function prog(t, level, lp, shortest) {
   if (B.length) { const hit = 'rlud'.split('').find(c => !go(d.w, d.h, B, d.start, [c]).ok); if (hit) assert.ok(!m.check(t, [hit].concat(d.route)).ok, 'Anstoßen gilt nicht'); }
   return 'd' + dist % 4 + (d.detour ? 'u' : '') + (d.goal[0] > d.start[0] ? 'r' : 'l');
 }
-const COMP = { wo: 'lage', lege: 'lage', ziel: 'wege', programmieren: 'wege', kuerzester: 'wege', muster: 'muster', wachsend: 'muster', forscher: 'forschen' };
+const COMP = { sehen: 'sehen', wo: 'lage', lege: 'lage', ziel: 'wege', programmieren: 'wege', kuerzester: 'wege', muster: 'muster', wachsend: 'muster', forscher: 'forschen' };
 const LIMIT = { wo: 0.5, lege: 0.5, wachsend: 0.5, muster: 0.5, ziel: 0.4, programmieren: 0.45, kuerzester: 0.45 };
 const pools = {};
 

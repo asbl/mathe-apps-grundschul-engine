@@ -273,5 +273,90 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { umriss, wieviele, groesser, quadrate, tangram, pentomino, duell: { free: duell }, forscher }, FIG, countSquares };
+  /* =====================================================================================================
+     9  Formen (W-F5, Stufe 0, Kl. 1): Kreis, Dreieck, Viereck sortieren · Ecken zählen · Muster fortsetzen
+     ===================================================================================================== */
+  const FK = ['kreis', 'dreieck', 'viereck'], ECKEN = { kreis: 0, dreieck: 3, viereck: 4 };
+  const FV = {
+    dreieck: [[[50, 12], [90, 84], [10, 84]], [[16, 14], [16, 86], [86, 86]], [[8, 74], [92, 74], [62, 24]], [[36, 8], [80, 90], [18, 78]]],
+    viereck: [[[16, 16], [84, 16], [84, 84], [16, 84]], [[6, 30], [94, 30], [94, 70], [6, 70]], [[50, 6], [92, 50], [50, 94], [8, 50]], [[26, 24], [74, 24], [94, 78], [6, 78]]]
+  };
+  const FCOL = ['#e0453a', '#3d7fd8', '#43a35a', '#f2b632', '#8e62c4'];
+  /** Form: { k Art, v Variante, r Drehung in Grad, c Farbe, s Größe 0.6–1 } */
+  const fRand = (rng, k) => ({ k, v: k === 'kreis' ? 0 : rng.int(0, 3), r: k === 'kreis' ? 0 : rng.pick([0, 0, 90, 180, 270, 30]), c: rng.int(0, FCOL.length - 1), s: rng.pick([0.62, 0.8, 1]) });
+  const fKey = f => f.k[0] + f.v + f.r + f.c + Math.round(f.s * 10);
+  function formSvg(f) {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), el = document.createElementNS(NS, f.k === 'kreis' ? 'circle' : 'polygon');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('class', 'f5-form'); svg.setAttribute('aria-hidden', 'true');
+    const tr = 'translate(50 50) scale(' + f.s + ') rotate(' + f.r + ') translate(-50 -50)';
+    if (f.k === 'kreis') { el.setAttribute('cx', 50); el.setAttribute('cy', 50); el.setAttribute('r', 40); } else el.setAttribute('points', FV[f.k][f.v].map(q => q.join(',')).join(' '));
+    el.setAttribute('transform', tr); el.setAttribute('fill', FCOL[f.c]); el.setAttribute('stroke', '#22262a'); el.setAttribute('stroke-width', 3 / f.s); el.setAttribute('stroke-linejoin', 'round');
+    svg.append(el); return svg;
+  }
+  const MUSTER = { AB: [0, 1], ABC: [0, 1, 2], AAB: [0, 0, 1], ABB: [0, 1, 1] };
+  const formen = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['finde', 'ecken', 'muster']), meta = { ab: 'I', competence: 'formen' };
+      if (kind === 'ecken') {
+        const k = rng.pick(FK), f = fRand(rng, k), v = { n: ECKEN[k], art: T('fo0.art.' + k) };
+        return { key: 'fe' + fKey(f), kind, prompt: T('fo0.p.ecken'), data: { forms: [f], k, vars: v }, answerType: 'number', solution: ECKEN[k], maxLen: 1,
+          hints: [hint(1, 'fo0.h1.ecken', v, {}), hint(2, 'fo0.h2.ecken.' + k, v, {})], meta };
+      }
+      if (kind === 'muster') {
+        const typ = rng.pick(Object.keys(MUSTER)), ks = rng.shuffle(FK.slice()), cs = rng.shuffle([0, 1, 2, 3, 4]), unit = MUSTER[typ].map(i => ({ k: ks[i], v: 0, r: 0, c: cs[i], s: 0.8 })), row = [];
+        while (row.length < 6) row.push(unit[row.length % unit.length]);
+        const next = unit[6 % unit.length], others = FK.filter(k => k !== next.k).map(k => { const u = unit.find(x => x.k === k); return u || { k, v: 0, r: 0, c: cs[3], s: 0.8 }; });
+        const opts = { a: next, b: others[0], c: others[1] }, order = rng.shuffle(['a', 'b', 'c']), v = { art: T('fo0.art.' + next.k) };
+        return { key: 'fm' + typ + ks.join('') + cs.slice(0, 3).join('') + order.join(''), kind, prompt: T('fo0.p.muster'), data: { forms: row, opts, order, k: next.k, typ, vars: v }, answerType: 'component', solution: 'a',
+          hints: [hint(1, 'fo0.h1.muster', v, {}), hint(2, 'fo0.h2.muster', v, { show: true })], meta };
+      }
+      const k = rng.pick(FK), n = lp === 'F' ? 6 : 8, hit = rng.int(2, lp === 'F' ? 3 : 4), forms = [];
+      for (let i = 0; i < hit; i++) forms.push(fRand(rng, k));
+      while (forms.length < n) forms.push(fRand(rng, rng.pick(FK.filter(x => x !== k))));
+      const order = rng.shuffle(forms), sol = order.map((f, i) => (f.k === k ? i : -1)).filter(i => i >= 0), v = { art: T('fo0.arten.' + k), n: sol.length };
+      return { key: 'ff' + k + order.map(fKey).join(''), kind, prompt: T('fo0.p.finde.' + k), data: { forms: order, k, vars: v }, answerType: 'component', solution: sol,
+        hints: [hint(1, 'fo0.h1.' + k, v, {}), hint(2, 'fo0.h2.finde', v, { show: true })], meta };
+    },
+    check(task, ans) {
+      if (task.kind === 'ecken') return res(Number(ans) === task.solution);
+      if (task.kind === 'muster') return res(ans === 'a');
+      const a = (ans || []).slice().sort((x, y) => x - y);
+      return res(same(a, task.solution));
+    },
+    brief: (ans, task) => (task.kind === 'ecken' ? ans + ' Ecken' : task.kind === 'muster' ? (ans == null ? 'nichts gewählt' : T('fo0.name.' + task.data.opts[ans].k)) : (ans || []).length + ' Formen gewählt'),
+    solve: task => task.solution,
+    label: task => ({ finde: 'Finde alle: ', ecken: 'Ecken zählen: ', muster: 'Muster fortsetzen: ' }[task.kind]) + T('fo0.name.' + task.data.k),
+    praise: task => T('fo0.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => formen.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      if (task.kind === 'ecken') { cur.wrap.append(h('div', { class: 'f5-formbig' }, formSvg(d.forms[0]))); return; }
+      if (task.kind === 'muster') {
+        cur.wrap.append(h('div', { class: 'f5-row', role: 'img', 'aria-label': T('fo0.reihe') }, d.forms.map(f => h('span', { class: 'f5-cell' }, formSvg(f))), h('span', { class: 'f5-cell f5-q', text: '?' })));
+        cur.pick = null;
+        const btns = d.order.map((o, i) => h('button', { type: 'button', class: 'btn f5-pick', 'aria-pressed': 'false', 'aria-label': T('fo0.name.' + d.opts[o].k), onclick: () => { if (cur.locked) return; cur.pick = i; cur.draw(); } }, formSvg(d.opts[o])));
+        cur.draw = () => btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.pick === i)); b.classList.toggle('is-sel', cur.pick === i); });
+        cur.wrap.append(h('div', { class: 'f5-picks', role: 'group' }, btns));
+        return;
+      }
+      cur.sel = [];
+      const btns = d.forms.map((f, i) => h('button', { type: 'button', class: 'btn f5-pick', 'aria-pressed': 'false', 'aria-label': T('fo0.card', { i: i + 1 }), onclick: () => { if (cur.locked) return; cur.sel = cur.sel.includes(i) ? cur.sel.filter(x => x !== i) : cur.sel.concat(i); cur.draw(); } }, formSvg(f)));
+      cur.draw = () => btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.sel.includes(i))); b.classList.toggle('is-sel', cur.sel.includes(i)); });
+      cur.wrap.append(h('div', { class: 'f5-picks f5-many', role: 'group' }, btns));
+    },
+    input(entry, task, submit) {
+      if (task.kind === 'ecken') return undefined;
+      return doneInput(entry, submit, () => (task.kind === 'muster' ? (cur.pick == null ? null : task.data.order[cur.pick]) : cur.sel.slice().sort((x, y) => x - y)));
+    },
+    applyHint(hi, task) {
+      if (!(hi.action || {}).show) return;
+      cur.locked = true;
+      if (task.kind === 'muster') cur.pick = task.data.order.indexOf('a'); else cur.sel = task.solution.slice();
+      cur.draw();
+    },
+    resultText: resultText('formen')
+  };
+
+  LA.app = { modes: { umriss, wieviele, groesser, quadrate, tangram, pentomino, duell: { free: duell }, forscher, formen }, FIG, FK, ECKEN, countSquares };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

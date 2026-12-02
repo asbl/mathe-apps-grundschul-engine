@@ -13,9 +13,10 @@ Datei: `dist/f5_legen.html` · Klassen 1–3 · Komponenten: `tiles` (neu), `cov
 | 5 | `tangram` Tangram-Figuren | sieben Teile in eine Figur legen (Quadrat, Dreieck, Trapeze, Rechteck, Parallelogramm, Boot) | 2–3 | alle |
 | 6 | `pentomino` Pentomino-Schachteln | 3 mal 5 mit drei, 4 mal 5 mit vier Pentominos füllen | 3 | alle |
 | 7 | `duell` Lege-Duell 👥 | abwechselnd Pentominos auf ein 8-mal-8-Feld; wer kein Teil mehr legen kann, verliert | – | alle |
+| 9 | `formen` Formen | Kreis, Dreieck, Viereck: alle einer Art antippen (Farbe, Größe und Lage wechseln) · Ecken zählen (Kreis: 0) · Muster aus Formen fortsetzen | 4 | alle |
 | 8 | `forscher` Flächen-Fuchs 🦊 | größter und kleinster Umfang mit n Quadraten · Begründe „gleiche Fläche, gleicher Umfang?“ · Finde alle Figuren mit Umfang/Fläche k · Umfang bestimmen | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Quadrate und Dreiecke · 2 Winkelsteine, Flächen, Tangram · 3 Tangram, Pentominos, Umfang.
+Stufen (`stufe=`): 4 Kreis, Dreieck, Viereck (W-F5 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 Quadrate und Dreiecke · 2 Winkelsteine, Flächen, Tangram · 3 Tangram, Pentominos, Umfang.
 Förderprofil: beim Tangram liegen vier Teile fest, bei den Pentominos eines; Figuren mit Kästchenlinien.
 
 ## Legeplättchen (`LA.Tiles`)

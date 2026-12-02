@@ -25,5 +25,8 @@ Eine Schachtel (3 × 5 oder 4 × 5) wird mit Pentominos gefüllt. Die Kinder pro
 ## Übung: duell
 Ein Partnerspiel: Abwechselnd werden Pentominos auf ein 8 × 8-Feld gelegt. Wer kein Teil mehr legen kann, verliert. Strategisches Denken und Raumvorstellung verbinden sich.
 
+## Übung: formen
+Formen für den Schulanfang: Kreise, Dreiecke und Vierecke finden, auch wenn Farbe, Größe und Lage wechseln; Ecken zählen (der Kreis hat keine); ein Muster aus Formen fortsetzen. Aufgaben und Hilfen werden vorgelesen.
+
 ## Übung: forscher
 Flächen-Fuchs: Wie lang ist der Umfang einer Figur? Was ist der größte und kleinste Umfang aus n Quadraten? Haben Figuren mit gleicher Fläche den gleichen Umfang? Alle Figuren mit einem bestimmten Umfang finden. Die Kinder unterscheiden Fläche und Umfang und begründen.

@@ -1,7 +1,7 @@
 /* F6 Lage, Wege und Muster – App-Karte F6 in LERNAPPS.md.
    Übungsformen: wo · lege · ziel · programmieren · kuerzester · muster · wachsend · schatz (zu zweit, frei) · forscher
    Links und rechts gelten immer aus Sicht des Kindes vor dem Bildschirm; ein Perspektivwechsel kommt nur in der
-   gekennzeichneten Forscheraufgabe „perspektive“ vor. */
+   gekennzeichneten Forscheraufgabe „perspektive“ und in „Was sieht der Hase?“ (Genau hinsehen, Stufe 0) vor. */
 (function (g) {
   'use strict';
   const LA = g.LA, GP = LA.GridPlan;
@@ -303,5 +303,114 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { wo, lege, ziel, programmieren, kuerzester, muster, wachsend, schatz: { free: schatz }, forscher }, GROW, MATCH, matchSvg, tokName, route };
+  /* =====================================================================================================
+     10  Genau hinsehen (W-F6, Stufe 0, Kl. 1): gleich groß · was passt nicht · was sieht der Hase (Blickrichtung) ·
+         Wege nachspuren · gleiches Muster · Muster ins leere Gitter übertragen. Bilder: symbole.urff.app (Q3)
+     ===================================================================================================== */
+  const GRUPPEN = {
+    tiere: ['hund', 'katze', 'hase', 'maus', 'pferd', 'igel', 'ente', 'fisch', 'vogel', 'schnecke'],
+    essen: ['apfel', 'birne', 'banane', 'muffin'],
+    spielzeug: ['ball', 'puppe', 'kuschelbaer', 'wuerfel', 'luftballon'],
+    geschirr: ['becher', 'teller', 'loeffel', 'glas', 'flasche', 'kuechenkanne']
+  };
+  const WORT = { hund: 'der Hund', katze: 'die Katze', hase: 'der Hase', maus: 'die Maus', pferd: 'das Pferd', igel: 'der Igel', ente: 'die Ente', fisch: 'der Fisch', vogel: 'der Vogel', schnecke: 'die Schnecke',
+    apfel: 'der Apfel', birne: 'die Birne', banane: 'die Banane', muffin: 'der Muffin', ball: 'der Ball', puppe: 'die Puppe', kuschelbaer: 'der Teddy', wuerfel: 'der Würfel', luftballon: 'der Luftballon',
+    becher: 'der Becher', teller: 'der Teller', loeffel: 'der Löffel', glas: 'das Glas', flasche: 'die Flasche', kuechenkanne: 'die Kanne' };
+  const DAT = w => w.replace(/^der /, 'dem ').replace(/^die /, 'der ').replace(/^das /, 'dem ');      // Dativ (alle Wörter im Singular)
+  const CAP = w => w[0].toUpperCase() + w.slice(1);
+  const SE_KINDS = ['gross', 'passt', 'blick', 'weg', 'gleich', 'gitter'];
+  const SE_COL = ['#e0453a', '#3d7fd8', '#43a35a'];
+  const symEl = (id, cls) => h('span', { class: 'f6-sym ' + (cls || '') }, LA.symbol(id, '') || h('span', { text: WORT[id] || id }));
+  /** Muster im 3 × 3-Gitter: Liste von [Feld 0–8, Farbe 1–3] */
+  function pat(rng, n) { const cells = rng.shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8]).slice(0, n).sort((a, b) => a - b); return cells.map(c => [c, rng.int(1, 3)]); }
+  const patArr = p => { const a = Array(9).fill(0); for (const [c, f] of p) a[c] = f; return a; };
+  const patKey = p => patArr(p).join('');
+  function patEl(p, cls) { const a = patArr(p); return h('span', { class: 'f6-pat ' + (cls || ''), role: 'img', 'aria-label': T('se.muster') }, a.map(f => h('span', { class: 'f6-pc' + (f ? ' f' + f : '') }))); }
+  /** Wege: von Start i nach Ende perm[i]; Kurven über eine zufällige Mitte */
+  const wegPath = (i, j, m) => { const sx = 50 + 100 * i, ex = 50 + 100 * j; return 'M' + sx + ' 8 C' + sx + ' 60 ' + m + ' 50 ' + m + ' 100 S' + ex + ' 140 ' + ex + ' 192'; };
+  const sehen = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(SE_KINDS), meta = { ab: 'I', competence: 'sehen' }, order = rng.shuffle(['a', 'b', 'c']), H2 = (k, v) => hint(2, k, v, { show: true });
+      if (kind === 'gross') {
+        const sym = rng.pick(Object.keys(WORT)), z = rng.shuffle([0.55, 0.77, 1]), base = z[0], opts = { a: z[0], b: z[1], c: z[2] }, v = { w: WORT[sym] };      // drei deutlich verschiedene Größen
+        return { key: 'sg' + sym + base + order.join(''), kind, prompt: T('se.p.gross'), data: { sym, base, opts, order, vars: v }, answerType: 'component', solution: 'a', hints: [hint(1, 'se.h1.gross', v, {}), H2('se.h2.gross', v)], meta };
+      }
+      if (kind === 'passt') {
+        const gs = rng.shuffle(Object.keys(GRUPPEN)), three = rng.shuffle(GRUPPEN[gs[0]].slice()).slice(0, 3), odd = rng.pick(GRUPPEN[gs[1]]), items = rng.shuffle(three.concat(odd)), v = { w: CAP(WORT[odd]), gruppe: T('se.gruppe.' + gs[0]) };
+        return { key: 'sp' + items.join(''), kind, prompt: T('se.p.passt'), data: { items, odd, gruppe: gs[0], vars: v }, answerType: 'component', solution: odd, hints: [hint(1, 'se.h1.passt', v, {}), H2('se.h2.passt', v)], meta };
+      }
+      if (kind === 'blick') {
+        const row = rng.shuffle(Object.keys(WORT).filter(x => x !== 'hase')).slice(0, 3), opts = { a: row.slice().reverse(), b: row.slice(), c: [row[1], row[0], row[2]] }, v = { links: WORT[row[0]], rechts: WORT[row[2]] };
+        return { key: 'sb' + row.join('') + order.join(''), kind, prompt: T('se.p.blick'), data: { row, opts, order, vars: v }, answerType: 'component', solution: 'a', hints: [hint(1, 'se.h1.blick', v, {}), H2('se.h2.blick', v)], meta };
+      }
+      if (kind === 'weg') {
+        const tiere = rng.shuffle(['hund', 'katze', 'hase', 'maus', 'igel']).slice(0, 3), ziele = rng.shuffle(GRUPPEN[rng.pick(['essen', 'spielzeug'])].slice()).slice(0, 3);
+        let perm; do perm = rng.shuffle([0, 1, 2]); while (perm.some((p, i) => p === i));      // kein Weg geht gerade hinunter
+        const mids = rng.shuffle([60, 150, 240]), who = rng.int(0, 2), v = { w: DAT(WORT[tiere[who]]), ziel: DAT(WORT[ziele[perm[who]]]) };
+        return { key: 'sw' + tiere.join('') + ziele.join('') + perm.join('') + who, kind, prompt: T('se.p.weg', v), data: { tiere, ziele, perm, mids, who, colored: lp === 'F', vars: v }, answerType: 'component', solution: perm[who],
+          hints: [hint(1, 'se.h1.weg', v, {}), H2('se.h2.weg', v)], meta };
+      }
+      const n = lp === 'F' ? 3 : 4, p = pat(rng, n);
+      if (kind === 'gitter') return { key: 'sm' + patKey(p), kind, prompt: T('se.p.gitter'), data: { p, vars: { n } }, answerType: 'component', solution: patKey(p), hints: [hint(1, 'se.h1.gitter', { n }, {}), H2('se.h2.gitter', { n })], meta };
+      // gleiches Muster: richtig · gespiegelt · ein Kästchen anders
+      const mir = p.map(([c, f]) => [Math.floor(c / 3) * 3 + 2 - (c % 3), f]), free = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(c => !p.some(q => q[0] === c)), moved = p.slice(0, -1).concat([[rng.pick(free), p[p.length - 1][1]]]);
+      const opts = { a: p, b: mir, c: moved };
+      if (new Set([patKey(p), patKey(mir), patKey(moved)]).size < 3) return sehen.generate(level, lp, rng, kind);
+      return { key: 'sl' + patKey(p) + order.join(''), kind, prompt: T('se.p.gleich'), data: { p, opts, order, vars: {} }, answerType: 'component', solution: 'a', hints: [hint(1, 'se.h1.gleich', {}, {}), H2('se.h2.gleich', {})], meta };
+    },
+    check(task, ans) {
+      if (task.kind === 'blick') return ans === 'a' ? res(true) : res(false, ans === 'b' ? 'LINKS_RECHTS' : undefined);
+      return res(ans === task.solution);
+    },
+    brief: (ans, task) => (ans == null ? 'nichts gewählt' : task.kind === 'gitter' ? 'Muster ' + ans : String(ans)),
+    solve: task => task.solution,
+    label: task => ({ gross: 'Gleich groß: ', passt: 'Was passt nicht: ', blick: 'Was sieht der Hase: ', weg: 'Weg nachspuren: ', gleich: 'Gleiches Muster', gitter: 'Muster übertragen' }[task.kind]) + ({ gross: task.data.sym, passt: task.data.odd, blick: (task.data.row || []).join(' '), weg: (task.data.tiere || [])[task.data.who] }[task.kind] || ''),
+    praise: task => T('se.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => sehen.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data, k = task.kind;
+      mount(stage, ctx);
+      cur.wrap.classList.add('f6-sehen');
+      const picks = (items, values) => {
+        cur.pick = null; cur.values = values;
+        const btns = items.map((it, i) => h('button', { type: 'button', class: 'btn f6-pick', 'aria-pressed': 'false', 'aria-label': T('se.card', { i: i + 1 }), onclick: () => { if (cur.locked) return; cur.pick = i; cur.draw(); } }, it));
+        cur.draw = () => btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.pick === i)); b.classList.toggle('is-sel', cur.pick === i); });
+        return h('div', { class: 'f6-picks', role: 'group' }, btns);
+      };
+      if (k === 'gross') {
+        const sized = f => { const el = symEl(d.sym); el.style.setProperty('--f6-z', f.toFixed(3)); return el; };
+        cur.wrap.append(h('div', { class: 'f6-target' }, sized(d.base)), picks(d.order.map(o => sized(d.opts[o])), d.order));
+      } else if (k === 'passt') cur.wrap.append(picks(d.items.map(x => symEl(x)), d.items));
+      else if (k === 'blick') {
+        const rowEl = r => h('span', { class: 'f6-trow' }, r.map(x => symEl(x, 'is-small')));
+        cur.wrap.append(h('div', { class: 'f6-tisch' }, h('div', { class: 'f6-hase' }, symEl('hase', 'is-small'), h('span', { text: T('se.hase') })), h('div', { class: 'f6-table' }, rowEl(d.row)), h('div', { class: 'f6-du', text: T('se.du') })),
+          picks(d.order.map(o => rowEl(d.opts[o])), d.order));
+      } else if (k === 'weg') {
+        const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 300 200'); svg.setAttribute('class', 'f6-wege'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('se.wege'));
+        cur.paths = d.perm.map((j, i) => { const pa = document.createElementNS(NS, 'path'); pa.setAttribute('d', wegPath(i, j, d.mids[i])); pa.setAttribute('class', 'f6-weg'); pa.setAttribute('stroke', d.colored ? SE_COL[i] : '#6b7178'); svg.append(pa); return pa; });
+        cur.wrap.append(h('div', { class: 'f6-wegbox' }, h('div', { class: 'f6-wrow' }, d.tiere.map((x, i) => symEl(x, 'is-small' + (i === d.who ? ' is-who' : '')))), svg, picks(d.ziele.map(x => symEl(x, 'is-small')), [0, 1, 2])));
+      } else if (k === 'gleich') cur.wrap.append(h('div', { class: 'f6-target' }, patEl(d.p)), picks(d.order.map(o => patEl(d.opts[o], 'is-small')), d.order));
+      else {
+        cur.cells = Array(9).fill(0); cur.color = 1;
+        const btns = cur.cells.map((_, i) => h('button', { type: 'button', class: 'f6-gc', 'aria-label': T('se.feld', { i: i + 1 }), onclick: () => { if (cur.locked) return; cur.cells[i] = cur.cells[i] === cur.color ? 0 : cur.color; cur.drawGrid(); } }));
+        const cols = [1, 2, 3].map(c => h('button', { type: 'button', class: 'btn f6-col f' + c, 'aria-label': T('se.farbe', { i: c }), onclick: () => { cur.color = c; cur.drawGrid(); } }));
+        cur.drawGrid = () => { btns.forEach((b, i) => { b.className = 'f6-gc' + (cur.cells[i] ? ' f' + cur.cells[i] : ''); }); cols.forEach((b, i) => b.classList.toggle('is-sel', cur.color === i + 1)); };
+        cur.wrap.append(h('div', { class: 'f6-copy' }, h('div', { class: 'f6-target' }, patEl(d.p)), h('span', { class: 'f6-arrowto', text: '→' }), h('div', { class: 'f6-grid', role: 'group', 'aria-label': T('se.leer') }, btns)), h('div', { class: 'f6-cols', role: 'group' }, cols));
+        cur.drawGrid();
+      }
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => (task.kind === 'gitter' ? cur.cells.join('') : cur.pick == null ? null : cur.values[cur.pick])),
+    applyHint(hi, task) {
+      if (!(hi.action || {}).show) return;
+      cur.locked = true;
+      if (task.kind === 'gitter') { cur.cells = patArr(task.data.p); cur.drawGrid(); return; }
+      cur.pick = cur.values.indexOf(task.solution); cur.draw();
+      if (task.kind === 'weg') cur.paths[task.data.who].classList.add('is-show');
+    },
+    afterOk(task) { if (task.kind === 'weg') cur.paths[task.data.who].classList.add('is-show'); },
+    resultText: resultText('sehen')
+  };
+
+  LA.app = { modes: { wo, lege, ziel, programmieren, kuerzester, muster, wachsend, schatz: { free: schatz }, forscher, sehen }, GRUPPEN, WORT, SE_KINDS, patKey, GROW, MATCH, matchSvg, tokName, route };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

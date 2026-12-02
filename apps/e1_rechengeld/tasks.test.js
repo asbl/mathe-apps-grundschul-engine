@@ -16,16 +16,18 @@ const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= m
 const isInt = x => Number.isInteger(x);
 /* unabhängig: Betrag als Text, nur mit ganzen Cent */
 const euro = c => { const s = String(c).padStart(3, '0'); return s.slice(0, -2) + ',' + s.slice(-2) + ' €'; };
-const showL = (c, level) => (level === 1 ? c / 100 + ' €' : level === 2 ? c + ' ct' : euro(c));
+const showL = (c, level) => (level === 1 || level === 7 ? c / 100 + ' €' : level === 2 || level === 8 ? c + ' ct' : euro(c));
+const KL = l => l === 7 || l === 8;      // W-E1 Stufe 0: 7 Euro bis 10 €, 8 Cent bis 10 ct
 const total = list => list.reduce((a, b) => a + b, 0);
 const COINS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000];
-const inRange = (c, level, lp) => { assert.ok(isInt(c) && c > 0, 'ganze Cent: ' + c); const u = level === 1 ? 100 : level === 2 ? (lp === 'F' ? 5 : 1) : lp === 'F' ? 10 : lp === 'Fuchs' ? 1 : 5; assert.strictEqual(c % u, 0, 'Betrag passt zur kleinsten Einheit'); if (level === 1) assert.ok(c <= 2000); if (level === 2) assert.ok(c <= 100); if (level >= 3) assert.ok(c <= 10000); };
+const inRange = (c, level, lp) => { assert.ok(isInt(c) && c > 0, 'ganze Cent: ' + c); if (KL(level)) { const u = level === 7 ? 100 : 1; assert.strictEqual(c % u, 0); assert.ok(c <= 10 * u, 'Stufe 0: bis 10'); return; } const u = level === 1 ? 100 : level === 2 ? (lp === 'F' ? 5 : 1) : lp === 'F' ? 10 : lp === 'Fuchs' ? 1 : 5; assert.strictEqual(c % u, 0, 'Betrag passt zur kleinsten Einheit'); if (level === 1) assert.ok(c <= 2000); if (level === 2) assert.ok(c <= 100); if (level >= 3) assert.ok(c <= 10000); };
 const pursed = (list, level, lp) => { const ps = A.purse(level, lp); for (const d of list) assert.ok(ps.includes(d) && COINS.includes(d), 'Stück gibt es in der Geldbörse: ' + d); };
 const lay = (pieces) => ({ total: total(pieces), count: pieces.length, pieces: pieces.slice().sort((a, b) => b - a) });
 const VERIFY = {
   wieviel(t, level, lp) {
     const d = t.data; inRange(d.c, level, lp); assert.strictEqual(total(d.pieces), d.c); pursed(d.pieces, level, lp);
-    if (level === 1) assert.strictEqual(t.solution, d.c / 100); if (level === 2) assert.strictEqual(t.solution, d.c);
+    if (level === 1 || level === 7) assert.strictEqual(t.solution, d.c / 100); if (level === 2 || level === 8) assert.strictEqual(t.solution, d.c);
+    if (KL(level)) { assert.ok(t.spoken && !/€|ct\b/.test(t.spoken + t.hints.map(h => h.spoken).join(' ')), 'Vorlesen mit Wörtern: ' + t.spoken); assert.ok(/Euro|Cent/.test(M.wieviel.check(t, t.solution).praiseSpoken)); return 'c' + t.solution; }
     if (level === 3) { assert.deepStrictEqual(t.solution, [[Math.floor(d.c / 100), d.c % 100]]); assert.ok(d.c % 100 !== 0); if (d.c % 100 !== Math.floor(d.c / 100)) assert.strictEqual(M.wieviel.check(t, [[d.c % 100, Math.floor(d.c / 100)]]).errorCode, 'EURO_CENT'); }
     else if (d.pieces.length !== t.solution) assert.strictEqual(M.wieviel.check(t, d.pieces.length).errorCode, 'MUENZE_ANZAHL');
     assert.ok(t.hints[1].text.includes(showL(d.c, level)));
@@ -40,7 +42,7 @@ const VERIFY = {
     const more = d.few.slice(), i = more.findIndex(x => MO.split(x) && MO.split(x).every(y => A.purse(level, lp).includes(y)));
     if (i >= 0) { more.splice(i, 1, ...MO.split(more[i])); const r = M.lege.check(t, lay(more)); assert.ok(r.ok && !r.star && r.praise.includes('weniger Stücken'), 'richtig, aber ohne Stern'); }
     assert.ok(!M.lege.check(t, lay(d.few.concat([A.purse(level, lp)[0]]))).ok);
-    return 'f' + d.few.length;
+    return KL(level) ? 'c' + d.c : 'f' + d.few.length;
   },
   tauschen(t, level, lp) {
     const d = t.data; inRange(d.c, level, lp); assert.strictEqual(total(d.start), d.c); assert.strictEqual(total(d.alt), d.c); pursed(d.start.concat(d.alt), level, lp);
@@ -58,6 +60,7 @@ const VERIFY = {
   },
   einkaufen(t, level, lp) {
     const d = t.data, lv = level === 5 ? 3 : level; assert.strictEqual(d.total, total(d.items.map(i => i.p))); assert.strictEqual(total(d.few), d.total); pursed(d.few, lv, lp);
+    if (KL(lv)) { assert.ok(d.total <= (lv === 7 ? 1000 : 10) && d.items.length <= 2 && d.items.every(i => A.ITEMS0.some(x => x[0] === i.sym)), 'Stufe 0: Waren mit Bildern, Summe bis 10'); assert.ok(!/ct\b|€/.test(t.spoken)); }
     if (lv === 1) assert.ok(d.total <= 2000, 'Stufe 1: Summe bis 20 €'); if (lv === 2) assert.ok(d.total <= 100, 'Stufe 2: Summe bis 100 ct');
     assert.ok(M.einkaufen.check(t, lay(d.few)).ok && !M.einkaufen.check(t, lay(d.few.slice(1))).ok);
     return 'e' + (d.total / A.unit(lv, lp)) % 7;      // gleichmäßig über die Summen
@@ -82,6 +85,12 @@ const VERIFY = {
     }
     return k + (d.c < 10 ? 'e' : d.c % 10 ? 'x' : 'z');
   },
+  muenze(t, level) {
+    const d = t.data; assert.ok([10, 100, 200].concat(level === 7 ? [20, 50] : [1, 2, 5]).includes(d.d)); assert.strictEqual(t.solution, d.d >= 100 ? 'euro' : 'cent');
+    assert.strictEqual(M.muenze.check(t, t.solution === 'euro' ? 'cent' : 'euro').errorCode, 'EURO_CENT');
+    assert.ok(!/ct\b|€/.test(t.hints[1].spoken), 'Hilfe liest Cent und Euro als Wort: ' + t.hints[1].spoken);
+    return t.solution + (d.d === 10 || d.d === 100 ? 'gold' : '');
+  },
   schaetzen(t) {
     const d = t.data; assert.ok(A.GOODS.some(g2 => g2[0] === d.name && g2[1] === d.c)); assert.strictEqual(t.choices.length, 3); assert.strictEqual(new Set(t.choices.map(c => c.label)).size, 3);
     const vals = t.choices.map(c => c.label); assert.ok(vals.every(x => /^\d+ (ct|€)$/.test(x)));
@@ -98,9 +107,9 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { wieviel: 'betrag', lege: 'betrag', tauschen: 'betrag', reicht: 'einkaufen', einkaufen: 'einkaufen', rueckgeld: 'einkaufen', komma: 'komma', schaetzen: 'schaetzen', forscher: 'forschen' };
+const COMP = { muenze: 'betrag', wieviel: 'betrag', lege: 'betrag', tauschen: 'betrag', reicht: 'einkaufen', einkaufen: 'einkaufen', rueckgeld: 'einkaufen', komma: 'komma', schaetzen: 'schaetzen', forscher: 'forschen' };
 /* wenige Stückzahlen bzw. wenige Geldscheine zum Bezahlen: begründete Grenzen */
-const LIMIT = { wieviel: 0.45, lege: 0.45, tauschen: 0.36, reicht: 0.36, einkaufen: 0.40, rueckgeld: 0.45, komma: 0.30, schaetzen: 0.30 };
+const LIMIT = { muenze: 0.30, wieviel: 0.45, lege: 0.45, tauschen: 0.36, reicht: 0.36, einkaufen: 0.40, rueckgeld: 0.45, komma: 0.30, schaetzen: 0.30 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -171,6 +180,15 @@ test('Rechengeld: wenigste Stücke, Tauschen, Möglichkeiten', () => {
   const kept = [];
   assert.deepStrictEqual([M.forscher.keep(t, kept, [10, 10, 10]), M.forscher.keep(t, kept, [20, 20, 10]), M.forscher.keep(t, kept, [10, 20, 20]), M.forscher.keep(t, kept, [10, 10, 10, 10, 10]), kept], ['Das sind 30 ct, nicht 50 ct.', null, 'Diese Möglichkeit hast du schon.', null, ['1:2', '5:0']]);
   for (const c of Object.keys(manifest.errorCodes)) assert.ok(['MUENZE_ANZAHL', 'EURO_CENT', 'KOMMA_NULL', 'RUECKGELD_SUMME'].includes(c));
+});
+
+test('W-E1 Stufe 0: ganze Cent, Bilder freigegeben, Stufen vorne und mit Vorlesen', () => {
+  const rng = LA.rng.mulberry32(4), walk = (id, o) => { for (const k in o) { const v = o[k]; if (typeof v === 'number') assert.ok(Number.isInteger(v), id + ': ' + k + ' = ' + v); else if (v && typeof v === 'object') walk(id, v); } };
+  for (let i = 0; i < 2000; i++) for (const id of ['wieviel', 'lege', 'einkaufen', 'muenze']) walk(id, M[id].generate(7 + i % 2, ['F', 'S', 'Fuchs'][i % 3], rng).data);
+  const sym = require(path.join(root, 'assets', 'symbole', 'manifest.json'));
+  for (const [id] of A.ITEMS0) { assert.ok(manifest.symbole.includes(id), 'im Manifest: ' + id); assert.ok(sym[id] && sym[id].approved, 'freigegeben: ' + id); }
+  assert.deepStrictEqual(LA.engine.orderedLevels(manifest).slice(0, 2).map(l => [l.id, !!l.vorlesen]), [[7, true], [8, true]]);
+  assert.deepStrictEqual(A.spk('Lege 3 € und 5 ct.'), 'Lege 3 Euro und 5 Cent.');
 });
 
 test('Forscher: fünf Aufgabenarten', () => {

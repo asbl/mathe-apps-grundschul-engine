@@ -1,4 +1,11 @@
 {
+  "bs.p": "Welches Bild ist das Spiegelbild? Tippe es an.",
+  "bs.bild": "Bild",
+  "bs.spiegel": "Spiegel",
+  "bs.h1": "Im Spiegel schaut das Bild in die andere Richtung. Oben bleibt oben.",
+  "bs.h2": "Hier ist das Spiegelbild: {w} schaut in die andere Richtung.",
+  "bs.ok": "Richtig. Im Spiegel schaut {w} in die andere Richtung.",
+  "res.bildspiegel.3": "Stark! Du erkennst Spiegelbilder.",
   "fig1": "Figur 1",
   "fig2": "Figur 2",
   "folded": "Gefaltetes Papier",

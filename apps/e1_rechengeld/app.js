@@ -12,22 +12,33 @@
   const sum = MO.sum;
 
   /* ---------- Beträge, Geldbörse, Waren ---------- */
+  /** W-E1 Stufe 0 (Kl. 1, mit Bildern, liest vor): 7 Euro bis 10 € · 8 Cent bis 10 ct */
+  const KL = l => l === 7 || l === 8, EU = l => l === 1 || l === 7, CE = l => l === 2 || l === 8, ZAHL = l => l <= 2 || KL(l);      // ZAHL: Antwort als ganze Zahl
+  /** Vorlesen: „3 €“ → „3 Euro“, „5 ct“ → „5 Cent“ */
+  const spk = x => String(x).replace(/(\d)\s*€/g, '$1 Euro').replace(/(\d)\s*ct\b/g, '$1 Cent');
   /** Betrag anzeigen: Stufe 1 in Euro, Stufe 2 in Cent, sonst mit Komma */
-  const show = (c, level) => (level === 1 ? c / 100 + ' €' : level === 2 ? c + ' ct' : MO.fmt(c));
+  const show = (c, level) => (EU(level) ? c / 100 + ' €' : CE(level) ? c + ' ct' : MO.fmt(c));
   /** Werte, die die Geldbörse einer Stufe anbietet */
-  const purse = (level, lp) => (level === 1 ? [100, 200, 500, 1000, 2000] : level === 2 ? [1, 2, 5, 10, 20, 50] : lp === 'F' ? [10, 20, 50, 100, 200, 500, 1000, 2000] : [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]);
+  const purse = (level, lp) => (level === 7 ? [100, 200, 500, 1000] : level === 8 ? [1, 2, 5, 10] : level === 1 ? [100, 200, 500, 1000, 2000] : level === 2 ? [1, 2, 5, 10, 20, 50] : lp === 'F' ? [10, 20, 50, 100, 200, 500, 1000, 2000] : [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]);
   /** kleinste Einheit einer Stufe (Beträge sind Vielfache davon) */
-  const unit = (level, lp) => (level === 1 ? 100 : level === 2 ? (lp === 'F' ? 5 : 1) : lp === 'F' ? 10 : lp === 'Fuchs' ? 1 : 5);
+  const unit = (level, lp) => (level === 7 ? 100 : level === 8 ? 1 : level === 1 ? 100 : level === 2 ? (lp === 'F' ? 5 : 1) : lp === 'F' ? 10 : lp === 'Fuchs' ? 1 : 5);
   /** Betrag einer Stufe in Cent */
   function amt(level, lp, rng, max) {
     const u = unit(level, lp), F = lp === 'F';
+    if (KL(level)) return u * rng.int(2, 10);
     const hi = max || (level === 1 ? (F ? 1000 : 2000) : level === 2 ? 99 : F ? 2000 : 5000), lo = level === 1 ? 200 : level === 2 ? 11 : 150;
     for (;;) { const c = u * rng.int(Math.ceil(lo / u), Math.floor(hi / u)); if (level >= 3 && c % 100 === 0) continue; return c; }
   }
   const ITEMS = [['ein Apfel', 'Der Apfel'], ['ein Heft', 'Das Heft'], ['ein Ball', 'Der Ball'], ['ein Buch', 'Das Buch'], ['ein Stift', 'Der Stift'], ['eine Banane', 'Die Banane'], ['ein Saft', 'Der Saft'], ['ein Brot', 'Das Brot'], ['eine Kerze', 'Die Kerze'], ['ein Spiel', 'Das Spiel']];
   const price = (level, lp, rng) => (level === 1 ? 100 * rng.int(1, 8) : level === 2 ? unit(2, lp) * rng.int(Math.ceil(8 / unit(2, lp)), Math.floor(45 / unit(2, lp))) : amt(level, lp, rng, lp === 'F' ? 900 : 1500));
   /** Einkauf: zwei bis drei Waren mit Preisen */
+  /** Waren der Stufe 0 mit Bildern (Q3), wie im Heft */
+  const ITEMS0 = [['ball', 'ein Ball', 'Der Ball'], ['buch', 'ein Buch', 'Das Buch'], ['auto', 'ein Auto', 'Das Auto'], ['pinsel', 'ein Pinsel', 'Der Pinsel'], ['eimer', 'ein Eimer', 'Der Eimer'], ['muffin', 'ein Muffin', 'Der Muffin'], ['apfel', 'ein Apfel', 'Der Apfel'], ['schultuete', 'eine Schultüte', 'Die Schultüte']];
   function basket(level, lp, rng, n) {
+    if (KL(level)) {      // eine Ware (2 bis 10) oder zwei Waren (je 1 bis 5): die Summe bleibt bis 10
+      const k = n || (rng.chance(0.6) ? 1 : 2), u = unit(level, lp), items = rng.shuffle(ITEMS0).slice(0, k).map(it => ({ sym: it[0], name: it[1], cap: it[2], p: u * (k === 1 ? rng.int(2, 10) : rng.int(1, 5)) }));
+      return { items, total: sum(items.map(i => i.p)), list: items.map(i => i.name + ' für ' + show(i.p, level)).join(' und ') };
+    }
     const items = rng.shuffle(ITEMS).slice(0, n || (level <= 2 ? 2 : rng.int(2, lp === 'F' ? 2 : 3)))      /* Stufe 1 und 2: zwei Waren, damit die Summe im Zahlenraum bleibt */.map(it => ({ name: it[0], cap: it[1], p: price(level, lp, rng) }));
     return { items, total: sum(items.map(i => i.p)), list: items.map(i => i.name + ' für ' + show(i.p, level)).join(', ') };
   }
@@ -69,17 +80,17 @@
       if (lp !== 'F' && rng.chance(0.4)) { const i = pieces.findIndex(d => MO.split(d) && MO.split(d).every(x => purse(level, lp).includes(x))); if (i >= 0) pieces.splice(i, 1, ...MO.split(pieces[i])); }
       pieces = pieces.sort((a, b) => b - a);
       const v = { amt: show(c, level), chain: chain(pieces, level) }, base = { key: 'wv' + c + ':' + pieces.length, data: { c, pieces, level, vars: v }, hints: [hint(1, 'wv.h1', v, {}), hint(2, 'wv.h2', v, {})], meta: { ab: 'I', competence: 'betrag' } };
-      if (level <= 2) return Object.assign(base, { prompt: T(level === 1 ? 'wv.p.euro' : 'wv.p.cent'), answerType: 'number', solution: level === 1 ? c / 100 : c, maxLen: 3 });
+      if (ZAHL(level)) return Object.assign(base, { prompt: T(EU(level) ? 'wv.p.euro' : 'wv.p.cent'), answerType: 'number', solution: EU(level) ? c / 100 : c, maxLen: 3 });
       return Object.assign(base, { prompt: T('wv.p'), answerType: 'component', solution: [[Math.floor(c / 100), c % 100]] });
     },
     check(task, ans) {
       const d = task.data, n = d.pieces.length;
-      if (d.level <= 2) { const a = Number(ans); return a === task.solution ? res(true) : res(false, a === n && n !== task.solution ? 'MUENZE_ANZAHL' : undefined); }
+      if (ZAHL(d.level)) { const a = Number(ans); return a === task.solution ? res(true) : res(false, a === n && n !== task.solution ? 'MUENZE_ANZAHL' : undefined); }
       const [e, c] = (ans || [])[0] || [], we = Math.floor(d.c / 100), wc = d.c % 100;
       if (e === we && c === wc) return res(true);
       return res(false, (e === wc && c === we) || e * 100 + c === d.c || e + c * 100 === d.c || e === d.c ? 'EURO_CENT' : e === n || c === n ? 'MUENZE_ANZAHL' : undefined);
     },
-    brief: (ans, task) => (task.data.level <= 2 ? String(ans) : (((ans || [])[0] || []).join(' € ') + ' ct')),
+    brief: (ans, task) => (ZAHL(task.data.level) ? String(ans) : (((ans || [])[0] || []).join(' € ') + ' ct')),
     solve: task => task.solution,
     label: task => 'Betrag bestimmen: ' + show(task.data.c, task.data.level),
     praise: task => T('wv.ok', task.data.vars),
@@ -100,9 +111,9 @@
     check(task, ans) {
       const d = task.data;
       if (ans.total === d.c) return { ok: true, star: ans.count === d.few.length, praise: T(ans.count === d.few.length ? 'le.ok.stern' : 'le.ok', d.vars) };
-      const num = d.level === 1 ? d.c / 100 : d.level === 2 ? d.c : null, e = Math.floor(d.c / 100), ct = d.c % 100;
+      const num = EU(d.level) ? d.c / 100 : CE(d.level) ? d.c : null, e = Math.floor(d.c / 100), ct = d.c % 100;
       if (num != null && ans.count === num && num > 1) return res(false, 'MUENZE_ANZAHL');
-      return res(false, d.level >= 3 && (ans.total === e + ct * 100 || ans.total === e * 100 + ct * 10 || ans.total === ct * 100 + e || ans.total === e * 10 + ct) ? 'EURO_CENT' : undefined);
+      return res(false, !ZAHL(d.level) && (ans.total === e + ct * 100 || ans.total === e * 100 + ct * 10 || ans.total === ct * 100 + e || ans.total === e * 10 + ct) ? 'EURO_CENT' : undefined);
     },
     brief: (ans, task) => show(ans.total, 3) + ' mit ' + ans.count + ' Stücken',
     solve: task => ({ total: task.data.c, count: task.data.few.length, pieces: task.data.few }),
@@ -186,12 +197,18 @@
       return { key: 'ek' + b.items.map(i => i.p).join('+'), prompt: T('ek.p', v), data: { total: b.total, items: b.items, few, level: lv, lp, vars: v }, answerType: 'component', solution: b.total,
         hints: [hint(1, 'ek.h1', v, {}), hint(2, 'ek.h2', v, { show: true })], meta: { ab: 'I', competence: 'einkaufen' } };
     },
-    check(task, ans) { const d = task.data; return ans.total === d.total ? res(true) : res(false, d.level >= 3 && ans.total !== d.total && Math.floor(ans.total / 100) + (ans.total % 100) * 100 === d.total ? 'EURO_CENT' : undefined); },
+    check(task, ans) { const d = task.data; return ans.total === d.total ? res(true) : res(false, !ZAHL(d.level) && ans.total !== d.total && Math.floor(ans.total / 100) + (ans.total % 100) * 100 === d.total ? 'EURO_CENT' : undefined); },
     brief: ans => show(ans.total, 3) + ' gelegt',
     solve: task => ({ total: task.data.total, count: task.data.few.length, pieces: task.data.few }),
     label: task => 'Einkauf für ' + show(task.data.total, task.data.level),
     praise: task => T('ek.ok', task.data.vars),
-    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.wrap.append(h('ul', { class: 'e1-list e1-row' }, d.items.map(i => h('li', {}, h('span', { text: i.name }), h('span', { class: 'e1-price', text: show(i.p, d.level) }))))); money({ purse: purse(d.level, d.lp) }); },
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      if (KL(d.level)) cur.wrap.append(h('div', { class: 'e1-goods' }, d.items.map(i => h('div', { class: 'e1-good' }, LA.symbol(i.sym, i.cap.replace(/^\S+ /, '')) || h('span', { class: 'e1-goodname', text: i.cap }), h('span', { class: 'e1-price', text: show(i.p, d.level) })))));
+      else cur.wrap.append(h('ul', { class: 'e1-list e1-row' }, d.items.map(i => h('li', {}, h('span', { text: i.name }), h('span', { class: 'e1-price', text: show(i.p, d.level) })))));
+      money({ purse: purse(d.level, d.lp) });
+    },
     input: (entry, task, submit) => doneInput(entry, submit, laid),
     applyHint(hi, task) { if ((hi.action || {}).show) showPieces(task.data.few); },
     resultText: resultText('einkaufen')
@@ -262,6 +279,27 @@
     render(stage, task, ctx) { const d = task.data, k = task.kind; mount(stage, ctx); cur.wrap.append(h('div', { class: 'e1-term', text: k === 'falle' ? d.vars.short : k === 'komma' ? d.e + ' € ' + d.c + ' ct' : MO.fmt(d.total) })); if (k !== 'falle' && k !== 'komma') money({ tray: MO.fewest(d.total), interactive: false }); },
     input: (entry, task, submit) => slotInput(entry, [['_', '€', '_', 'ct']], submit, 2),
     resultText: resultText('komma')
+  };
+
+  /* =====================================================================================================
+     11  Euro oder Cent? (W-E1, Stufe 0): 10-ct- und 1-€-Münze sind beide goldfarben – auf die Schrift achten (K1-44)
+     ===================================================================================================== */
+  const MU = { 7: [20, 50], 8: [1, 2, 5] };      // weitere Cent-Münzen der Stufe
+  const muenze = {
+    generate(level, lp, rng) {
+      // halb Euro, halb Cent; jeweils zur Hälfte die goldfarbene Münze 1 € bzw. 10 ct
+      const euro = rng.chance(0.5), d = rng.chance(0.5) ? (euro ? 100 : 10) : rng.pick(euro ? [200] : MU[level] || MU[7]);
+      const v = { lab: MO.label(d), name: euro ? d / 100 + ' Euro' : d + ' Cent' };
+      return { key: 'mu' + d, prompt: T('mu.p'), data: { d, level, vars: v }, answerType: 'choice', solution: euro ? 'euro' : 'cent',
+        choices: [{ value: 'euro', label: T('mu.euro') }, { value: 'cent', label: T('mu.cent') }],
+        hints: [hint(1, 'mu.h1', v, {}), hint(2, 'mu.h2', v, {})], meta: { ab: 'I', competence: 'betrag' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, 'EURO_CENT')),
+    solve: task => task.solution,
+    label: task => 'Euro oder Cent: ' + task.data.vars.lab,
+    praise: task => T('mu.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e1-coinbig' }, MO.piece(task.data.d, 'span', { role: 'img', 'aria-label': T('mu.coin') }))); },
+    resultText: resultText('muenze')
   };
 
   /* =====================================================================================================
@@ -395,5 +433,20 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { wieviel, lege, tauschen, reicht, einkaufen, rueckgeld, komma, kaufladen: { free: kaufladen }, schaetzen, forscher }, show, purse, unit, amt, basket, GOODS, PAIRS };
+  /** Stufe 0 liest vor: Euro und Cent als Wörter (nicht „ct“) */
+  for (const mode of [wieviel, lege, einkaufen, muenze]) {
+    const gen = mode.generate, chk = mode.check;
+    mode.generate = function (level, lp, rng, ...more) {
+      const t = gen.call(this, level, lp, rng, ...more);
+      if (KL(level)) { t.spoken = spk(t.prompt); for (const x of t.hints) x.spoken = spk(x.text); }
+      return t;
+    };
+    mode.check = function (task, ans) {
+      const r = chk.call(this, task, ans);
+      if (r.ok && KL(task.data.level)) r.praiseSpoken = spk(r.praise || mode.praise(task));
+      return r;
+    };
+  }
+
+  LA.app = { modes: { wieviel, lege, tauschen, reicht, einkaufen, rueckgeld, komma, kaufladen: { free: kaufladen }, schaetzen, forscher, muenze }, show, purse, unit, amt, basket, GOODS, PAIRS, ITEMS0, spk };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -41,7 +41,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zauberspiegel', 'Spiegelbild ergänzen', 'Spiegelachse finden', 'Gespiegelt oder gedreht?', 'Faltschnitt', 'Spiegel-Duell'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zauberspiegel', 'Spiegelbild ergänzen', 'Spiegelachse finden', 'Gespiegelt oder gedreht?', 'Faltschnitt', 'Spiegel-Duell', 'Spiegelbilder'], 'Standard: 7 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Spiegel-Fuchs'), 'Fuchs: Spiegel-Fuchs');
@@ -212,6 +212,31 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   await page.locator('.f4-go').click();
   eq([(await du()).scores, (await du()).turn], [[0, 0], 0], 'Neues Spiel');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-F4 Stufe 0: Spiegelbilder mit Bildern, Faltschnitt mit einer Falte');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  t = await seek(page, '?embed=1&profil=S&modus=bildspiegel&stufe=4', x => x.data.order.includes('gleich') && x.data.order.includes('gedreht'));
+  d = t.data;
+  eq([await page.locator('.f4-bsmat .sym-img').count(), await page.locator('.f4-card .sym-img').count(), await page.locator('.f4-bsmirror').count()], [4, 3, 1], 'Bild, Spiegel und drei Bilder zur Wahl');
+  const tf = await page.locator('.f4-card .f4-bs').evaluateAll(els => els.map(e => getComputedStyle(e.querySelector('img')).transform));
+  eq(tf[d.order.indexOf('a')], 'matrix(-1, 0, 0, 1, 0, 0)', 'das Spiegelbild ist waagerecht umgeklappt');
+  if (full) await shotAll(page, 's0_bildspiegel');
+  await page.locator('.f4-card').nth(d.order.indexOf('gedreht')).click(); await done(page);
+  eq([await errs(page), await bubble(page)], [['SPIEGELN_DREHEN'], AGAIN], 'gedrehtes Bild → SPIEGELN_DREHEN');
+  await page.locator('.f4-card').nth(d.order.indexOf('gleich')).click(); await done(page);
+  eq(await errs(page), ['SPIEGELN_DREHEN', 'SPIEGEL_VERSCHOBEN'], 'unverändertes Bild → SPIEGEL_VERSCHOBEN');
+  await page.locator('.f4-card').nth(d.order.indexOf('a')).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig. Im Spiegel schaut'), 'Spiegelbild erkannt');
+  t = await seek(page, '?embed=1&profil=S&modus=faltschnitt&stufe=4', () => true);
+  eq([t.data.folds, t.data.cut.length, t.data.cut[0].length], [1, 3, 3], 'eine Falte, kleines Papier');
+  await page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await page.locator('.top .help').click();
+  ok((await page.evaluate(() => window.__said)).length > 0, 'Hilfe wird vorgelesen (Stufe „vorlesen“)');
+  await page.locator('.f4-card').nth(t.data.order.indexOf('a')).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Faltschnitt richtig');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

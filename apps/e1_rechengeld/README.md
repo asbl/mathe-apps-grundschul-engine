@@ -6,18 +6,26 @@ Datei: `dist/e1_rechengeld.html` · Klassen 1–3 · Komponenten: `money` (neu),
 
 | Nr | Modus (`modus=`) | Art | Stufen | Profile |
 |---|---|---|---|---|
-| 1 | `wieviel` Wie viel Geld? | Geld liegt auf der Theke → Betrag (Stufe 3: Euro und Cent getrennt) | 1–3 | alle |
-| 2 | `lege` Lege den Betrag | aus der Geldbörse legen; mit den wenigsten Stücken gibt es einen Stern | 1–3 | alle |
+| 1 | `wieviel` Wie viel Geld? | Geld liegt auf der Theke → Betrag (Stufe 3: Euro und Cent getrennt) | 7, 8, 1–3 | alle |
+| 2 | `lege` Lege den Betrag | aus der Geldbörse legen; mit den wenigsten Stücken gibt es einen Stern | 7, 8, 1–3 | alle |
 | 3 | `tauschen` Tauschen | denselben Betrag mit anderen Stücken legen (Knopf „Tauschen“) oder bündeln (weniger Stücke) | 1–3 | alle |
 | 4 | `reicht` Reicht das Geld? | Geldbörse und Einkaufszettel vergleichen (knappe Fälle) | 1–3, 5 | alle |
-| 5 | `einkaufen` Einkaufen | Preise zusammenrechnen und passend bezahlen | 1–3, 5 | alle |
+| 5 | `einkaufen` Einkaufen | Preise zusammenrechnen und passend bezahlen (Stufen 7, 8: Waren mit Bildern) | 7, 8, 1–3, 5 | alle |
 | 6 | `rueckgeld` Rückgeld | Rückgeld hinlegen; Tabelle „hat – kauft für – zurück“; Hilfe 2 ergänzt vom Preis aus | 1–3, 5 | alle |
 | 7 | `komma` Komma-Werkstatt | 3,05 € ↔ 305 ct ↔ 3 € 5 ct; Falle 3,5 € = 3,50 € | 4 | alle |
 | 8 | `kaufladen` Kaufladen 👥 | ein Kind ist Kunde, eines an der Kasse; die App prüft Bezahlen und Rückgeld, dann Rollentausch | – | alle |
 | 9 | `schaetzen` Preise schätzen | drei Größenordnungen zur Wahl (Stützpunktwissen) | 3 | alle |
+| 11 | `muenze` Euro oder Cent? | eine große Münze: Euro oder Cent? (1 € und 10 ct sind beide goldfarben – auf die Schrift achten) | 7, 8 | alle |
 | 10 | `forscher` Geld-Forscher 🦊 | Anzahl der Möglichkeiten · Finde alle Karten mit dem Betrag · wenigste Stücke · Begründe: sicher alle finden · Finde alle Möglichkeiten (legen und merken) | 2 | Fuchs |
 
-Stufen (`stufe=`): 1 Euro bis 20 · 2 Cent bis 100 · 3 Euro und Cent bis 100 € · 4 Kommaschreibweise · 5 Rechnen mit Kommazahlen.
+Stufen (`stufe=`): 7 Euro bis 10 € mit Bildern · 8 Cent bis 10 ct mit Bildern (W-E1 Stufe 0, Kl. 1; `order` vorne, `vorlesen`) · 1 Euro bis 20 · 2 Cent bis 100 · 3 Euro und Cent bis 100 € · 4 Kommaschreibweise · 5 Rechnen mit Kommazahlen.
+
+## W-E1 Stufe 0 (Klasse 1)
+
+- Stufe 7: Münzen 1 €, 2 € und Scheine 5 €, 10 €; Beträge 2 bis 10 €. Stufe 8: 1, 2, 5, 10 ct; Beträge 2 bis 10 ct. Antwort als Zahl (Ziffernblock).
+- Einkaufen mit Bildern (Ball, Buch, Auto, Pinsel, Eimer, Muffin, Apfel, Schultüte; Q3): eine Ware (2 bis 10) oder zwei (je 1 bis 5).
+- Aufgaben, Hilfen und Lob werden vorgelesen; „€“ und „ct“ werden dabei als „Euro“ und „Cent“ gesprochen.
+- Geldwerte bleiben ganze Cent (Abnahme).
 
 ## Geld (`LA.Money`)
 

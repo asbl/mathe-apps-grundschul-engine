@@ -26,6 +26,16 @@ const rightOf = h => h.map(r => Math.max(...r)).reverse();
 const strip = a => { const b = a.slice(); while (b.length && !b[0]) b.shift(); while (b.length && !b[b.length - 1]) b.pop(); return b; };
 const okBuilding = (h, level, lp) => { const n = total(h); int(n, 3, 14); assert.ok(conn(h), 'zusammenhängend'); for (const v of h.flat()) int(v, 0, 3); assert.ok(h.length === h[0].length && [3, 4].includes(h.length)); if (level === 1) { assert.ok(h.slice(0, -1).every(r => r.every(v => !v)), 'Stufe 1: nur eine Reihe'); assert.strictEqual(CU.visible(h), n, 'Stufe 1: nichts verdeckt'); } if (level === 2) assert.ok(h.slice(0, -2).every(r => r.every(v => !v)), 'Stufe 2: zwei Reihen'); return n; };
 const VERIFY = {
+  koerper(t) {
+    const d = t.data, its = d.items.map(id => A.THINGS.find(x => x.id === id));
+    assert.ok(its.every(Boolean) && A.KT.includes(t.solution) && t.solution === d.type);
+    assert.deepStrictEqual(d.order.slice().sort(), A.KT.slice().sort(), 'drei Karten: je ein Körper');
+    if (t.kind === 'welcher') { assert.strictEqual(its.length, 1); assert.strictEqual(its[0].type, t.solution); assert.ok(its[0].sym || its[0].d !== its[0].type, 'Alltagsgegenstand, nicht der Musterkörper'); }
+    else { assert.deepStrictEqual(its.map(x => x.type), d.order, 'die Karten zeigen je einen Körper'); if (t.kind === 'rollt') assert.strictEqual(t.solution, 'kugel'); }
+    for (const o of A.KT) if (o !== t.solution) assert.ok(!M.koerper.check(t, o).ok);
+    for (const x of its) if (x.sym) assert.ok(manifest.symbole.includes(x.sym));
+    return t.kind + d.order.indexOf(t.solution);
+  },
   nachbauen(t, level, lp) {
     const d = t.data, n = okBuilding(d.target, level, lp); assert.strictEqual(d.vars.n, n);
     assert.ok(M.nachbauen.check(t, { heights: d.target }).ok);
@@ -87,7 +97,7 @@ const VERIFY = {
 /* Anzahl verschiedener Gebäude aus n Würfeln: unabhängig abgezählt über Würfelmengen */
 const BUILDINGS = {};
 for (const n of [2, 3, 4]) { const seen = new Set(), g2 = CU.empty(n), rec = (cell, left) => { if (!left) { if (conn(g2)) { let cs = cubesOf(g2), best = null; for (let i = 0; i < 4; i++) { const k = norm(cs); if (best == null || k < best) best = k; cs = turn(cs); } seen.add(best); } return; } if (cell >= n * n) return; const y = Math.floor(cell / n), x = cell % n; for (let v = 0; v <= left; v++) { g2[y][x] = v; rec(cell + 1, left - v); } g2[y][x] = 0; }; rec(0, n); BUILDINGS[n] = seen.size; }
-const COMP = { nachbauen: 'bauen', wieviele: 'zaehlen', planschreiben: 'bauplan', nachplan: 'bauplan', welcherplan: 'bauplan', ansichten: 'ansichten', mitn: 'ansichten', forscher: 'forschen' };
+const COMP = { koerper: 'koerper', nachbauen: 'bauen', wieviele: 'zaehlen', planschreiben: 'bauplan', nachplan: 'bauplan', welcherplan: 'bauplan', ansichten: 'ansichten', mitn: 'ansichten', forscher: 'forschen' };
 const LIMIT = { nachbauen: 0.36, wieviele: 0.36, planschreiben: 0.36, nachplan: 0.36, welcherplan: 0.30, ansichten: 0.30, mitn: 0.30 };
 const pools = {};
 

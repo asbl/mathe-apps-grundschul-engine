@@ -10,11 +10,12 @@ Datei: `dist/f4_spiegeln.html` · Klassen 1–3 · Komponenten: `mirrorgrid` (ne
 | 2 | `ergaenzen` Spiegelbild ergänzen | Stufe 1 senkrechte Achse · 2 waagerechte Achse, zwei Farben · 3 schräge Achse oder zwei Achsen | 1–3 | alle |
 | 3 | `symmetrisch` Spiegelachse finden | Stufe 1 „Ist die gestrichelte Linie eine Spiegelachse?“ (Buchstaben, Bilder) · Stufe 2 Linie auf die Achse schieben und drehen | 1–2 | alle |
 | 4 | `gespiegelt` Gespiegelt oder gedreht? | zwei Figuren vergleichen (Fuchs: auch „eine andere Figur“) | 2 | alle |
-| 5 | `faltschnitt` Faltschnitt | gefaltetes Papier mit Schnitt: Welches Bild zeigt das aufgeklappte Papier? Danach klappt das Papier auf. Stufe 2 ein Falz, Stufe 3 zwei Falze | 2–3 | alle |
+| 5 | `faltschnitt` Faltschnitt | gefaltetes Papier mit Schnitt: Welches Bild zeigt das aufgeklappte Papier? Danach klappt das Papier auf. Stufe 4 ein Falz, kleines Papier (Kl. 1) · Stufe 2 ein Falz, Stufe 3 zwei Falze | 4, 2–3 | alle |
 | 6 | `duell` Spiegel-Duell 👥 | Kind A färbt ein Kästchen, Kind B das Spiegelbild; Rollen wechseln, 8 Runden | – | alle |
+| 8 | `bildspiegel` Spiegelbilder | Bild am Spiegel: Welches ist das Spiegelbild? (daneben unverändert, auf dem Kopf, an der falschen Achse); nur Bilder, die gespiegelt anders aussehen (Q3) | 4 | alle |
 | 7 | `forscher` Spiegel-Fuchs 🦊 | Figur mit genau 1, 2 oder 4 Achsen färben · Finde alle Großbuchstaben mit waagerechter/senkrechter Achse · Zahl der Spiegelachsen · Spiegeln an zwei Achsen · Begründe, warum die Linie keine Achse ist | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 senkrechte Achse · 2 waagerechte Achse, zwei Farben, ein Faltschnitt · 3 schräge Achse, zwei Achsen, doppelt gefaltet.
+Stufen (`stufe=`): 4 Spiegelbilder mit Bildern, eine Falte (W-F4 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 senkrechte Achse · 2 waagerechte Achse, zwei Farben, ein Faltschnitt · 3 schräge Achse, zwei Achsen, doppelt gefaltet.
 
 ## Kästchengitter (`LA.MirrorGrid`)
 

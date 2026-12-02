@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "gridplan"],
+  "symbole": ["apfel", "ball", "banane", "becher", "birne", "ente", "fisch", "flasche", "glas", "hase", "hund", "igel", "katze", "kuechenkanne", "kuschelbaer", "loeffel", "luftballon", "maus", "muffin", "pferd", "puppe", "schnecke", "teller", "vogel", "wuerfel"],
   "related": ["f1", "f4", "e4"],
   "modes": [
     {"id": "wo", "title": "Wo liegt …?", "phase": 2, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
@@ -17,12 +18,14 @@
     {"id": "muster", "title": "Muster fortsetzen, Fehler finden", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wachsend", "title": "Wachsende Muster", "phase": 3, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "schatz", "title": "Schatzsuche", "phase": 2, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sehen", "title": "Genau hinsehen", "spoken": "Genau hinsehen.", "phase": 2, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Wege-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Lagewörter und kurze Wege", "zr": 20},
     {"id": 2, "title": "Wege im Plan und Muster", "zr": 100},
-    {"id": 3, "title": "Hindernisse und wachsende Muster", "zr": 100}
+    {"id": 3, "title": "Hindernisse und wachsende Muster", "zr": 100},
+    {"id": 4, "title": "Wahrnehmung: genau hinsehen", "zr": 10, "order": -1, "vorlesen": true}
   ],
   "settings": {},
   "errorCodes": {
@@ -37,6 +40,8 @@
     {"id": "muster", "title": "Muster erkennen, fortsetzen und in Tabellen übertragen", "modes": ["muster", "wachsend"],
      "hefte": {"standard": ["K1.formen_und_lage S. ?", "K2.muster_und_formen S. ?", "K3.wahrnehmung_und_freihandzeichnen S. ?", "K3.symmetrie_und_muster S. ?"], "F": ["K1.formen_und_lage S. ?"]}},
     {"id": "forschen", "title": "Wege zählen und Muster begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.muster_folgen S. ?", "FK3.muster_folgen S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.muster_folgen S. ?", "FK3.muster_folgen S. ?"], "F": []}},
+    {"id": "sehen", "title": "Genau wahrnehmen: Größe, Muster, Blickrichtung, Wege", "modes": ["sehen"],
+     "hefte": {"standard": ["K1.wahrnehmung_und_lage S. ?"], "F": ["K1.wahrnehmung_und_lage S. ?"]}}
   ]
 }

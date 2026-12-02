@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Frei bauen', 'Nachbauen', 'Wie viele Würfel?', 'Bauplan schreiben', 'Nach Bauplan bauen', 'Welcher Bauplan passt?', 'Ansichten', 'Mit n Würfeln', 'Bau-Diktat'], 'Standard: 9 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Frei bauen', 'Nachbauen', 'Wie viele Würfel?', 'Bauplan schreiben', 'Nach Bauplan bauen', 'Welcher Bauplan passt?', 'Ansichten', 'Mit n Würfeln', 'Bau-Diktat', 'Körper erkennen'], 'Standard: 10 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Raum-Fuchs'), 'Fuchs: Raum-Fuchs');
@@ -218,6 +218,33 @@ async function run(browser, name) {
   await go();
   eq([(await dk()).phase, await say(), await page.locator('.f1-go').textContent()], ['done', 'Die Gebäude sind gleich. Jetzt tauscht ihr die Rollen.', 'Neues Gebäude'], 'gleiches Gebäude (auch gedreht) wird erkannt');
   if (full) await shotAll(page, 'diktat_gleich');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-F1 Stufe 0: Kugel, Würfel, Quader erkennen, Was rollt?');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const card = i => page.locator('.f1-card').nth(i);
+  t = await seek(page, '?embed=1&profil=S&modus=koerper&stufe=6', x => x.kind === 'finde' && x.data.items.some(id => ['ball', 'kugelgelb', 'wuerfelbild'].includes(id)));
+  d = t.data;
+  eq([await page.locator('.f1-card').count(), await page.locator('.f1-card .sym-img').count() >= 1, await page.locator('.f1-card svg.f1-solid').count() + await page.locator('.f1-card .sym-img').count()], [3, true, 3], 'drei Karten: Bilder und gezeichnete Körper');
+  if (full) await shotAll(page, 's0_finde');
+  await page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await card((d.order.indexOf(t.solution) + 1) % 3).click(); await done(page);
+  eq(await bubble(page), AGAIN, 'falscher Körper');
+  await page.locator('.top .help').click();
+  ok((await page.evaluate(() => window.__said)).length > 0, 'Hilfe wird vorgelesen (Stufe „vorlesen“)');
+  await card(d.order.indexOf(t.solution)).click(); await done(page);
+  eq(await bubble(page), 'Richtig. Das ist ' + { kugel: 'die Kugel', wuerfel: 'der Würfel', quader: 'der Quader' }[t.solution] + '.', 'richtiger Körper');
+  t = await seek(page, '?embed=1&profil=S&modus=koerper&stufe=6', x => x.kind === 'welcher');
+  eq([await page.locator('.f1-big').count(), await page.locator('.f1-kolabel').allTextContents().then(a => a.slice().sort())], [1, ['Kugel', 'Quader', 'Würfel']], 'ein Gegenstand, darunter Kugel, Würfel und Quader zur Wahl');
+  if (full) await shotAll(page, 's0_welcher');
+  await card(t.data.order.indexOf(t.solution)).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Gegenstand dem Körper zugeordnet');
+  t = await seek(page, '?embed=1&profil=S&modus=koerper&stufe=6', x => x.kind === 'rollt');
+  eq(await page.locator('.prompt').first().textContent(), 'Was rollt? Tippe es an.', 'Frage „Was rollt?“');
+  await page.locator('.top .help').click(); await page.locator('.top .help').click();
+  eq(await page.locator('.f1-card.is-sel').count(), 1, 'Hilfe 2 zeigt die Kugel');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

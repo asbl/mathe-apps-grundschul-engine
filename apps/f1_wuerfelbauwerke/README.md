@@ -15,9 +15,10 @@ Datei: `dist/f1_wuerfelbauwerke.html` · Klassen 1–3 · Komponenten: `cubes` (
 | 7 | `ansichten` Ansichten | zur Seite das richtige von drei Schattenbildern wählen; Stufe 5 auch von hinten und von links | 4, 5 | alle |
 | 8 | `mitn` Mit n Würfeln | mit genau n Würfeln ein Gebäude zu einer Vorderansicht bauen (viele Lösungen) | 4 | alle |
 | 9 | `diktat` Bau-Diktat 👥 | Kind 1 merkt sich das Gebäude und beschreibt, Kind 2 baut; Vergleichen deckt auf | – | alle |
+| 11 | `koerper` Körper erkennen | Kugel, Würfel, Quader: Körper antippen · Alltagsgegenstand (Bild) dem Körper zuordnen · „Was rollt?“ | 6 | alle |
 | 10 | `forscher` Raum-Fuchs 🦊 | Anzahl verschiedener Gebäude aus n Würfeln (mit Baufeld) · kleinste/größte Würfelzahl zu zwei Ansichten · wachsende Treppe · Begründe die Summe im Bauplan · Finde alle gedrehten Baupläne | 5 | Fuchs |
 
-Stufen (`stufe=`): 1 eine Reihe, nichts verdeckt · 2 zwei Reihen · 3 Baupläne · 4 Ansichten · 5 Drehen im Kopf.
+Stufen (`stufe=`): 6 Kugel, Würfel, Quader (W-F1 Stufe 0, Kl. 1, steht vorne, liest vor; Zylinder, Kegel und Pyramide erst später) · 1 eine Reihe, nichts verdeckt · 2 zwei Reihen · 3 Baupläne · 4 Ansichten · 5 Drehen im Kopf.
 Profil F: kleinere Gebäude (Türme bis 2, höchstens 9 Würfel), Zählen ohne verdeckte Würfel (außer Stufe 5).
 Profil Fuchs: ab Stufe 3 Gebäude auf 4 × 4 Feldern.
 

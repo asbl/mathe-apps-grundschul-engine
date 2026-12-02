@@ -14,9 +14,10 @@ Datei: `dist/f6_lage_wege_muster.html` · Klassen 1–3 · Komponenten: `gridpla
 | 6 | `muster` Muster fortsetzen, Fehler finden | Formenband fortsetzen · die falsche Form antippen | 1–2 | alle |
 | 7 | `wachsend` Wachsende Muster | drei Stufen und Tabelle; Anzahl für Stufe 5 bis 7 (Stufe 2) oder Stufe 10, 12, 20 (Stufe 3) | 2–3 | alle |
 | 8 | `schatz` Schatzsuche 👥 | Kind 1 versteckt den Schatz, Kind 2 fragt nach Feldern: „wärmer“, „kälter“ | – | alle |
+| 10 | `sehen` Genau hinsehen | gleich großes Bild · Was passt nicht? · Was sieht der Hase? (gegenüber, links und rechts vertauscht) · Wege nachspuren · gleiches Muster · Muster ins leere Gitter übertragen; Bilder Q3 | 4 | alle |
 | 9 | `forscher` Wege-Fuchs 🦊 | kürzeste Wege zählen · Finde alle kürzesten Wege · Streichholzmuster · Begründe „Stufe 10 hat …“ · Perspektivwechsel | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Lagewörter und kurze Wege · 2 Wege im Plan und Muster · 3 Hindernisse und wachsende Muster.
+Stufen (`stufe=`): 4 Wahrnehmung: genau hinsehen (W-F6 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 Lagewörter und kurze Wege · 2 Wege im Plan und Muster · 3 Hindernisse und wachsende Muster.
 
 ## Gitterplan (`LA.GridPlan`)
 

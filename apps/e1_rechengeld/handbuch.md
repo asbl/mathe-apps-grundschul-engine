@@ -2,7 +2,7 @@
 Mit Rechengeld lernen die Kinder Münzen und Scheine kennen, bestimmen und legen Beträge, möglichst mit wenigen Stücken. Sie bündeln (100 ct = 1 €) und tauschen. Beim Einkaufen und Bezahlen wird gerechnet, das Rückgeld wird durch Ergänzen bestimmt. In Klasse 3 kommt die Kommaschreibweise als Kurzform für Euro und Cent hinzu. Geld ist für viele Kinder ein vertrauter Sachbezug, an dem sich Rechnen sinnvoll anwenden lässt.
 
 ## Unterricht
-Die Stufen reichen von Euro bis 20 (Klasse 1) bis zum Rechnen mit Kommazahlen (Klasse 3). Zur Abwechslung bietet sich der Kaufladen an: Ein Kind ist Kunde, eines steht an der Kasse. Beim Rückgeld lohnt das Gespräch über das Ergänzen („vom Preis aus hochzählen“). Die Falle 3,5 € = 3,50 € in der Komma-Werkstatt sollte im Unterricht besprochen werden.
+Die Stufen reichen von Euro bis 10 € und Cent bis 10 ct mit Bildern (Schulanfang, mit Vorlesen) über Euro bis 20 (Klasse 1) bis zum Rechnen mit Kommazahlen (Klasse 3). Zur Abwechslung bietet sich der Kaufladen an: Ein Kind ist Kunde, eines steht an der Kasse. Beim Rückgeld lohnt das Gespräch über das Ergänzen („vom Preis aus hochzählen“). Die Falle 3,5 € = 3,50 € in der Komma-Werkstatt sollte im Unterricht besprochen werden.
 
 ## Übung: wieviel
 Geld liegt auf der Theke: Wie viel ist es? In Stufe 3 werden Euro und Cent getrennt angegeben. Geschickt ist es, erst die großen Stücke zu zählen und gleiche zu bündeln.
@@ -30,6 +30,9 @@ Ein Partnerspiel: Ein Kind ist Kunde, eines an der Kasse. Die App prüft Bezahle
 
 ## Übung: schaetzen
 Was kostet ungefähr eine Kugel Eis? Drei Beträge stehen zur Wahl, die sich in der Größenordnung unterscheiden. Stützpunktwissen zu Preisen hilft, Ergebnisse von Sachaufgaben zu prüfen.
+
+## Übung: muenze
+Euro oder Cent? Eine große Münze ist zu sehen; die Kinder entscheiden, ob es Euro oder Cent sind. Die 10-Cent- und die 1-Euro-Münze sind beide goldfarben – die Farbe hilft nicht, die Schrift schon. Die Übung gehört zu den Stufen für Klasse 1 (Euro bis 10 €, Cent bis 10 ct), in denen Aufgaben und Hilfen vorgelesen werden und Waren mit Bildern erscheinen.
 
 ## Übung: forscher
 Geld-Forscher: Auf wie viele Arten lässt sich ein Betrag legen? Was sind die wenigsten Stücke für 51 ct? Wie findet man sicher alle Möglichkeiten? Die Kinder legen, merken und begründen ihr systematisches Vorgehen.

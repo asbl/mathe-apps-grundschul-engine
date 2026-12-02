@@ -31,5 +31,8 @@ Mit genau 7 Würfeln wird ein Gebäude zu einer vorgegebenen Vorderansicht gebau
 ## Übung: diktat
 Ein Partnerspiel: Kind 1 schaut sich das Gebäude an, deckt es zu und beschreibt es. Kind 2 baut nach der Beschreibung. Das Vergleichen deckt auf, ob es geklappt hat. Die Kinder üben Lagebegriffe und präzises Beschreiben.
 
+## Übung: koerper
+Körper erkennen für den Schulanfang: Kugel, Würfel und Quader antippen, Alltagsgegenstände (Ball, Spielwürfel, Schachtel) dem passenden Körper zuordnen und herausfinden, was rollt. Aufgaben und Hilfen werden vorgelesen. Wie im Heft (Vorlage A) kommen Zylinder, Kegel und Pyramide noch nicht vor; echte Körper zum Anfassen gehören dazu.
+
 ## Übung: forscher
 Raum-Fuchs: Wie viele verschiedene Gebäude gibt es aus n Würfeln? Was ist die kleinste und größte Würfelzahl zu zwei Ansichten? Wie wächst eine Treppe? Warum ist die Summe im Bauplan die Würfelzahl? Die Kinder finden alle Lösungen und begründen.

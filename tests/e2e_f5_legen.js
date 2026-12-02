@@ -44,7 +44,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Umriss auslegen', 'Wie viele Plättchen?', 'Welche Fläche ist größer?', 'Quadrate in der Figur', 'Tangram-Figuren', 'Pentomino-Schachteln', 'Lege-Duell'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Umriss auslegen', 'Wie viele Plättchen?', 'Welche Fläche ist größer?', 'Quadrate in der Figur', 'Tangram-Figuren', 'Pentomino-Schachteln', 'Lege-Duell', 'Formen'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Flächen-Fuchs'), 'Fuchs: Flächen-Fuchs');
@@ -209,6 +209,33 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   await page.locator('.f5-new').click();
   eq([(await du()).used, (await du()).over], [[], false], 'neues Spiel');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-F5 Stufe 0: Kreis, Dreieck, Viereck');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  t = await seek(page, '?embed=1&profil=S&modus=formen&stufe=4', x => x.kind === 'finde');
+  eq(await page.locator('.f5-pick svg.f5-form').count(), 8, 'acht Formen zur Wahl');
+  if (full) await shotAll(page, 's0_finde');
+  for (const i of t.solution.slice(1)) await page.locator('.f5-pick').nth(i).click();
+  await done(page);
+  eq(await bubble(page), AGAIN, 'nicht alle gefunden');
+  await page.locator('.f5-pick').nth(t.solution[0]).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig. Du hast alle'), 'alle gefunden: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=formen&stufe=4', x => x.kind === 'ecken' && x.solution === 0);
+  eq(await page.locator('.f5-formbig circle').count(), 1, 'ein Kreis');
+  await type(page, 1);
+  eq(await bubble(page), AGAIN, 'Kreis mit Ecken → noch einmal');
+  await type(page, 0);
+  eq(await bubble(page), 'Richtig. Das ist ein Kreis mit 0 Ecken.', 'Kreis hat 0 Ecken');
+  t = await seek(page, '?embed=1&profil=S&modus=formen&stufe=4', x => x.kind === 'muster');
+  eq([await page.locator('.f5-row .f5-cell svg').count(), await page.locator('.f5-q').count(), await page.locator('.f5-pick').count()], [6, 1, 3], 'Reihe mit sechs Formen und Fragezeichen, drei zur Wahl');
+  if (full) await shotAll(page, 's0_muster');
+  await page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await page.locator('.top .help').click(); await page.locator('.top .help').click();
+  eq(await page.locator('.f5-pick.is-sel').count(), 1, 'Hilfe 2 zeigt die nächste Form');
+  ok((await page.evaluate(() => window.__said)).length >= 2, 'Hilfen werden vorgelesen');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

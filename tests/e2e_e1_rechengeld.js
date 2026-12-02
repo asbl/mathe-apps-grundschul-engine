@@ -36,7 +36,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Wie viel Geld?', 'Lege den Betrag', 'Tauschen', 'Reicht das Geld?', 'Einkaufen', 'Rückgeld', 'Komma-Werkstatt', 'Kaufladen', 'Preise schätzen'], 'Standard: 9 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Wie viel Geld?', 'Lege den Betrag', 'Tauschen', 'Reicht das Geld?', 'Einkaufen', 'Rückgeld', 'Komma-Werkstatt', 'Kaufladen', 'Preise schätzen', 'Euro oder Cent?'], 'Standard: 10 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Geld-Forscher'), 'Fuchs: Geld-Forscher');
@@ -242,6 +242,57 @@ async function run(browser, name) {
   await go();
   s = await shop();
   eq([s.phase, s.customer], ['pay', 2], 'nächster Einkauf: Kind 2 ist Kunde');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-E1 Stufe 0: Euro bis 10 €, Cent bis 10 ct, Euro oder Cent?');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const said = () => page.evaluate(() => window.__said);
+  const listen = () => page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await page.goto(URL0 + '?embed=1&profil=S');
+  await page.locator('.mode-tile', { hasText: 'Wie viel Geld?' }).click();
+  if (await page.locator('.level-more').count()) await page.locator('.level-more').click();
+  eq((await page.locator('.level-btn span').allTextContents()).slice(0, 2), ['Euro bis 10 € mit Bildern', 'Cent bis 10 ct mit Bildern'], 'die Stufen mit Bildern stehen vorne');
+  t = await seek(page, '?embed=1&profil=S&modus=wieviel&stufe=7', x => x.data.pieces.length >= 2 && x.data.pieces.length !== x.solution);
+  d = t.data;
+  eq([await page.locator('.mo-tray .mo-piece').count(), await page.locator('.slot').count()], [d.pieces.length, 0], 'Geld liegt da, Antwort mit dem Ziffernblock');
+  if (full) await shotAll(page, 's0_wieviel');
+  await listen(page);
+  await type(page, d.pieces.length);
+  eq(await errs(page), ['MUENZE_ANZAHL'], 'Stücke gezählt → MUENZE_ANZAHL');
+  await page.locator('.top .help').click();
+  ok((await said()).length > 0, 'Hilfe wird ohne Nichtleser-Profil vorgelesen (Stufe „vorlesen“)');
+  const sp2 = await page.evaluate(() => LA.shell.task.hints[1].spoken);
+  ok(sp2.includes('Euro') && !/€/.test(sp2), 'Hilfe 2 liest „€“ als „Euro“: ' + sp2);
+  eq(await page.evaluate(() => LA.shell.mode.check(LA.shell.task, LA.shell.task.solution).praiseSpoken), `Richtig. Es sind ${t.solution} Euro.`, 'Lob zum Vorlesen mit „Euro“');
+  await type(page, t.solution);
+  eq(await bubble(page), `Richtig. Es sind ${t.solution} €.`, 'Betrag in Euro');
+
+  t = await seek(page, '?embed=1&profil=S&modus=einkaufen&stufe=8', x => x.data.items.length === 2);
+  d = t.data;
+  eq([await page.locator('.e1-good').count(), await page.locator('.e1-good img.sym-img').count(), await page.locator('.mo-purse .mo-piece').count()], [2, 2, 4], 'zwei Waren mit Bild und Preis; Geldbörse 1, 2, 5, 10 ct');
+  eq(await page.locator('.e1-good .e1-price').allTextContents(), d.items.map(i => i.p + ' ct'), 'Preise in Cent');
+  if (full) await shotAll(page, 's0_einkaufen');
+  await lay(page, d.few); await done(page);
+  eq(await bubble(page), `Richtig. Zusammen ${d.total} ct.`, 'passend bezahlt');
+
+  t = await seek(page, '?embed=1&profil=S&modus=lege&stufe=8', x => x.data.c >= 6);
+  await lay(page, t.data.few); await done(page);
+  ok((await bubble(page)).includes('Stern'), 'Lege mit wenigsten Münzen: Stern');
+
+  t = await seek(page, '?embed=1&profil=S&modus=muenze&stufe=7', x => x.data.d === 10);
+  eq([await page.locator('.e1-coinbig .mo-piece.mo-gold').count(), await page.locator('.e1-coinbig .mo-unit').textContent()], [1, 'ct'], 'große goldene 10-ct-Münze');
+  const big = await page.locator('.e1-coinbig .mo-piece').boundingBox();
+  ok(big.width >= 100, 'Münze groß genug zum Lesen der Schrift (' + Math.round(big.width) + ' px)');
+  if (full) await shotAll(page, 's0_muenze');
+  await choose(page, t, 'euro');
+  eq(await errs(page), ['EURO_CENT'], 'Euro statt Cent → EURO_CENT');
+  await choose(page, t, 'cent');
+  eq(await bubble(page), 'Richtig. Das ist 10 Cent.', '10 Cent erkannt');
+  t = await seek(page, '?embed=1&profil=S&modus=muenze&stufe=8', x => x.data.d === 100);
+  await choose(page, t, 'euro');
+  eq(await bubble(page), 'Richtig. Das ist 1 Euro.', '1 Euro erkannt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

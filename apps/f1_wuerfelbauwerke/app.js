@@ -387,5 +387,78 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { frei: { free: frei }, nachbauen, wieviele, planschreiben, nachplan, welcherplan, ansichten, mitn, diktat: { free: diktat }, forscher }, building, changed, viewOf, viewMin, viewMax, countBuildings, trim, eqH };
+  /* =====================================================================================================
+     11  Körper erkennen (W-F1, Stufe 0, Kl. 1): Kugel, Würfel, Quader · Alltagsgegenstände · „Was rollt?“
+     ===================================================================================================== */
+  const KT = ['kugel', 'wuerfel', 'quader'];
+  /** Gegenstände: gezeichnete Körper (d) oder freigegebene Bilder (sym, Q3) */
+  const THINGS = [
+    { id: 'kugelrot', type: 'kugel', d: 'kugel', c: '#e0453a' }, { id: 'kugelblau', type: 'kugel', d: 'kugel', c: '#3d7fd8' },
+    { id: 'ball', type: 'kugel', sym: 'ball' }, { id: 'kugelgelb', type: 'kugel', sym: 'kugel' },
+    { id: 'wuerfelgruen', type: 'wuerfel', d: 'wuerfel', c: '#43a35a' }, { id: 'wuerfelorange', type: 'wuerfel', d: 'wuerfel', c: '#ee8f2f' },
+    { id: 'spielwuerfel', type: 'wuerfel', d: 'spielwuerfel', c: '#f6f3ea' }, { id: 'wuerfelbild', type: 'wuerfel', sym: 'wuerfel' },
+    { id: 'quaderlila', type: 'quader', d: 'quader', c: '#8e62c4' }, { id: 'quaderstehend', type: 'quader', d: 'quaderhoch', c: '#e0453a' },
+    { id: 'karton', type: 'quader', d: 'karton', c: '#c99a5b' }, { id: 'baustein', type: 'quader', d: 'quader', c: '#3d7fd8' }
+  ];
+  const thing = id => THINGS.find(x => x.id === id);
+  /** Körper schräg von vorn gezeichnet (Kavalierperspektive, Licht von links oben) */
+  function solidSvg(kind, color) {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('class', 'f1-solid'); svg.setAttribute('aria-hidden', 'true');
+    const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+    const shade = (c, f) => { const n = parseInt(c.slice(1), 16), ch = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return '#' + ((1 << 24) + (ch(16) << 16) + (ch(8) << 8) + ch(0)).toString(16).slice(1); };
+    if (kind === 'kugel') {                                // Kugel: Grundfarbe, dunkler Rand unten rechts, Glanzlicht oben links (ohne Verlauf)
+      el('ellipse', { cx: 50, cy: 90, rx: 26, ry: 5, fill: 'rgba(0,0,0,.15)' });
+      el('circle', { cx: 50, cy: 52, r: 36, fill: shade(color, 0.7) });
+      el('circle', { cx: 46, cy: 48, r: 31, fill: color });
+      el('ellipse', { cx: 37, cy: 36, rx: 10, ry: 7, fill: 'rgba(255,255,255,.55)', transform: 'rotate(-30 37 36)' });
+      el('circle', { cx: 50, cy: 52, r: 36, fill: 'none', stroke: '#22262a', 'stroke-width': 2.2 });
+      return svg;
+    }
+    const [w, hh, dd] = { wuerfel: [50, 50, 26], spielwuerfel: [50, 50, 26], quader: [70, 34, 24], quaderhoch: [36, 64, 22], karton: [66, 40, 28] }[kind];
+    const x0 = (100 - w - dd * 0.8) / 2, y0 = 100 - hh - (100 - hh - dd * 0.8) / 2, ox = dd * 0.8, oy = -dd * 0.8, P = pts => pts.map(q => q.join(',')).join(' ');
+    const st = { stroke: '#22262a', 'stroke-width': 2.2, 'stroke-linejoin': 'round' };
+    el('ellipse', { cx: x0 + w / 2 + ox / 2, cy: y0 + hh + 3, rx: w / 2 + 6, ry: 4, fill: 'rgba(0,0,0,.12)' });
+    el('polygon', Object.assign({ points: P([[x0, y0], [x0 + ox, y0 + oy], [x0 + w + ox, y0 + oy], [x0 + w, y0]]), fill: shade(color, 1.25) }, st));
+    el('polygon', Object.assign({ points: P([[x0 + w, y0], [x0 + w + ox, y0 + oy], [x0 + w + ox, y0 + hh + oy], [x0 + w, y0 + hh]]), fill: shade(color, 0.72) }, st));
+    el('rect', Object.assign({ x: x0, y: y0, width: w, height: hh, fill: color }, st));
+    if (kind === 'spielwuerfel') for (const [a, b] of [[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]]) el('circle', { cx: x0 + a * w, cy: y0 + b * hh, r: 4.4, fill: '#22262a' });
+    if (kind === 'karton') el('line', { x1: x0, y1: y0 + 9, x2: x0 + w, y2: y0 + 9, stroke: '#22262a', 'stroke-width': 1.8 });
+    return svg;
+  }
+  /** Bild eines Gegenstands (Bild Q3, sonst gezeichnet) */
+  function thingEl(t) { return (t.sym && LA.symbol(t.sym, '')) || solidSvg(t.d || t.type, t.c || '#3d7fd8'); }
+  const koerper = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['finde', 'welcher', 'rollt']), meta = { ab: 'I', competence: 'koerper' };
+      const one = type => rng.pick(THINGS.filter(x => x.type === type && (kind !== 'welcher' || x.sym || x.d !== type)));      // „Welcher Körper?“: Gegenstand, nicht schon der Musterkörper
+      if (kind === 'welcher') {
+        const type = rng.pick(KT), it = one(type), order = rng.shuffle(KT.slice()), v = { art: T('ko.art.' + type) };
+        return { key: 'kw' + it.id + order.join(''), kind, prompt: T('ko.p.welcher'), data: { items: [it.id], order, type, vars: v }, answerType: 'component', solution: type,
+          hints: [hint(1, 'ko.h1.' + type, v, {}), hint(2, 'ko.h2', v, { show: true })], meta };
+      }
+      const order = rng.shuffle(KT.slice()), items = order.map(one), type = kind === 'rollt' ? 'kugel' : rng.pick(KT), v = { art: T('ko.art.' + type) };
+      return { key: 'k' + kind[0] + type + items.map(x => x.id).join(''), kind, prompt: T(kind === 'rollt' ? 'ko.p.rollt' : 'ko.p.finde.' + type), data: { items: items.map(x => x.id), order, type, vars: v }, answerType: 'component', solution: type,
+        hints: [hint(1, kind === 'rollt' ? 'ko.h1.rollt' : 'ko.h1.' + type, v, {}), hint(2, kind === 'rollt' ? 'ko.h2.rollt' : 'ko.h2', v, { show: true })], meta };
+    },
+    check: (task, ans) => res(ans === task.solution),
+    brief: ans => (ans == null ? 'nichts gewählt' : T('ko.art.' + ans)),
+    solve: task => task.solution,
+    label: task => ({ finde: 'Finde: ', welcher: 'Welcher Körper: ', rollt: 'Was rollt: ' }[task.kind]) + T('ko.art.' + task.data.type),
+    praise: task => T(task.kind === 'rollt' ? 'ko.ok.rollt' : 'ko.ok', task.data.vars),
+    variant: (task, rng, lp) => koerper.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      if (task.kind === 'welcher') {
+        cur.wrap.append(h('div', { class: 'f1-thing f1-big' }, thingEl(thing(d.items[0]))));
+        cur.wrap.append(pickCards(d.order.map(k => h('span', { class: 'f1-ko' }, solidSvg(k, '#9aa3ab'), h('span', { class: 'f1-kolabel', text: T('ko.name.' + k) }))), 'ko.card'));
+      } else cur.wrap.append(pickCards(d.items.map(id => h('span', { class: 'f1-thing' }, thingEl(thing(id)))), 'ko.card'));
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => (cur.pick == null ? null : task.data.order[cur.pick])),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.pick = task.data.order.indexOf(task.solution); cur.locked = true; cur.draw(); } },
+    resultText: resultText('koerper')
+  };
+
+  LA.app = { modes: { frei: { free: frei }, nachbauen, wieviele, planschreiben, nachplan, welcherplan, ansichten, mitn, diktat: { free: diktat }, forscher, koerper }, THINGS, KT, building, changed, viewOf, viewMin, viewMax, countBuildings, trim, eqH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

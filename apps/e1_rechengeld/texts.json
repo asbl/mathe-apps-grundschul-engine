@@ -36,6 +36,14 @@
   "ek.h2": "Zusammen {sum}. Zum Beispiel so: {pieces}.",
   "ek.ok": "Richtig. Zusammen {sum}.",
 
+  "mu.p": "Ist das Euro oder Cent?",
+  "mu.euro": "Euro",
+  "mu.cent": "Cent",
+  "mu.coin": "eine Münze",
+  "mu.h1": "Die Farbe hilft hier nicht. Schau auf die Schrift neben der Zahl.",
+  "mu.h2": "Auf der Münze steht {lab}. Das ist {name}.",
+  "mu.ok": "Richtig. Das ist {name}.",
+
   "rg.p": "{item} kostet {price}. Du bezahlst mit {paid}. Lege das Rückgeld hin.",
   "rg.hat": "hat", "rg.kauft": "kauft für", "rg.zurueck": "zurück",
   "rg.h1": "Ergänze vom Preis bis zu deinem Geld: von {price} bis {paid}.",
@@ -106,6 +114,7 @@
   "fo.alle.ok": "Richtig. Es gibt {n} Möglichkeiten: {list}.",
 
   "res.wieviel.3": "Stark! Du zählst Geld sicher.",
+  "res.muenze.3": "Stark! Du schaust genau auf die Münzen.",
   "res.lege.3": "Stark! Du legst Beträge geschickt.",
   "res.tauschen.3": "Stark! Du tauschst und bündelst sicher.",
   "res.reicht.3": "Stark! Du weißt, ob das Geld reicht.",

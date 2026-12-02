@@ -7,17 +7,19 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "money"],
+  "symbole": ["ball", "buch", "auto", "pinsel", "eimer", "muffin", "apfel", "schultuete"],
   "related": ["e6", "b5", "a8"],
   "modes": [
-    {"id": "wieviel", "title": "Wie viel Geld?", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "lege", "title": "Lege den Betrag", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "wieviel", "title": "Wie viel Geld?", "phase": 2, "ab": "I", "levels": [7, 8, 1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "lege", "title": "Lege den Betrag", "phase": 1, "ab": "I", "levels": [7, 8, 1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "tauschen", "title": "Tauschen", "phase": 1, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "reicht", "title": "Reicht das Geld?", "phase": 2, "ab": "II", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "einkaufen", "title": "Einkaufen", "phase": 1, "ab": "I", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "einkaufen", "title": "Einkaufen", "phase": 1, "ab": "I", "levels": [7, 8, 1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "rueckgeld", "title": "Rückgeld", "phase": 1, "ab": "II", "levels": [1, 2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "komma", "title": "Komma-Werkstatt", "phase": 4, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "kaufladen", "title": "Kaufladen", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "schaetzen", "title": "Preise schätzen", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "muenze", "title": "Euro oder Cent?", "spoken": "Euro oder Cent? Schau genau auf die Münze.", "phase": 2, "ab": "I", "levels": [7, 8], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Geld-Forscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -25,7 +27,9 @@
     {"id": 2, "title": "Cent bis 100", "zr": 100},
     {"id": 3, "title": "Euro und Cent bis 100 €", "zr": 100},
     {"id": 4, "title": "Kommaschreibweise", "zr": 100},
-    {"id": 5, "title": "Rechnen mit Kommazahlen", "zr": 100}
+    {"id": 5, "title": "Rechnen mit Kommazahlen", "zr": 100},
+    {"id": 7, "title": "Euro bis 10 € mit Bildern", "zr": 10, "order": -2, "vorlesen": true},
+    {"id": 8, "title": "Cent bis 10 ct mit Bildern", "zr": 10, "order": -1, "vorlesen": true}
   ],
   "settings": {},
   "errorCodes": {
@@ -35,10 +39,10 @@
     "RUECKGELD_SUMME": "addiert Preis und Geld, statt zu ergänzen"
   },
   "competences": [
-    {"id": "betrag", "title": "Geldbeträge bestimmen und legen", "modes": ["wieviel", "lege", "tauschen"],
-     "hefte": {"standard": ["K1.euro_bis_20 S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K1.euro_bis_20 S. ?"]}},
+    {"id": "betrag", "title": "Geldbeträge bestimmen und legen", "modes": ["wieviel", "lege", "tauschen", "muenze"],
+     "hefte": {"standard": ["K1.euro_bis_10 S. ?", "K1.euro_legen_und_vergleichen S. ?", "K1.cent_bis_10 S. ?", "K1.euro_bis_20 S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K1.euro_bis_10 S. ?", "K1.cent_bis_10 S. ?", "K1.euro_bis_20 S. ?"]}},
     {"id": "einkaufen", "title": "Einkaufen und Rückgeld", "modes": ["reicht", "einkaufen", "rueckgeld", "kaufladen"],
-     "hefte": {"standard": ["K1.cent_und_einkaufen S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?", "K3.geld_kommazahlen S. ?"], "F": ["K1.cent_und_einkaufen S. ?"]}},
+     "hefte": {"standard": ["K1.einkaufen_bis_10 S. ?", "K1.cent_und_einkaufen S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?", "K3.geld_kommazahlen S. ?"], "F": ["K1.cent_und_einkaufen S. ?"]}},
     {"id": "komma", "title": "Kommaschreibweise bei Geld", "modes": ["komma"],
      "hefte": {"standard": ["K3.geld_kommaschreibweise S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.geld_kommaschreibweise S. ?"]}},
     {"id": "schaetzen", "title": "Preise schätzen (Stützpunktwissen)", "modes": ["schaetzen"],

@@ -7,6 +7,7 @@
   "leitidee": "Raum und Form",
   "layout": "side",
   "components": ["cover", "cubes"],
+  "symbole": ["ball", "kugel", "wuerfel"],
   "related": ["f2", "f6", "f5"],
   "modes": [
     {"id": "frei", "title": "Frei bauen", "phase": 1, "ab": "I", "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
@@ -18,6 +19,7 @@
     {"id": "ansichten", "title": "Ansichten", "phase": 3, "ab": "II", "levels": [4, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "mitn", "title": "Mit n Würfeln", "phase": 1, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "diktat", "title": "Bau-Diktat", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "koerper", "title": "Körper erkennen", "spoken": "Körper erkennen. Kugel, Würfel und Quader.", "phase": 1, "ab": "I", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Raum-Fuchs", "ab": "III", "levels": [5], "profiles": ["Fuchs"]}
   ],
   "levels": [
@@ -25,7 +27,8 @@
     {"id": 2, "title": "Zwei Reihen", "zr": 20},
     {"id": 3, "title": "Baupläne", "zr": 40},
     {"id": 4, "title": "Ansichten", "zr": 40},
-    {"id": 5, "title": "Drehen im Kopf", "zr": 40}
+    {"id": 5, "title": "Drehen im Kopf", "zr": 40},
+    {"id": 6, "title": "Kugel, Würfel, Quader", "zr": 10, "order": -1, "vorlesen": true}
   ],
   "settings": {},
   "errorCodes": {
@@ -43,6 +46,8 @@
     {"id": "ansichten", "title": "Ansichten zuordnen und nutzen", "modes": ["ansichten", "mitn"],
      "hefte": {"standard": ["K2.lage_und_ansichten S. ?", "K3.wuerfelgebaeude_bauplaene_und_ansichten S. ?"], "F": ["K2.lage_und_ansichten S. ?"]}},
     {"id": "forschen", "title": "Gebäude untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.rechenstrich S. ?", "K3.schriftlich_addieren S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.rechenstrich S. ?", "K3.schriftlich_addieren S. ?"], "F": []}},
+    {"id": "koerper", "title": "Körper erkennen: Kugel, Würfel, Quader", "modes": ["koerper"],
+     "hefte": {"standard": ["K1.koerper_und_bauen_a S. ?"], "F": ["K1.koerper_und_bauen_a S. ?"]}}
   ]
 }

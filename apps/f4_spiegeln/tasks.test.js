@@ -76,8 +76,14 @@ const VERIFY = {
     assert.strictEqual(d.A.length, d.A[0].length); assert.strictEqual(d.B.length, d.B[0].length);
     return t.solution + n;
   },
+  bildspiegel(t) {
+    const d = t.data; assert.ok(A.BILDER[d.sym] && manifest.symbole.includes(d.sym)); assert.strictEqual(d.order.length, 3); assert.ok(d.order.includes('a')); assert.strictEqual(new Set(d.order).size, 3);
+    for (const k of d.order) { const r = M.bildspiegel.check(t, k); assert.strictEqual(r.ok, k === 'a'); if (k === 'gleich') assert.strictEqual(r.errorCode, 'SPIEGEL_VERSCHOBEN'); if (k === 'gedreht') assert.strictEqual(r.errorCode, 'SPIEGELN_DREHEN'); }
+    assert.ok(!M.bildspiegel.check(t, null).ok);
+    return 'p' + d.order.indexOf('a') + d.order.filter(k => k !== 'a').sort().join('');
+  },
   faltschnitt(t, level, lp) {
-    const d = t.data; assert.strictEqual(d.folds, level === 2 ? 1 : 2); assert.deepStrictEqual([d.cut[0].length, d.cut.length], d.folds === 2 ? [3, 3] : [4, 4]); const n = cnt(d.cut); int(n, { F: 2, S: 3, Fuchs: 4 }[lp], { F: 3, S: 4, Fuchs: 5 }[lp]);
+    const d = t.data, s0 = level === 4; assert.strictEqual(d.folds, level === 3 ? 2 : 1); assert.deepStrictEqual([d.cut[0].length, d.cut.length], d.folds === 2 || s0 ? [3, 3] : [4, 4]); const n = cnt(d.cut); if (s0) int(n, 2, 3); else int(n, { F: 2, S: 3, Fuchs: 4 }[lp], { F: 3, S: 4, Fuchs: 5 }[lp]);
     const want = faltung(d.cut, d.folds); assert.strictEqual(MG.key(d.opts.a), MG.key(want), 'Abnahme: aufgeklapptes Papier wie beim wirklichen Falten'); assert.strictEqual(cnt(d.opts.a), n * (d.folds === 2 ? 4 : 2));
     // an jeder Faltlinie symmetrisch
     assert.ok(isAxis(d.opts.a, 'v', d.cut[0].length)); if (d.folds === 2) assert.ok(isAxis(d.opts.a, 'h', d.cut.length));
@@ -102,7 +108,7 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { ergaenzen: 'spiegelbild', symmetrisch: 'achsen', gespiegelt: 'drehen', faltschnitt: 'faltschnitt', forscher: 'forschen' };
+const COMP = { bildspiegel: 'spiegelbild', ergaenzen: 'spiegelbild', symmetrisch: 'achsen', gespiegelt: 'drehen', faltschnitt: 'faltschnitt', forscher: 'forschen' };
 const LIMIT = {};
 const pools = {};
 

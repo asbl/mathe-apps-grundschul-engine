@@ -22,5 +22,8 @@ Gefaltetes Papier mit Schnitt: Welches Bild zeigt das aufgeklappte Papier? Danac
 ## Übung: duell
 Ein Partnerspiel über acht Runden: Kind A färbt ein Kästchen, Kind B färbt das Spiegelbild. Dann werden die Rollen getauscht. Die Spiegelung wird von beiden Seiten geübt.
 
+## Übung: bildspiegel
+Spiegelbilder mit Bildern für den Schulanfang: Neben einem Spiegel steht ein Bild (Auto, Fisch, Hase …). Die Kinder wählen unter drei Bildern das Spiegelbild; die anderen sind unverändert, auf den Kopf gedreht oder an der falschen Achse gespiegelt. Es kommen nur Bilder vor, die gespiegelt anders aussehen. Dazu passt der Faltschnitt mit einer Falte auf kleinem Papier (gleiche Stufe). Aufgaben und Hilfen werden vorgelesen.
+
 ## Übung: forscher
 Spiegel-Fuchs: Eine Figur mit genau 1, 2 oder 4 Achsen färben. Welche Großbuchstaben haben eine waagerechte Achse? Was passiert beim Spiegeln an zwei Achsen? Warum ist eine Linie keine Achse? Die Kinder finden alle Lösungen und begründen.

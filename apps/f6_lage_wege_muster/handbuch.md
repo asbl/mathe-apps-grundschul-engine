@@ -28,5 +28,8 @@ Ein Muster wächst von Stufe zu Stufe. Eine Tabelle hilft, die Anzahl für spät
 ## Übung: schatz
 Ein Partnerspiel: Kind 1 versteckt den Schatz im Gitter, Kind 2 fragt nach Feldern und hört „wärmer“ oder „kälter“. Orientierung mit Koordinaten wird spielerisch geübt.
 
+## Übung: sehen
+Genau hinsehen für den Schulanfang: das gleich große Bild finden, herausfinden, was nicht passt, sich vorstellen, was der Hase von der anderen Tischseite sieht, einen Weg mit dem Finger nachspuren, das gleiche Muster finden und ein Muster in ein leeres Gitter übertragen. Aufgaben und Hilfen werden vorgelesen. „Was sieht der Hase?“ ist die einzige Stelle außerhalb der Forscheraufgaben mit einem Perspektivwechsel; sie ist ausdrücklich als solche gekennzeichnet.
+
 ## Übung: forscher
 Wege-Fuchs: Wie viele kürzeste Wege gibt es? Alle kürzesten Wege finden. Streichholzmuster untersuchen. Begründen, wie viele Teile Stufe 10 hat. Perspektivwechsel: Was sieht jemand, der gegenüber sitzt? Die Kinder verallgemeinern und begründen.

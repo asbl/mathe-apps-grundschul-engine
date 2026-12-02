@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Wo liegt …?', 'Lege nach Anweisung', 'Wegbeschreibung lesen', 'Weg programmieren', 'Kürzester Weg', 'Muster fortsetzen, Fehler finden', 'Wachsende Muster', 'Schatzsuche'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Wo liegt …?', 'Lege nach Anweisung', 'Wegbeschreibung lesen', 'Weg programmieren', 'Kürzester Weg', 'Muster fortsetzen, Fehler finden', 'Wachsende Muster', 'Schatzsuche', 'Genau hinsehen'], 'Standard: 9 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Wege-Fuchs'), 'Fuchs: Wege-Fuchs');
@@ -210,6 +210,46 @@ async function run(browser, name) {
   eq([s.phase, await say()], ['done', 'Gefunden! Der Schatz liegt in E4. Fragen: 6.'], 'Schatz gefunden');
   await page.locator('.f6-go').click();
   eq((await sz()).phase, 'hide', 'Rollen tauschen');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  eq(ctx.network, [], 'keine Netzwerkanfragen');
+  await ctx.close();
+
+  section('W-F6 Stufe 0: Genau hinsehen');
+  ctx = await newContext(browser); page = await newPage(ctx);
+  const pk = i => page.locator('.f6-pick').nth(i);
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'gross');
+  const ws = await page.locator('.f6-pick .f6-sym').evaluateAll(els => els.map(e => e.getBoundingClientRect().width)), w0 = await page.locator('.f6-target .f6-sym').evaluate(e => e.getBoundingClientRect().width);
+  ok(Math.abs(ws[t.data.order.indexOf('a')] - w0) < 1 && ws.filter(w => Math.abs(w - w0) < 1).length === 1, 'genau ein Bild ist gleich groß');
+  if (full) await shotAll(page, 's0_gross');
+  await pk(t.data.order.indexOf('a')).click(); await done(page);
+  eq(await bubble(page), 'Richtig. Das Bild ist genau so groß.', 'gleich groß');
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'passt');
+  eq(await page.locator('.f6-pick .sym-img').count(), 4, 'vier Bilder');
+  await pk(t.data.items.indexOf(t.solution)).click(); await done(page);
+  ok((await bubble(page)).endsWith('passt nicht dazu.'), 'was nicht passt: ' + await bubble(page));
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'blick');
+  if (full) await shotAll(page, 's0_blick');
+  await pk(t.data.order.indexOf('b')).click(); await done(page);
+  eq(await errs(page), ['LINKS_RECHTS'], 'eigene Sicht gewählt → LINKS_RECHTS');
+  await pk(t.data.order.indexOf('a')).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig.'), 'Sicht des Hasen');
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'weg');
+  eq([await page.locator('.f6-weg').count(), await page.locator('.f6-wrow .is-who').count()], [3, 1], 'drei Wege, das Tier ist markiert');
+  if (full) await shotAll(page, 's0_weg');
+  await pk(t.solution).click(); await done(page);
+  ok((await bubble(page)).startsWith('Richtig. Der Weg von') && await page.locator('.f6-weg.is-show').count() === 1, 'Weg gefunden und hervorgehoben');
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'gitter');
+  await page.locator('.f6-gc').nth(t.data.p[0][0]).click(); await done(page);
+  eq(await bubble(page), AGAIN, 'Muster noch nicht fertig');
+  for (const [c, f] of t.data.p) { await page.locator('.f6-col').nth(f - 1).click(); const cl = await page.locator('.f6-gc').nth(c).getAttribute('class'); if (!cl.includes('f' + f)) await page.locator('.f6-gc').nth(c).click(); }
+  if (full) await shotAll(page, 's0_gitter');
+  await done(page);
+  eq(await bubble(page), 'Richtig. Du hast das Muster genau übertragen.', 'Muster übertragen');
+  t = await seek(page, '?embed=1&profil=S&modus=sehen&stufe=4', x => x.kind === 'gleich');
+  await page.evaluate(() => { window.__said = []; LA.speech.speak = x => { window.__said.push(x); }; });
+  await page.locator('.top .help').click(); await page.locator('.top .help').click();
+  eq(await page.locator('.f6-pick.is-sel').count(), 1, 'Hilfe 2 zeigt das gleiche Muster');
+  ok((await page.evaluate(() => window.__said)).length >= 2, 'Hilfen werden vorgelesen');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

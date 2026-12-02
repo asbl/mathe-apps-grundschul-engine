@@ -66,3 +66,11 @@
   .f4-axes{ flex-direction:row; flex-wrap:wrap; justify-content:center; }
   .f4-axisbtn{ min-width:8rem; }
 }
+/* W-F4 Stufe 0: Spiegelbilder mit Bildern */
+.f4-bsrow{ display:flex; align-items:stretch; gap:.6rem; }
+.f4-bsmirror{ width:.5rem; min-height:6rem; border-radius:.3rem; background:repeating-linear-gradient(180deg, #5b8fc9 0 .6rem, transparent .6rem 1rem); }
+.f4-bs{ display:grid; place-items:center; width:5.6rem; height:5.6rem; }
+.f4-bs .sym-img{ width:100%; height:100%; object-fit:contain; }
+.f4-bs.is-a .sym-img{ transform:scaleX(-1); }
+.f4-bs.is-gedreht .sym-img{ transform:rotate(180deg); }
+.f4-bs.is-kopf .sym-img{ transform:scaleY(-1); }

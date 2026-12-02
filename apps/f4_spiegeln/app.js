@@ -241,7 +241,8 @@
   }
   const faltschnitt = {
     generate(level, lp, rng) {
-      const folds = level === 2 ? 1 : 2, w = folds === 2 ? 3 : 4, hh = folds === 2 ? 3 : 4, n = lp === 'F' ? rng.int(2, 3) : lp === 'S' ? rng.int(3, 4) : rng.int(4, 5);
+      // Stufe 4 (W-F4 Stufe 0, Kl. 1): eine Falte, kleines Papier, zwei oder drei Kästchen
+      const s0 = level === 4, folds = level === 3 ? 2 : 1, w = folds === 2 || s0 ? 3 : 4, hh = folds === 2 || s0 ? 3 : 4, n = s0 ? rng.int(2, 3) : lp === 'F' ? rng.int(2, 3) : lp === 'S' ? rng.int(3, 4) : rng.int(4, 5);
       for (;;) {
         const cut = grow(rng, w, hh, n, [1]), opts = { a: unfold(cut, folds, 'a'), kopie: unfold(cut, folds, 'kopie'), einlage: unfold(cut, folds, 'einlage') };
         if (folds === 2) opts.halb = unfold(cut, folds, 'halb');
@@ -270,6 +271,35 @@
     applyHint(hi, task) { if ((hi.action || {}).show) { cur.pick = task.data.order.indexOf('a'); cur.locked = true; cur.draw(); faltschnitt.open(task); } },
     afterOk(task) { faltschnitt.open(task); },
     resultText: resultText('faltschnitt')
+  };
+
+  /* =====================================================================================================
+     8  Spiegelbilder mit Bildern (W-F4, Stufe 0, Kl. 1): nur Bilder, die gespiegelt anders aussehen (Q3)
+     ===================================================================================================== */
+  const BILDER = { auto: 'das Auto', fisch: 'der Fisch', ente: 'die Ente', hase: 'der Hase', schnecke: 'die Schnecke', hund: 'der Hund', pferd: 'das Pferd', vogel: 'der Vogel', giesskanne: 'die Gießkanne', schuh: 'der Schuh', becher: 'der Becher', schluessel: 'der Schlüssel', igel: 'der Igel', maus: 'die Maus' };
+  /** a Spiegelbild · gleich unverändert (abgemalt) · gedreht (auf dem Kopf) · kopf an der falschen Achse gespiegelt */
+  const BS_WRONG = ['gleich', 'gedreht', 'kopf'];
+  const bildspiegel = {
+    generate(level, lp, rng) {
+      const sym = rng.pick(Object.keys(BILDER)), wrong = rng.shuffle(BS_WRONG.slice()).slice(0, 2), order = rng.shuffle(['a'].concat(wrong)), v = { w: BILDER[sym] };
+      return { key: 'bs' + sym + order.join(''), prompt: T('bs.p'), data: { sym, order, vars: v }, answerType: 'component', solution: 'a',
+        hints: [hint(1, 'bs.h1', v, {}), hint(2, 'bs.h2', v, { show: true })], meta: { ab: 'I', competence: 'spiegelbild' } };
+    },
+    check: (task, ans) => (ans === 'a' ? res(true) : res(false, ans === 'gleich' ? 'SPIEGEL_VERSCHOBEN' : ans === 'gedreht' ? 'SPIEGELN_DREHEN' : undefined)),
+    brief: (ans, task) => (ans == null ? 'nichts gewählt' : 'Bild ' + (task.data.order.indexOf(ans) + 1) + ({ a: ' (Spiegelbild)', gleich: ' (unverändert)', gedreht: ' (gedreht)', kopf: ' (an der falschen Achse gespiegelt)' }[ans])),
+    solve: task => task.solution,
+    label: task => 'Spiegelbild: ' + task.data.sym,
+    praise: task => T('bs.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data, img = cls => { const el = LA.symbol(d.sym, '') || h('span', { class: 'f4-bsalt', text: d.sym }); return h('span', { class: 'f4-bs ' + cls }, el); };
+      mount(stage, ctx);
+      cur.wrap.classList.add('f4-bsmat');
+      cur.wrap.append(h('div', { class: 'f4-bsrow' }, panel(T('bs.bild'), img('')), h('div', { class: 'f4-bsmirror', role: 'img', 'aria-label': T('bs.spiegel') })),
+        pickCards(d.order.map(k => img('is-' + k)), 'card'));
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => (cur.pick == null ? null : task.data.order[cur.pick])),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.pick = task.data.order.indexOf('a'); cur.locked = true; cur.draw(); } },
+    resultText: resultText('bildspiegel')
   };
 
   /* =====================================================================================================
@@ -403,5 +433,5 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher }, LETTERS, PICS, unfold, complete, pad, axesText };
+  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
