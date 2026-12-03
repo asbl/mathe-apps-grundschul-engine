@@ -247,5 +247,60 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { ordnen, gestern, monate, datum, tage, geburtstage: { free: geburtstage }, raetsel: { free: raetsel }, forscher }, fmt };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E3): Zeitspannen in Tagen und Wochen zwischen zwei Daten; die Zählweise wird ausdrücklich genannt
+     („einschließlich“: erster und letzter Tag zählen mit · „bis“: der Starttag zählt nicht)
+     ===================================================================================================== */
+  const ZK = ['ferien', 'bis', 'wochen'];
+  const zeitraum = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['ferien', 'bis'] : ZK), y = rng.pick(YEARS), meta = { ab: 'II', competence: 'datum' };
+      for (;;) {
+        const m = rng.int(1, 11), d = rng.int(1, C.daysIn(y, m)), from = { y, m, d }, span = kind === 'wochen' ? rng.int(8, 45) : rng.int(lp === 'F' ? 5 : 8, lp === 'F' ? 20 : 40), to = C.add(from, span - (kind === 'bis' ? 0 : 1));
+        if (to.m - from.m > 1 || to.y !== y) continue;
+        const incl = kind !== 'bis', n = incl ? C.diff(from, to) + 1 : C.diff(from, to);
+        const anlass = kind === 'bis' ? rng.pick(['geburtstag', 'ausflug', 'fest']) : rng.pick(['ferien', 'kur', 'lager']);
+        const v = { von: fmt(from), bis: fmt(to), n, w: Math.floor(n / 7), r: n % 7, a: T('zr.anlass.' + anlass) };
+        const base = { key: 'zr' + kind + y + '-' + m + '-' + d + ':' + span, kind, prompt: T('zr.p.' + kind, v), data: { from, to, n, incl, vars: v }, meta,
+          hints: [hint(1, 'zr.h1.' + kind, v, { mark: true }), hint(2, 'zr.h2.' + kind, v, { mark: true })] };
+        if (kind === 'wochen') return Object.assign(base, { answerType: 'component', solution: [[v.w, v.r]] });
+        return Object.assign(base, { answerType: 'number', solution: n, maxLen: 2 });
+      }
+    },
+    check(task, ans) {
+      const d = task.data, n = task.kind === 'wochen' ? (((ans || [])[0] || [])[0] * 7 + ((ans || [])[0] || [])[1]) : Number(ans);
+      if (task.kind === 'wochen') { const r = (ans || [])[0] || []; if (r[0] === task.solution[0][0] && r[1] === task.solution[0][1]) return res(true); if (n === d.n && r[1] >= 7) return res(false); }
+      else if (n === task.solution) return res(true);
+      // falsche Zählweise: einschließlich ohne den letzten (bzw. ersten) Tag · „bis“ mit dem Starttag
+      if (d.incl && n === d.n - 1) return res(false, 'ZAEHLWEISE');
+      if (!d.incl && n === d.n + 1) return res(false, 'TAGE_MITGEZAEHLT');
+      if (Math.abs(n - d.n) === 1) return res(false, 'TAG_EINS_DANEBEN');
+      return res(false);
+    },
+    brief: (ans, task) => (task.kind === 'wochen' ? ((ans || [])[0] || []).join(' Wochen ') + ' Tage' : ans + ' Tage'),
+    solve: task => task.solution,
+    label: task => (task.data.incl ? 'einschließlich ' : 'bis ') + fmt(task.data.from) + ' – ' + fmt(task.data.to),
+    praise: task => T('zr.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => zeitraum.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx); cur.wrap.classList.add('e3-two');
+      cur.cal = sheet({ y: d.from.y, m: d.from.m, marks: d.from.m === d.to.m ? [d.from, d.to] : [d.from], small: true, pick: false });
+      if (d.to.m !== d.from.m) cur.cal2 = sheet({ y: d.to.y, m: d.to.m, marks: [d.to], small: true, pick: false });
+    },
+    input(entry, task, submit) {
+      if (task.kind !== 'wochen') return;
+      const api = LA.inputs.slots(entry, 1, submit, null, [['_', T('zr.wochen'), '_', T('zr.tage')]]);
+      const sol = api.solution; api.solution = t => sol(t.solution);
+      return api;
+    },
+    applyHint(hi, task) {
+      if (!(hi.action || {}).mark) return;
+      const d = task.data, first = d.incl ? d.from.d : d.from.d + 1;
+      if (d.from.m === d.to.m) cur.cal.highlight(range(first, d.to.d));
+      else { cur.cal.highlight(range(first, C.daysIn(d.from.y, d.from.m))); cur.cal2.highlight(range(1, d.to.d)); }
+    },
+    resultText: resultText('zeitraum')
+  };
+
+  LA.app = { modes: { ordnen, gestern, monate, datum, tage, geburtstage: { free: geburtstage }, raetsel: { free: raetsel }, forscher, zeitraum }, fmt };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

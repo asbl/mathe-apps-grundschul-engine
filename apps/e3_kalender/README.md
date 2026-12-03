@@ -15,7 +15,9 @@ Datei: `dist/e3_kalender.html` · Klassen 1–2 · Komponenten: `calendar` (neu)
 | 7 | `raetsel` Kalender-Rätsel 👥 | Kind 1 versteckt einen Tag, Kind 2 findet ihn mit drei Hinweisen | – | alle |
 | 8 | `forscher` Kalender-Fuchs 🦊 | Wochentag des 13. · Begründe „immer 7 weiter“ · Finde alle Monate mit 31 (30) Tagen · Tage im Februar eines Jahres · Wochentag des nächsten Monatsersten | 2 | Fuchs |
 
-Stufen (`stufe=`): 1 Wochentage und Monate · 2 Datum und Zeitspannen.
+| 9 | `zeitraum` Tage und Wochen zwischen zwei Daten | Ferien „einschließlich“ (erster und letzter Tag zählen), „bis“ (heute zählt nicht), Wochen und Tage; die Zählweise steht ausdrücklich in der Aufgabe (Erweiterung 1.1, W-E3) | 3 | alle |
+
+Stufen (`stufe=`): 1 Wochentage und Monate · 2 Datum und Zeitspannen. · 3 Zeitspannen in Tagen und Wochen (neu, Kl. 4).
 
 ## Kalender (`LA.Calendar`)
 
@@ -35,6 +37,8 @@ Gespeichert wird nur der erste Vorname (höchstens 14 Zeichen) mit Tag und Monat
 (lokaler Speicher der App). Jeder Eintrag lässt sich löschen. Die Form ist freiwillig und lässt sich im Lehrkraftbereich abschalten.
 
 ## Diagnose
+
+- Neu (W-E3): `ZAEHLWEISE` („einschließlich“ nicht beachtet); `TAGE_MITGEZAEHLT` auch bei „bis“-Aufgaben.
 
 - `TAG_RICHTUNG`: in die falsche Richtung gezählt (gestern/morgen, vor/nach, Woche rückwärts).
 - `TAG_EINS_DANEBEN`: um einen Tag oder Monat verzählt.

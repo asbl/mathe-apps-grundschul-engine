@@ -27,3 +27,6 @@ Ein Partnerspiel: Kind 1 versteckt einen Tag im Kalender, Kind 2 findet ihn mit 
 
 ## Übung: forscher
 Kalender-Fuchs: Auf welchen Wochentag fällt der 13.? Warum ist es eine Woche später wieder derselbe Wochentag? Welche Monate haben 31 Tage? Wie viele Tage hat der Februar? Die Kinder finden alle Lösungen und begründen mit der 7.
+
+## Übung: zeitraum
+Zeitspannen in Tagen und Wochen zwischen zwei Daten (Kl. 4). Die Zählweise wird ausdrücklich genannt: „einschließlich“ (erster und letzter Ferientag zählen mit) oder „bis“ (heute zählt nicht). Gesprächsanlass: Grenzfall „letzter Ferientag“.

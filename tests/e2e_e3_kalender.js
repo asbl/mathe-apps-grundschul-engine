@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Wochentage ordnen', 'Gestern, heute, morgen', 'Monate im Jahreskreis', 'Datum lesen und finden', 'Wie viele Tage bis …?', 'Geburtstagskalender', 'Kalender-Rätsel'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Wochentage ordnen', 'Gestern, heute, morgen', 'Monate im Jahreskreis', 'Datum lesen und finden', 'Wie viele Tage bis …?', 'Geburtstagskalender', 'Kalender-Rätsel', 'Tage und Wochen zwischen zwei Daten'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Kalender-Fuchs'), 'Fuchs: Kalender-Fuchs');
@@ -172,6 +172,23 @@ async function run(browser, name) {
   ok(s.phase === 'done' && s.tries === 2 && (await say()).startsWith('Gefunden! Es war der 17.'), 'gefunden nach zwei Versuchen: ' + await say());
   await go();
   eq((await ra()).phase, 'hide', 'Rollen tauschen: neues Blatt');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-E3): Tage zwischen zwei Daten, einschließlich oder nicht');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tz = await seek(page, '?embed=1&profil=S&modus=zeitraum&stufe=3', x => x.kind === 'ferien' && x.data.from.m !== x.data.to.m);
+  ok((await page.locator('.prompt').first().textContent()).includes('einschließlich'), 'Zählweise steht in der Aufgabe');
+  if (full) await shotAll(page, 'zeitraum');
+  await type(page, tz.data.n - 1);
+  eq(await errs(page), ['ZAEHLWEISE'], 'letzten Tag vergessen: ZAEHLWEISE');
+  await type(page, tz.data.n);
+  ok((await bub()).startsWith('Richtig.'), 'Ferientage einschließlich: ' + tz.data.n);
+  tz = await seek(page, '?embed=1&profil=S&modus=zeitraum&stufe=3', x => x.kind === 'bis');
+  await type(page, tz.data.n + 1);
+  eq(await errs(page), ['TAGE_MITGEZAEHLT'], 'heute mitgezählt');
+  tz = await seek(page, '?embed=1&profil=S&modus=zeitraum&stufe=3', x => x.kind === 'wochen');
+  await fill(page, tz.solution[0]);
+  ok((await bub()).startsWith('Richtig.'), 'Wochen und Tage: ' + tz.solution[0].join(' / '));
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

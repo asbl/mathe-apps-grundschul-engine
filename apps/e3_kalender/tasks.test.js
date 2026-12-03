@@ -69,8 +69,19 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { ordnen: 'woche', gestern: 'woche', monate: 'jahr', datum: 'datum', tage: 'datum', forscher: 'forschen' };
-const LIMIT = { gestern: 0.4, monate: 0.4, datum: 0.4, tage: 0.4, ordnen: 0.4 };
+/* Erweiterung 1.1 (W-E3): Zeitspannen zwischen zwei Daten – Tage unabhängig durch Abzählen im Kalender */
+const countDays = (a, b, incl) => { let n = 0, y = a.y, m = a.m, d = a.d; const dim = (yy, mm) => new Date(yy, mm, 0).getDate(); if (!incl) { d++; if (d > dim(y, m)) { d = 1; m++; if (m > 12) { m = 1; y++; } } } for (;;) { n++; if (y === b.y && m === b.m && d === b.d) return n; d++; if (d > dim(y, m)) { d = 1; m++; if (m > 12) { m = 1; y++; } } if (n > 400) throw new Error('zu lang'); } };
+VERIFY.zeitraum = (t, level, lp) => {
+  const d = t.data, n = countDays(d.from, d.to, d.incl);
+  assert.strictEqual(d.n, n, 'Tage abgezählt (' + (d.incl ? 'einschließlich' : 'ohne Starttag') + ')');
+  if (t.kind === 'wochen') assert.deepStrictEqual(t.solution, [[Math.floor(n / 7), n % 7]]); else assert.strictEqual(t.solution, n);
+  assert.ok(t.prompt.includes(d.incl ? 'einschließlich' : 'zählt nicht'), 'Zählweise wird ausdrücklich genannt');
+  const wrong = d.incl ? n - 1 : n + 1, ans = t.kind === 'wochen' ? [[Math.floor(wrong / 7), wrong % 7]] : wrong;
+  assert.strictEqual(M.zeitraum.check(t, ans).errorCode, d.incl ? 'ZAEHLWEISE' : 'TAGE_MITGEZAEHLT');
+  return t.kind + n % 5;
+};
+const COMP = { ordnen: 'woche', gestern: 'woche', monate: 'jahr', datum: 'datum', tage: 'datum', forscher: 'forschen', zeitraum: 'datum' };
+const LIMIT = { gestern: 0.4, monate: 0.4, datum: 0.4, tage: 0.4, ordnen: 0.4, zeitraum: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -129,7 +140,7 @@ test('Abnahme E3: Kalenderberechnung korrekt für 2020–2035 (Schaltjahre)', ()
   assert.deepStrictEqual([2020, 2024, 2028, 2032].map(CA.isLeap), [true, true, true, true]); assert.deepStrictEqual([2021, 2022, 2023, 2025, 2026, 2027, 2029, 2030, 2031, 2033, 2034, 2035, 2100, 1900].map(CA.isLeap).includes(true), false); assert.ok(CA.isLeap(2000));
   assert.deepStrictEqual([CA.DAYS[CA.weekday({ y: 2027, m: 5, d: 1 })], CA.DAYS[CA.weekday({ y: 2024, m: 2, d: 29 })], CA.valid({ y: 2023, m: 2, d: 29 }), CA.valid({ y: 2024, m: 2, d: 29 }), CA.valid({ y: 2025, m: 4, d: 31 }), CA.fmt({ y: 2025, m: 3, d: 14 }), CA.fmt({ y: 2025, m: 3, d: 14 }, true)], ['Samstag', 'Donnerstag', false, true, false, '14. März 2025', '14.3.']);
   assert.deepStrictEqual([1, 2, 3, 6, 9, 12].map(CA.season), ['winter', 'winter', 'fruehling', 'sommer', 'herbst', 'winter']);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['TAG_RICHTUNG', 'TAG_EINS_DANEBEN', 'DATUM_VERTAUSCHT', 'TAGE_MITGEZAEHLT'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['TAG_RICHTUNG', 'TAG_EINS_DANEBEN', 'DATUM_VERTAUSCHT', 'TAGE_MITGEZAEHLT', 'ZAEHLWEISE'].includes(c));
 });
 
 test('Forscher: fünf Aufgabenarten', () => {
