@@ -254,5 +254,52 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { schwerer, gleichgewicht, bestimmen, einheit, ergaenzen, raetsel: { free: raetsel }, forscher }, OBJ, THINGS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E5): Tonne; Umwandeln t/kg/g mit Komma (Kommazahlen werden ausgewählt, der Ziffernblock hat kein Komma)
+     ===================================================================================================== */
+  const SCHWER = [['Ein Elefant wiegt etwa', 5, 't'], ['Ein Auto wiegt etwa', 1, 't'], ['Ein Lastwagen wiegt etwa', 20, 't'], ['Ein Wal wiegt etwa', 100, 't'],
+    ['Ein Kind wiegt etwa', 30, 'kg'], ['Ein Fahrrad wiegt etwa', 15, 'kg'], ['Ein Apfel wiegt etwa', 150, 'g'], ['Ein Brief wiegt etwa', 20, 'g'], ['Ein Sack Kartoffeln wiegt etwa', 10, 'kg'], ['Eine Tafel Schokolade wiegt etwa', 100, 'g']];
+  const kz = (n, f) => String(n / f).replace('.', ',');
+  const TK = ['wahl3', 't2kg', 'kg2t', 'kgkomma', 'g2kg', 'tkomma'];
+  const tonne = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['wahl3', 't2kg', 'kgkomma'] : TK), meta = { ab: 'I', competence: 'einheiten' };
+      if (kind === 'wahl3') {
+        const i = rng.int(0, SCHWER.length - 1), [txt, n, u] = SCHWER[i], v = { satz: txt + ' ' + n + ' ' + u + '.' };
+        return { key: 'tw' + i, kind, prompt: T('to.p.wahl'), data: { text: txt + ' ' + n, n, u, vars: v }, answerType: 'choice', solution: u, choices: ['g', 'kg', 't'].map(x => ({ value: x, label: x })), hints: [hint(1, 'to.h1.wahl', v, {}), hint(2, 'to.h2.wahl', v, {})], meta };
+      }
+      const big = kind === 'kgkomma' || kind === 'g2kg' ? 'kg' : 't', small = big === 't' ? 'kg' : 'g', f = 1000;
+      const whole = rng.int(kind === 'g2kg' ? 0 : 1, 9), part = rng.pick([500, 250, 750, 100, 200, 50]), n = kind === 't2kg' ? whole * f : whole * f + part;
+      const dec = kz(n, f), v = { dec, big, small, n: LA.fmt(n) };
+      const toSmall = kind === 't2kg' || kind === 'kgkomma' || kind === 'tkomma';
+      const base = { key: 'to' + kind + n, kind, data: { n, f, big, small, toSmall, vars: v }, meta, hints: [hint(1, 'to.h1', v, {}), hint(2, toSmall ? 'to.h2.klein' : 'to.h2.gross', v, {})] };
+      if (toSmall) {
+        const [w, p2] = dec.split(','), traps = p2 ? [Number(w + p2), whole * f + Number(p2)].filter(x => x !== n) : [];
+        return Object.assign(base, { prompt: T('to.p.klein', v), answerType: 'number', solution: n, maxLen: 6, data: Object.assign(base.data, { traps }) });
+      }
+      const opts = rng.shuffle([dec, kz(n, f * 10), kz(n * 10, f)]);
+      return Object.assign(base, { prompt: T('to.p.gross', v), answerType: 'choice', solution: dec, choices: opts.map(o => ({ value: o, label: o + ' ' + big })) });
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (task.kind === 'wahl3') return ans === task.solution ? res(true) : res(false);
+      if (!d.toSmall) return ans === task.solution ? res(true) : res(false, 'KOMMA_FALSCH');
+      const a = Number(ans), s0 = task.solution; if (a === s0) return res(true);
+      if (d.traps.includes(a)) return res(false, 'KOMMA_FALSCH');
+      const q = a > s0 ? a / s0 : a > 0 ? s0 / a : 0;
+      return res(false, [10, 100, 1000].includes(q) ? 'UMWANDLUNG_NULLEN' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => (task.kind === 'wahl3' ? 'g, kg oder t: ' + task.data.text : 'Umwandeln ' + task.data.vars.dec + ' ' + task.data.big + ' = ' + task.data.n + ' ' + task.data.small),
+    praise: task => T(task.kind === 'wahl3' ? 'to.ok.wahl' : 'to.ok', task.data.vars),
+    variant: (task, rng, lp) => tonne.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      if (task.kind === 'wahl3') cur.wrap.append(h('div', { class: 'e5-story e5-big' }, h('p', {}, d.text + ' ', h('span', { class: 'e5-gap', text: '?' }), '.')));
+      cur.wrap.append(h('div', { class: 'e5-ref', text: T('to.ref') }));
+    },
+    resultText: resultText('tonne')
+  };
+
+  LA.app = { modes: { schwerer, gleichgewicht, bestimmen, einheit, ergaenzen, raetsel: { free: raetsel }, forscher, tonne }, OBJ, THINGS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

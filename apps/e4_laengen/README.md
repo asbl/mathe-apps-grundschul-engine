@@ -16,7 +16,13 @@ Datei: `dist/e4_laengen.html` · Klassen 2–3 · Komponenten: `ruler` (neu), `c
 | – | `einstellen` Lineal einstellen | Kalibrierung: Strich mit echtem Lineal auf 10 cm einstellen und speichern | – | alle |
 | 8 | `forscher` Längen-Fuchs 🦊 | Schulweg in einer Woche (Fermi) · Begründe „Kann das stimmen?“ · Finde alle gleich langen Angaben · Heftstapel · Stäbchen für 1 m | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Zentimeter · 2 Zentimeter und Millimeter, Meter · 3 Meter und Kilometer.
+| 10 | `vergleich` Was ist länger? | Stufe 0 (Kl. 1, liest vor): zwei Schnüre direkt (verschoben – an einem Ende anlegen) oder indirekt mit Büroklammern vergleichen (Erweiterung 1.1, W-E4) | 4 | alle |
+| 11 | `komma` Längen mit Komma | 1,25 m = 125 cm, 3,5 cm = 35 mm, 2,5 km = 2500 m; Kommazahl als Antwort wird ausgewählt | 5 | alle |
+| 12 | `zweischritt` In zwei Schritten umwandeln | 3 km = ? m = ? cm · 2 m = ? cm = ? mm | 5 | alle |
+
+Stufen (`stufe=`): 1 Zentimeter · 2 Zentimeter und Millimeter, Meter · 3 Meter und Kilometer. · 4 Längen vergleichen ohne Maßeinheit (W-E4 Stufe 0, Kl. 1, steht vorne, liest vor) · 5 mit Komma, zwei Schritte (neu, Kl. 4).
+
+Kalibrierung (W-E4): „Lineal einstellen“ speichert für das ganze Gerät; dieselbe Einstellung nutzen das Mess-Modul Q6 und damit F7–F9 (und umgekehrt).
 
 ## Lineal (`LA.Ruler`)
 
@@ -31,6 +37,8 @@ Stufen (`stufe=`): 1 Zentimeter · 2 Zentimeter und Millimeter, Meter · 3 Meter
 - **Hinweis „Am Bildschirm sind die Zentimeter nicht echt.“:** steht unter jedem Lineal, solange nicht kalibriert ist.
 
 ## Diagnose
+
+- Neu (W-E4): `ENDE_STATT_LAENGE` (nach dem Ende statt nach der Länge verglichen), `KOMMA_FALSCH` (1,5 m = 15 cm oder 105 cm).
 
 - `NULLPUNKT`: am Lineal abgelesen, ohne es bei 0 anzulegen (auch: ab der 1 gemessen; Strecke 1 cm zu kurz oder zu lang).
 - `EINHEIT`: nur die Zahlen verglichen, cm und mm vertauscht, Zahl nicht umgewandelt, falsche Einheit geschätzt.

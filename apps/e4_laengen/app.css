@@ -58,3 +58,9 @@
   .e4-mat{ padding:.1rem; gap:.4rem; }
   .e4-step{ width:5.4rem; }
 }
+
+/* Erweiterung 1.1: Längen vergleichen (Kl. 1) */
+.e4-bandhost{ display:flex; justify-content:center; max-width:100%; }
+.e4-bands{ max-width:100%; height:auto; background:#fff; border-radius:.6rem; box-shadow:0 0 0 .1rem var(--line); }
+.e4-clip{ fill:none; stroke:#6b7280; stroke-width:3; }
+.e4-start{ stroke:#16a34a; stroke-width:3; stroke-dasharray:6 4; }

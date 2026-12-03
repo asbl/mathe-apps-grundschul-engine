@@ -309,5 +309,118 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { messen, zeichnen, ordnen, umwandeln, schaetzen, raetsel, duell: { free: duell }, einstellen: { free: einstellen }, forscher }, THINGS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E4): Stufe 0 Längen direkt und indirekt vergleichen (Kl. 1, ohne Maßeinheit) ·
+     Stufe 5 Längen mit Komma (1,25 m) und Umwandeln in zwei Schritten
+     ===================================================================================================== */
+  const NSV = 'http://www.w3.org/2000/svg';
+  const BAND = ['rot', 'blau'];
+  const vergleich = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['direkt', 'direkt', 'indirekt']);
+      for (;;) {
+        const want = rng.pick(['rot', 'blau']), a = rng.int(3, 8), b = a + rng.pick([-2, -1, 1, 2, 3]);
+        if (b < 2 || b > 9) continue;
+        const len = { rot: want === 'rot' ? Math.max(a, b) : Math.min(a, b), blau: want === 'blau' ? Math.max(a, b) : Math.min(a, b) };
+        // direkt: Die kürzere Schnur beginnt weiter rechts und endet weiter rechts – nur Anlegen an einem Ende zeigt die Länge
+        const short = want === 'rot' ? 'blau' : 'rot', off = { rot: 0, blau: 0 }; off[short] = kind === 'direkt' ? len[want] - len[short] + rng.int(1, 2) : 0;
+        const ends = { rot: off.rot + len.rot, blau: off.blau + len.blau }, endTrap = ends.rot > ends.blau ? 'rot' : ends.blau > ends.rot ? 'blau' : null;
+        const v = { w: T('vl.' + want) };
+        return { key: 'vl' + kind + len.rot + ':' + len.blau + ':' + off.rot + off.blau, kind, prompt: T('vl.p.' + kind), spoken: T('vl.s.' + kind), data: { len, off, endTrap, vars: v }, answerType: 'choice', solution: want,
+          choices: BAND.map(x => ({ value: x, label: (x === 'rot' ? '🔴 ' : '🔵 ') + T('vl.' + x) })), hints: [hint(1, 'vl.h1.' + kind, v, {}), hint(2, 'vl.h2', v, { align: true })], meta: { ab: 'I', competence: 'vorstellen' } };
+      }
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, ans === task.data.endTrap ? 'ENDE_STATT_LAENGE' : undefined)),
+    solve: task => task.solution,
+    label: task => 'Vergleichen (' + task.kind + '): rot ' + task.data.len.rot + ', blau ' + task.data.len.blau,
+    praise: task => T('vl.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => vergleich.generate(task.level, lp, rng, task.kind),
+    bands(task, aligned) {
+      const d = task.data, u = 46, W = 12 * u, svg = document.createElementNS(NSV, 'svg'), col = { rot: '#dc2626', blau: '#2563eb' };
+      svg.setAttribute('viewBox', `0 0 ${W} ${3 * u}`); svg.setAttribute('width', W); svg.setAttribute('height', 3 * u); svg.setAttribute('class', 'e4-bands'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('vl.aria'));
+      let s = '';
+      BAND.forEach((c, i) => {
+        const x0 = (aligned ? 0 : d.off[c]) * u + u / 2, y = (i + 0.9) * u, L = d.len[c] * u;
+        if (task.kind === 'indirekt') { for (let k = 0; k < d.len[c]; k++) s += `<rect class="e4-clip" x="${x0 + k * u + 3}" y="${y - 12}" width="${u - 6}" height="24" rx="12"/>`; s += `<line x1="${x0}" y1="${y + 20}" x2="${x0 + L}" y2="${y + 20}" stroke="${col[c]}" stroke-width="8" stroke-linecap="round"/>`; }
+        else s += `<line x1="${x0}" y1="${y}" x2="${x0 + L}" y2="${y}" stroke="${col[c]}" stroke-width="14" stroke-linecap="round"/>`;
+      });
+      if (aligned) s += `<line class="e4-start" x1="${u / 2}" y1="6" x2="${u / 2}" y2="${3 * u - 6}"/>`;
+      svg.innerHTML = s;
+      return svg;
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.bands = h('div', { class: 'e4-bandhost' }, vergleich.bands(task, false)); cur.wrap.append(cur.bands); },
+    applyHint(hi, task) { if ((hi.action || {}).align) cur.bands.replaceChildren(vergleich.bands(task, true)); },
+    afterOk(task) { cur.bands.replaceChildren(vergleich.bands(task, true)); },
+    resultText: resultText('vergleich')
+  };
+
+  /** Längen mit Komma: 1,25 m = 125 cm; 3,5 cm = 35 mm; 2,5 km = 2500 m. Kommazahlen als Antwort werden ausgewählt (kein Komma im Ziffernblock). */
+  const kz = (n, f) => String(n / f).replace('.', ',');
+  const KM = ['m2cm', 'cm2mm', 'km2m', 'cm2m', 'm2km'];
+  const komma = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['m2cm', 'cm2mm', 'km2m'] : KM);
+      const big = { m2cm: 'm', cm2mm: 'cm', km2m: 'km', cm2m: 'm', m2km: 'km' }[kind], small = { m: 'cm', cm: 'mm', km: 'm' }[big], f = UNIT[big] / UNIT[small];
+      const whole = rng.int(1, 9), part = f === 10 ? rng.int(1, 9) : f === 100 ? rng.pick([5, 25, 50, 75, 20, 45, rng.int(1, 9) * 10]) : rng.pick([500, 250, 750, 100, 50]), n = whole * f + (f === 10 ? part : part);
+      const dec = kz(n, f), v = { dec, big, small, n: LA.fmt(n), rule: RULE[big + '-' + small] };
+      const toSmall = kind === 'm2cm' || kind === 'cm2mm' || kind === 'km2m';
+      const base = { key: 'kz' + kind + n, kind, data: { n, f, big, small, toSmall, vars: v }, hints: [hint(1, 'kz.h1', v, {}), hint(2, 'kz.h2.' + (toSmall ? 'klein' : 'gross'), v, {})], meta: { ab: 'I', competence: 'umwandeln' } };
+      if (toSmall) {
+        // typische Kommafehler: Ziffern einfach hintereinander (1,5 m → 15 cm) oder Nachkommazahl als Rest (1,5 m → 105 cm)
+        const [w, p2] = dec.split(','), traps = [Number(w + p2), whole * f + Number(p2)].filter(x => x !== n);
+        return Object.assign(base, { prompt: T('kz.p.klein', v), solution: n, answerType: 'number', maxLen: 5, data: Object.assign(base.data, { traps }) });
+      }
+      const opts = rng.shuffle([dec, kz(n, f * 10), kz(n * 10, f)]);
+      return Object.assign(base, { prompt: T('kz.p.gross', v), solution: dec, answerType: 'choice', choices: opts.map(o => ({ value: o, label: o + ' ' + big })) });
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (!d.toSmall) return ans === task.solution ? res(true) : res(false, 'KOMMA_FALSCH');
+      const a = Number(ans); if (a === task.solution) return res(true);
+      if (d.traps.includes(a)) return res(false, 'KOMMA_FALSCH');
+      const q = a > task.solution ? a / task.solution : a > 0 ? task.solution / a : 0;
+      return res(false, [10, 100, 1000].includes(q) ? 'UMWANDLUNG_NULLEN' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => 'Komma: ' + task.data.vars.dec + ' ' + task.data.big + ' = ' + task.data.n + ' ' + task.data.small,
+    praise: task => T('kz.ok', task.data.vars),
+    variant: (task, rng, lp) => komma.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e4-eq', text: task.data.vars.rule })); },
+    resultText: resultText('komma')
+  };
+
+  /** Umwandeln in zwei Schritten: 3 km = ? m = ? cm · 2 m = ? cm = ? mm */
+  const zweischritt = {
+    generate(level, lp, rng) {
+      const kind = rng.pick(['km-m-cm', 'm-cm-mm']), [a, b, c] = kind.split('-'), n = rng.int(2, 9), f1 = UNIT[a] / UNIT[b], f2 = UNIT[b] / UNIT[c];
+      const v = { n, a, b, c, x: LA.fmt(n * f1), y: LA.fmt(n * f1 * f2) };
+      return { key: 'zw' + kind + n, kind, prompt: T('zw.p', v), data: { n, f1, f2, units: [a, b, c], vars: v }, answerType: 'component', solution: [[n * f1, n * f1 * f2]],
+        hints: [hint(1, 'zw.h1', v, {}), hint(2, 'zw.h2', v, {})], meta: { ab: 'II', competence: 'umwandeln' } };
+    },
+    check(task, ans) {
+      const r = (ans || [])[0] || [], [x, y] = task.solution[0];
+      if (r[0] === x && r[1] === y) return res(true);
+      const z = (p, q) => p > 0 && [10, 100, 1000].includes(p > q ? p / q : q / p);
+      return res(false, z(r[0], x) || (r[0] === x && z(r[1], y)) ? 'UMWANDLUNG_NULLEN' : undefined);
+    },
+    brief: ans => ((ans || [])[0] || []).join(' / '),
+    solve: task => task.solution,
+    label: task => 'Zwei Schritte: ' + task.data.n + ' ' + task.data.units.join(' → '),
+    praise: task => T('zw.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const steps = ['km', 'm', 'cm', 'mm'], fac = ['· 1000', '· 100', '· 10'];
+      cur.wrap.append(h('div', { class: 'e4-stairs', role: 'img', 'aria-label': 'Umwandlungs-Treppe' }, steps.map((u, i) => h('div', { class: 'e4-step e4-s' + i + (d.units.includes(u) ? ' is-on' : '') }, h('b', { text: u }), i < 3 ? h('span', { class: 'e4-fac', text: fac[i] }) : null))));
+    },
+    input(entry, task, submit) {
+      const d = task.data, tpl = [[String(d.n), d.units[0], '=', '_', d.units[1], '=', '_', d.units[2]]]; tpl.maxLen = 7;
+      const api = LA.inputs.slots(entry, 1, submit, null, tpl), box = entry.querySelector('.slots');
+      if (box) cur.wrap.append(box);                       // breite Zeile in den Arbeitsbereich, damit der Ziffernblock groß bleibt
+      const sol = api.solution; api.solution = t => sol(t.solution);
+      return api;
+    },
+    resultText: resultText('zweischritt')
+  };
+
+  LA.app = { modes: { messen, zeichnen, ordnen, umwandeln, schaetzen, raetsel, duell: { free: duell }, einstellen: { free: einstellen }, forscher, vergleich, komma, zweischritt }, THINGS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

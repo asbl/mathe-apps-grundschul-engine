@@ -24,3 +24,6 @@ Ein Partnerspiel: Kind 1 legt verdeckt einen Gegenstand auf, Kind 2 wiegt und fi
 
 ## Übung: forscher
 Waagen-Fuchs: Gleichungswaagen lösen. Mit welchen drei Stücken lassen sich alle Gewichte von 1 g bis 7 g wiegen? Warum ist groß nicht immer schwer? Möglichst wenige Stücke verwenden. Die Kinder probieren systematisch und begründen.
+
+## Übung: tonne
+Tonne, Kilogramm, Gramm (Kl. 4): passende Einheit wählen (Elefant: t), umwandeln mit Komma (1,25 kg = 1250 g, 2500 kg = 2,5 t).

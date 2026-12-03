@@ -6,7 +6,7 @@
   "klassen": [2, 3],
   "leitidee": "Größen und Messen",
   "layout": "side",
-  "components": ["cover", "ruler"],
+  "components": ["cover", "measure", "ruler"],
   "related": ["e5", "e6", "f6"],
   "modes": [
     {"id": "messen", "title": "Messen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
@@ -17,25 +17,32 @@
     {"id": "raetsel", "title": "Längen-Rätsel", "phase": 4, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Schätz-Duell", "phase": 2, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "einstellen", "title": "Lineal einstellen", "phase": 1, "ab": "I", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Längen-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Längen-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]},
+    {"id": "vergleich", "title": "Was ist länger?", "spoken": "Was ist länger? Vergleiche die Schnüre.", "phase": 1, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "komma", "title": "Längen mit Komma", "phase": 4, "ab": "I", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zweischritt", "title": "In zwei Schritten umwandeln", "phase": 4, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Zentimeter", "zr": 100},
     {"id": 2, "title": "Zentimeter und Millimeter, Meter", "zr": 100},
-    {"id": 3, "title": "Meter und Kilometer", "zr": 1000}
+    {"id": 3, "title": "Meter und Kilometer", "zr": 1000},
+    {"id": 4, "title": "Längen vergleichen ohne Maßeinheit", "zr": 10, "order": -1, "vorlesen": true, "klasse": 1},
+    {"id": 5, "title": "Mit Komma, zwei Schritte", "zr": 1000000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "NULLPUNKT": "Lineal nicht bei 0 angelegt (ab der 1 oder ab einer anderen Zahl gemessen)",
     "EINHEIT": "Einheit nicht beachtet oder verwechselt (nur die Zahl verglichen, cm und mm vertauscht)",
-    "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (3 m 5 cm = 35 cm)"
+    "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (3 m 5 cm = 35 cm)",
+    "ENDE_STATT_LAENGE": "vergleicht nach dem Ende statt nach der Länge (nicht an einem Ende angelegt)",
+    "KOMMA_FALSCH": "Kommazahl falsch umgewandelt (1,5 m = 15 cm oder 105 cm)"
   },
   "competences": [
     {"id": "messen", "title": "Längen messen und Strecken zeichnen", "modes": ["messen", "zeichnen", "einstellen"],
      "hefte": {"standard": ["K2.laengen_messen S. ?", "K2.zentimeter_und_millimeter S. ?", "K3.plaene_und_flaechen S. ?"], "F": []}},
-    {"id": "vorstellen", "title": "Längen vergleichen und schätzen (Stützpunkte)", "modes": ["ordnen", "schaetzen", "duell"],
+    {"id": "vorstellen", "title": "Längen vergleichen und schätzen (Stützpunkte)", "modes": ["ordnen", "schaetzen", "duell", "vergleich"],
      "hefte": {"standard": ["K2.meter S. ?", "K3.laengen S. ?"], "F": []}},
-    {"id": "umwandeln", "title": "Längen umwandeln und mit Längen rechnen", "modes": ["umwandeln", "raetsel"],
+    {"id": "umwandeln", "title": "Längen umwandeln und mit Längen rechnen", "modes": ["umwandeln", "raetsel", "komma", "zweischritt"],
      "hefte": {"standard": ["K3.laengen S. ?"], "F": []}},
     {"id": "forschen", "title": "Mit Längen forschen (Fermi-Aufgaben)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.laengen S. ?"], "F": []}}

@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Schwerer oder leichter?', 'Ins Gleichgewicht bringen', 'Gewicht bestimmen', 'g oder kg?', 'Ergänzen zu 1 kg', 'Waagen-Rätsel'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Schwerer oder leichter?', 'Ins Gleichgewicht bringen', 'Gewicht bestimmen', 'g oder kg?', 'Ergänzen zu 1 kg', 'Waagen-Rätsel', 'Tonne, Kilogramm, Gramm'], 'Standard: 7 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Waagen-Fuchs'), 'Fuchs: Waagen-Fuchs');
@@ -165,6 +165,22 @@ async function run(browser, name) {
   ok(s.phase === 'done' && s.tries === 2 && (await say()).startsWith('Gefunden!') && (await say()).endsWith('Versuche: 2.'), 'gefunden: ' + await say());
   await page.locator('.e5-go').click();
   eq((await ra()).phase, 'hide', 'Rollen tauschen: neue Runde');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-E5): Tonne, Komma');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tt = await seek(page, '?embed=1&profil=S&modus=tonne&stufe=3', x => x.kind === 'wahl3' && x.solution === 't');
+  if (full) await shotAll(page, 'tonne');
+  await choose(page, tt, 't');
+  ok((await bub()).startsWith('Richtig'), 'Tonne gewählt: ' + await bub());
+  tt = await seek(page, '?embed=1&profil=S&modus=tonne&stufe=3', x => x.kind === 'kgkomma' && x.data.traps.length > 0);
+  await type(page, tt.data.traps[0]);
+  eq(await errs(page), ['KOMMA_FALSCH'], 'Kommafehler (' + tt.data.vars.dec + ' kg)');
+  await type(page, tt.solution);
+  ok((await bub()).startsWith('Richtig.'), tt.data.vars.dec + ' kg = ' + tt.solution + ' g');
+  tt = await seek(page, '?embed=1&profil=S&modus=tonne&stufe=3', x => x.kind === 'kg2t');
+  await choose(page, tt, tt.solution);
+  ok((await bub()).startsWith('Richtig.'), 'kg in t mit Komma');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

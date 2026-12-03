@@ -36,7 +36,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Messen', 'Strecke zeichnen', 'Ordnen nach Länge', 'Umwandeln', 'Schätzen mit Stützpunkten', 'Längen-Rätsel', 'Schätz-Duell', 'Lineal einstellen'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Messen', 'Strecke zeichnen', 'Ordnen nach Länge', 'Umwandeln', 'Schätzen mit Stützpunkten', 'Längen-Rätsel', 'Schätz-Duell', 'Lineal einstellen', 'Was ist länger?', 'Längen mit Komma', 'In zwei Schritten umwandeln'], 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Längen-Fuchs'), 'Fuchs: Längen-Fuchs');
@@ -213,6 +213,34 @@ async function run(browser, name) {
   await page.locator('.e4-reset').click();
   eq(await kal(), { px: 38, saved: 38, calibrated: false }, 'zurückgesetzt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-E4): gemeinsame Kalibrierung (Q6), Vergleichen (Kl. 1), Komma, zwei Schritte');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  await page.locator('.e4-calbtn').last().click();
+  await page.locator('.e4-save').click();
+  eq(await page.evaluate(() => [LA.Measure.scale.calibrated, Math.round(LA.Measure.scale.px * 10) / 10 === Math.round(LA.Ruler.scale.px * 10) / 10]), [true, true], 'Kalibrierung gilt auch für das Mess-Modul (F7–F9)');
+  await page.locator('.e4-reset').click();
+  eq(await page.evaluate(() => [LA.Measure.scale.calibrated, LA.Ruler.scale.calibrated]), [false, false], 'Zurücksetzen gilt für beide');
+  let tl = await seek(page, '?embed=1&profil=S&modus=vergleich&stufe=4', x => x.kind === 'direkt');
+  if (full) await shotAll(page, 'vergleich');
+  const endTrap = tl.data.off.rot + tl.data.len.rot > tl.data.off.blau + tl.data.len.blau ? 'rot' : 'blau';
+  await choose(page, tl, endTrap);
+  eq(await errs(page), ['ENDE_STATT_LAENGE'], 'nach dem Ende verglichen');
+  await choose(page, tl, tl.solution);
+  ok((await bub()).startsWith('Richtig.') && await page.locator('.e4-start').count() === 1, 'an einem Ende angelegt');
+  tl = await seek(page, '?embed=1&profil=S&modus=komma&stufe=5', x => x.data.toSmall && x.data.traps.length > 0);
+  await type(page, tl.data.traps[0]);
+  eq(await errs(page), ['KOMMA_FALSCH'], 'Kommafehler erkannt (' + tl.data.vars.dec + ' ' + tl.data.big + ' → ' + tl.data.traps[0] + ')');
+  await type(page, tl.solution);
+  ok((await bub()).startsWith('Richtig.'), tl.data.vars.dec + ' ' + tl.data.big + ' = ' + tl.solution + ' ' + tl.data.small);
+  tl = await seek(page, '?embed=1&profil=S&modus=komma&stufe=5', x => !x.data.toSmall);
+  await choose(page, tl, tl.solution);
+  ok((await bub()).startsWith('Richtig.'), 'Kommazahl ausgewählt');
+  tl = await seek(page, '?embed=1&profil=S&modus=zweischritt&stufe=5', () => true);
+  if (full) await shotAll(page, 'zweischritt');
+  await fill(page, tl.solution[0]);
+  ok((await bub()).startsWith('Richtig.'), 'zwei Schritte: ' + tl.solution[0].join(' / '));
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 
@@ -220,7 +248,7 @@ async function run(browser, name) {
   ctx = await newContext(browser); page = await newPage(ctx);
   await page.goto(URL0);
   await page.locator('.profile-tile').click(); if (await page.locator('.lp-tile').count()) await page.locator('.lp-tile.is-last').click();
-  await page.locator('.mode-tile', { hasText: 'Umwandeln' }).click();
+  await page.locator('.mode-tile', { hasText: /^Umwandeln/ }).first().click();
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
   t = await task(page);

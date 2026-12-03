@@ -30,3 +30,12 @@ Einstellung für Lehrkräfte: Ein Strich wird mit einem echten Lineal auf genau 
 
 ## Übung: forscher
 Längen-Fuchs: Wie weit ist der Schulweg in einer Woche (Überschlagsaufgabe)? Kann eine Angabe stimmen, und warum? Alle gleich langen Angaben finden. Wie viele Stäbchen ergeben einen Meter? Die Kinder schätzen begründet und prüfen Angaben.
+
+## Übung: vergleich
+Was ist länger? (Kl. 1, wird vorgelesen): Längen direkt vergleichen – die Schnüre beginnen nicht an derselben Stelle, man muss sie in Gedanken an einem Ende anlegen – oder indirekt mit Büroklammern als Maß.
+
+## Übung: komma
+Längen mit Komma umwandeln (Kl. 4): 1,25 m = 125 cm. Typische Fehler (15 cm, 105 cm) werden erkannt.
+
+## Übung: zweischritt
+In zwei Schritten umwandeln: 3 km = 3000 m = 300 000 cm.

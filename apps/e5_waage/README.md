@@ -14,7 +14,11 @@ Datei: `dist/e5_waage.html` · Klassen 2–3 · Komponenten: `balance` (neu), `c
 | 6 | `raetsel` Waagen-Rätsel 👥 | Kind 1 legt verdeckt einen Gegenstand auf, Kind 2 wiegt und findet ihn | – | alle |
 | 7 | `forscher` Waagen-Fuchs 🦊 | Gleichungswaage · Finde alle Gewichte eines Stückesatzes · Welcher Satz wiegt 1–15 g (1–7 g)? · Begründe „groß heißt nicht schwer“ · möglichst wenige Stücke | 2 | Fuchs |
 
-Stufen (`stufe=`): 1 Vergleichen und Gramm bis 100 g · 2 Gramm und Kilogramm.
+| 8 | `tonne` Tonne, Kilogramm, Gramm | g, kg oder t wählen; t ↔ kg, kg ↔ g mit Komma (Erweiterung 1.1, W-E5) | 3 | alle |
+
+Stufen (`stufe=`): 1 Vergleichen und Gramm bis 100 g · 2 Gramm und Kilogramm. · 3 Tonnen und Kommazahlen (neu, Kl. 4).
+
+Die Gleichungs-Waage wird in die neue App D5 ausgelagert (Verknüpfung folgt mit D5); der bestehende Fuchs-Modus bleibt erhalten.
 
 ## Waage (`LA.Balance`)
 
@@ -24,6 +28,8 @@ Stufen (`stufe=`): 1 Vergleichen und Gramm bis 100 g · 2 Gramm und Kilogramm.
 - 18 Alltagsgegenstände mit hinterlegtem Gewicht und Größe; große leichte (Ballon, Watte, Kissen, Ball) und kleine schwere (Stein, Kugel, Seife).
 
 ## Diagnose
+
+- Neu (W-E5): `KOMMA_FALSCH` (1,5 kg = 15 g oder 1005 g).
 
 - `GROESSE_GEWICHT`: das größere, aber leichtere Ding für schwerer gehalten (vgl. Lehrkrafthinweis K3-33).
 - `UMWANDLUNG_NULLEN`: Ergebnis um den Faktor 10, 100 oder 1000 daneben, Zahlen aneinandergehängt (1 kg 50 g = 150 g oder 1500 g), 1 kg als 100 g gerechnet.

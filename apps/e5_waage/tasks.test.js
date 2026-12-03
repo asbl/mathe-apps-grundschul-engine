@@ -68,8 +68,17 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { schwerer: 'vergleichen', gleichgewicht: 'wiegen', bestimmen: 'wiegen', einheit: 'einheiten', ergaenzen: 'einheiten', forscher: 'forschen' };
-const LIMIT = { schwerer: 0.5, gleichgewicht: 0.6, bestimmen: 0.4, einheit: 0.5, ergaenzen: 0.6 };
+/* Erweiterung 1.1 (W-E5): Tonne, Komma */
+VERIFY.tonne = (t) => {
+  const d = t.data;
+  if (t.kind === 'wahl3') { assert.ok(['g', 'kg', 't'].includes(t.solution)); return 'w' + t.solution; }
+  const dec = Number(d.vars.dec.replace(',', '.')); assert.ok(Math.abs(dec * 1000 - d.n) < 1e-9, 'Kommazahl · 1000 = kleine Einheit');
+  if (d.toSmall) { assert.strictEqual(t.solution, d.n); for (const x of d.traps) assert.strictEqual(M.tonne.check(t, x).errorCode, 'KOMMA_FALSCH'); }
+  else { assert.strictEqual(new Set(t.choices.map(c => c.value)).size, 3); assert.strictEqual(M.tonne.check(t, t.choices.find(c => c.value !== t.solution).value).errorCode, 'KOMMA_FALSCH'); }
+  return t.kind + d.n % 3;
+};
+const COMP = { schwerer: 'vergleichen', gleichgewicht: 'wiegen', bestimmen: 'wiegen', einheit: 'einheiten', ergaenzen: 'einheiten', forscher: 'forschen', tonne: 'einheiten' };
+const LIMIT = { schwerer: 0.5, gleichgewicht: 0.6, bestimmen: 0.4, einheit: 0.5, ergaenzen: 0.6, tonne: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -131,7 +140,7 @@ test('Waage: Neigung proportional zur Differenz und begrenzt; Rechnen in ganzen 
   assert.strictEqual(BA.fewest(7, [2, 4]), null);
   for (const set of [[1, 2, 2], [1, 2, 4, 8], [2, 5, 10], [1, 3, 5, 7]]) assert.deepStrictEqual(BA.sums(set), [...subsetSums(set)].sort((a, b) => a - b));
   assert.deepStrictEqual(BA.sums([1, 2, 4, 8]), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['GROESSE_GEWICHT', 'UMWANDLUNG_NULLEN']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['GROESSE_GEWICHT', 'UMWANDLUNG_NULLEN', 'KOMMA_FALSCH']);
   const ids = LA.app.OBJ.map(o => o.id); assert.strictEqual(new Set(ids).size, ids.length); assert.strictEqual(new Set(LA.app.OBJ.map(o => o.g)).size, ids.length, 'jedes Gewicht nur einmal');
 });
 

@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/ruler.js'].forEach(f => require(path.join(root, 'core', f)));
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/measure.js', 'components/ruler.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, RU = globalThis.LA.Ruler, M = LA.app.modes, A = LA.app;
 const N = 10000;
@@ -91,8 +91,25 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { messen: 'messen', zeichnen: 'messen', ordnen: 'vorstellen', umwandeln: 'umwandeln', schaetzen: 'vorstellen', raetsel: 'umwandeln', forscher: 'forschen' };
-const LIMIT = { messen: 0.4, zeichnen: 0.4, ordnen: 0.5, umwandeln: 0.55, schaetzen: 0.6, raetsel: 0.55 };
+/* Erweiterung 1.1 (W-E4): Vergleichen (Kl. 1), Komma, zwei Schritte – unabhängig nachgerechnet */
+VERIFY.vergleich = (t) => {
+  const d = t.data; assert.notStrictEqual(d.len.rot, d.len.blau);
+  assert.strictEqual(t.solution, d.len.rot > d.len.blau ? 'rot' : 'blau', 'länger nach Länge, nicht nach dem Ende');
+  if (t.kind === 'direkt') { const er = d.off.rot + d.len.rot, eb = d.off.blau + d.len.blau; assert.ok((er > eb ? 'rot' : 'blau') !== t.solution, 'Falle: die kürzere Schnur endet weiter rechts'); assert.strictEqual(M.vergleich.check(t, er > eb ? 'rot' : 'blau').errorCode, 'ENDE_STATT_LAENGE'); }
+  assert.ok(typeof t.spoken === 'string' && t.spoken.length > 0, 'wird vorgelesen');
+  return t.kind + t.solution;
+};
+VERIFY.komma = (t) => {
+  const d = t.data, dec = Number(d.vars.dec.replace(',', '.'));
+  assert.ok(Math.abs(dec * d.f - d.n) < 1e-9, 'Komma-Zahl · Faktor = kleine Einheit');
+  assert.ok(/,/.test(d.vars.dec), 'mit Komma');
+  if (d.toSmall) { assert.strictEqual(t.solution, d.n); for (const x of d.traps) assert.strictEqual(M.komma.check(t, x).errorCode, 'KOMMA_FALSCH'); }
+  else assert.strictEqual(new Set(t.choices.map(c => c.value)).size, 3);
+  return t.kind + (d.n % 3);
+};
+VERIFY.zweischritt = (t) => { const d = t.data, F = { km: 1000000, m: 1000, cm: 10, mm: 1 }, [a, b, c] = d.units; assert.deepStrictEqual(t.solution, [[d.n * F[a] / F[b], d.n * F[a] / F[c]]]); return t.kind + d.n % 3; };
+const COMP = { messen: 'messen', zeichnen: 'messen', ordnen: 'vorstellen', umwandeln: 'umwandeln', schaetzen: 'vorstellen', raetsel: 'umwandeln', forscher: 'forschen', vergleich: 'vorstellen', komma: 'umwandeln', zweischritt: 'umwandeln' };
+const LIMIT = { messen: 0.4, zeichnen: 0.4, ordnen: 0.5, umwandeln: 0.55, schaetzen: 0.6, raetsel: 0.55, vergleich: 0.36, komma: 0.3, zweischritt: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -154,7 +171,7 @@ test('Abnahme E4: Lineal rechnet in ganzen Millimetern; Maßstab je Gerät', () 
   assert.deepStrictEqual(RU.setScale(null), { px: RU.DEFAULT, calibrated: false });
   assert.strictEqual(texts['ka.none'].includes('Am Bildschirm sind die Zentimeter nicht echt.'), true);
   assert.strictEqual(require('../../core/texts.json')['rl.notreal'], 'Am Bildschirm sind die Zentimeter nicht echt.');
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['NULLPUNKT', 'EINHEIT', 'UMWANDLUNG_NULLEN']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['NULLPUNKT', 'EINHEIT', 'UMWANDLUNG_NULLEN', 'ENDE_STATT_LAENGE', 'KOMMA_FALSCH']);
 });
 
 test('Fehlermuster der App-Karte: 1 statt 0, 3 m 5 cm = 35 cm', () => {

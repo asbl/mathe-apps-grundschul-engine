@@ -15,23 +15,26 @@
     {"id": "einheit", "title": "g oder kg?", "phase": 3, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ergaenzen", "title": "Ergänzen zu 1 kg", "phase": 3, "ab": "I", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "raetsel", "title": "Waagen-Rätsel", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Waagen-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Waagen-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]},
+    {"id": "tonne", "title": "Tonne, Kilogramm, Gramm", "phase": 4, "ab": "I", "levels": [3], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Vergleichen und Gramm bis 100 g", "zr": 100},
-    {"id": 2, "title": "Gramm und Kilogramm", "zr": 1000}
+    {"id": 2, "title": "Gramm und Kilogramm", "zr": 1000},
+    {"id": 3, "title": "Tonnen und Kommazahlen", "zr": 1000000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "GROESSE_GEWICHT": "vom Aussehen auf das Gewicht geschlossen (großer Gegenstand = schwer)",
-    "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (1 kg 50 g = 1500 g, 1 kg = 100 g)"
+    "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (1 kg 50 g = 1500 g, 1 kg = 100 g)",
+    "KOMMA_FALSCH": "Kommazahl falsch umgewandelt (1,5 kg = 15 g oder 1005 g)"
   },
   "competences": [
     {"id": "vergleichen", "title": "Gewichte vergleichen (schwerer, leichter)", "modes": ["schwerer", "raetsel"],
      "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
     {"id": "wiegen", "title": "Mit Gewichtsstücken wiegen und ausgleichen", "modes": ["gleichgewicht", "bestimmen"],
      "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
-    {"id": "einheiten", "title": "Gramm und Kilogramm: Einheiten wählen, umwandeln, ergänzen", "modes": ["einheit", "ergaenzen"],
+    {"id": "einheiten", "title": "Gramm und Kilogramm: Einheiten wählen, umwandeln, ergänzen", "modes": ["einheit", "ergaenzen", "tonne"],
      "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
     {"id": "forschen", "title": "Gleichungswaagen und Gewichtssätze (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["FK2.groessen_sachsituationen S. ?"], "F": []}}

@@ -12,9 +12,11 @@
   class Ruler {
     static get DEFAULT() { return DEFAULT; }
     /** Maßstab des Geräts: { px: Bildschirmpunkte je cm, calibrated } */
-    static get scale() { if (cached) return cached; let v = null; try { v = LA.storage.load(KEY); } catch (e) { v = null; } const px = v && Number(v.px); cached = px >= MIN && px <= MAX ? { px, calibrated: true } : { px: DEFAULT, calibrated: false }; return cached; }
+    static get scale() { if (cached) return cached; let v = null; try { v = LA.storage.load(KEY); } catch (e) { v = null; } const px = v && Number(v.px); cached = px >= MIN && px <= MAX ? { px, calibrated: true } : (LA.Measure && LA.Measure.scale.calibrated ? { px: LA.Measure.scale.px, calibrated: true } : { px: DEFAULT, calibrated: false }); return cached; }      // eigene (E4) oder gemeinsame Kalibrierung (Q6)
     /** Kalibrierung speichern (je Gerät) · null setzt zurück */
-    static setScale(px) { cached = null; try { if (px == null) LA.storage.remove(KEY); else LA.storage.save(KEY, { px: Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10)) }); } catch (e) { /* ohne Speicher gilt der Wert bis zum Schließen */ } if (px != null && !Ruler.scale.calibrated) cached = { px: Math.max(MIN, Math.min(MAX, px)), calibrated: true }; return Ruler.scale; }
+    static setScale(px) { cached = null;
+      try { if (px == null) LA.storage.remove(KEY); else LA.storage.save(KEY, { px: Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10)) }); } catch (e) { /* ohne Speicher gilt der Wert bis zum Schließen */ } if (px != null && !Ruler.scale.calibrated) cached = { px: Math.max(MIN, Math.min(MAX, px)), calibrated: true }; if (LA.Measure) { LA.Measure.setScale(px); cached = null; }      // gilt auch für F7–F9 (Q6), danach neu lesen
+      return Ruler.scale; }
     /** Länge als Text: 74 → „7 cm 4 mm“, 70 → „7 cm“, 4 → „4 mm“ */
     static fmt(mm) { const c = Math.floor(mm / 10), r = mm % 10; return c && r ? c + ' cm ' + r + ' mm' : c ? c + ' cm' : r + ' mm'; }
     /** Umrechnen in Millimeter */

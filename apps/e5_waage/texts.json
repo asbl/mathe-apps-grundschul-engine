@@ -62,5 +62,17 @@
   "res.bestimmen.3": "Stark! Du wiegst genau.",
   "res.einheit.3": "Stark! Du kennst Gramm und Kilogramm.",
   "res.ergaenzen.3": "Stark! Du ergänzt sicher zu 1 kg.",
-  "res.forscher.3": "Stark geforscht! Du denkst wie eine Waage."
+  "res.forscher.3": "Stark geforscht! Du denkst wie eine Waage.",
+  "to.p.wahl": "Welche Einheit passt: g, kg oder t?",
+  "to.h1.wahl": "Leichte Dinge wiegt man in Gramm, schwere in Kilogramm, sehr schwere in Tonnen. 1 t = 1000 kg.",
+  "to.h2.wahl": "{satz}",
+  "to.ok.wahl": "Richtig: {satz}",
+  "to.p.klein": "{dec} {big} = ? {small}",
+  "to.p.gross": "{n} {small} = ? {big}",
+  "to.ref": "1 t = 1000 kg · 1 kg = 1000 g",
+  "to.h1": "1 {big} = 1000 {small}. Die Zahl vor dem Komma sind ganze {big}, nach dem Komma Tausendstel.",
+  "to.h2.klein": "{dec} {big} = {n} {small}.",
+  "to.h2.gross": "{n} {small} = {dec} {big}.",
+  "to.ok": "Richtig. {dec} {big} = {n} {small}.",
+  "res.tonne.3": "Stark! Tonnen, Kilogramm und Gramm sitzen."
 }
