@@ -116,6 +116,8 @@ Das Handbuch stellt jede App mit didaktischem Kern, Hinweisen für den Unterrich
 
 **Bilder neu aufnehmen:** `node tests/handbuch_bilder.js [app …]` (nach `. tests/env.local.sh`) schreibt `dist/handbuch/bilder/<app>_<modus>.jpg`. Im Manifest steuert `"handbuchBild": {"<modus>": {"stufe", "seed", "profil", "settings", "klicks"}}` einzelne Bilder.
 
+**Bilder der Grundlagen:** `node tests/handbuch_grundlagen_bilder.js [name …]` spielt in a3 echte Beispielrunden (sechs Beispielkinder) und schreibt 23 Bilder mit orangen Markierungen und Nummern nach `dist/handbuch/bilder/grundlagen_<name>.jpg`. In `handbuch/grundlagen.md` steht ein Bild als eigener Absatz `![① … · ② …](grundlagen_<name>.jpg)`; die Nummern in der Bildunterschrift entsprechen den Markierungen. Fehlt ein Bild, bricht der Build ab. Prüfung: `python3 tests/handbuch_test.py`.
+
 **Bauen:** `python3 build.py --handbuch` erzeugt PDF (Chrome/Chromium, Pfad aus `CHROME_PATH`; Seitenzahlen über `pdftotext`) und DOCX (LibreOffice) und schreibt danach die Übersichtsseite neu. Die Übersichtsseite übernimmt die Handbuchtexte bei jedem `--index` bzw. `--all`.
 
 ## Veröffentlichen über GitHub Pages

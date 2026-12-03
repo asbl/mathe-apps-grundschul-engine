@@ -7,6 +7,9 @@ Quellen (einzige Stelle für die Texte):
     handbuch/grundlagen.md          allgemeine Kapitel, je Kapitel eine Überschrift "## …"
     apps/<app>/handbuch.md          "## Kern", "## Unterricht", dann je Übungsform "## Übung: <modus-id>"
     dist/handbuch/bilder/*.jpg      Bildschirmfotos je Übungsform (node tests/handbuch_bilder.js)
+    dist/handbuch/bilder/grundlagen_*.jpg  Bilder mit Markierungen für die Grundlagen
+                                    (node tests/handbuch_grundlagen_bilder.js); im Text als
+                                    eigener Absatz "![Bildunterschrift](grundlagen_<name>.jpg)"
 
 Werkzeuge: Chrome oder Chromium für das PDF (Umgebungsvariable CHROME_PATH oder im Suchpfad),
 pdftotext für die Seitenzahlen im Inhaltsverzeichnis (ohne: Inhaltsverzeichnis ohne Seitenzahlen),
@@ -42,10 +45,18 @@ def inline(s: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
 
 
+FIG = re.compile(r"^!\[(.+)\]\(([\w.-]+\.jpg)\)$")
+
+
 def md(text: str) -> str:
-    """Kleiner Markdown-Leser: Absätze, Listen mit "- ", **fett**, `code`."""
+    """Kleiner Markdown-Leser: Absätze, Listen mit "- ", **fett**, `code`.
+    Ein Absatz aus nur "![Bildunterschrift](datei.jpg)" wird zur Abbildung (Datei in dist/handbuch/bilder/)."""
     out = []
     for block in re.split(r"\n\s*\n", text.strip()):
+        fig = FIG.match(block.strip())
+        if fig:
+            out.append(f'<figure class="shot"><img src="hbimg:{fig.group(2)}" alt=""><figcaption>{inline(fig.group(1))}</figcaption></figure>')
+            continue
         para, items = [], []
         for line in block.splitlines():
             if line.startswith("- "):
@@ -61,6 +72,15 @@ def md(text: str) -> str:
         if items:
             out.append("<ul>" + "".join(items) + "</ul>")
     return "\n".join(out)
+
+
+def img_src(text: str, fn) -> str:
+    """Bildplatzhalter "hbimg:<datei>" je Ausgabe ersetzen (Übersichtsseite, PDF, DOCX)."""
+    return re.sub(r'src="hbimg:([\w.-]+)"', lambda mo: 'src="' + fn(mo.group(1)) + '"', text)
+
+
+def figure_names(text: str) -> list[str]:
+    return re.findall(r'src="hbimg:([\w.-]+)"', text)
 
 
 def sections(path: Path) -> list[tuple[str, str]]:
@@ -180,7 +200,8 @@ def index_extra() -> dict:
         f = OUT / name
         if f.exists():
             files.append({"file": f"handbuch/{name}", "label": label, "size": f.stat().st_size})
-    return {"grundlagen": grundlagen(), "files": files}
+    web = [dict(c, html=img_src(c["html"], lambda n: "handbuch/bilder/" + n)) for c in grundlagen()]
+    return {"grundlagen": web, "files": files}
 
 
 # ---------------------------------------------------------------- Druckfassung (PDF)
@@ -233,6 +254,9 @@ strong{ font-weight:700; }
 .basics h2{ font-size:14pt; margin:7mm 0 2mm; break-after:avoid; }
 .basics section:first-of-type h2{ margin-top:0; }
 .basics p, .basics ul{ max-width:150mm; }
+.shot{ margin:3mm 0 4.5mm; max-width:150mm; break-inside:avoid; }
+.shot img{ display:block; width:100%; border:.3mm solid #b9c1c7; border-radius:1.2mm; }
+.shot figcaption{ font-size:8.8pt; color:var(--mute); margin-top:1.3mm; line-height:1.35; }
 
 /* App */
 .app{ break-before:page; }
@@ -285,7 +309,7 @@ def print_html(apps: list[dict], chapters: list[dict], pages: dict) -> str:
 
     basics = ['<section class="basics"><h1 class="chap-h">Grundlagen</h1>']
     for i, c in enumerate(chapters):
-        basics.append(f'<section id="g{i}"><h2>{e(c["title"])}</h2>{c["html"]}</section>')
+        basics.append(f'<section id="g{i}"><h2>{e(c["title"])}</h2>{img_src(c["html"], lambda n: (BILDER / n).as_uri())}</section>')
     basics.append("</section>")
 
     body = []
@@ -369,7 +393,7 @@ def docx_html(apps: list[dict], chapters: list[dict]) -> str:
         return "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode("ascii")
     out = ['<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Mathe-Lernapps</title>',
            '<style>body,h1,h2,h3{font-family:Arial,sans-serif} body{font-size:10pt} h1{font-size:18pt;color:#2a3033} h2{font-size:13pt} h3{font-size:11pt;margin:0}'
-           ' p{margin:0 0 4pt 0} td{vertical-align:top;font-size:10pt} .meta{font-size:8.5pt;color:#5c656b}</style></head><body>',
+           ' p{margin:0 0 4pt 0} .cap{font-size:9pt;color:#5c656b;margin-bottom:8pt} td{vertical-align:top;font-size:10pt} .meta{font-size:8.5pt;color:#5c656b}</style></head><body>',
            '<h1>Lehrerhandbuch Mathe-Lernapps</h1>',
            f'<p>Mathe-Lernapps für die Klassen 1 bis 3: {len(apps)} Apps und {sum(len(a["modes"]) for a in apps)} Spielvarianten mit Bildschirmfoto und didaktischer Funktion.</p>',
            f'<p>Stand {date.today().strftime("%d.%m.%Y")} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p>',
@@ -380,7 +404,9 @@ def docx_html(apps: list[dict], chapters: list[dict]) -> str:
             out.append(f"<p><b>{e(title)}:</b> " + e(" · ".join(f'{a["code"]} {a["title"]}' for a in group)) + "</p>")
     out.append('<h1 style="page-break-before:always">Grundlagen</h1>')
     for c in chapters:
-        out.append(f'<h2>{e(c["title"])}</h2>{c["html"]}')
+        body = re.sub(r'<figure class="shot">(<img [^>]*>)<figcaption>(.*?)</figcaption></figure>',
+                      lambda mo: '<p>' + mo.group(1).replace('<img ', '<img width="480" ') + '</p><p class="cap">' + mo.group(2) + '</p>', c["html"])
+        out.append(f'<h2>{e(c["title"])}</h2>{img_src(body, lambda n: data_uri(BILDER / n))}')
     for a in apps:
         out.append(f'<h1 style="page-break-before:always">{a["code"]} {e(a["title"])}</h1>')
         out.append(f'<p><i>{e(a["subtitle"])}</i></p><p class="meta">{e(_area(a))} · {a["klassen"]} · {len(a["modes"])} Spielvarianten · Datei {e(a["file"])}</p>')
@@ -417,6 +443,9 @@ def to_docx(src: Path, out: Path) -> None:
 
 def build_handbook() -> None:
     apps, chapters = all_apps(), grundlagen()
+    nofig = [n for c in chapters for n in figure_names(c["html"]) if not (BILDER / n).exists()]
+    if nofig:
+        raise SystemExit("Bilder der Grundlagen fehlen (node tests/handbuch_grundlagen_bilder.js): " + ", ".join(nofig))
     missing = [f'{a["code"]} {mo["id"]}' for a in apps for mo in a["modes"] if not mo["img"]]
     if missing:
         print(f"  Hinweis: {len(missing)} Übungsformen ohne Bild (node tests/handbuch_bilder.js): {', '.join(missing[:8])}{' …' if len(missing) > 8 else ''}")

@@ -214,6 +214,10 @@ async function run(browser, name, tmp) {
   ok((await page.locator('.t-comp').first().textContent()).includes("Wiederholen: K1-16 „Zwanzigerfeld und Stellentafel“"), 'Heftverweise aus dem Manifest werden angezeigt');
   ok(await page.locator('.t-table tbody tr').count() >= 1, 'Fehlertypen werden aufgelistet');
   ok(/→ \d+/.test(await page.locator('.t-table tbody').textContent()), 'Fehlertypen mit Beispiel (Aufgabe → Antwort)');
+  const vp = page.viewportSize();
+  await page.setViewportSize({ width: 800, height: 480 }); await page.waitForTimeout(150);
+  eq(await page.$$eval('.t-body .t-scroll', els => els.filter(e => e.getBoundingClientRect().height + 2 < e.scrollHeight).length), 0, 'Tabellen im Lehrkraftbereich schrumpfen bei wenig Platz nicht zusammen');
+  await page.setViewportSize(vp);
   if (full) await shotAll(page, 'lehrkraft_auswertung');
   await page.locator('.t-body select').first().selectOption({ label: 'Lina' });
   ok(/sicher|Förderbedarf/.test(await page.locator('.t-comp .amp-label').first().textContent()), 'Lina: Einstufung vorhanden (≥ 10 Aufgaben)');

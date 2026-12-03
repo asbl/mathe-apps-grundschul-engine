@@ -297,6 +297,7 @@ body.no-speech .speak{ display:none; }
 .t-check,.t-num{ display:block; padding:6px 0; }
 .t-modes{ display:flex; flex-wrap:wrap; gap:0 24px; }
 .t-scroll{ overflow-x:auto; }
+.t-body > *{ flex-shrink:0; }     /* sonst schrumpfen Tabellen mit Scrollbalken in der Flex-Spalte auf 0 Pixel */
 .t-table{ width:100%; border-collapse:collapse; }
 .t-table th,.t-table td{ padding:6px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
 .t-table th{ font-size:16px; color:var(--mute); }

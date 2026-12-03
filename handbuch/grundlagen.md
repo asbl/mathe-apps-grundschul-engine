@@ -11,13 +11,25 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 ## Apps starten und verteilen
 **Das Lernapp-Regal für Kinder:** Die Startseite zeigt den Kindern große Kacheln. Beim ersten Öffnen wählt das Kind seine Klasse; das Gerät merkt sich die Wahl, der Knopf „Klasse“ oben ändert sie. Der Lautsprecher auf jeder Kachel liest den Namen der App vor. In Klasse 1 liest schon das erste Tippen auf eine Kachel den Namen vor, erst das zweite Tippen startet die App. Ein Link wie `index.html#kinder=2` öffnet direkt die Apps der Klasse 2, zum Beispiel als QR-Code an der Tafel.
 
+![Beim ersten Öffnen wählt das Kind seine Klasse. Das Gerät merkt sich die Wahl.](grundlagen_regal_klasse.jpg)
+
+![Das Regal der Klasse 2: ① Klasse wechseln · ② Namen der App vorlesen · ③ Zahnrad „Lehrkräfte“, 3 Sekunden gedrückt halten.](grundlagen_regal.jpg)
+
 **Über die Übersichtsseite für Lehrkräfte:** Oben rechts im Regal das Zahnrad „Lehrkräfte“ 3 Sekunden gedrückt halten und die Rechenaufgabe lösen. Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. Die Suche findet Stichwörter („Rechenrahmen“) und Heftnummern („K2-15“). Die Ansicht „Tabelle mit Heftbezug“ listet alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen. „Link und QR-Code“ erzeugt einen Link zu einer bestimmten Übung, Stufe und Rundenlänge, wahlweise eingebettet, gesperrt oder für Kinder, die noch nicht lesen – für Moodle, das interaktive Heft oder die Tafel. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter (die ganze App; einzelne Übungen mit fester Einstellung erzeugt der Kursbaukasten, siehe „Kurse in Moodle und LearningView“). Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.
+
+![① Die Rechenaufgabe lösen, dann öffnet sich die Übersichtsseite für Lehrkräfte.](grundlagen_regal_zugang.jpg)
+
+![Die Übersichtsseite: ① Suche nach Stichwort oder Heftnummer · ② Filter nach Klasse, darunter nach Bereich · ③ Tabelle mit Heftbezug · ④ Kursbaukasten · ⑤ Starten, HTML, SCORM sowie Link und QR-Code zu jeder App.](grundlagen_uebersicht.jpg)
+
+![Die Ansicht „Tabelle mit Heftbezug“: alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen.](grundlagen_tabelle.jpg)
 
 **Auf Tablets:** Die HTML-Datei kann auf dem Tablet gespeichert und von dort geöffnet werden, oder die Apps werden direkt über die Übersichtsseite gestartet. Für die dauerhafte Nutzung mit Lernständen sollte immer dasselbe Gerät mit demselben Browser verwendet werden, weil die Daten im Browser gespeichert werden.
 
 **In der Lernplattform:** Das SCORM-Paket wird wie eine Lernaktivität hochgeladen. Die Lernplattform übernimmt dann den Namen des Kindes; Stufen, Sterne und Kompetenzstände werden in der Plattform gespeichert.
 
 **Link und QR-Code zu einer Übung:** In jeder App öffnet das QR-Symbol oben in der Kopfzeile ein Fenster. Dort werden Übung, Stufe und Lernweg gewählt (Kleine Schritte, Standard, Forscher oder „nicht festlegen“), auf Wunsch auch „nur diese Übung“. Die App zeigt den fertigen Link und den QR-Code. „Link kopieren“ legt den Link in die Zwischenablage, „QR-Code speichern“ speichert den Code mit Beschriftung als Bild, etwa für ein Arbeitsblatt oder den Wochenplan. Der Link führt immer zur Online-Fassung der App. Wer ihn öffnet oder den Code mit dem Tablet scannt, startet direkt die gewählte Übung.
+
+![Link und QR-Code: ① Übung, darunter die Stufe · ② Lernweg · ③ nur diese Übung anbieten · ④ QR-Code mit Beschriftung · ⑤ Link kopieren.](grundlagen_link_qr.jpg)
 
 **Links mit Voreinstellungen:** Hinter die Adresse einer App lassen sich Angaben hängen, etwa für einen Wochenplan oder einen QR-Code. Beispiel: `a3_rechenrahmen100.html?profil=S&modus=rechnen&stufe=4&lock=1`
 - `profil=F`, `profil=S` oder `profil=Fuchs` legt das Lernprofil für diese Sitzung fest.
@@ -35,12 +47,16 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 ## Kurse in Moodle und LearningView
 **Der Kursbaukasten:** Auf der Übersichtsseite für Lehrkräfte führt der Knopf „Kursbaukasten: Übungen für Moodle“ zu einer eigenen Seite. Dort wird eine App gewählt, dann eine oder mehrere Übungen, auf Wunsch die Stufe („Stufe festhalten“ verhindert Auf- und Absteigen), der Lernweg, die Zahl der Aufgaben je Runde, der Nichtleser-Modus und die Einstellungen der App, zum Beispiel das Verfahren der Subtraktion. Diese Vorgabe steckt fest in der erzeugten Datei: Die Kinder können sie nicht ändern, auch nicht zu Hause. Der Kursbaukasten funktioniert nur über die Internet-Adresse der Apps, er erzeugt die Dateien im Browser und lädt nichts hoch.
 
+![Der Kursbaukasten, hier für die schriftliche Subtraktion: ① Übungen · ② Stufe · ③ Stufe festhalten · ④ Lernweg · ⑤ Einstellungen der App, hier das Verfahren als Pflichtangabe.](grundlagen_baukasten.jpg)
+
 **Drei Ausgaben:**
 - „Moodle-Lernpaket (SCORM)“ für Moodle und andere Lernplattformen.
 - „HTML-Datei“ zum Verschicken oder Speichern auf dem Tablet.
 - „Link kopieren“, etwa für LearningView oder einen Wochenplan.
 
 „Ausprobieren“ öffnet die Übung so, wie die Kinder sie sehen.
+
+![① Aufgaben je Runde · ② Nichtleser-Modus · ③ in Moodle abgeschlossen nach wie vielen Runden · ④ Titel · ⑤ Moodle-Lernpaket · ⑥ HTML-Datei · ⑦ Link kopieren · ⑧ Ausprobieren.](grundlagen_baukasten_download.jpg)
 
 **In Moodle:** Im Kurs „Bearbeiten einschalten“, dann „Aktivität oder Material anlegen“ und **Lernpaket** wählen. Die ZIP-Datei hochladen; der Name kommt aus dem Paket. Bei der Bewertung „Höchste Bewertung“ oder „Letzter Versuch“ wählen. Auf Tablets ist die Darstellung „Neues Fenster“ oft angenehmer. Als Abschlussbedingung eignet sich „Status: abgeschlossen“. Wann ein Paket als abgeschlossen gilt, legt der Kursbaukasten fest: nach einer oder mehreren Runden. Die Punkte entsprechen dem Anteil der Aufgaben, die in der letzten Runde ohne Hilfe richtig waren. Moodle übernimmt den Vornamen des Kindes und speichert Stufen und Sterne, deshalb gilt der Lernstand in der Schule und zu Hause.
 
@@ -51,12 +67,20 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 ## So ist jede App aufgebaut
 Nach dem Start wählt das Kind sein Tier (sein Profil) oder tippt auf „Gast“. Ein Gast wählt danach, wie er üben möchte: Kleine Schritte, Standard oder Forscher. Auf der Startseite der App wählt das Kind eine Übung und eine Stufe und tippt auf „Los“. Eine Runde besteht aus mehreren Aufgaben, oben zeigen Punkte den Fortschritt. Am Ende gibt es eine kurze Rückmeldung und bis zu drei Sterne für den eigenen Fortschritt. Aufgaben, die nur mit Hilfe gelöst wurden, kommen am Ende der Runde noch einmal in veränderter Form.
 
+![Die Profilauswahl: ① jedes Kind tippt auf sein Tier · ② Gast für Kinder ohne eigenes Profil.](grundlagen_app_profile.jpg)
+
+![Die Startseite einer App: ① Übung wählen · ② Stufe wählen · ③ Los · ④ Hilfe · ⑤ Link und QR-Code zu einer Übung · ⑥ Mehr dazu: passende andere Apps · ⑦ Zahnrad für Lehrkräfte.](grundlagen_app_start.jpg)
+
+![Während der Runde: ① Punkte zeigen, wie viele Aufgaben geschafft sind · ② Hilfe.](grundlagen_app_runde.jpg)
+
 Oben rechts gibt es immer einen Knopf für Hilfe. Bei jedem Text gibt es einen Knopf zum Vorlesen, sofern das Gerät eine deutsche Stimme hat. Das Zahnrad führt, drei Sekunden gedrückt gehalten, in den Bereich für Lehrkräfte.
 
 Manche Spielvarianten sind keine Runden, sondern Werkzeuge oder Spiele: Freie Werkzeuge zum Erkunden haben keine Aufgaben und keine Wertung. Partnerspiele sind für zwei Kinder an einem Gerät gedacht. Spiele mit Zeit sind gekennzeichnet und lassen sich abschalten.
 
 ## Drei Lernwege: Kleine Schritte, Standard, Forscher
 Jedes Kind übt in einem von drei Lernprofilen. Die Lehrkraft stellt es im Bereich für Lehrkräfte ein; ein Kind sieht nur seine eigenen Inhalte, ein öffentliches „Level“ gibt es nicht.
+
+![Ein Gast wählt selbst, wie er üben möchte. Kinder mit eigenem Profil üben im Lernweg, den die Lehrkraft eingestellt hat.](grundlagen_app_lernweg.jpg)
 
 **Kleine Schritte (lila Eule)** entspricht den F-Heften:
 - 5 Aufgaben je Runde.
@@ -89,6 +113,10 @@ Die Rückmeldung ist in allen Apps gleich, damit die Kinder ein einheitliches Sy
 
 Der Hilfe-Knopf funktioniert genauso: einmal tippen für die Hilfe, zweimal tippen für die Lösung mit Weg.
 
+![Falsch im ersten Versuch: orange Umrandung und die Bitte, noch einmal genau hinzuschauen.](grundlagen_app_falsch.jpg)
+
+![Falsch im zweiten Versuch: Die App gibt eine Hilfe passend zur Aufgabe.](grundlagen_app_hilfe.jpg)
+
 ## Vom Handeln zum Automatisieren
 Die Apps mit Anschauungsmitteln folgen dem Vier-Phasen-Modell der Ablösung vom Material (nach Wartha und Schulz). Die Phase steht in diesem Handbuch bei jeder Spielvariante.
 - **Phase 1, Handeln am Material:** Das Kind schiebt, legt oder streicht selbst. Die App schreibt Zahl und Aufgabe mit.
@@ -113,20 +141,36 @@ Jede App hat mehrere Stufen, die aufeinander aufbauen, zum Beispiel vom Zahlenra
 
 Am Ende einer Runde schlägt die App die nächste Stufe vor, wenn von den letzten 10 Aufgaben dieser Stufe mindestens 8 ohne Hilfe richtig waren (im Profil „Kleine Schritte“ 9). War eine Runde schwach (unter 50 Prozent), bietet die App eine leichtere Stufe an. Die Lehrkraft kann Stufen für einzelne Kinder sperren und im Profil „Kleine Schritte“ verlangen, dass sie jeden Aufstieg freigibt. Kinder, die bereit für die nächste Stufe sind, werden dann im Bereich für Lehrkräfte angezeigt.
 
+![Ende einer Runde: Sterne für den eigenen Fortschritt, eine sachbezogene Rückmeldung und der Vorschlag, die nächste Stufe zu probieren.](grundlagen_app_ergebnis.jpg)
+
 ## Der Bereich für Lehrkräfte
 **Zugang:** Das Zahnrad oben rechts drei Sekunden gedrückt halten und eine kleine Einmaleinsaufgabe lösen. Das ist eine Kindersicherung, kein Passwortschutz.
 
+![① Zugang zum Bereich für Lehrkräfte mit einer Einmaleinsaufgabe.](grundlagen_lk_zugang.jpg)
+
 **Reiter „Kinder“:** Kinder mit Vornamen oder Spitznamen anlegen (keine Nachnamen), Tiersymbol, Lernprofil und Klasse wählen, Stufen freigeben oder sperren. Hier wird auch das Lernprofil für Gäste festgelegt. Mit der Klasse zeigt der Startbildschirm zuerst die Stufen dieser Klasse und der Klasse darunter; „Mehr Stufen“ zeigt alle.
+
+![Reiter „Kinder“: ① Symbol, Name, Lernprofil und Klasse je Kind · ② liest noch nicht · ③ freigegebene Stufen · ④ ein neues Kind anlegen.](grundlagen_lk_kinder.jpg)
 
 **Kinder, die noch nicht lesen:** Für Kinder der Klasse 1 ist „liest noch nicht“ automatisch angehakt; das lässt sich je Kind ändern. Dann liest die App jede Aufgabe und jede Rückmeldung vor, Knöpfe zeigen Symbole (▶ los, ✓ fertig, ↺ noch einmal), und die Übungen haben Bilder: Das erste Tippen sagt, was die Übung ist, das zweite startet sie. Dafür braucht das Gerät eine deutsche Vorlesestimme. Fehlt sie, zeigt der Bereich für Lehrkräfte, wie man sie installiert.
 
+![Die Startseite im Nichtleser-Modus: Bilder bei den Übungen und das Symbol ▶ statt „Los“.](grundlagen_app_nichtleser.jpg)
+
 **Reiter „Auswertung“:** Für jedes Kind die Einstufung je Kompetenz, der Verlauf und die häufigsten Fehlertypen mit Beispielen. Dazu Verweise auf passende Hefte zum Wiederholen, mit aktueller Heftnummer und Titel. Hat die Lehrkraft Sprachaufnahmen erlaubt, stehen hier auch die aufgenommenen Begründungen zum Anhören und Löschen.
+
+![Reiter „Auswertung“ mit Beispieldaten: ① Kind wählen · ② Einstufung je Kompetenz mit Verlauf und passenden Heften zum Wiederholen.](grundlagen_lk_auswertung.jpg)
 
 **Reiter „Klasse“:** Alle Kinder und Kompetenzen in einer Übersicht.
 
+![Reiter „Klasse“: alle Kinder und Kompetenzen auf einen Blick (Beispieldaten).](grundlagen_lk_klasse.jpg)
+
 **Reiter „Einstellungen“:** Aufgaben je Runde, Vorlesen und Ton, Ziffernblock links oder rechts, Spiele mit Zeit erlauben, Freigabe des Aufstiegs im Profil „Kleine Schritte“, einzelne Übungen ein- oder ausschalten. Dazu kommen die Einstellungen der jeweiligen App, etwa Kugelfarben am Rechenrahmen oder das Verfahren der schriftlichen Subtraktion.
 
+![Reiter „Einstellungen“: Rundenlänge je Lernweg, Vorlesen und Ton und weiter unten die Übungen und die Einstellungen der App.](grundlagen_lk_einstellungen.jpg)
+
 **Reiter „Daten“:** Bildnachweis (bei Apps mit Bildern von symbole.urff.app), Auswertung als CSV-Tabelle exportieren, alles als Sicherung speichern, die Klassenliste exportieren und in eine andere App übernehmen, Ergebnisse oder alles zurücksetzen.
+
+![Reiter „Daten“: Export als Tabelle oder Sicherung, Import der Klassenliste, Zurücksetzen.](grundlagen_lk_daten.jpg)
 
 Die Einstellungen gelten für das Gerät und den Browser. Wer mehrere Tablets nutzt, legt die Klassenliste einmal an und überträgt sie mit „Nur Klassenliste“ auf die anderen Geräte und in andere Apps.
 
@@ -137,6 +181,8 @@ Jede App protokolliert für jede Aufgabe, ob sie ohne Hilfe, mit Hilfe oder gar 
 - **Förderbedarf:** unter 50 Prozent
 
 Grundlage sind die letzten 20 Aufgaben je Kompetenz. Bei weniger als 10 Aufgaben steht „noch zu wenig Daten“. Manche Apps erfassen außerdem Beobachtungen bei richtigen Antworten, etwa dass ein Kind Kugeln einzeln schiebt statt in Gruppen. Das ist ein Hinweis auf zählendes Rechnen.
+
+![Die häufigsten Fehlertypen eines Kindes mit Beispielen, hier Zahlendreher am Rechenrahmen (Beispieldaten).](grundlagen_lk_fehler.jpg)
 
 ## Datenschutz
 Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand. Sprachaufnahmen sind ausgeschaltet, bis die Lehrkraft sie erlaubt. Sie bleiben auf dem Gerät, werden nie exportiert und nicht an eine Lernplattform übertragen.
