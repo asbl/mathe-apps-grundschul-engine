@@ -14,22 +14,26 @@
     {"id": "wieviele", "title": "Wie viele sind es?", "phase": 3, "ab": "III", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "reihenfolge", "title": "Waffel oder Becher?", "phase": 2, "ab": "III", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Wer findet mehr?", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "grosszahl", "title": "Große Anzahlen", "phase": 4, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Kombinier-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Kleidung und Türme: wenige Möglichkeiten", "zr": 20},
     {"id": 2, "title": "Tabelle und Baum", "zr": 100},
-    {"id": 3, "title": "Reihenfolge und Rechnen", "zr": 100}
+    {"id": 3, "title": "Reihenfolge und Rechnen", "zr": 100},
+    {"id": 4, "title": "Große Anzahlen: Baum, mit/ohne Reihenfolge und Wiederholung", "zr": 1000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "SUMME_STATT_PRODUKT": "die Anzahlen zusammengezählt statt jede mit jeder kombiniert",
-    "REIHENFOLGE": "Reihenfolge beachtet, wo sie egal ist – oder nicht beachtet, wo sie zählt"
+    "REIHENFOLGE": "Reihenfolge beachtet, wo sie egal ist – oder nicht beachtet, wo sie zählt",
+    "EBENE_VERGESSEN": "beim Baum mit drei Ebenen eine Ebene vergessen",
+    "WIEDERHOLUNG": "mit und ohne Wiederholung verwechselt"
   },
   "competences": [
     {"id": "finden", "title": "Alle Möglichkeiten systematisch finden", "modes": ["finde", "ordne", "duell"],
      "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
-    {"id": "zaehlen", "title": "Anzahl der Möglichkeiten bestimmen und begründen", "modes": ["wieviele"],
+    {"id": "zaehlen", "title": "Anzahl der Möglichkeiten bestimmen und begründen", "modes": ["wieviele", "grosszahl"],
      "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
     {"id": "reihenfolge", "title": "Mit und ohne Reihenfolge unterscheiden", "modes": ["reihenfolge"],
      "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "FK2.alle_moeglichkeiten_zufall S. ?"], "F": []}},

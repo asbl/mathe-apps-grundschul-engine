@@ -21,3 +21,6 @@ Ein Partnerspiel: Abwechselnd wird eine neue Möglichkeit gefunden; Doppelte geb
 
 ## Übung: forscher
 Kombinier-Fuchs: Wie viele Möglichkeiten kommen dazu, wenn ein neues T-Shirt dazukommt? Welche fehlen noch? Wie viele Hosen gibt es, wenn man die Anzahl der Möglichkeiten kennt? Wie viele Türme gibt es? Die Kinder begründen Anzahlen und rechnen rückwärts.
+
+## Übung: grosszahl
+Große Anzahlen (Kl. 4): Kombinationen mit drei Ebenen (Baumdiagramm), Codes mit und ohne Wiederholung, Händeschütteln (Reihenfolge egal) und Siegerpodest (Reihenfolge zählt).

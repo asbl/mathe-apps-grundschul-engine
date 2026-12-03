@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Finde alle', 'Ordne und ergänze', 'Wie viele sind es?', 'Waffel oder Becher?', 'Wer findet mehr?'], 'Standard: 5 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Finde alle', 'Ordne und ergänze', 'Wie viele sind es?', 'Waffel oder Becher?', 'Wer findet mehr?', 'Große Anzahlen'], 'Standard: 6 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Kombinier-Fuchs'), 'Fuchs: Kombinier-Fuchs');
@@ -180,6 +180,27 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   await page.locator('.g3-again').click();
   eq([(await du()).found, (await du()).over], [0, false], 'neue Aufgabe');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erweiterung 1.1 (W-G3): große Anzahlen');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tz = await seek(page, '?embed=1&profil=S&modus=grosszahl&stufe=4', x => x.kind === 'produkt3' && x.solution <= 36);
+  await type(page, tz.data.wrong.sum);
+  eq(await errs(page), ['SUMME_STATT_PRODUKT'], 'addiert statt multipliziert');
+  await type(page, tz.data.wrong.two);
+  eq((await errs(page))[1], 'EBENE_VERGESSEN', 'eine Ebene vergessen');
+  await type(page, 1);
+  ok(await page.locator('.g3-tree').count() === 1, 'Hilfe: Baum mit drei Ebenen');
+  if (full) await shotAll(page, 'baum');
+  tz = await seek(page, '?embed=1&profil=S&modus=grosszahl&stufe=4', x => x.kind === 'hand');
+  await type(page, tz.data.other);
+  eq(await errs(page), ['REIHENFOLGE'], 'Händeschütteln: Reihenfolge doppelt gezählt');
+  await type(page, tz.solution);
+  ok((await bub()).startsWith('Richtig'), 'Händeschütteln ' + tz.solution);
+  tz = await seek(page, '?embed=1&profil=S&modus=grosszahl&stufe=4', x => x.kind === 'codeO');
+  await type(page, tz.data.other);
+  eq(await errs(page), ['WIEDERHOLUNG'], 'mit statt ohne Wiederholung');
+  await type(page, tz.solution);
+  ok((await bub()).startsWith('Richtig'), 'Codes ohne Wiederholung: ' + tz.solution);
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

@@ -29,3 +29,11 @@
   .g3-mat{ padding:.1rem; gap:.35rem; }
   .g3-pair{ gap:2rem; }
 }
+
+/* Erweiterung 1.1: große Anzahlen, Baum mit drei Ebenen */
+.g3-icon{ font-size:3.2rem; }
+.g3-treehost{ max-width:100%; overflow-x:auto; }
+.g3-tree{ max-width:100%; height:auto; }
+.g3-edge{ stroke:#64748b; stroke-width:1.5; }
+.g3-node{ fill:#1f2937; } .g3-node.d0{ fill:#e4572e; } .g3-node.d1{ fill:#2f7fd0; } .g3-node.d2{ fill:#4c9f50; }
+.g3-lvl{ font-size:14px; font-weight:700; fill:#374151; }

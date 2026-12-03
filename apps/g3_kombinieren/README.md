@@ -13,7 +13,7 @@ Datei: `dist/g3_kombinieren.html` · Klassen 2–3 · Komponenten: `combi` (neu)
 | 5 | `duell` Wer findet mehr? 👥 | abwechselnd eine neue Möglichkeit; Doppelte geben keinen Punkt | – | alle |
 | 6 | `forscher` Kombinier-Fuchs 🦊 | Begründe „ein neues T-Shirt kommt dazu“ · neue Anzahl · Finde alle fehlenden · rückwärts (Anzahl Hosen) · Türme zählen | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Kleidung und Türme mit wenigen Möglichkeiten · 2 Tabelle und Baum · 3 Reihenfolge und Rechnen.
+Stufen (`stufe=`): 1 Kleidung und Türme mit wenigen Möglichkeiten · 2 Tabelle und Baum · 3 Reihenfolge und Rechnen. · 4 große Anzahlen (neu, Kl. 4). Neu: `grosszahl` Produktregel mit drei Ebenen (Baumdiagramm als Hilfe), Zahlenschloss mit/ohne Wiederholung, Händeschütteln (ohne Reihenfolge) und Siegerpodest (mit Reihenfolge); neue Fehlercodes `EBENE_VERGESSEN`, `WIEDERHOLUNG`.
 Kontexte: Ankleidepuppe (T-Shirt × Hose, in Stufe 3 auch Mütze), Türme aus Farbwürfeln, Zahlen aus Ziffernkarten, Eis in Waffel und Becher.
 
 ## Kombinier-Baukasten (`LA.Combi`)

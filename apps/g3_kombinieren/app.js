@@ -196,5 +196,57 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { finde, ordne, wieviele, reihenfolge, duell: { free: duell }, forscher }, MAKE, POOL };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-G3): größere Anzahlen – Produktregel mit drei Ebenen (Baum), mit/ohne Reihenfolge, mit/ohne Wiederholung
+     ===================================================================================================== */
+  const NSV = 'http://www.w3.org/2000/svg';
+  const GZ = ['produkt3', 'code', 'hand', 'podest'];
+  /** Baumdiagramm mit drei Ebenen (nur für kleine Anzahlen gezeichnet) */
+  function treeSvg(sizes, names) {
+    const leaves = sizes.reduce((a, b) => a * b, 1), W = Math.max(320, leaves * 26), H = 210, svg = document.createElementNS(NSV, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('class', 'g3-tree'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('gz.baum', { calc: sizes.join(' · '), n: leaves }));
+    let s = '', level = [[W / 2, 14]];
+    sizes.forEach((n, d) => {
+      const next = [], y = 14 + (d + 1) * 60, count = level.length * n;
+      level.forEach(([x0, y0], i) => { for (let k = 0; k < n; k++) { const idx = i * n + k, x = (idx + 0.5) * W / count; s += `<line class="g3-edge" x1="${x0}" y1="${y0}" x2="${x}" y2="${y}"/><circle class="g3-node d${d}" cx="${x}" cy="${y}" r="6"/>`; next.push([x, y]); } });
+      s += `<text class="g3-lvl" x="4" y="${y - 10}">${LA.esc(names[d])}</text>`;
+      level = next;
+    });
+    svg.innerHTML = `<circle class="g3-node" cx="${W / 2}" cy="14" r="6"/>` + s;
+    return svg;
+  }
+  const grosszahl = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['produkt3', 'code', 'hand'] : GZ), meta = { ab: 'II', competence: 'zaehlen' };
+      if (kind === 'produkt3') {
+        const a = rng.int(2, lp === 'F' ? 3 : 5), b = rng.int(2, lp === 'F' ? 3 : 6), c = rng.int(2, 4), v = { a, b, c, s: a * b * c, ab: a * b, sum: a + b + c };
+        return { key: 'gz' + kind + a + b + c, kind, prompt: T('gz.p.produkt3', v), data: { sizes: [a, b, c], wrong: { sum: a + b + c, two: a * b }, vars: v }, answerType: 'number', solution: a * b * c, maxLen: 3,
+          hints: [hint(1, 'gz.h1.produkt3', v, {}), hint(2, 'gz.h2.produkt3', v, { tree: true })], meta };
+      }
+      if (kind === 'code') {
+        const rep = rng.chance(0.5), n = rep ? rng.pick([3, 4, 5]) : rng.pick([4, 5, 6]), k = 3, s = rep ? n ** k : n * (n - 1) * (n - 2), other = rep ? n * (n - 1) * (n - 2) : n ** k, v = { n, k, s, calc: rep ? n + ' · ' + n + ' · ' + n : n + ' · ' + (n - 1) + ' · ' + (n - 2), w: T(rep ? 'gz.mit' : 'gz.ohne') };
+        return { key: 'gz' + kind + rep + n, kind: kind + (rep ? 'M' : 'O'), prompt: T('gz.p.code', v), data: { rep, n, k, other, vars: v }, answerType: 'number', solution: s, maxLen: 3,
+          hints: [hint(1, rep ? 'gz.h1.code.mit' : 'gz.h1.code.ohne', v, {}), hint(2, 'gz.h2.code', v, {})], meta: { ab: 'III', competence: 'zaehlen' } };
+      }
+      const n = rng.int(4, kind === 'hand' ? 10 : 8), ord = kind === 'podest', s = ord ? n * (n - 1) : n * (n - 1) / 2, other = ord ? n * (n - 1) / 2 : n * (n - 1), v = { n, s, n1: n - 1, all: n * (n - 1) };
+      return { key: 'gz' + kind + n, kind, prompt: T('gz.p.' + kind, v), data: { n, ord, other, vars: v }, answerType: 'number', solution: s, maxLen: 3,
+        hints: [hint(1, 'gz.h1.' + kind, v, {}), hint(2, 'gz.h2.' + kind, v, {})], meta: { ab: 'III', competence: 'zaehlen' } };
+    },
+    check(task, ans) {
+      const a = Number(ans), d = task.data;
+      if (a === task.solution) return res(true);
+      if (task.kind === 'produkt3') return res(false, a === d.wrong.sum ? 'SUMME_STATT_PRODUKT' : a === d.wrong.two ? 'EBENE_VERGESSEN' : undefined);
+      if (task.kind.startsWith('code')) return res(false, a === d.other ? 'WIEDERHOLUNG' : undefined);
+      return res(false, a === d.other ? 'REIHENFOLGE' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => 'Große Anzahlen: ' + task.kind + ' = ' + task.solution,
+    praise: task => T('gz.ok.' + task.kind.replace(/[MO]$/, ''), task.data.vars),
+    variant: (task, rng, lp) => grosszahl.generate(task.level, lp, rng, task.kind.replace(/[MO]$/, '')),
+    render(stage, task, ctx) { mount(stage, ctx); cur.treeHost = h('div', { class: 'g3-treehost' }); cur.wrap.append(h('div', { class: 'g3-icon', 'aria-hidden': 'true', text: { produkt3: '👕👖🧢', code: '🔒', hand: '🤝', podest: '🥇🥈' }[task.kind.replace(/[MO]$/, '')] }), cur.treeHost); },
+    applyHint(hi, task) { if ((hi.action || {}).tree && task.data.sizes && task.solution <= 36) cur.treeHost.replaceChildren(treeSvg(task.data.sizes, [T('gz.e1'), T('gz.e2'), T('gz.e3')])); },
+    resultText: resultText('grosszahl')
+  };
+
+  LA.app = { modes: { finde, ordne, wieviele, reihenfolge, duell: { free: duell }, forscher, grosszahl }, MAKE, POOL };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

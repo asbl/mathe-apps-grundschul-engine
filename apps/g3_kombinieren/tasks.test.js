@@ -58,8 +58,17 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { finde: 'finden', ordne: 'finden', wieviele: 'zaehlen', reihenfolge: 'reihenfolge', forscher: 'forschen' };
-const LIMIT = { finde: 0.6, ordne: 0.6, wieviele: 0.6, reihenfolge: 0.55 };
+/* Erweiterung 1.1 (W-G3): große Anzahlen – alle Möglichkeiten durch Aufzählen bestätigt */
+VERIFY.grosszahl = (t) => {
+  const d = t.data, k = t.kind.replace(/[MO]$/, ''); let n = 0;
+  if (k === 'produkt3') { for (let a = 0; a < d.sizes[0]; a++) for (let b = 0; b < d.sizes[1]; b++) for (let c = 0; c < d.sizes[2]; c++) n++; assert.strictEqual(M.grosszahl.check(t, d.wrong.sum).errorCode, d.wrong.sum === t.solution ? undefined : 'SUMME_STATT_PRODUKT'); }
+  if (k === 'code') { for (let a = 1; a <= d.n; a++) for (let b = 1; b <= d.n; b++) for (let c = 1; c <= d.n; c++) if (d.rep || (a !== b && b !== c && a !== c)) n++; if (d.other !== n) assert.strictEqual(M.grosszahl.check(t, d.other).errorCode, 'WIEDERHOLUNG'); }
+  if (k === 'hand' || k === 'podest') { for (let i = 0; i < d.n; i++) for (let j = 0; j < d.n; j++) if (k === 'hand' ? i < j : i !== j) n++; assert.strictEqual(M.grosszahl.check(t, d.other).errorCode, 'REIHENFOLGE'); }
+  assert.strictEqual(t.solution, n, 'durch Aufzählen bestätigt');
+  return t.kind + (n % 3);
+};
+const COMP = { finde: 'finden', ordne: 'finden', wieviele: 'zaehlen', reihenfolge: 'reihenfolge', forscher: 'forschen', grosszahl: 'zaehlen' };
+const LIMIT = { grosszahl: 0.3, finde: 0.6, ordne: 0.6, wieviele: 0.6, reihenfolge: 0.55 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -120,7 +129,7 @@ test('Abnahme G3: Vollständigkeits- und Doppeltprüfung algorithmisch', () => {
   const perm = { look: 'zahl', type: 'folge', items: it(3), k: 3, rep: false, ordered: true }; assert.deepStrictEqual(CB.all(perm).map(c => c.join('')), ['abc', 'acb', 'bac', 'bca', 'cab', 'cba'], 'systematische Reihenfolge');
   assert.ok(!CB.valid(perm, ['a', 'a', 'b']) && !CB.valid(perm, ['a', 'b']) && !CB.valid(perm, ['a', 'b', 'x']) && CB.valid(perm, ['c', 'a', 'b']));
   const src = require('fs').readFileSync(require('path').join(__dirname, 'app.js'), 'utf8'); assert.ok(/CB\.count\(spec\)/.test(src) && /keysOf\(spec\)/.test(src) && !/solution:\s*\[\s*['"]/.test(src), 'Lösungen entstehen durch Aufzählen, nicht aus Listen im Quelltext');
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['SUMME_STATT_PRODUKT', 'REIHENFOLGE']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['SUMME_STATT_PRODUKT', 'REIHENFOLGE', 'EBENE_VERGESSEN', 'WIEDERHOLUNG']);
 });
 
 test('Abnahme G3: Gleichheit mit und ohne Reihenfolge', () => {
