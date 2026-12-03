@@ -1,0 +1,47 @@
+{
+  "id": "d5",
+  "file": "d5_gleich_werkstatt.html",
+  "title": "Gleich-Werkstatt",
+  "subtitle": "Das Gleichheitszeichen heißt „ist so viel wie“ – mit Waage, Gleichungen und Symbolrätseln",
+  "klassen": [1, 2, 3, 4],
+  "leitidee": "Muster und Strukturen",
+  "layout": "side",
+  "components": ["cover", "balance"],
+  "related": ["e5", "d1", "d2"],
+  "modes": [
+    {"id": "waage", "title": "Bring die Waage ins Gleichgewicht", "spoken": "Bring die Waage ins Gleichgewicht.", "phase": 1, "ab": "I", "levels": [1, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "waagegleichung", "title": "Waage und Gleichung", "spoken": "Welche Gleichung passt zur Waage?", "phase": 2, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stimmt", "title": "Stimmt das?", "phase": 4, "ab": "II", "levels": [2, 3, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "platzhalter", "title": "Platzhalter überall", "phase": 4, "ab": "II", "levels": [2, 3, 6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ketten", "title": "Gleich-Ketten", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "symbol", "title": "Symbolrätsel", "phase": 2, "ab": "III", "levels": [4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gewichte", "title": "Gleichungs-Waage mit Gewichten", "phase": 2, "ab": "II", "levels": [6], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "duell", "title": "Waagen-Duell", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "forscher", "title": "Gleich-Forscher", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Waage mit Plättchen bis 10", "zr": 10, "vorlesen": true, "klasse": 1},
+    {"id": 2, "title": "Gleichungen bis 10, Terme auf beiden Seiten", "zr": 10, "klasse": 1},
+    {"id": 3, "title": "Gleichungen bis 20", "zr": 20, "klasse": 2},
+    {"id": 4, "title": "Symbolrätsel mit einem Symbol", "zr": 30, "klasse": 2},
+    {"id": 5, "title": "Symbolrätsel mit zwei Symbolen", "zr": 20, "klasse": 3},
+    {"id": 6, "title": "Bis 1000, Gleichungs-Waagen mit Gewichten", "zr": 1000, "klasse": 4}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "GLEICH_ERGIBT": "liest „=“ als „ergibt“ (schreibt bei 3 + 5 = __ + 4 die Summe 8)",
+    "GLEICH_KETTE": "falsche Gleichheitskette (3 + 4 = 7 + 2 = 9)",
+    "WAAGE_SEITE": "legt auf die schwerere Seite",
+    "SYMBOL_FALSCH": "Symbolrätsel: Summe oder anderes Symbol statt des gesuchten Werts"
+  },
+  "competences": [
+    {"id": "waage", "title": "Gleichgewicht an der Balkenwaage herstellen", "modes": ["waage", "gewichte", "duell"],
+     "hefte": {"standard": ["FK1.gleich_waage S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
+    {"id": "gleichung", "title": "Das Gleichheitszeichen als „ist so viel wie“ verstehen", "modes": ["waagegleichung", "stimmt", "platzhalter", "ketten"],
+     "hefte": {"standard": ["FK1.gleich_waage S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
+    {"id": "symbol", "title": "Symbolrätsel lösen", "modes": ["symbol"],
+     "hefte": {"standard": ["FK2.groessen_sachsituationen S. ?", "FK4.knobel_fuechse S. ?"], "F": []}},
+    {"id": "forschen", "title": "Gleichungen untersuchen (Forscher)", "modes": ["forscher"],
+     "hefte": {"standard": ["FK4.knobel_fuechse S. ?"], "F": []}}
+  ]
+}

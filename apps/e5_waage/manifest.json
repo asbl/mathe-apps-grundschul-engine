@@ -7,7 +7,7 @@
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": ["cover", "balance"],
-  "related": ["e4", "e6", "e1"],
+  "related": ["e4", "e6", "e1", "d5"],
   "modes": [
     {"id": "schwerer", "title": "Schwerer oder leichter?", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "gleichgewicht", "title": "Ins Gleichgewicht bringen", "phase": 1, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
