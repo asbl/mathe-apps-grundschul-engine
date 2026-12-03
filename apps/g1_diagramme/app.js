@@ -235,5 +235,96 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher }, TOPICS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-G1): Diagramme kritisch lesen · große Werte mit Runden · Mittelwert („gerecht verteilen“)
+     ===================================================================================================== */
+  const NS = 'http://www.w3.org/2000/svg', F = n => LA.fmt(n);
+  /** Säulendiagramm als SVG. opts: { vals, names, base (Achsenstart), ticks (Beschriftungen, evtl. ungleichmäßig), pict (Bildsymbole, in beiden Richtungen skaliert) } */
+  function critSvg(o) {
+    const W = 380, H = 230, x0 = 58, y0 = 200, top = 20, n = o.vals.length, bw = 64, gap = (W - x0 - 20 - n * bw) / Math.max(1, n);
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H + 30}`); svg.setAttribute('width', W); svg.setAttribute('height', H + 30); svg.setAttribute('class', 'g1-crit'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', T('kr.aria', { list: o.names.map((nm, i) => nm + ' ' + F(o.vals[i])).join(', ') }));
+    let s = `<line class="g1-ax" x1="${x0}" y1="${top - 6}" x2="${x0}" y2="${y0}"/><line class="g1-ax" x1="${x0}" y1="${y0}" x2="${W - 10}" y2="${y0}"/>`;
+    // Höhe: bei ungleichen Schritten liegen die Beschriftungen in gleichen Abständen (wie im Fehlerdiagramm)
+    const ticks = o.ticks, ypos = v => { if (o.uneven) { let i = 0; while (i < ticks.length - 1 && ticks[i + 1] < v) i++; const a = ticks[i], b = ticks[Math.min(i + 1, ticks.length - 1)], t = b > a ? (v - a) / (b - a) : 0; return y0 - (i + t) * (y0 - top) / (ticks.length - 1); } return y0 - (v - o.base) / (ticks[ticks.length - 1] - o.base) * (y0 - top); };
+    for (const t of ticks) { const y = ypos(t); s += `<line class="g1-grid" x1="${x0}" y1="${y}" x2="${W - 10}" y2="${y}"/><text class="g1-tick" x="${x0 - 6}" y="${y}">${F(t)}</text>`; }
+    if (o.base > 0) s += `<path class="g1-cut" d="M${x0 - 8} ${y0 - 14} l16 -6 M${x0 - 8} ${y0 - 6} l16 -6"/>`;
+    o.vals.forEach((v, i) => {
+      const x = x0 + gap / 2 + i * (bw + gap), y = ypos(v);
+      if (o.pict) { const k = v / o.vals[0], sz = 46 * k; s += `<text class="g1-pict" x="${x + bw / 2}" y="${y0 - 4}" font-size="${sz}">${o.pict}</text>`; }
+      else s += `<rect class="g1-bar c${i}" x="${x}" y="${y}" width="${bw}" height="${y0 - y}"/>`;
+      s += `<text class="g1-name" x="${x + bw / 2}" y="${y0 + 22}">${LA.esc(o.names[i])}</text>`;
+    });
+    svg.innerHTML = s;
+    return svg;
+  }
+  const KR = ['abgeschnitten', 'ungleich', 'bild', 'fair'];
+  const NAMES2 = [['Klasse 4a', 'Klasse 4b'], ['Montag', 'Dienstag'], ['Firma A', 'Firma B'], ['Eis Vanille', 'Eis Schoko']];
+  const kritisch = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(KR), names = rng.pick(NAMES2);
+      let vals, base = 0, ticks, uneven = false, pict = null, claim, ok;
+      if (kind === 'abgeschnitten') { const a = 10 * rng.int(8, 12); vals = [a, a + 10 * rng.int(1, 2)]; base = a - 10 * rng.int(1, 2); ticks = [base, base + 10, base + 20, base + 30, base + 40].filter(t => t <= Math.max(...vals) + 10); claim = 'doppelt'; ok = false; }
+      else if (kind === 'ungleich') { vals = [rng.pick([20, 30, 40]), rng.pick([60, 80, 100])]; ticks = [0, 10, 20, 50, 100]; uneven = true; claim = 'fast'; ok = false; }
+      else if (kind === 'bild') { const a = rng.int(2, 5) * 10; vals = [a, 2 * a]; ticks = [0, a, 2 * a]; pict = rng.pick(['🍎', '🚲', '📚']); claim = 'vier'; ok = false; }
+      else { const a = rng.int(2, 5) * 10; vals = [a, 2 * a]; ticks = [0, a / 2, a, 3 * a / 2, 2 * a]; claim = 'doppelt'; ok = true; }
+      const v = { a: names[0], b: names[1], va: F(vals[0]), vb: F(vals[1]), f: (vals[1] / vals[0]).toString().replace('.', ','), base: F(base), claim: T('kr.claim.' + claim, { b: names[1], a: names[0] }) };
+      return { key: 'kr' + kind + vals.join('.') + names[0], kind, prompt: T('kr.p', v), data: { kind, vals, names, base, ticks, uneven, pict, ok, vars: v }, answerType: 'choice', solution: ok ? 'stimmt' : 'taeuscht',
+        choices: [{ value: 'stimmt', label: T('kr.stimmt') }, { value: 'taeuscht', label: T('kr.taeuscht') }], hints: [hint(1, 'kr.h1.' + kind, v, {}), hint(2, 'kr.h2.' + kind, v, {})], meta: { ab: kind === 'bild' ? 'III' : 'II', competence: 'kritisch' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, task.data.ok ? undefined : 'DIAGRAMM_TAEUSCHT')),
+    solve: task => task.solution,
+    label: task => 'Kritisch lesen: ' + task.kind,
+    praise: task => T('kr.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => kritisch.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.wrap.append(critSvg(d)); },
+    resultText: resultText('kritisch')
+  };
+
+  /** Große Werte runden (Stufe 4): Besucherzahlen ablesen und sinnvoll gerundet angeben */
+  const GROSS = [['zoo', 'Besucher im Zoo'], ['stadion', 'Zuschauer im Stadion'], ['buecherei', 'ausgeliehene Bücher'], ['fahrrad', 'gezählte Fahrräder']];
+  const grosswerte = {
+    generate(level, lp, rng) {
+      const [id, what] = rng.pick(GROSS), place = rng.pick(lp === 'F' ? [1000] : [1000, 1000, 10000]), x = rng.int(12000, 98000) + rng.int(0, 999), r = Math.round(x / place) * place;
+      if (r === x) return grosswerte.generate(level, lp, rng);
+      const down = Math.floor(x / place) * place, v = { x: F(x), r: F(r), p: F(place), w: what, d: F(down) };
+      return { key: 'gw' + id + x + ':' + place, kind: 'p' + place + (r > x ? 'u' : 'd'), prompt: T('gw.p', v), data: { x, place, r, down, vars: v }, answerType: 'number', solution: r, maxLen: 6,
+        hints: [hint(1, 'gw.h1', v, {}), hint(2, 'gw.h2', v, {})], meta: { ab: 'I', competence: 'lesen' } };
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === d.r ? res(true) : res(false, a === d.down && d.down !== d.r ? 'RUNDEN_ABGESCHNITTEN' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Runden ' + task.data.x + ' auf ' + task.data.place,
+    praise: task => T('gw.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'g1-big', text: task.data.vars.x }), h('p', { class: 'g1-unit', text: task.data.vars.w })); },
+    resultText: resultText('grosswerte')
+  };
+
+  /** Mittelwert informell: „Wenn alle gleich viel hätten …“ – gerecht verteilen */
+  const mittel = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const n = rng.int(3, lp === 'F' ? 3 : 5), m = rng.int(3, 9), vals = Array.from({ length: n }, () => m);
+        for (let k = 0; k < 6; k++) { const i = rng.int(0, n - 1), j = rng.int(0, n - 1), d = rng.int(1, 3); if (i !== j && vals[i] - d >= 1) { vals[i] -= d; vals[j] += d; } }
+        if (vals.every(x => x === m) || Math.max(...vals) > 12) continue;
+        const names = rng.shuffle(['Ida', 'Ben', 'Lina', 'Ali', 'Mia', 'Tom']).slice(0, n), v = { n, m, sum: vals.reduce((a, b) => a + b, 0), list: vals.join(' + ') };
+        return { key: 'mi' + vals.join('.'), kind: 'n' + n, prompt: T('mi.p', v), data: { vals, names, m, vars: v }, answerType: 'number', solution: m, maxLen: 2,
+          hints: [hint(1, 'mi.h1', v, {}), hint(2, 'mi.h2', v, { even: true })], meta: { ab: 'II', competence: 'mittel' } };
+      }
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === d.m ? res(true) : res(false, a === d.vars.sum ? 'MITTEL_SUMME' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Gerecht verteilen: ' + task.data.vals.join(', '),
+    praise: task => T('mi.ok', task.data.vars),
+    stacks(task, even) {
+      const d = task.data, box = h('div', { class: 'g1-stacks', role: 'img', 'aria-label': T(even ? 'mi.aria.gleich' : 'mi.aria', { list: d.names.map((nm, i) => nm + ' ' + (even ? d.m : d.vals[i])).join(', ') }) });
+      d.vals.forEach((v, i) => box.append(h('div', { class: 'g1-stack' }, h('div', { class: 'g1-col' }, Array.from({ length: even ? d.m : v }, () => h('i', { class: 'g1-block c' + (i % 4) }))), h('span', { class: 'g1-sname', text: d.names[i] }))));
+      return box;
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.stHost = h('div', {}, mittel.stacks(task, false)); cur.wrap.append(cur.stHost); },
+    applyHint(hi, task) { if ((hi.action || {}).even) cur.stHost.replaceChildren(mittel.stacks(task, true)); },
+    afterOk(task) { cur.stHost.replaceChildren(mittel.stacks(task, true)); },
+    resultText: resultText('mittel')
+  };
+
+  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher, kritisch, grosswerte, mittel }, TOPICS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

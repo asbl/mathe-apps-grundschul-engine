@@ -16,12 +16,15 @@
     {"id": "labor", "title": "Frei experimentieren", "phase": 1, "ab": "I", "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "rennen", "title": "Augensummen-Rennen", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "fair", "title": "Ist das Spiel fair?", "phase": 3, "ab": "III", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "anteil", "title": "Wahrscheinlichkeiten vergleichen", "phase": 2, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "galilei", "title": "Galileis Würfelrätsel", "ab": "III", "levels": [4], "profiles": ["Fuchs"]},
     {"id": "forscher", "title": "Zufalls-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Sicher, möglich, unmöglich", "zr": 20},
     {"id": 2, "title": "Wahrscheinlicher, Glücksrad, Versuche", "zr": 100},
-    {"id": 3, "title": "Faire Spiele und Augensummen", "zr": 100}
+    {"id": 3, "title": "Faire Spiele und Augensummen", "zr": 100},
+    {"id": 4, "title": "Anteile und Würfelrätsel", "zr": 100, "klasse": 4}
   ],
   "handbuchBild": {"labor": {"klicks": ["button:has-text(\"100 mal\")"]}},
   "settings": {},
@@ -31,13 +34,15 @@
     "ANZAHL_STATT_ANTEIL": "nur die Anzahl verglichen, nicht den Anteil"
   },
   "competences": [
+    {"id": "anteil", "title": "Wahrscheinlichkeiten als Anteil ausdrücken und vergleichen", "modes": ["anteil"],
+     "hefte": {"standard": ["K4.zufall_und_kombinieren S. ?"], "F": ["K4.zufall_und_kombinieren S. ?"]}},
     {"id": "einschaetzen", "title": "Wahrscheinlichkeiten einschätzen (sicher, möglich, unmöglich)", "modes": ["sicher", "wahrscheinlicher"],
      "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "versuche", "title": "Zufallsversuche durchführen und auswerten", "modes": ["bauen", "vermuten", "labor", "rennen"],
      "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "fair", "title": "Fairness von Spielen beurteilen", "modes": ["fair"],
      "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
-    {"id": "forschen", "title": "Augensummen und faire Spiele (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
+    {"id": "forschen", "title": "Augensummen und faire Spiele (Forscher)", "modes": ["forscher", "galilei"],
+     "hefte": {"standard": ["FK4.daten_zufall S. ?", "FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
   ]
 }

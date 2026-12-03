@@ -27,3 +27,9 @@ Ist das Spiel fair, oder hat ein Kind bessere Chancen? Es geht um Farben, Würfe
 
 ## Übung: forscher
 Zufalls-Fuchs: Ein faires Würfelspiel erfinden. Alle Würfelpaare zu einer Summe finden. Begründen, warum die 7 öfter fällt als die 12. Möglichkeiten zählen (ein roter und ein blauer Würfel). Die Kinder zählen systematisch und begründen.
+
+## Übung: anteil
+Wahrscheinlichkeiten als Anteil ausdrücken („3 von 8“) und Glücksräder mit verschieden vielen Feldern vergleichen.
+
+## Übung: galilei
+Für Füchse: Galileis Würfelrätsel – vermuten, 1000-mal würfeln lassen, alle Möglichkeiten zählen.

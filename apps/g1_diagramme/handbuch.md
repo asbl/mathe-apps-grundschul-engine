@@ -24,3 +24,12 @@ Klassen-Umfrage: Ein Thema wird gewählt, jedes Kind stimmt ab. Strichliste und 
 
 ## Übung: forscher
 Diagramm-Fuchs: Warum sehen gleiche Daten mit verschiedenen Achsen anders aus? Welche Diagramme passen zur Tabelle? Welche Säule fehlt? Welche Sätze passen zum Diagramm? Die Kinder lesen kritisch und begründen.
+
+## Übung: kritisch
+Diagramme kritisch lesen (Kl. 4): abgeschnittene Achsen, ungleiche Skalenschritte und zu große Bildsymbole erzeugen einen falschen Eindruck. „Stimmt der Eindruck?“ – mit einem ehrlichen Diagramm zum Vergleich.
+
+## Übung: grosswerte
+Große Werte für ein Diagramm sinnvoll runden (Brücke zu A12).
+
+## Übung: mittel
+Mittelwert informell: Wenn alle gleich viel hätten – gerecht verteilen.

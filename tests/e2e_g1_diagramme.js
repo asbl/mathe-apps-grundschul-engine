@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zählen mit Strichliste', 'Strichliste – Diagramm', 'Diagramm lesen', 'Fehler im Diagramm finden', 'Skalierung wählen', 'Klassen-Umfrage'], 'Standard: 6 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zählen mit Strichliste', 'Strichliste – Diagramm', 'Diagramm lesen', 'Fehler im Diagramm finden', 'Skalierung wählen', 'Klassen-Umfrage', 'Diagramme kritisch lesen', 'Große Werte runden', 'Gerecht verteilen'], 'Standard: 9 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Diagramm-Fuchs'), 'Fuchs: Diagramm-Fuchs');
@@ -166,6 +166,27 @@ async function run(browser, name) {
   u = await uf();
   eq([u.topic, u.counts], ['Haustiere', [0, 0, 0, 0]], 'anderes Thema: neue Zählung');
   eq(await page.evaluate(() => Object.keys(localStorage).filter(k => /umfrage/i.test(k)).length), 0, 'nichts wird gespeichert');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erweiterung 1.1 (W-G1): kritisch lesen, große Werte, gerecht verteilen');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tk = await seek(page, '?embed=1&profil=S&modus=kritisch&stufe=4', x => x.kind === 'abgeschnitten');
+  ok(await page.locator('.g1-crit .g1-cut').count() === 1, 'abgeschnittene Achse markiert');
+  if (full) await shotAll(page, 'kritisch');
+  await choose(page, tk, 'stimmt');
+  eq(await errs(page), ['DIAGRAMM_TAEUSCHT'], 'vom Diagramm getäuscht');
+  await choose(page, tk, 'taeuscht');
+  ok((await bub()).startsWith('Richtig erkannt'), 'Täuschung erkannt');
+  tk = await seek(page, '?embed=1&profil=S&modus=kritisch&stufe=4', x => x.kind === 'bild');
+  await choose(page, tk, 'taeuscht');
+  ok((await bub()).startsWith('Richtig erkannt'), 'Bildsymbol mit falscher Größe');
+  tk = await seek(page, '?embed=1&profil=S&modus=grosswerte&stufe=4', () => true);
+  await type(page, tk.data.down === tk.data.r ? tk.solution : tk.data.down);
+  if (tk.data.down !== tk.data.r) { eq(await errs(page), ['RUNDEN_ABGESCHNITTEN'], 'abgeschnitten statt gerundet'); await type(page, tk.solution); }
+  ok((await bub()).startsWith('Richtig'), 'große Werte gerundet: ' + tk.solution);
+  tk = await seek(page, '?embed=1&profil=S&modus=mittel&stufe=4', () => true);
+  if (full) await shotAll(page, 'mittel');
+  await type(page, tk.solution);
+  ok((await bub()).startsWith('Richtig') && await page.locator('.g1-col').count() === tk.data.vals.length, 'gerecht verteilt: ' + tk.solution);
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

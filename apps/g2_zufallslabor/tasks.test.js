@@ -69,8 +69,23 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { sicher: 'einschaetzen', wahrscheinlicher: 'einschaetzen', bauen: 'versuche', vermuten: 'versuche', fair: 'fair', forscher: 'forschen' };
-const LIMIT = { sicher: 0.45, wahrscheinlicher: 0.6, bauen: 0.45, vermuten: 0.45, fair: 0.5 };
+/* Erweiterung 1.1 (W-G2): Anteile, Glücksräder, Galilei – unabhängig nachgezählt */
+VERIFY.anteil = (t) => {
+  const d = t.data;
+  if (t.kind === 'anteil') { assert.strictEqual(d.sectors.filter(x => x === d.X).length, d.k); assert.deepStrictEqual(t.solution, [d.k, d.sectors.length]); return 'a' + d.k + '/' + d.n; }
+  const p1 = d.w1.filter(x => x === d.w1.find(y => d.w1.filter(z => z === y).length === d.vars.k1)).length / d.w1.length, p2 = d.vars.k2 / d.vars.n2, q1 = d.vars.k1 / d.vars.n1;
+  void p1; assert.strictEqual(t.solution, Math.abs(q1 - p2) < 1e-12 ? 'gleich' : q1 > p2 ? 'A' : 'B');
+  if (d.more && d.more !== t.solution) assert.strictEqual(M.anteil.check(t, d.more).errorCode, 'ANZAHL_STATT_ANTEIL');
+  return 'v' + t.solution;
+};
+VERIFY.galilei = (t) => {
+  let n9 = 0, n10 = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) { if (a + b + c === 9) n9++; if (a + b + c === 10) n10++; }
+  assert.deepStrictEqual([n9, n10], [25, 27]);
+  if (t.kind === 'vermuten') assert.strictEqual(t.solution, '10'); else assert.strictEqual(t.solution, t.kind === 'zaehlen9' ? 25 : 27);
+  return t.kind;
+};
+const COMP = { sicher: 'einschaetzen', wahrscheinlicher: 'einschaetzen', bauen: 'versuche', vermuten: 'versuche', fair: 'fair', forscher: 'forschen', anteil: 'anteil', galilei: 'forschen' };
+const LIMIT = { anteil: 0.3, galilei: 0.4, sicher: 0.45, wahrscheinlicher: 0.6, bauen: 0.45, vermuten: 0.45, fair: 0.5 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {

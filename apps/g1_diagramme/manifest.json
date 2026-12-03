@@ -15,24 +15,35 @@
     {"id": "fehler", "title": "Fehler im Diagramm finden", "phase": 2, "ab": "II", "levels": [2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "skala", "title": "Skalierung wählen", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "umfrage", "title": "Klassen-Umfrage", "phase": 1, "ab": "I", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Diagramm-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Diagramm-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]},
+    {"id": "kritisch", "title": "Diagramme kritisch lesen", "phase": 2, "ab": "II", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "grosswerte", "title": "Große Werte runden", "phase": 4, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "mittel", "title": "Gerecht verteilen", "phase": 2, "ab": "II", "levels": [4], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Strichliste und Kästchendiagramm", "zr": 20},
     {"id": 2, "title": "Säulendiagramm mit 2er- und 5er-Schritten", "zr": 100},
-    {"id": 3, "title": "Skalen wählen, 10er-Schritte", "zr": 100}
+    {"id": 3, "title": "Skalen wählen, 10er-Schritte", "zr": 100},
+    {"id": 4, "title": "Große Werte, Runden, gerecht verteilen", "zr": 1000000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "EINS_DANEBEN": "um 1 verzählt oder eine Säule um einen Schritt daneben",
-    "SKALA_SCHRITT": "Schritte der Achse nicht beachtet (Linien gezählt statt die Zahlen an der Achse gelesen)"
+    "SKALA_SCHRITT": "Schritte der Achse nicht beachtet (Linien gezählt statt die Zahlen an der Achse gelesen)",
+    "DIAGRAMM_TAEUSCHT": "lässt sich von einem irreführenden Diagramm täuschen (Achse, Schritte, Bildgröße)",
+    "RUNDEN_ABGESCHNITTEN": "abgeschnitten statt gerundet",
+    "MITTEL_SUMME": "Summe statt gerechtem Anteil"
   },
   "competences": [
+    {"id": "kritisch", "title": "Diagramme kritisch lesen", "modes": ["kritisch"],
+     "hefte": {"standard": ["K4.runden_und_daten S. ?", "FK4.daten_zufall S. ?"], "F": ["K4.runden_und_daten S. ?"]}},
+    {"id": "mittel", "title": "Mittelwert informell: gerecht verteilen", "modes": ["mittel"],
+     "hefte": {"standard": ["K4.runden_und_daten S. ?"], "F": []}},
     {"id": "erfassen", "title": "Daten mit Strichliste erfassen (Fünferbündel)", "modes": ["zaehlen", "umfrage"],
      "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_und_kombinieren S. ?"], "F": ["K1.sachaufgaben_und_daten S. ?"]}},
     {"id": "darstellen", "title": "Daten in Tabelle und Diagramm darstellen", "modes": ["uebertragen", "skala"],
      "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
-    {"id": "lesen", "title": "Diagramme lesen und prüfen", "modes": ["lesen", "fehler"],
+    {"id": "lesen", "title": "Diagramme lesen und prüfen", "modes": ["lesen", "fehler", "grosswerte"],
      "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
     {"id": "forschen", "title": "Diagramme vergleichen und begründen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?"], "F": []}}

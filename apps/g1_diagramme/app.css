@@ -64,3 +64,21 @@
   .tool-box.g1-free{ flex-direction:column; flex-wrap:nowrap; align-items:center; }
   .g1-left, .g1-right{ flex:0 0 auto; width:100%; }
 }
+
+/* Erweiterung 1.1: Diagramme kritisch lesen, große Werte, gerecht verteilen */
+.g1-crit{ max-width:100%; height:auto; background:#fff; border-radius:.6rem; box-shadow:0 0 0 .1rem var(--line); }
+.g1-ax{ stroke:#1f2937; stroke-width:2; }
+.g1-grid{ stroke:#e5e7eb; stroke-width:1; }
+.g1-tick{ font-size:16px; text-anchor:end; dominant-baseline:middle; fill:#374151; }
+.g1-name{ font-size:16px; text-anchor:middle; fill:#111827; font-weight:700; }
+.g1-bar.c0{ fill:#3b82f6; } .g1-bar.c1{ fill:#f59e0b; }
+.g1-pict{ text-anchor:middle; }
+.g1-cut{ stroke:#b91c1c; stroke-width:3; fill:none; }
+.g1-big{ padding:.3rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 2.2rem); font-weight:700; }
+.g1-unit{ margin:0; font-size:max(20px, 1.1rem); }
+.g1-stacks{ display:flex; gap:1rem; align-items:flex-end; }
+.g1-stack{ display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.g1-col{ display:flex; flex-direction:column-reverse; gap:.12rem; }
+.g1-block{ display:block; width:2.2rem; height:1.1rem; border-radius:.2rem; }
+.g1-block.c0{ background:#3b82f6; } .g1-block.c1{ background:#f59e0b; } .g1-block.c2{ background:#10b981; } .g1-block.c3{ background:#ef4444; }
+.g1-sname{ font-weight:700; font-size:max(20px, 1rem); }

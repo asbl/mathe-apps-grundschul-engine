@@ -73,8 +73,21 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { zaehlen: 'erfassen', uebertragen: 'darstellen', lesen: 'lesen', fehler: 'lesen', skala: 'darstellen', forscher: 'forschen' };
-const LIMIT = { lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
+/* Erweiterung 1.1 (W-G1): kritisch lesen, Runden, gerecht verteilen */
+VERIFY.kritisch = (t) => {
+  const d = t.data, r = d.vals[1] / d.vals[0];
+  if (t.kind === 'abgeschnitten') { assert.ok(d.base > 0 && r < 1.5, 'Unterschied klein, Achse abgeschnitten'); }
+  if (t.kind === 'ungleich') { const steps = d.ticks.slice(1).map((x, i) => x - d.ticks[i]); assert.ok(new Set(steps).size > 1, 'ungleiche Schritte'); }
+  if (t.kind === 'bild') assert.strictEqual(r, 2);
+  if (t.kind === 'fair') { assert.strictEqual(d.base, 0); assert.strictEqual(r, 2); }
+  assert.strictEqual(t.solution, t.kind === 'fair' ? 'stimmt' : 'taeuscht');
+  if (t.kind !== 'fair') assert.strictEqual(M.kritisch.check(t, 'stimmt').errorCode, 'DIAGRAMM_TAEUSCHT');
+  return t.kind;
+};
+VERIFY.grosswerte = (t) => { const d = t.data; assert.strictEqual(d.r, Math.round(d.x / d.place) * d.place); assert.ok(d.x <= 1000000); if (d.down !== d.r) assert.strictEqual(M.grosswerte.check(t, d.down).errorCode, 'RUNDEN_ABGESCHNITTEN'); return t.kind + Math.floor(d.x / 10000) % 4; };
+VERIFY.mittel = (t) => { const d = t.data, sum = d.vals.reduce((a, b) => a + b, 0); assert.strictEqual(sum % d.vals.length, 0); assert.strictEqual(t.solution, sum / d.vals.length); return 'm' + t.solution; };
+const COMP = { zaehlen: 'erfassen', uebertragen: 'darstellen', lesen: 'lesen', fehler: 'lesen', skala: 'darstellen', forscher: 'forschen', kritisch: 'kritisch', grosswerte: 'lesen', mittel: 'mittel' };
+const LIMIT = { kritisch: 0.3, grosswerte: 0.36, mittel: 0.2, lesen: 0.6, skala: 0.4, uebertragen: 0.4, fehler: 0.4, zaehlen: 0.4 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -134,7 +147,7 @@ test('Abnahme G1: Skalen mit Schritten > 1 korrekt beschriftet; Fünferbündel',
   assert.deepStrictEqual([CH.bestStep(10, 10), CH.bestStep(11, 10), CH.bestStep(20, 10), CH.bestStep(21, 10), CH.bestStep(50, 10), CH.bestStep(51, 10)], [1, 2, 2, 5, 5, 10]);
   for (let n = 0; n <= 40; n++) { const b = CH.bundles(n); assert.strictEqual(b.bundles * 5 + b.rest, n); assert.ok(b.rest >= 0 && b.rest < 5); }
   assert.deepStrictEqual([CH.bundles(4), CH.bundles(5), CH.bundles(13)], [{ bundles: 0, rest: 4 }, { bundles: 1, rest: 0 }, { bundles: 2, rest: 3 }]);
-  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['EINS_DANEBEN', 'SKALA_SCHRITT']);
+  assert.deepStrictEqual(Object.keys(manifest.errorCodes), ['EINS_DANEBEN', 'SKALA_SCHRITT', 'DIAGRAMM_TAEUSCHT', 'RUNDEN_ABGESCHNITTEN', 'MITTEL_SUMME']);
 });
 
 test('Abnahme G1: Gesamtsummen und Differenzen werden aus den Daten berechnet', () => {

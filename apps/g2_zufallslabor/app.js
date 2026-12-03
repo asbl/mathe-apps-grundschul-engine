@@ -291,5 +291,84 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { sicher, wahrscheinlicher, bauen, vermuten, labor: { free: labor }, rennen: { free: rennen }, fair, forscher }, ways, condOk, SETS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-G2): Wahrscheinlichkeiten als Anteil („3 von 8“), Glücksräder vergleichen · Galileis Würfelrätsel (Fuchs)
+     ===================================================================================================== */
+  const anteil = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['anteil', 'anteil', 'vergleich']), cols = rng.shuffle(C.ORDER.slice(0, 3)), X = cols[0];
+      if (kind === 'anteil') {
+        const n = rng.pick(lp === 'F' ? [4, 6] : [6, 8, 10]), k = rng.int(1, n - 1), sectors = rng.shuffle(Array.from({ length: n }, (_, i) => (i < k ? X : rng.pick(cols.slice(1))))), v = { k, n, f: C.COLORS[X][0], fa: C.COLORS[X][2], F: C.COLORS[X][0] };
+        return { key: 'an' + sectors.join(''), kind, prompt: T('an.p', v), data: { sectors, X, k, n, vars: v }, answerType: 'component', solution: [k, n],
+          hints: [hint(1, 'an.h1', v, {}), hint(2, 'an.h2', v, {})], meta: { ab: 'II', competence: 'anteil' } };
+      }
+      // zwei Glücksräder mit verschiedener Felderzahl: Anteil entscheidet, nicht die Anzahl
+      for (;;) {
+        const n1 = rng.pick([4, 6, 8]), n2 = rng.pick([6, 8, 10, 12]), k1 = rng.int(1, n1 - 1), k2 = rng.int(1, n2 - 1);
+        if (n1 === n2 || k1 * n2 === k2 * n1 && !rng.chance(0.25)) continue;
+        const sol = k1 * n2 > k2 * n1 ? 'A' : k1 * n2 < k2 * n1 ? 'B' : 'gleich', more = k1 > k2 ? 'A' : k2 > k1 ? 'B' : null;
+        if (more === sol && rng.chance(0.6)) continue;                        // oft die Falle: mehr Felder heißt nicht wahrscheinlicher
+        const mk = (n, k) => rng.shuffle(Array.from({ length: n }, (_, i) => (i < k ? X : cols[1])));
+        const v = { k1, n1, k2, n2, f: C.COLORS[X][0] };
+        return { key: 'av' + n1 + k1 + ':' + n2 + k2, kind, prompt: T('av.p', v), data: { w1: mk(n1, k1), w2: mk(n2, k2), sol, more, vars: v }, answerType: 'choice', solution: sol,
+          choices: ['A', 'B', 'gleich'].map(x => ({ value: x, label: T('av.' + x) })), hints: [hint(1, 'av.h1', v, {}), hint(2, 'av.h2', v, {})], meta: { ab: 'II', competence: 'anteil' } };
+      }
+    },
+    check(task, ans) {
+      if (task.kind === 'vergleich') return ans === task.solution ? res(true) : res(false, ans === task.data.more ? 'ANZAHL_STATT_ANTEIL' : undefined);
+      const a = ans || [], d = task.data; if (a[0] === d.k && a[1] === d.n) return res(true);
+      return res(false, a[0] === d.k && a[1] === d.n - d.k ? 'ANZAHL_STATT_ANTEIL' : undefined);
+    },
+    brief: (ans, task) => (task.kind === 'vergleich' ? String(ans) : (ans || []).join(' von ')),
+    solve: task => task.solution,
+    label: task => (task.kind === 'vergleich' ? 'Glücksräder vergleichen' : 'Anteil ' + task.data.k + ' von ' + task.data.n),
+    praise: task => T(task.kind === 'vergleich' ? 'av.ok.' + task.solution : 'an.ok', task.data.vars),
+    variant: (task, rng, lp) => anteil.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      if (task.kind === 'anteil') { device({ kind: 'wheel', sectors: d.sectors }, { size: 220, interactive: false }); cur.target = [h('span', { class: 'g2-slot' }), h('span', { class: 'g2-slot' })]; cur.wrap.append(h('p', { class: 'g2-frac' }, cur.target[0], h('span', { text: ' ' + T('an.von') + ' ' }), cur.target[1])); return; }
+      const row = h('div', { class: 'g2-row' }), a = h('figure', { class: 'g2-fig' }), b = h('figure', { class: 'g2-fig' }); row.append(a, b); cur.wrap.append(row);
+      device({ kind: 'wheel', sectors: d.w1 }, { size: 170, interactive: false }, a); a.append(h('figcaption', { text: 'A' }));
+      device({ kind: 'wheel', sectors: d.w2 }, { size: 170, interactive: false }, b); b.append(h('figcaption', { text: 'B' }));
+    },
+    input(entry, task, submit) {
+      if (task.kind !== 'anteil') return;
+      const tpl = [['_'], ['_']]; tpl.maxLen = 2;
+      const api = LA.inputs.slots(entry, 2, rows => submit(rows.map(r => r[0])), null, tpl), box = entry.querySelector('.slots'), slots = [...box.querySelectorAll('.slot')];
+      slots.forEach((sl, i) => cur.target[i].replaceChildren(sl)); box.hidden = true;
+      const sol = api.solution; api.solution = t => sol(t.solution.map(x => [x]));
+      api.mark = k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); };
+      return api;
+    },
+    resultText: resultText('anteil')
+  };
+
+  /** Galileis Würfelrätsel: Augensumme 9 oder 10 mit drei Würfeln? Vermuten – 1000-mal simulieren – alle Möglichkeiten zählen */
+  const count3 = s => { let n = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let c = 1; c <= 6; c++) if (a + b + c === s) n++; return n; };
+  const galilei = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['vermuten', 'zaehlen9', 'zaehlen10']), v = { n9: count3(9), n10: count3(10) };
+      if (kind === 'vermuten') return { key: 'ga' + kind, kind, prompt: T('ga.p.vermuten'), data: { vars: v }, answerType: 'choice', solution: '10', choices: ['9', '10', 'gleich'].map(x => ({ value: x, label: T('ga.c.' + x) })), hints: [hint(1, 'ga.h1.vermuten', v, { sim: true }), hint(2, 'ga.h2.vermuten', v, {})], meta: { ab: 'III', competence: 'forschen' } };
+      const s = kind === 'zaehlen9' ? 9 : 10;
+      return { key: 'ga' + kind, kind, prompt: T('ga.p.zaehlen', { s }), data: { s, vars: Object.assign({ s, n: count3(s) }, v) }, answerType: 'number', solution: count3(s), maxLen: 2, hints: [hint(1, 'ga.h1.zaehlen', { s }, {}), hint(2, 'ga.h2.zaehlen', Object.assign({ s, n: count3(s) }, v), {})], meta: { ab: 'III', competence: 'forschen' } };
+    },
+    check: (task, ans) => (task.kind === 'vermuten' ? (ans === '10' ? res(true) : res(false, ans === 'gleich' ? 'GLEICHVERTEILUNG' : undefined)) : Number(ans) === task.solution ? res(true) : res(false)),
+    solve: task => task.solution,
+    label: task => 'Galilei: ' + task.kind,
+    praise: task => T(task.kind === 'vermuten' ? 'ga.ok.vermuten' : 'ga.ok.zaehlen', task.data.vars),
+    variant: (task, rng, lp) => galilei.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      mount(stage, ctx);
+      const out = h('p', { class: 'g2-sim', 'aria-live': 'polite' }), btn = h('button', { type: 'button', class: 'btn g2-sim1000', text: T('ga.sim'), onclick: () => {
+        let a9 = 0, a10 = 0; for (let i = 0; i < 1000; i++) { const s = C.int(6) + C.int(6) + C.int(6) + 3; if (s === 9) a9++; if (s === 10) a10++; }
+        cur.simN = (cur.simN || 0) + 1; cur.sums = [(cur.sums || [0, 0])[0] + a9, (cur.sums || [0, 0])[1] + a10];
+        out.textContent = T('ga.simout', { n: cur.simN * 1000, a: cur.sums[0], b: cur.sums[1] }); LA.app.galilei = { runs: cur.simN, s9: cur.sums[0], s10: cur.sums[1] };
+      } });
+      cur.wrap.append(h('div', { class: 'g2-dice3', 'aria-hidden': 'true', text: '🎲 🎲 🎲' }), btn, out);
+    },
+    applyHint(hi) { if ((hi.action || {}).sim) cur.wrap.querySelector('.g2-sim1000').click(); },
+    resultText: resultText('galilei')
+  };
+
+  LA.app = { modes: { sicher, wahrscheinlicher, bauen, vermuten, labor: { free: labor }, rennen: { free: rennen }, fair, forscher, anteil, galilei }, ways, condOk, SETS, count3 };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

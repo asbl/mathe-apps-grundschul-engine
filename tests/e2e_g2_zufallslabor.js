@@ -35,7 +35,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Sicher – möglich – unmöglich', 'Was ist wahrscheinlicher?', 'Glücksrad bauen', 'Vermuten – Versuch – Vergleich', 'Frei experimentieren', 'Augensummen-Rennen', 'Ist das Spiel fair?'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Sicher – möglich – unmöglich', 'Was ist wahrscheinlicher?', 'Glücksrad bauen', 'Vermuten – Versuch – Vergleich', 'Frei experimentieren', 'Augensummen-Rennen', 'Ist das Spiel fair?', 'Wahrscheinlichkeiten vergleichen'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Zufalls-Fuchs'), 'Fuchs: Zufalls-Fuchs');
@@ -207,6 +207,30 @@ async function run(browser, name) {
     } else { await type(page, t.solution); ok((await bubble(page)).startsWith('Richtig.'), t.kind + ': ' + await bubble(page)); await confirm(page); }
   }
   eq([...kinds].sort(), ['begruende', 'erfinde', 'erfindesumme', 'summen', 'wieviele'], 'fünf Arten von Forscheraufgaben');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erweiterung 1.1 (W-G2): Anteile, Glücksräder vergleichen, Galilei');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let ta = await seek(page, '?embed=1&profil=S&modus=anteil&stufe=4', x => x.kind === 'anteil');
+  if (full) await shotAll(page, 'anteil');
+  await fill(page, [ta.data.k, ta.data.n - ta.data.k]);
+  eq(await errs(page), ['ANZAHL_STATT_ANTEIL'], 'k zu (n − k) statt k von n');
+  await fill(page, ta.solution);
+  ok((await bub()).startsWith('Richtig'), 'Anteil ' + ta.solution.join(' von '));
+  ta = await seek(page, '?embed=1&profil=S&modus=anteil&stufe=4', x => x.kind === 'vergleich' && x.data.more && x.data.more !== x.solution);
+  if (full) await shotAll(page, 'raeder');
+  await choose(page, ta, ta.data.more);
+  eq(await errs(page), ['ANZAHL_STATT_ANTEIL'], 'mehr Felder für wahrscheinlicher gehalten');
+  await choose(page, ta, ta.solution);
+  ok((await bub()).startsWith('Richtig'), 'Anteile verglichen');
+  ta = await seek(page, '?embed=1&profil=Fuchs&modus=galilei&stufe=4', x => x.kind === 'vermuten');
+  await page.locator('.g2-sim1000').click(); await page.locator('.g2-sim1000').click();
+  const gs = await page.evaluate(() => LA.app.galilei);
+  ok(gs.runs === 2 && gs.s9 > 100 && gs.s10 > 100, '2000-mal simuliert: 9 → ' + gs.s9 + ', 10 → ' + gs.s10);
+  if (full) await shotAll(page, 'galilei');
+  await choose(page, ta, 'gleich');
+  eq(await errs(page), ['GLEICHVERTEILUNG'], 'beide gleich oft vermutet');
+  await choose(page, ta, '10');
+  ok((await bub()).startsWith('Richtig'), 'die 10 kommt häufiger');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

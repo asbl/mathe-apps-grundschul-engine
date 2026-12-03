@@ -15,7 +15,7 @@ Datei: `dist/g2_zufallslabor.html` · Klassen 2–3 · Komponenten: `chance` (ne
 | 6 | `fair` Ist das Spiel fair? | Farben, Würfelereignisse, Augensummen: fair oder wer hat bessere Chancen? | 3 | alle |
 | 7 | `forscher` Zufalls-Fuchs 🦊 | faires Würfelspiel erfinden · faires Summenspiel erfinden · Finde alle Würfelpaare einer Summe · Begründe „Summe 7 so oft wie 12?“ · Möglichkeiten zählen | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Sicher, möglich, unmöglich · 2 Wahrscheinlicher, Glücksrad, Versuche · 3 Faire Spiele und Augensummen.
+Stufen (`stufe=`): 1 Sicher, möglich, unmöglich · 2 Wahrscheinlicher, Glücksrad, Versuche · 3 Faire Spiele und Augensummen. · 4 Anteile und Würfelrätsel (neu, Kl. 4). Neu: `anteil` Wahrscheinlichkeiten als Anteil („3 von 8“) und Glücksräder vergleichen (Falle: mehr Felder ≠ wahrscheinlicher), `galilei` Galileis Würfelrätsel für Füchse (Summe 9 oder 10 mit drei Würfeln: vermuten, 1000-mal simulieren, 25 gegen 27 Möglichkeiten zählen).
 
 ## Zufallsgeräte (`LA.Chance`)
 
