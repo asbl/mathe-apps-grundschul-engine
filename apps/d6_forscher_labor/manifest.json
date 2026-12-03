@@ -1,0 +1,42 @@
+{
+  "id": "d6",
+  "file": "d6_forscher_labor.html",
+  "title": "Forscher-Labor",
+  "subtitle": "Forscherseiten der Fuchs-Hefte: rechnen lassen, vermuten, prüfen, begründen",
+  "klassen": [2, 3, 4],
+  "leitidee": "Muster und Strukturen",
+  "layout": "full",
+  "components": ["cover", "reasons"],
+  "related": ["d3", "d1", "d4"],
+  "modes": [
+    {"id": "spiegel", "title": "Spiegelzahlen", "ab": "III", "free": true, "levels": [2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "kaprekar", "title": "Die Wunderzahl 495 / 6174", "ab": "III", "free": true, "levels": [2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "zauber", "title": "Zauberzahl 142 857", "ab": "III", "free": true, "levels": [3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "gauss", "title": "Der Trick von Gauß", "ab": "III", "free": true, "levels": [2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "folgen", "title": "Summen aufeinanderfolgender Zahlen", "ab": "III", "free": true, "levels": [1, 2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "hanoi", "title": "Türme von Hanoi", "ab": "III", "free": true, "levels": [1, 2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "rueckwaerts", "title": "Rückwärtsarbeiten", "ab": "II", "free": true, "levels": [1, 2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "logical", "title": "Logicals", "ab": "II", "free": true, "levels": [1, 2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "quadrate", "title": "Quadrate im Gitter", "ab": "III", "free": true, "levels": [2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"},
+    {"id": "invariante", "title": "Was bleibt gleich? (Invarianten)", "ab": "III", "free": true, "levels": [2, 3], "profiles": ["Fuchs"], "unlock": "fuerAlle"}
+  ],
+  "levels": [
+    {"id": 1, "title": "Stationen für Klasse 2", "zr": 100, "klasse": 2},
+    {"id": 2, "title": "Stationen für Klasse 3", "zr": 1000, "klasse": 3},
+    {"id": 3, "title": "Stationen für Klasse 4", "zr": 1000000, "klasse": 4}
+  ],
+  "vorschau": {"modus": "hanoi", "stufe": 3, "profil": "Fuchs"},
+  "settings": {"fuerAlle": false},
+  "settingsInfo": {"fuerAlle": {"label": "Forscher-Labor für alle Kinder freischalten (sonst nur Fuchs-Profil)"}},
+  "errorCodes": {},
+  "competences": [
+    {"id": "zahlen", "title": "Zahlenmuster erforschen (Spiegelzahlen, Wunderzahlen, Zauberzahl)", "modes": ["spiegel", "kaprekar", "zauber"],
+     "hefte": {"standard": ["FK3.zahlen_detektive S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": []}},
+    {"id": "summen", "title": "Summen und Treppen (Gauß, aufeinanderfolgende Zahlen)", "modes": ["gauss", "folgen"],
+     "hefte": {"standard": ["FK4.rechen_forscher_plus_minus S. ?"], "F": []}},
+    {"id": "strategien", "title": "Problemlösestrategien (Hanoi, Rückwärtsarbeiten, Logicals, Invarianten)", "modes": ["hanoi", "rueckwaerts", "logical", "invariante"],
+     "hefte": {"standard": ["FK4.knobel_fuechse S. ?"], "F": []}},
+    {"id": "geometrie", "title": "Quadrate im Gitter systematisch zählen", "modes": ["quadrate"],
+     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}}
+  ]
+}

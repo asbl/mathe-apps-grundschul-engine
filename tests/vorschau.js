@@ -24,14 +24,14 @@ const OUT = path.join(ROOT, 'dist', 'vorschau');
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    const url = 'file://' + path.join(ROOT, 'dist', m.file) + `?embed=1&profil=S&modus=${mode.id}&stufe=${level}&seed=${v.seed || 1}`;
+    const url = 'file://' + path.join(ROOT, 'dist', m.file) + `?embed=1&profil=${v.profil || 'S'}&modus=${mode.id}&stufe=${level}&seed=${v.seed || 1}`;      // profil: z. B. Fuchs für reine Fuchs-Apps (D6)
     await page.goto(url);
     if ((m.requiredSettings || []).length) {              // Pflichteinstellung der Lehrkraft (z. B. Verfahren in B6): für das Bild die erste Möglichkeit
       const set = {}; for (const k of m.requiredSettings) set[k] = (v.settings || {})[k] || m.settingsInfo[k].options[0][0];
       await page.evaluate(x => { Object.assign(LA.profiles.settings.app, x); LA.profiles.save(); }, set);
       await page.goto(url);
     }
-    await page.waitForSelector('.stage');
+    await page.waitForSelector('.stage, .free-box');      // freie Übungsformen haben keine Aufgabenbühne
     if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
     await page.waitForTimeout(700);
     const file = path.join(OUT, path.basename(m.file, '.html') + '.jpg');

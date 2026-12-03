@@ -193,7 +193,7 @@
     /** Modi, die ein Kind sehen darf (Lernprofil, Einstellungen der Lehrkraft, keine Zeitspiele im F-Profil). */
     modesFor(manifest, lp, settings) {
       return (manifest.modes || []).filter(m =>
-        (!m.profiles || m.profiles.includes(lp)) &&
+        (!m.profiles || m.profiles.includes(lp) || (m.unlock && settings.app && settings.app[m.unlock] === true)) &&      // unlock: Einstellung der Lehrkraft schaltet für alle frei (D6)
         !(settings.modesOff || []).includes(m.id) &&
         !(m.timed && (lp === 'F' || settings.timedModes === false)));
     },

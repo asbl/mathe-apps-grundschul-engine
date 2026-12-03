@@ -1,0 +1,67 @@
+/* D6 Forscher-Labor – Stationen */
+.d6-station{ display:flex; flex-direction:column; gap:.6rem; padding:.5rem; max-width:62rem; margin:0 auto; width:100%; }
+.d6-tabs{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.d6-tab{ min-height:3rem; }
+.d6-tab.is-on{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+.d6-q{ margin:0; }
+.d6-pane{ display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-start; }
+.d6-pane[hidden]{ display:none; }
+.d6-exp{ display:flex; flex-direction:column; gap:.6rem; align-items:center; flex:1 1 22rem; min-width:0; }
+.d6-tablewrap{ flex:1 1 18rem; max-height:22rem; overflow:auto; }
+.d6-table{ border-collapse:collapse; background:#fff; font-size:max(20px, 1rem); width:100%; }
+.d6-table th, .d6-table td{ padding:.25rem .5rem; border:.12rem solid #cbd5e1; text-align:center; }
+.d6-table th{ background:#f1f5f9; }
+.d6-table tr.is-new td{ background:#fef9c3; }
+.d6-count, .d6-note{ margin:0; color:var(--mute); font-size:max(20px, 1rem); flex-basis:100%; }
+.d6-input{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.d6-input .numpad{ max-width:20rem; }
+.d6-label{ font-weight:700; font-size:max(20px, 1.05rem); }
+.d6-result, .d6-riddle{ margin:0; font-size:max(20px, 1.3rem); font-weight:700; text-align:center; }
+.d6-stepper{ display:flex; align-items:center; gap:.4rem; }
+.d6-val{ min-width:2.6rem; text-align:center; font-size:max(20px, 1.5rem); font-weight:700; }
+.d6-chain{ display:flex; flex-wrap:wrap; gap:.3rem; justify-content:center; }
+.d6-bead{ padding:.2rem .5rem; border-radius:.5rem; background:#e0e7ff; font-weight:700; font-size:max(20px, 1.1rem); animation:d6in .4s calc(var(--d) * .25s) both; }
+.d6-bead.is-target{ background:#bbf7d0; }
+.d6-bead.is-zero{ background:#fecaca; }
+@keyframes d6in{ from{ opacity:0; transform:translateY(.4rem); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .d6-bead{ animation:none; } }
+.d6-circle{ position:relative; width:12rem; height:12rem; border-radius:50%; border:.16rem dashed #94a3b8; }
+.d6-digit{ position:absolute; left:50%; top:50%; width:2.6rem; height:2.6rem; margin:-1.3rem; display:grid; place-items:center; border-radius:50%; background:#fff; border:.14rem solid #334155; font-weight:700; font-size:1.4rem; transform:rotate(calc(var(--i) * 60deg)) translateY(-4.6rem) rotate(calc(var(--i) * -60deg)); }
+.d6-row{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; }
+.d6-stairs{ display:flex; align-items:flex-end; gap:.15rem; }
+.d6-stair{ display:flex; flex-direction:column-reverse; gap:.12rem; }
+.d6-chip{ display:block; width:.9rem; height:.9rem; border-radius:.15rem; background:#3b82f6; }
+.d6-chip.is-copy{ background:#f59e0b; }
+.d6-hanoi{ display:flex; gap:.6rem; }
+.d6-peg{ position:relative; width:9.5rem; min-height:11rem; display:flex; flex-direction:column-reverse; align-items:center; justify-content:flex-start; gap:.15rem; padding:.4rem .2rem; }
+.d6-peg.is-pick{ box-shadow:0 0 0 .22rem var(--accent-d); }
+.d6-rod{ position:absolute; left:50%; bottom:.4rem; width:.4rem; height:9rem; margin-left:-.2rem; background:#94a3b8; border-radius:.2rem; }
+.d6-disk{ position:relative; display:block; width:var(--w); height:1.2rem; border-radius:.6rem; background:#f59e0b; border:.12rem solid #92400e; }
+.d6-clues{ margin:0; padding-left:1.4rem; font-size:max(20px, 1.05rem); }
+.d6-logic{ border-collapse:collapse; }
+.d6-logic th{ padding:.2rem .5rem; font-size:max(20px, 1rem); }
+.d6-cell{ min-width:3.2rem; min-height:3.2rem; font-size:1.5rem; font-weight:700; }
+.d6-qgrid{ display:grid; grid-template-columns:repeat(var(--n), 1.8rem); grid-auto-rows:1.8rem; border:.14rem solid #334155; }
+.d6-q{ border:.06rem solid #cbd5e1; background:#fff; }
+.d6-q.is-hl{ background:#bfdbfe; }
+.d6-board{ display:flex; flex-wrap:wrap; gap:.4rem; justify-content:center; max-width:26rem; }
+.d6-num{ min-width:3.2rem; min-height:3.2rem; font-size:1.4rem; font-weight:700; }
+.d6-num.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .2rem var(--accent-d); }
+
+/* kompaktere Anordnung: Experiment links, Tabelle und Zähler rechts */
+.d6-pane{ flex-wrap:nowrap; }
+@media (max-width: 820px){ .d6-pane{ flex-wrap:wrap; } }
+.d6-side{ flex:1 1 16rem; display:flex; flex-direction:column; gap:.4rem; min-width:0; }
+.d6-tablewrap{ max-height:18rem; }
+.d6-input{ width:15.5rem; }
+.d6-input .numpad{ width:100%; max-width:none; }
+.d6-q{ border:0; background:transparent; padding:0; }
+.d6-peg{ width:8rem; min-height:10rem; }
+.d6-rod{ height:8rem; }
+.d6-exp{ flex:1 1 26rem; }
+.tool-box.d6-station{ justify-content:flex-start; align-items:stretch; gap:.4rem; padding:.5rem .8rem; }
+.d6-q{ font-size:max(20px, 1.2rem); line-height:1.35; }
+.d6-bead{ animation-name:d6fade; }
+@keyframes d6fade{ from{ opacity:0; } to{ opacity:1; } }
+@media (orientation: portrait){ .d6-input{ width:min(100%, 23rem); } }
+@media (orientation: portrait){ .d6-tablewrap{ max-height:8.5rem; } .d6-peg{ min-height:8.5rem; } .d6-rod{ height:7rem; } }
