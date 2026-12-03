@@ -60,7 +60,7 @@ async function playRound(frame) {
   const title = await page.inputValue('#titel');
   ok(/^B6 .+ – .+ \(ab Stufe 3\)$/.test(title), 'Titel vorbelegt: ' + title);
   await page.locator('#modes input[value="forscher"]').check();
-  eq(await page.$$eval('#profil option', os => os.map(o => o.value)), ['', 'Fuchs'], 'mit Forscher-Übung nur Fuchs als Lernweg');
+  eq(await page.$$eval('#profil option', os => os.map(o => o.value)), ['Fuchs'], 'mit Forscher-Übung nur Fuchs als Lernweg, kein „Kind wählt“');
   eq(await page.inputValue('#stufe'), '3', 'Stufe bleibt, wenn beide Übungen sie haben');
   await page.locator('#modes input[value="forscher"]').uncheck();
   await page.selectOption('#profil', 'S');
@@ -78,6 +78,13 @@ async function playRound(frame) {
   eq(await p2.title(), title, 'Fenstertitel aus der Vorgabe');
   eq(await p2.evaluate(() => LA.profiles.settings.app.verfahren), 'ergaenzen', 'Verfahren aus der Vorgabe');
   eq(await p2.evaluate(() => localStorage.getItem('ggs-lernapps:v1:b6:profiles')), null, 'normaler Speicherbereich der App unberührt');
+  const weiter = await p2.evaluate(() => { const l = LA.shell.levels('selbst').map(x => x.id).find(id => id > 3); if (l) { LA.shell.session.pdata.cur.selbst = l; LA.shell.save(); } return l; });
+  ok(weiter > 3, 'höhere Stufe verfügbar: ' + weiter);
+  await p2.reload();
+  await p2.waitForFunction(() => window.LA && LA.shell && (LA.shell.screen === 'profiles' || LA.shell.screen === 'round'));
+  if (await p2.evaluate(() => LA.shell.screen) === 'profiles') await p2.evaluate(() => LA.shell.selectProfile(LA.profiles.guest()));
+  await p2.waitForFunction(() => LA.shell.screen === 'round');
+  eq(await p2.evaluate(() => LA.shell.round.level), weiter, 'Startstufe der Vorgabe gilt nur beim ersten Mal – erreichte Stufe bleibt');
   await p2.goto("about:blank");      /* WebKit hängt beim Schließen einer App-Seite – Seite nur verlassen */
 
   console.log('• SCORM-Paket mit Moodle-Attrappe');

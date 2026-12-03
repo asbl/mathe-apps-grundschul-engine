@@ -11,7 +11,7 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 ## Apps starten und verteilen
 **Das Lernapp-Regal für Kinder:** Die Startseite zeigt den Kindern große Kacheln. Beim ersten Öffnen wählt das Kind seine Klasse; das Gerät merkt sich die Wahl, der Knopf „Klasse“ oben ändert sie. Der Lautsprecher auf jeder Kachel liest den Namen der App vor. In Klasse 1 liest schon das erste Tippen auf eine Kachel den Namen vor, erst das zweite Tippen startet die App. Ein Link wie `index.html#kinder=2` öffnet direkt die Apps der Klasse 2, zum Beispiel als QR-Code an der Tafel.
 
-**Über die Übersichtsseite für Lehrkräfte:** Oben rechts im Regal das Zahnrad „Lehrkräfte“ 3 Sekunden gedrückt halten und die Rechenaufgabe lösen. Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. Die Suche findet Stichwörter („Rechenrahmen“) und Heftnummern („K2-15“). Die Ansicht „Tabelle mit Heftbezug“ listet alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen. „Link und QR-Code“ erzeugt einen Link zu einer bestimmten Übung, Stufe und Rundenlänge, wahlweise eingebettet, gesperrt oder für Kinder, die noch nicht lesen – für Moodle, das interaktive Heft oder die Tafel. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter. Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.
+**Über die Übersichtsseite für Lehrkräfte:** Oben rechts im Regal das Zahnrad „Lehrkräfte“ 3 Sekunden gedrückt halten und die Rechenaufgabe lösen. Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. Die Suche findet Stichwörter („Rechenrahmen“) und Heftnummern („K2-15“). Die Ansicht „Tabelle mit Heftbezug“ listet alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen. „Link und QR-Code“ erzeugt einen Link zu einer bestimmten Übung, Stufe und Rundenlänge, wahlweise eingebettet, gesperrt oder für Kinder, die noch nicht lesen – für Moodle, das interaktive Heft oder die Tafel. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter (die ganze App; einzelne Übungen mit fester Einstellung erzeugt der Kursbaukasten, siehe „Kurse in Moodle und LearningView“). Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.
 
 **Auf Tablets:** Die HTML-Datei kann auf dem Tablet gespeichert und von dort geöffnet werden, oder die Apps werden direkt über die Übersichtsseite gestartet. Für die dauerhafte Nutzung mit Lernständen sollte immer dasselbe Gerät mit demselben Browser verwendet werden, weil die Daten im Browser gespeichert werden.
 
@@ -31,6 +31,22 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 - `klasse=1` bis `klasse=4` zeigt zuerst die Stufen dieser Klasse.
 
 **Mehr dazu:** Der Knopf mit den vier Kästchen oben in der Kopfzeile schlägt passende andere Apps vor. Die Links funktionieren, wenn alle Apps im selben Ordner liegen, also in der Online-Fassung und im heruntergeladenen Gesamtpaket.
+
+## Kurse in Moodle und LearningView
+**Der Kursbaukasten:** Auf der Übersichtsseite für Lehrkräfte führt der Knopf „Kursbaukasten: Übungen für Moodle“ zu einer eigenen Seite. Dort wird eine App gewählt, dann eine oder mehrere Übungen, auf Wunsch die Stufe („Stufe festhalten“ verhindert Auf- und Absteigen), der Lernweg, die Zahl der Aufgaben je Runde, der Nichtleser-Modus und die Einstellungen der App, zum Beispiel das Verfahren der Subtraktion. Diese Vorgabe steckt fest in der erzeugten Datei: Die Kinder können sie nicht ändern, auch nicht zu Hause. Der Kursbaukasten funktioniert nur über die Internet-Adresse der Apps, er erzeugt die Dateien im Browser und lädt nichts hoch.
+
+**Drei Ausgaben:**
+- „Moodle-Lernpaket (SCORM)“ für Moodle und andere Lernplattformen.
+- „HTML-Datei“ zum Verschicken oder Speichern auf dem Tablet.
+- „Link kopieren“, etwa für LearningView oder einen Wochenplan.
+
+„Ausprobieren“ öffnet die Übung so, wie die Kinder sie sehen.
+
+**In Moodle:** Im Kurs „Bearbeiten einschalten“, dann „Aktivität oder Material anlegen“ und **Lernpaket** wählen. Die ZIP-Datei hochladen; der Name kommt aus dem Paket. Bei der Bewertung „Höchste Bewertung“ oder „Letzter Versuch“ wählen. Auf Tablets ist die Darstellung „Neues Fenster“ oft angenehmer. Als Abschlussbedingung eignet sich „Status: abgeschlossen“. Wann ein Paket als abgeschlossen gilt, legt der Kursbaukasten fest: nach einer oder mehreren Runden. Die Punkte entsprechen dem Anteil der Aufgaben, die in der letzten Runde ohne Hilfe richtig waren. Moodle übernimmt den Vornamen des Kindes und speichert Stufen und Sterne, deshalb gilt der Lernstand in der Schule und zu Hause.
+
+**Ein Kurs mit mehreren Übungen:** Jede App wird ein eigenes Lernpaket. Für einen Kurs werden mehrere Pakete nacheinander angelegt, etwa „Ergänzen bis 1000“ und danach „Probe“. Für ein Förderkind kann ein eigenes Paket mit kleineren Schritten und fester Stufe entstehen.
+
+**In LearningView:** Den Link oder die HTML-Datei als Material in den Förderplan aufnehmen. Ob LearningView auch SCORM-Pakete annimmt, ist noch nicht geprüft – bitte in der Schule klären. Über Link oder HTML-Datei bleibt der Lernstand auf dem jeweiligen Gerät.
 
 ## So ist jede App aufgebaut
 Nach dem Start wählt das Kind sein Tier (sein Profil) oder tippt auf „Gast“. Ein Gast wählt danach, wie er üben möchte: Kleine Schritte, Standard oder Forscher. Auf der Startseite der App wählt das Kind eine Übung und eine Stufe und tippt auf „Los“. Eine Runde besteht aus mehreren Aufgaben, oben zeigen Punkte den Fortschritt. Am Ende gibt es eine kurze Rückmeldung und bis zu drei Sterne für den eigenen Fortschritt. Aufgaben, die nur mit Hilfe gelöst wurden, kommen am Ende der Runde noch einmal in veränderter Form.

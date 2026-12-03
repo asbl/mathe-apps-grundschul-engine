@@ -96,7 +96,8 @@
     $('stufeFest').disabled = $('stufe').value === '';
     if ($('stufeFest').disabled) $('stufeFest').checked = false;
     const lps = BK.commonProfiles(app, modi, appSettings());
-    fill($('profil'), [['', 'Kind wählt / wie im Profil']].concat(lps.map(p => [p, LPNAME[p]])), true);
+    const frei = !modi.length || lps.length === 3;    // sonst sähe ein Kind mit anderem Lernweg keine Übung
+    fill($('profil'), (frei ? [['', 'Kind wählt / wie im Profil']] : []).concat(lps.map(p => [p, LPNAME[p]])), true);
     const p = preset();
     if (!titleTouched) { const t = BK.title(app, p); $('titel').value = t; p.titel = t; }
     const probs = BK.problems(app, p);

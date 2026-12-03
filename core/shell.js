@@ -90,7 +90,8 @@
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
       if (!ls.length) return (LA.engine.levels(shell.manifest, modeId)[0] || { id: 1 }).id;
-      const want = shell.params.stufe != null && !s.levelChosen ? shell.params.stufe : s.pdata.cur[modeId];
+      const P = shell.params, weiter = P.preset && !P.stufeFest && s.pdata.cur[modeId] != null;   // Kursbaukasten: Startstufe nur beim ersten Mal
+      const want = P.stufe != null && !s.levelChosen && !weiter ? P.stufe : s.pdata.cur[modeId];
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {

@@ -98,6 +98,12 @@ node tests/e2e_regal.js [--webkit]   # Kinderansicht, Zugang, Tabelle, Heftsuche
 - Das Vorschaubild zeigt die erste Übungsform; im Manifest lässt es sich festlegen: `"vorschau": {"modus": "…", "stufe": 2, "seed": 3}`.
 - Per Doppelklick geöffnet (`file://`) öffnet der Browser die HTML-Datei, statt sie herunterzuladen; über eine Web-Adresse lädt er sie herunter.
 
+### Kursbaukasten (einzelne Übungen für Moodle, LearningView)
+`dist/baukasten.html` (aus `core/baukasten/`, gebaut mit `--index`/`--all`): Die Lehrkraft wählt eine App, Übungen, Stufe (optional festgehalten), Lernweg, Rundenlänge, Nichtleser-Modus, App-Einstellungen und die Rundenzahl bis „abgeschlossen“. Daraus entsteht im Browser eine **HTML-Datei**, ein **SCORM-1.2-Paket** (eigenes ZIP ohne Bibliothek, `core/baukasten/lib.js`) oder ein **Link**. Die Seite holt dazu die fertige App-Datei per `fetch` von derselben Adresse, funktioniert also nur online. Verlinkt ist sie nur aus der Lehrkraftansicht (`?app=b6` wählt die App direkt).
+- **Vorgabe:** `{ v:1, app, modi?, stufe?, stufeFest?, profil?, runde?, nichtleser?, app_settings?, abschluss?, titel? }`, in der Datei als `var LA_PRESET = …` (direkt nach `LA_DATA`) oder als `?vorgabe=<base64url-JSON>`. `core/preset.js` prüft sie gegen das Manifest (Unbekanntes fällt weg) und überträgt sie auf URL-Parameter, `modesOff`, `settings.app` und Rundenlängen. Mit Vorgabe speichert die App unter `<app-id>~<key>`, die normale App auf dem Gerät bleibt unberührt. Im Lehrkraftbereich sind festgelegte Einstellungen gesperrt.
+- **SCORM:** Status `completed` nach `abschluss` Runden (sonst `incomplete`), Punkte wie bisher.
+- **Tests:** `node tests/preset.test.js`, `node tests/baukasten.test.js`, `node tests/e2e_baukasten.js [--webkit]` (lokaler Webserver, Downloads, Moodle-Attrappe mit `window.API`).
+
 ### Lehrerhandbuch
 
 Das Handbuch stellt jede App mit didaktischem Kern, Hinweisen für den Unterricht und allen Spielvarianten vor, jede Variante mit Bildschirmfoto und didaktischer Funktion. Es gibt drei Ausgaben aus denselben Texten:
