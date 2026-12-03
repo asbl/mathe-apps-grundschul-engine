@@ -1,0 +1,49 @@
+{
+  "id": "e7",
+  "file": "e7_messbecher.html",
+  "title": "Messbecher",
+  "subtitle": "Hohlmaße: umschütten, ablesen, genau abfüllen, Liter und Milliliter",
+  "klassen": [3, 4],
+  "leitidee": "Größen und Messen",
+  "layout": "side",
+  "components": ["cover", "vessel"],
+  "related": ["e4", "e5", "e6"],
+  "modes": [
+    {"id": "vergleich", "title": "Mehr oder weniger?", "phase": 1, "ab": "I", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "ablesen", "title": "Messbecher ablesen", "phase": 2, "ab": "I", "levels": [2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "abfuellen", "title": "Genau abfüllen", "phase": 1, "ab": "I", "levels": [3, 4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umwandeln", "title": "Liter und Milliliter", "phase": 4, "ab": "I", "levels": [2, 3, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stuetz", "title": "Wie viel passt hinein?", "phase": 2, "ab": "II", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "sach", "title": "Sachaufgaben", "phase": 4, "ab": "II", "levels": [4, 5], "profiles": ["S", "Fuchs"]},
+    {"id": "duell", "title": "Schätz-Duell", "phase": 3, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umfuell", "title": "Umfüll-Rätsel", "ab": "III", "levels": [4], "profiles": ["Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Vergleichen ohne Einheit", "zr": 20},
+    {"id": 2, "title": "Ganze Liter", "zr": 20},
+    {"id": 3, "title": "Milliliter in 100er-Schritten", "zr": 1000},
+    {"id": 4, "title": "50er- und 10er-Schritte", "zr": 1000},
+    {"id": 5, "title": "Umwandeln mit Komma", "zr": 10000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "SKALA_HM": "Skalenschritt falsch gelesen",
+    "EINHEIT": "Einheit verwechselt (l und ml)",
+    "UMWANDLUNG_NULLEN": "beim Umwandeln Nullen falsch (1 l = 1000 ml)",
+    "FORM_STATT_INHALT": "hält das Gefäß mit dem höheren Wasserstand für das mit mehr Inhalt"
+  },
+  "competences": [
+    {"id": "vergleichen", "title": "Rauminhalte vergleichen (umschütten)", "modes": ["vergleich"],
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+    {"id": "ablesen", "title": "Messbecher ablesen und genau abfüllen", "modes": ["ablesen", "abfuellen", "duell"],
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+    {"id": "umwandeln", "title": "Liter und Milliliter umwandeln", "modes": ["umwandeln"],
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+    {"id": "stuetzpunkte", "title": "Stützpunktvorstellungen zu Hohlmaßen", "modes": ["stuetz"],
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": []}},
+    {"id": "sachrechnen", "title": "Sachaufgaben mit Hohlmaßen", "modes": ["sach"],
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": []}},
+    {"id": "forschen", "title": "Umfüll-Rätsel (Forscher)", "modes": ["umfuell"],
+     "hefte": {"standard": ["FK4.groessen_profis S. ?"], "F": []}}
+  ]
+}

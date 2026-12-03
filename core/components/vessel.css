@@ -1,0 +1,11 @@
+/* Gefäße (E7) */
+.vs-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.vs{ max-width:100%; height:auto; overflow:visible; }
+.vs-glass{ fill:rgba(230, 242, 250, .35); stroke:#3b4650; stroke-width:3; stroke-linejoin:round; }
+.vs-water{ opacity:.85; }
+.vs-level{ stroke:#1e5f99; stroke-width:2.5; }
+.vs-tick{ stroke:#2b333a; stroke-width:1.6; }
+.vs-tick.is-big{ stroke-width:2.4; }
+.vs-lab{ font-size:20px; font-weight:700; text-anchor:end; dominant-baseline:middle; fill:#2b333a; }
+.vs-unit{ font-size:20px; font-weight:700; text-anchor:middle; fill:#2b333a; }
+.vs-name{ font-size:max(20px, 1.2rem); font-weight:700; }
