@@ -97,7 +97,8 @@
       scorm.set('cmi.core.score.min', 0);
       scorm.set('cmi.core.score.max', 100);
       scorm.set('cmi.core.score.raw', Math.round(summary.pct * 100));
-      scorm.set('cmi.core.lesson_status', 'completed');
+      const need = (LA.preset && LA.preset.active && LA.preset.active.abschluss) || 1;           // Kursbaukasten: abgeschlossen nach n Runden
+      scorm.set('cmi.core.lesson_status', (pdata.rounds || 0) >= need ? 'completed' : 'incomplete');
       scorm.saveState(pdata, lp, manifest);
     },
     finish() {

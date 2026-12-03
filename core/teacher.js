@@ -206,7 +206,10 @@
       const num = (label, key, min, max) => h('label', { class: 't-num' }, label + ' ', h('input', { type: 'number', min, max, value: s[key],
         onchange: e => { s[key] = LA.clamp(parseInt(e.target.value, 10) || s[key], min, max); e.target.value = s[key]; save(); } }));
 
-      box.append(h('h3', { text: 'Runde' }), h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)));
+      const fixed = (kind, key) => LA.preset && LA.preset.fixed(kind, key);
+      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
+      if (LA.preset && LA.preset.active) box.append(h('p', { class: 't-note t-preset', text: 'Diese Datei wurde mit dem Kursbaukasten erstellt. Grau dargestellte Einstellungen sind festgelegt.' }));
+      box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
         check('Vorlesen anbieten (Knopf mit Lautsprecher)', () => s.speech, v => { s.speech = v; }),
         check('Im F-Profil jede Aufgabe automatisch vorlesen', () => s.autoSpeakF, v => { s.autoSpeakF = v; }),
@@ -221,7 +224,7 @@
         check('Übungen mit Zeit erlauben (im F-Profil immer aus)', () => s.timedModes, v => { s.timedModes = v; }),
         check('F-Profil: Aufstieg in die nächste Stufe nur nach Freigabe durch die Lehrkraft', () => s.fConfirmLevelUp, v => { s.fConfirmLevelUp = v; }),
         h('p', { class: 't-mute', text: 'Stufen je Kind sperren oder freigeben: Reiter „Kinder“.' }),
-        h('div', { class: 't-modes' }, (m.modes || []).map(mo => check(mo.title, () => !s.modesOff.includes(mo.id), v => { s.modesOff = s.modesOff.filter(x => x !== mo.id); if (!v) s.modesOff.push(mo.id); }))));
+        lockIf(h('div', { class: 't-modes' }, (m.modes || []).map(mo => check(mo.title, () => !s.modesOff.includes(mo.id), v => { s.modesOff = s.modesOff.filter(x => x !== mo.id); if (!v) s.modesOff.push(mo.id); }))), fixed('modes')));
 
       const info = m.settingsInfo || {};
       const keys = Object.keys(m.settings || {}).filter(k => info[k]);
@@ -229,11 +232,11 @@
         box.append(h('h3', { text: 'Einstellungen dieser App' }));
         for (const k of keys) {
           const i = info[k];
-          if (i.options) box.append(h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), teacher.select(i.options.map(o => [String(o[0]), o[1]]), String(s.app[k]), v => {
-            const o = i.options.find(x => String(x[0]) === v); s.app[k] = o ? o[0] : v; save(); }, i.label)));
-          else if (typeof m.settings[k] === 'boolean') box.append(check(i.label, () => s.app[k], v => { s.app[k] = v; }));
-          else if (typeof m.settings[k] === 'number') box.append(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
-            onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })));
+          if (i.options) box.append(lockIf(h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), teacher.select(i.options.map(o => [String(o[0]), o[1]]), String(s.app[k]), v => {
+            const o = i.options.find(x => String(x[0]) === v); s.app[k] = o ? o[0] : v; save(); }, i.label)), fixed('app', k)));
+          else if (typeof m.settings[k] === 'boolean') box.append(lockIf(check(i.label, () => s.app[k], v => { s.app[k] = v; }), fixed('app', k)));
+          else if (typeof m.settings[k] === 'number') box.append(lockIf(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
+            onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })), fixed('app', k)));
         }
       }
     },

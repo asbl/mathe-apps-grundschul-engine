@@ -4,7 +4,7 @@ const assert = require('assert');
 const path = require('path');
 const core = f => require(path.join(__dirname, '..', 'core', f));
 globalThis.LA_DATA = { manifest: {}, texts: require('../core/texts.json'), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'scorm.js', 'hefte.js'].forEach(core);
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'embed.js', 'preset.js', 'scorm.js', 'hefte.js'].forEach(core);
 const LA = globalThis.LA;
 let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };

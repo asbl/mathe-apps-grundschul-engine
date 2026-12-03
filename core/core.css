@@ -306,6 +306,8 @@ body.no-speech .speak{ display:none; }
 .t-levels label{ white-space:nowrap; padding:6px 0; }
 .t-ready{ font-size:16px; color:var(--hint-ink); font-weight:700; }
 .t-note,.t-mute{ color:var(--mute); font-size:16px; }
+.is-fixed{ opacity:.55; }
+.t-preset{ background:var(--hintbg); padding:8px 12px; border-radius:10px; color:inherit; }
 .t-privacy{ padding:10px 14px; border-left:6px solid var(--ok); background:var(--okbg); }
 .t-warn{ padding:10px 14px; border-left:6px solid var(--hint); background:var(--hintbg); color:#4d2c0a; }
 .t-add{ padding:12px; border-radius:10px; background:#f1f3f4; }

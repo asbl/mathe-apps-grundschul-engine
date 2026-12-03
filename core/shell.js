@@ -17,15 +17,17 @@
       const m = shell.manifest = LA.data.manifest;
       shell.app = LA.app || { modes: {} };
       shell.params = LA.embed.params;
-      LA.storage.init(m.id);
+      const preset = LA.preset.load(m, g.location ? g.location.search : '');      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
+      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id);       // eigener Speicherbereich, die normale App bleibt unberührt
       LA.profiles.load();
+      if (preset) { LA.preset.applySettings(LA.profiles.settings, preset, m); LA.preset.applyParams(shell.params, preset); }
       const s = LA.profiles.settings;
       LA.feedback.soundOn = !!s.sound;
       LA.speech.enabled = !!s.speech;
       LA.speech.init();
       LA.scorm.init();
 
-      document.title = m.title;
+      document.title = (preset && preset.titel) || m.title;
       const root = document.getElementById('app');
       shell.header = h('header', { class: 'top' });
       shell.main = h('main', { class: 'main', id: 'main' });
@@ -81,8 +83,9 @@
     },
     levels(modeId) {
       const locked = shell.session.profile.locked || [], P = shell.params;
+      if (P.stufeFest && LA.engine.levels(shell.manifest, modeId).some(l => l.id === P.stufe)) return LA.engine.levels(shell.manifest, modeId).filter(l => l.id === P.stufe);   // Kursbaukasten: Stufe festgehalten
       return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
-        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || (P.modus === modeId && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft gilt immer
+        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || ((P.modus === modeId || P.preset) && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft (oder eine Vorgabe) gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
@@ -564,6 +567,7 @@
       const advice = h('div', { class: 'advice' });
       const locked = shell.params.lock;
       const levelNo = id => LA.engine.levels(shell.manifest, r.modeId).findIndex(l => l.id === id) + 1;
+      if (shell.params.stufeFest) { adv.up = null; adv.down = null; }      // Kursbaukasten: Stufe festgehalten, keine Empfehlung
       if (!locked && adv.up != null) {
         advice.append(h('p', { text: t('result.up', { n: levelNo(adv.up) }) }),
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.up.yes', { n: levelNo(adv.up) }), onclick: () => shell.startRound(r.modeId, adv.up) }));
