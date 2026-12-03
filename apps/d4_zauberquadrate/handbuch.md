@@ -4,6 +4,8 @@ In einem Zauberquadrat ergeben alle Zeilen, Spalten und Diagonalen dieselbe Summ
 ## Unterricht
 Einsatz in Klasse 2 und 3, besonders für Forscher- und Knobelphasen. Im Profil „Kleine Schritte“ und im Standardprofil steht die Zauberzahl beim Vervollständigen dabei, im Forscherprofil muss sie selbst gefunden werden. Die Partnerspiele (Ziffern-Duell, Quadrat-Tausch) eignen sich für die Freiarbeit.
 
+Neu (Erweiterung 1.1): Zauberquadrate bis 10 000 und 1 000 000 aus Stufenzahlen für Klasse 4.
+
 ## Übung: fuellen
 Ein Zauberquadrat mit zwei bis fünf Lücken wird vervollständigt. Die Kinder rechnen und ergänzen; dabei prüfen sie jede Reihe.
 
@@ -27,3 +29,6 @@ Ein Partnerspiel mit Editor: Ein Zauberquadrat mit Lücken erfinden und weiterge
 
 ## Übung: forscher
 Zauber-Fuchs: Warum steht die 5 in der Mitte? Wie viele dreistellige Zahlen lassen sich aus drei Karten legen? Alle Zauberquadrate aus 1 bis 9 finden. Die Zauberzahl für die Zahlen von a bis a + 8 bestimmen. Die Kinder finden alle Lösungen und begründen.
+
+## Übung: malkarten
+Ziffernkarten-Puzzle zur schriftlichen Multiplikation (Kl. 4): Aus vier Karten zwei zweistellige Zahlen legen, deren Produkt möglichst groß (oder klein) ist. Systematisch probieren und schriftlich nachrechnen.

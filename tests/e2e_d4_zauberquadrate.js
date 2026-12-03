@@ -32,7 +32,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zauberquadrat vervollständigen', 'Zauberquadrat aus 1 bis 9 legen', 'Was passiert, wenn …?', 'Größte und kleinste Zahl', 'Ziffernkarten-Ziele', 'Ziffern-Duell', 'Quadrat-Tausch'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zauberquadrat vervollständigen', 'Zauberquadrat aus 1 bis 9 legen', 'Was passiert, wenn …?', 'Größte und kleinste Zahl', 'Ziffernkarten-Ziele', 'Ziffern-Duell', 'Quadrat-Tausch', 'Größtes Produkt aus Ziffernkarten'], 'Standard: 8 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Zauber-Fuchs'), 'Fuchs: Zauber-Fuchs');
@@ -176,6 +176,25 @@ async function run(browser, name) {
   eq([s.phase, s.code], ['edit' === s.phase ? 'edit' : s.phase, s.code], 'Code verarbeitet');
   ok(['solve', 'done'].includes(s.phase) || (await say()) === 'Dieser Code passt zu keinem Zauberquadrat.', 'Code mit drei Zahlen: geladen oder als mehrdeutig abgelehnt (' + (await say()) + ')');
   if (full) await shotAll(page, 'tausch_code');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+  section('Erweiterung 1.1 (W-D4): Zauberquadrate bis 1 000 000, Ziffernkarten-Produkt');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tq = await seek(page, '?embed=1&profil=S&modus=fuellen&stufe=4', () => true);
+  ok(tq.data.q.every(x => x % 10000 === 0) && (await page.locator('.d4-cell.is-big').count()) > 0, 'Stufenzahlen bis 1 000 000');
+  if (full) await shotAll(page, 'zauber_million');
+  await page.evaluate(() => LA.shell.onAnswer(LA.shell.mode.solve(LA.shell.task)));
+  ok((await page.evaluate(() => LA.shell.round.st.err)).length === 0 && (await bub()).length > 0, 'Zauberquadrat bis 1 000 000 gelöst');
+  tq = await seek(page, '?embed=1&profil=S&modus=malkarten&stufe=3', x => x.kind === 'gross');
+  const placeIt = async seq => { for (let i = 0; i < 4; i++) { await page.locator('.d4-card', { hasText: new RegExp('^' + seq[i] + '$') }).click(); await page.locator('.d4-mslot').nth(i).click(); } };
+  const worse = [tq.solution[2], tq.solution[3], tq.solution[0], tq.solution[1]].reverse();
+  await placeIt(worse);
+  if (full) await shotAll(page, 'malkarten');
+  await page.locator('.btn-go').click();
+  const e1 = await page.evaluate(() => LA.shell.round.st.err);
+  ok(e1.length === 1, 'schlechteres Produkt erkannt: ' + JSON.stringify(e1));
+  await placeIt(tq.solution);
+  await page.locator('.btn-go').click();
+  ok((await bub()).startsWith('Richtig'), 'größtes Produkt: ' + tq.data.best);
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

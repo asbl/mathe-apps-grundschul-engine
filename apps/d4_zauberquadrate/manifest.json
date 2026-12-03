@@ -9,27 +9,33 @@
   "components": ["cover"],
   "related": ["d2", "d3", "d1"],
   "modes": [
-    {"id": "fuellen", "title": "Zauberquadrat vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fuellen", "title": "Zauberquadrat vervollständigen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4], "profiles": ["F", "S", "Fuchs"]},
     {"id": "legen", "title": "Zauberquadrat aus 1 bis 9 legen", "phase": 4, "ab": "II", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wenn", "title": "Was passiert, wenn …?", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "groesste", "title": "Größte und kleinste Zahl", "phase": 4, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "ziel", "title": "Ziffernkarten-Ziele", "phase": 4, "ab": "II", "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Ziffern-Duell", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "tausch", "title": "Quadrat-Tausch", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "malkarten", "title": "Größtes Produkt aus Ziffernkarten", "phase": 2, "ab": "III", "levels": [3], "profiles": ["S", "Fuchs"]},
     {"id": "forscher", "title": "Zauber-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Zahlen bis 20, zwei Ziffernkarten", "zr": 100},
-    {"id": 2, "title": "Zahlen bis 100, drei Ziffernkarten", "zr": 1000}
+    {"id": 2, "title": "Zahlen bis 100, drei Ziffernkarten", "zr": 1000},
+    {"id": 3, "title": "Bis 10 000, Ziffernkarten · schriftlich multiplizieren", "zr": 10000, "klasse": 4},
+    {"id": 4, "title": "Bis 1 000 000", "zr": 1000000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "ZAUBER_SUMME": "Zeile, Spalte oder Diagonale hat nicht die Zauberzahl",
     "ZAUBER_DOPPELT": "eine Zahl doppelt verwendet oder eine Zahl fehlt",
     "STELLENWERT": "Ziffern nicht nach dem Stellenwert geordnet (größte Ziffer nicht an der größten Stelle)",
-    "NULL_VORN": "Null an die erste Stelle gesetzt"
+    "NULL_VORN": "Null an die erste Stelle gesetzt",
+    "PRODUKT_NICHT_BEST": "Ziffernkarten: nicht das größte bzw. kleinste Produkt"
   },
   "competences": [
+    {"id": "karten", "title": "Ziffernkarten-Puzzles zur schriftlichen Multiplikation", "modes": ["malkarten"],
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}},
     {"id": "zauber", "title": "Zauberquadrate füllen und prüfen", "modes": ["fuellen", "legen", "tausch"],
      "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
     {"id": "struktur", "title": "Zauberquadrate verändern (Was passiert, wenn …?)", "modes": ["wenn"],

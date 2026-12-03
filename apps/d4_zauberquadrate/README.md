@@ -15,7 +15,7 @@ Datei: `dist/d4_zauberquadrate.html` · Klassen 2–3 · Komponenten: `cover` (Q
 | 7 | `tausch` Quadrat-Tausch 👥 | Editor: Zauberquadrat mit Lücken erfinden, weitergeben (auch als Code), lösen | – | alle |
 | 8 | `forscher` Zauber-Fuchs 🦊 | Begründe die 5 in der Mitte · Anzahl dreistelliger Zahlen aus drei Karten · Finde alle Zauberquadrate · Zauberzahl für a bis a + 8 · Finde alle Eckzahlen | 2 | Fuchs |
 
-Stufen (`stufe=`): 1 Zahlen bis 20, zwei bis drei Ziffernkarten · 2 Zahlen bis 100, drei bis vier Ziffernkarten.
+Stufen (`stufe=`): 1 Zahlen bis 20, zwei bis drei Ziffernkarten · 2 Zahlen bis 100, drei bis vier Ziffernkarten. · 3 bis 10 000 und Ziffernkarten · schriftlich multiplizieren · 4 bis 1 000 000 (beide neu, Kl. 4; Zauberquadrate aus Stufenzahlen). Neu: `malkarten` Größtes (kleinstes) Produkt aus vier Ziffernkarten als ZE · ZE (Stufe 3, Fehlercode `PRODUKT_NICHT_BEST`).
 
 ## Abnahme D4 (aus der App-Karte)
 

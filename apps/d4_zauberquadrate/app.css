@@ -76,3 +76,11 @@ span.d4-card{ display:grid; place-items:center; border:.16rem solid var(--accent
   .d4-left{ flex:0 0 auto; width:100%; }
   .d4-host .d4-grid{ --d4-s:4.2rem; }
 }
+
+/* Erweiterung 1.1: große Zahlen, Ziffernkarten-Produkt */
+.d4-cell.is-big{ font-size:max(20px, 1.15rem); }
+.d4-mrow{ display:flex; align-items:center; gap:.4rem; }
+.d4-mslot{ min-width:3.6rem; min-height:4.2rem; font-size:2rem; font-weight:700; border-style:dashed; }
+.d4-times{ font-size:2.2rem; font-weight:700; margin:0 .4rem; }
+.d4-prod{ margin:0; min-height:2.2rem; font-size:max(20px, 1.6rem); font-weight:700; }
+.d4-card.is-used{ opacity:.45; }

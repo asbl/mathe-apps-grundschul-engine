@@ -27,15 +27,15 @@ function completions(given, max) {
 let CN = 0;
 const VERIFY = {
   fuellen(t, level, lp) {
-    const d = t.data; assert.ok(zauber(d.q)); assert.strictEqual(new Set(d.q).size, 9); for (const x of d.q) int(x, 1, level === 1 ? 20 : 100); assert.strictEqual(d.s, d.q[0] + d.q[1] + d.q[2]); assert.strictEqual(d.s, 3 * d.q[4], 'Zauberzahl = 3 · Mitte');
+    const d = t.data; assert.ok(zauber(d.q)); assert.strictEqual(new Set(d.q).size, 9); for (const x of d.q) int(x, 1, { 1: 20, 2: 100, 3: 10000, 4: 1000000 }[level]); if (level >= 3) assert.ok(d.q.every(x => x % (level === 3 ? 100 : 10000) === 0), 'Stufenzahlen'); assert.strictEqual(d.s, d.q[0] + d.q[1] + d.q[2]); assert.strictEqual(d.s, 3 * d.q[4], 'Zauberzahl = 3 · Mitte');
     assert.strictEqual(d.open.length, lp === 'F' ? d.open.length : lp === 'S' ? 4 : 5); int(d.open.length, 2, 5); assert.strictEqual(d.showSum, lp !== 'Fuchs');
     d.given.forEach((x, i) => assert.strictEqual(x, d.open.includes(i) ? null : d.q[i])); assert.deepStrictEqual(t.solution, d.open.map(i => d.q[i]));
     if (!d.showSum) assert.ok(A.LINES.some(l => l.every(i => d.given[i] != null)), 'ohne Zauberzahl steht eine volle Linie da');
     // genau eine Lösung (Stichprobe durch Probieren)
-    if (CN++ % 60 === 0) { const sols = completions(d.given, level === 1 ? 40 : 160); assert.ok(d.showSum ? [...sols].filter(s => { const q = s.split(',').map(Number); return q[0] + q[1] + q[2] === d.s; }).length === 1 : sols.size === 1, 'eindeutig lösbar'); }
+    if (level <= 2 && CN++ % 60 === 0) { const sols = completions(d.given, level === 1 ? 40 : 160); assert.ok(d.showSum ? [...sols].filter(s => { const q = s.split(',').map(Number); return q[0] + q[1] + q[2] === d.s; }).length === 1 : sols.size === 1, 'eindeutig lösbar'); }
     assert.ok(M.fuellen.check(t, t.solution.map(String)).ok); const w = t.solution.slice(); w[0] += 1; assert.strictEqual(M.fuellen.check(t, w).errorCode, 'ZAUBER_SUMME'); assert.ok(!M.fuellen.check(t, t.solution.map(() => '')).errorCode);
-    assert.ok(t.hints[0].text.includes('bis ' + d.s));
-    return 'k' + d.open.length + 'm' + d.q[4] % 4;
+    assert.ok(t.hints[0].text.includes('bis ' + (level >= 3 ? LA.fmt(d.s) : d.s)));
+    return 'k' + d.open.length + 'm' + (level >= 3 ? d.q[4] / (level === 3 ? 100 : 10000) : d.q[4]) % 4;
   },
   legen(t, level, lp) {
     const d = t.data; assert.ok(zauber(d.example)); assert.deepStrictEqual(d.example.slice().sort(), [1, 2, 3, 4, 5, 6, 7, 8, 9]); assert.strictEqual(d.example[4], 5);
@@ -82,8 +82,17 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { fuellen: 'zauber', legen: 'zauber', wenn: 'struktur', groesste: 'ziffern', ziel: 'ziffern', forscher: 'forschen' };
-const LIMIT = { legen: 0.3, ziel: 0.4, groesste: 0.4 };
+/* Erweiterung 1.1 (W-D4): Ziffernkarten-Produkt – bestes Produkt durch Probieren aller Anordnungen */
+VERIFY.malkarten = (t) => {
+  const ds = t.data.ds; let best = null;
+  for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (let c = 0; c < 4; c++) for (let e = 0; e < 4; e++) { if (new Set([a, b, c, e]).size < 4) continue; const p = (10 * ds[a] + ds[b]) * (10 * ds[c] + ds[e]); if (best == null || (t.kind === 'gross' ? p > best : p < best)) best = p; }
+  assert.strictEqual(t.data.best, best); const sol = t.solution; assert.strictEqual((10 * sol[0] + sol[1]) * (10 * sol[2] + sol[3]), best);
+  assert.strictEqual(M.malkarten.check(t, [sol[1], sol[0], sol[2], sol[3]]).errorCode, (10 * sol[1] + sol[0]) * (10 * sol[2] + sol[3]) === best ? undefined : 'PRODUKT_NICHT_BEST');
+  assert.ok(best <= 10000);
+  return t.kind + ds[3];
+};
+const COMP = { fuellen: 'zauber', legen: 'zauber', wenn: 'struktur', groesste: 'ziffern', ziel: 'ziffern', forscher: 'forschen', malkarten: 'karten' };
+const LIMIT = { legen: 0.3, ziel: 0.4, groesste: 0.4, malkarten: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -153,7 +162,7 @@ test('Editor: eindeutig, mehrdeutig, unmöglich – gegen das Durchprobieren; Co
     const code = A.encode(given); assert.ok(/^ZQ(-(\d+|x)){9}$/.test(code)); assert.deepStrictEqual(A.decode(code), given); assert.deepStrictEqual(A.decode(' ' + code.toLowerCase() + ' '), given);
   }
   assert.deepStrictEqual([A.judge([null, 9, null, null, 5, null, null, null, 8]), A.judge([null, null, null, null, 5, null, null, null, null]), A.judge([2, 7, 6, 9, 5, 1, 4, 3, 8]), A.judge([2, 7, 7, null, null, null, null, null, null]) === 'bad', A.decode('ZQ-x-9-x-x-5'), A.decode('RD-3-x-x-8-x-7')], ['ok', 'few', 'full', true, null, null]);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['ZAUBER_SUMME', 'ZAUBER_DOPPELT', 'STELLENWERT', 'NULL_VORN'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['ZAUBER_SUMME', 'ZAUBER_DOPPELT', 'STELLENWERT', 'NULL_VORN', 'PRODUKT_NICHT_BEST'].includes(c));
 });
 
 test('Forscher: fünf Aufgabenarten', () => {

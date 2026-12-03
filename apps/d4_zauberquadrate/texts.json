@@ -101,5 +101,13 @@
   "res.wenn.3": "Stark! Du weißt, wie sich die Zauberzahl ändert.",
   "res.groesste.3": "Stark! Du kennst den Wert der Stellen.",
   "res.ziel.3": "Stark! Du triffst die Zielzahl.",
-  "res.forscher.3": "Stark geforscht! Du kennst die Geheimnisse der Zauberquadrate."
+  "res.forscher.3": "Stark geforscht! Du kennst die Geheimnisse der Zauberquadrate.",
+  "mk.p.gross": "Lege mit den Karten {ds} zwei zweistellige Zahlen. Ihr Produkt soll so groß wie möglich sein.",
+  "mk.p.klein": "Lege mit den Karten {ds} zwei zweistellige Zahlen. Ihr Produkt soll so klein wie möglich sein.",
+  "mk.platz": "Platz {i}",
+  "mk.h1.gross": "Die größten Ziffern gehören an die Zehnerstellen. Probiere aus, wie du die anderen beiden verteilst – rechne schriftlich nach.",
+  "mk.h1.klein": "Die kleinsten Ziffern gehören an die Zehnerstellen. Probiere aus, wie du die anderen beiden verteilst.",
+  "mk.h2": "Das beste Produkt ist {p}.",
+  "mk.ok": "Richtig: {t} = {p}.",
+  "res.malkarten.3": "Stark! Du findest das beste Produkt."
 }

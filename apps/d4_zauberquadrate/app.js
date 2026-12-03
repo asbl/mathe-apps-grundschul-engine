@@ -56,6 +56,8 @@
   function decode(code) { const m = /^\s*ZQ((?:-(?:\d{1,3}|x)){9})\s*$/i.exec(String(code || '')); return m ? m[1].slice(1).split('-').map(p => (/^x$/i.test(p) ? null : Number(p))) : null; }
   /** Zauberquadrat einer Stufe mit verschiedenen Zahlen */
   function magic(level, lp, rng) {
+    // Stufe 3/4 (Erweiterung 1.1, W-D4): Zauberquadrat der Stufe 2 mal 100 bzw. 10 000 – Stufenzahlen, Kopfrechnen bleibt möglich
+    if (level >= 3) { const f = level === 3 ? 100 : 10000; return magic(2, lp, rng).map(x => x * f); }
     for (;;) {
       const c = level === 1 ? rng.int(5, 12) : rng.int(12, 50), a = rng.int(1, level === 1 ? 3 : 12), b = rng.int(1, level === 1 ? 4 : 20), q0 = square(c, a, b);
       if (new Set(q0).size < 9 || Math.min(...q0) < 1 || Math.max(...q0) > (level === 1 ? 20 : 100)) continue;
@@ -86,7 +88,7 @@
   /** 3×3-Quadrat. cell(i) liefert { text } | { el } und optional cls. small: kleine Anzeige */
   function grid(cell, small) {
     const box = h('div', { class: 'd4-grid' + (small ? ' d4-small' : ''), role: 'group', 'aria-label': 'Zauberquadrat' });
-    const cells = range(0, 8).map(i => { const c = cell(i) || {}, el = h('div', { class: 'd4-cell' + (c.cls ? ' ' + c.cls : '') }); if (c.el) el.append(c.el); else el.textContent = c.text == null ? '' : String(c.text); box.append(el); return el; });
+    const cells = range(0, 8).map(i => { const c = cell(i) || {}, el = h('div', { class: 'd4-cell' + (c.cls ? ' ' + c.cls : '') }); if (c.el) el.append(c.el); else el.textContent = c.text == null ? '' : typeof c.text === 'number' ? LA.fmt(c.text) : String(c.text); if (typeof c.text === 'number' && c.text >= 10000) el.classList.add('is-big'); box.append(el); return el; });
     box.cells = cells; return box;
   }
   /** Summenanzeige: Reihen rechts, Spalten unten, Diagonalen an den Ecken; gleich große Summen (alle acht) werden grün */
@@ -117,7 +119,7 @@
       for (;;) {
         const q = magic(level, lp, rng), open = rng.shuffle(range(0, 8)).slice(0, k).sort((x, y) => x - y), given = q.map((x, i) => (open.includes(i) ? null : x)), s = q[0] + q[1] + q[2];
         const d = deduce(given, showSum ? s : null); if (!d) continue;
-        const line = LINES.find(l => l.filter(i => given[i] == null).length === 1), v = { s, known: line.filter(i => given[i] != null).map(i => given[i]).join(' + ') };
+        const line = LINES.find(l => l.filter(i => given[i] == null).length === 1), fm = x => (level >= 3 ? LA.fmt(x) : x), v = { s: fm(s), known: line.filter(i => given[i] != null).map(i => fm(given[i])).join(' + ') };
         return { key: 'fu' + encode(given), prompt: T('fu.p'), data: { q, given, open, s, showSum, level, vars: v }, answerType: 'component', solution: open.map(i => q[i]), hints: [hint(1, 'fu.h1', v, {}), hint(2, 'fu.h2', v, { show: true })], meta: { ab: lp === 'F' ? 'I' : 'II', competence: 'zauber' } };
       }
     },
@@ -130,9 +132,9 @@
       const d = task.data;
       mount(stage, ctx);
       cur.targets = d.open.map(() => h('span', { class: 'd4-slot' }));
-      cur.wrap.append(d.showSum ? h('div', { class: 'd4-magic', text: T('magic', { s: d.s }) }) : '', grid(i => { const k = d.open.indexOf(i); return k >= 0 ? { el: cur.targets[k], cls: 'is-open' } : { text: d.given[i] }; }));
+      cur.wrap.append(d.showSum ? h('div', { class: 'd4-magic', text: T('magic', { s: LA.fmt(d.s) }) }) : '', grid(i => { const k = d.open.indexOf(i); return k >= 0 ? { el: cur.targets[k], cls: 'is-open' } : { text: d.given[i] }; }));
     },
-    input: (entry, task, submit) => cellInput(entry, task.data.open.length, submit, task.data.level === 2 ? 3 : 2, cur.targets, task.data.open.map(cellLabel)),
+    input: (entry, task, submit) => cellInput(entry, task.data.open.length, submit, { 2: 3, 3: 5, 4: 7 }[task.data.level] || 2, cur.targets, task.data.open.map(cellLabel)),
     resultText: resultText('fuellen')
   };
 
@@ -381,5 +383,48 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { fuellen, legen, wenn, groesste, ziel, duell: { free: duell }, tausch: { free: tausch }, forscher }, isMagic, sums, square, deduce, solve, judge, encode, decode, magic, extreme, best, perms, numOf, LINES };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-D4): Ziffernkarten-Puzzle für die schriftliche Multiplikation – größtes bzw. kleinstes Produkt ZE · ZE
+     ===================================================================================================== */
+  function bestProduct(ds, max) {
+    let b = null;
+    for (const p of perms(ds)) { if (p[0] === 0 || p[2] === 0) continue; const x = numOf(p.slice(0, 2)) * numOf(p.slice(2)); if (b == null || (max ? x > b : x < b)) b = x; }
+    return b;
+  }
+  const malkarten = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['gross', 'gross', 'klein']), ds = rng.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]).slice(0, 4).sort((x, y) => x - y), best = bestProduct(ds, kind === 'gross');
+      const v = { ds: ds.join(', '), p: LA.fmt(best) };
+      return { key: 'mk' + kind + ds.join(''), kind, prompt: T('mk.p.' + kind, v), data: { ds, best, vars: v }, answerType: 'component', solution: (() => { for (const p of perms(ds)) if (numOf(p.slice(0, 2)) * numOf(p.slice(2)) === best) return p; return null; })(),
+        hints: [hint(1, 'mk.h1.' + kind, v, {}), hint(2, 'mk.h2', v, {})], meta: { ab: 'III', competence: 'karten' } };
+    },
+    check(task, ans) {
+      const a = ans || []; if (a.length !== 4 || a.some(x => x == null) || new Set(a).size !== 4 || !a.every(x => task.data.ds.includes(x))) return res(false);
+      return numOf(a.slice(0, 2)) * numOf(a.slice(2)) === task.data.best ? res(true) : res(false, 'PRODUKT_NICHT_BEST');
+    },
+    brief: ans => ((ans || []).length === 4 ? numOf(ans.slice(0, 2)) + ' · ' + numOf(ans.slice(2)) : 'unvollständig'),
+    solve: task => task.solution.slice(),
+    label: task => (task.kind === 'gross' ? 'größtes' : 'kleinstes') + ' Produkt aus ' + task.data.ds.join(', '),
+    praise: task => T('mk.ok', Object.assign({ t: numOf(task.solution.slice(0, 2)) + ' · ' + numOf(task.solution.slice(2)) }, task.data.vars)),
+    variant: (task, rng, lp) => malkarten.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx); cur.pos = [null, null, null, null]; cur.selCard = null;
+      const slots = [0, 1, 2, 3].map(i => h('button', { type: 'button', class: 'btn d4-mslot', 'aria-label': T('mk.platz', { i: i + 1 }), onclick: () => { if (cur.locked) return; if (cur.selCard != null) { const k = cur.pos.indexOf(cur.selCard); if (k >= 0) cur.pos[k] = null; cur.pos[i] = cur.selCard; cur.selCard = null; } else cur.pos[i] = null; draw(); } }));
+      const cards = d.ds.map(x => h('button', { type: 'button', class: 'btn d4-card', 'aria-pressed': 'false', text: String(x), onclick: () => { if (cur.locked) return; cur.selCard = cur.selCard === x ? null : x; draw(); } }));
+      const out = h('p', { class: 'd4-prod', 'aria-live': 'polite' });
+      const draw = () => {
+        slots.forEach((b, i) => { b.textContent = cur.pos[i] == null ? '' : String(cur.pos[i]); });
+        cards.forEach((b, i) => { const x = d.ds[i]; b.setAttribute('aria-pressed', String(cur.selCard === x)); b.classList.toggle('is-sel', cur.selCard === x); b.classList.toggle('is-used', cur.pos.includes(x)); });
+        out.textContent = cur.pos.every(x => x != null) ? numOf(cur.pos.slice(0, 2)) + ' · ' + numOf(cur.pos.slice(2)) + ' = ' + LA.fmt(numOf(cur.pos.slice(0, 2)) * numOf(cur.pos.slice(2))) : '';
+        LA.app.karten = cur.pos.slice();
+      };
+      cur.wrap.append(h('div', { class: 'd4-mrow' }, slots[0], slots[1], h('span', { class: 'd4-times', text: '·' }), slots[2], slots[3]), out, h('div', { class: 'd4-cards' }, cards));
+      cur.drawMk = draw; draw();
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => cur.pos.slice()),
+    applyHint(hi) { void hi; },
+    resultText: resultText('malkarten')
+  };
+
+  LA.app = { modes: { fuellen, legen, wenn, groesste, ziel, duell: { free: duell }, tausch: { free: tausch }, forscher, malkarten }, bestProduct, isMagic, sums, square, deduce, solve, judge, encode, decode, magic, extreme, best, perms, numOf, LINES };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
