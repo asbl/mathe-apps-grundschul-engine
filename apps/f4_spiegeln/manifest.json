@@ -6,7 +6,7 @@
   "klassen": [1, 2, 3],
   "leitidee": "Raum und Form",
   "layout": "side",
-  "components": ["cover", "mirrorgrid"],
+  "components": ["cover", "mirrorgrid", "measure", "geodreieck"],
   "symbole": ["auto", "fisch", "ente", "hase", "schnecke", "hund", "pferd", "vogel", "giesskanne", "schuh", "becher", "schluessel", "igel", "maus"],
   "related": ["f3", "f6", "f5"],
   "modes": [
@@ -17,13 +17,17 @@
     {"id": "faltschnitt", "title": "Faltschnitt", "phase": 3, "ab": "II", "levels": [4, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Spiegel-Duell", "phase": 2, "ab": "II", "partner": true, "free": true, "levels": [1], "profiles": ["F", "S", "Fuchs"]},
     {"id": "bildspiegel", "title": "Spiegelbilder", "spoken": "Spiegelbilder. Welches Bild ist das Spiegelbild?", "phase": 2, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "drehen", "title": "Drehen um einen Punkt", "phase": 1, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "drehsym", "title": "Drehsymmetrie: Windrad", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schraeg", "title": "Spiegeln mit dem Geodreieck", "phase": 1, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Spiegel-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Senkrechte Achse", "zr": 20},
     {"id": 2, "title": "Waagerechte Achse, zwei Farben, ein Faltschnitt", "zr": 20},
     {"id": 3, "title": "Schräge Achse, zwei Achsen, doppelt gefaltet", "zr": 20},
-    {"id": 4, "title": "Spiegelbilder mit Bildern, eine Falte", "zr": 10, "order": -1, "vorlesen": true}
+    {"id": 4, "title": "Spiegelbilder mit Bildern, eine Falte", "zr": 10, "order": -1, "vorlesen": true},
+    {"id": 5, "title": "Drehen und schräge Achsen", "zr": 20, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
@@ -35,10 +39,14 @@
     "ACHSE_VERSCHOBEN": "Achse in der richtigen Richtung, aber an der falschen Stelle",
     "SPIEGELN_DREHEN": "verwechselt Spiegeln und Drehen",
     "FALTSCHNITT_KOPIERT": "Schnitt beim Aufklappen verschoben statt gespiegelt",
-    "FALTSCHNITT_EINE_LAGE": "Schnitt nur in einer Lage (Faltung nicht berücksichtigt)"
+    "FALTSCHNITT_EINE_LAGE": "Schnitt nur in einer Lage (Faltung nicht berücksichtigt)",
+    "DREHRICHTUNG": "in die Gegenrichtung gedreht (gegen den Uhrzeigersinn)",
+    "DREHWINKEL": "um einen anderen Winkel gedreht"
   },
   "competences": [
-    {"id": "spiegelbild", "title": "Spiegelbilder im Gitter erzeugen", "modes": ["zauber", "ergaenzen", "duell", "bildspiegel"],
+    {"id": "drehpunkt", "title": "Drehen um einen Punkt, Drehsymmetrie", "modes": ["drehen", "drehsym"],
+     "hefte": {"standard": ["K4.symmetrie_und_drehen S. ?"], "F": ["K4.symmetrie_und_drehen S. ?"]}},
+    {"id": "spiegelbild", "title": "Spiegelbilder im Gitter erzeugen", "modes": ["zauber", "ergaenzen", "duell", "bildspiegel", "schraeg"],
      "hefte": {"standard": ["K1.symmetrie_a S. ?", "K1.symmetrie_und_falten S. ?", "K2.symmetrie_und_spiegelbilder S. ?"], "F": ["K1.symmetrie_a S. ?", "K1.symmetrie_und_falten S. ?"]}},
     {"id": "achsen", "title": "Spiegelachsen erkennen und finden", "modes": ["symmetrisch"],
      "hefte": {"standard": ["K2.symmetrie_und_spiegelbilder S. ?", "K3.symmetrie_und_muster S. ?"], "F": ["K2.symmetrie_und_spiegelbilder S. ?"]}},

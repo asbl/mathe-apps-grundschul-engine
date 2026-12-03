@@ -433,5 +433,151 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-F4): Drehen um einen Punkt · Drehsymmetrie und Drehen/Spiegeln · Spiegeln an schrägen Achsen (Geodreieck)
+     ===================================================================================================== */
+  const SIZE = 8;
+  /** Figur im Viertel links oben, nicht selbst drehsymmetrisch und nicht spiegelsymmetrisch (sonst sähen Drehen und Spiegeln gleich aus) */
+  function quarterFig(rng, n, colors) {
+    for (let tries = 0; ; tries++) {
+      if (tries > 3000) throw new Error('keine unsymmetrische Figur mit ' + n + ' Kästchen');
+      const a = grow(rng, SIZE, SIZE, n, colors, (x, y) => x < SIZE / 2 && y < SIZE / 2), c = MG.crop(a);
+      if (MG.symmetric(c, 'v') || MG.symmetric(c, 'h') || (c.length === c[0].length && (MG.symmetric(c, 'd') || MG.symmetric(c, 'e')))) continue;
+      return a;
+    }
+  }
+  const union = (a, b) => a.map((r, y) => r.map((v, x) => v || b[y][x]));
+  const ANG = { 1: 90, 2: 180, 3: 270 };
+  const drehen = {
+    generate(level, lp, rng) {
+      const k = lp === 'F' ? rng.pick([1, 2]) : rng.pick([1, 2, 3]), given = quarterFig(rng, lp === 'F' ? 4 : rng.int(4, 6), [1]), image = MG.rotate(given, k), full = union(given, image);
+      const v = { w: T('dr.w.' + k) };
+      return { key: 'dr' + k + MG.key(given), kind: 'k' + k, prompt: T('dr.p', v), data: { k, given, image, full, vars: v }, answerType: 'component', solution: full,
+        hints: [hint(1, 'dr.h1.' + k, v, {}), hint(2, 'dr.h2', v, { show: true })], meta: { ab: 'II', competence: 'drehpunkt' } };
+    },
+    check(task, ans) {
+      const d = task.data, a = ans.cells;
+      if (MG.equal(a, d.full)) return res(true);
+      // gespiegelt statt gedreht (an der senkrechten oder waagerechten Mittellinie bzw. am Punkt in die falsche Richtung)
+      for (const t of ['v', 'h']) if (MG.equal(a, union(d.given, MG.mirror(d.given, t)))) return res(false, 'SPIEGELN_DREHEN');
+      for (const k of [1, 2, 3]) if (k !== d.k && MG.equal(a, union(d.given, MG.rotate(d.given, k)))) return res(false, k === 4 - d.k ? 'DREHRICHTUNG' : 'DREHWINKEL');
+      return res(false);
+    },
+    brief(ans, task) { const d = task.data; let good = 0, own = 0; ans.cells.forEach((r, y) => r.forEach((c, x) => { if (c && !d.given[y][x]) { own++; if (d.image[y][x]) good++; } })); return own + ' Kästchen gefärbt, ' + good + ' richtig'; },
+    solve: task => ({ cells: task.solution }),
+    label: task => 'Drehen ' + ANG[task.data.k] + '°: ' + MG.key(task.data.given),
+    praise: task => T('dr.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data, a = host(); mount(stage, ctx); cur.wrap.append(panel(null, a));
+      cur.m = grid(a, { cells: d.given, cols: SIZE, rows: SIZE, edit: 'q', colors: [1] });
+      cur.m.wrap.append(h('span', { class: 'f4-pivot', role: 'img', 'aria-label': T('dr.punkt') }));
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => ({ cells: cur.m.getValue().cells })),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.m.setInteractive(false); cur.m.setState({ cells: task.data.given }); cur.m.animateSolution([{ cells: union(task.data.given, MG.rotate(task.data.given, 1)) }].slice(0, task.data.k === 1 ? 0 : 1).concat([{ cells: task.data.full }])); } },
+    resultText: resultText('drehen')
+  };
+
+  /** Drehsymmetrie (Windrad) erkennen · gedreht oder gespiegelt? */
+  const DS = ['viertel', 'halb', 'keine'];
+  const drehsym = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['windrad', 'windrad', 'unterschied']);
+      if (kind === 'unterschied') {
+        for (;;) {
+          const base = MG.crop(quarterFig(rng, rng.int(4, 6), [1])), how = rng.pick(['gedreht', 'gespiegelt']), img = how === 'gedreht' ? MG.rotate(base, rng.pick([1, 2, 3])) : MG.mirror(base, rng.pick(['v', 'h']));
+          const rel = MG.relation(base, img); if (rel.turn && rel.flip) continue;           // eindeutig
+          const v = { r: T('ds.' + how) };
+          return { key: 'un' + how + MG.key(base) + MG.key(img), kind, prompt: T('ds.un.p'), data: { base, img, how, vars: v }, answerType: 'choice', solution: how,
+            choices: ['gedreht', 'gespiegelt'].map(x => ({ value: x, label: T('ds.' + x) })), hints: [hint(1, 'ds.un.h1', v, {}), hint(2, 'ds.un.h2.' + how, v, {})], meta: { ab: 'II', competence: 'drehpunkt' } };
+        }
+      }
+      for (;;) {
+        const want = rng.pick(DS), q = quarterFig(rng, rng.int(4, 6), [1]);      // einfarbig: Dreier-Figuren sind alle symmetrisch
+        let full;
+        if (want === 'viertel') full = [0, 1, 2, 3].reduce((acc, k) => union(acc, MG.rotate(q, k)), MG.empty(SIZE, SIZE));
+        else if (want === 'halb') full = union(q, MG.rotate(q, 2));
+        else full = union(q, MG.mirror(q, rng.pick(['v', 'h'])));                     // nur spiegelsymmetrisch – Falle für „drehsymmetrisch“
+        const sol = MG.equal(full, MG.rotate(full, 1)) ? 'viertel' : MG.equal(full, MG.rotate(full, 2)) ? 'halb' : 'keine';
+        if (sol !== want) continue;
+        const v = { r: T('ds.' + sol) };
+        return { key: 'ws' + MG.key(full), kind: sol, prompt: T('ds.p'), data: { full, mirror: ['v', 'h'].some(t => MG.symmetric(full, t)), vars: v }, answerType: 'choice', solution: sol,
+          choices: DS.map(x => ({ value: x, label: T('ds.' + x) })), hints: [hint(1, 'ds.h1', v, {}), hint(2, 'ds.h2.' + sol, v, { turn: true })], meta: { ab: 'II', competence: 'drehpunkt' } };
+      }
+    },
+    check(task, ans) {
+      if (ans === task.solution) return res(true);
+      return res(false, task.kind === 'unterschied' || (task.solution === 'keine' && task.data.mirror) ? 'SPIEGELN_DREHEN' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => (task.kind === 'unterschied' ? 'Gedreht oder gespiegelt: ' + task.solution : 'Drehsymmetrie: ' + task.solution),
+    praise: task => T(task.kind === 'unterschied' ? 'ds.un.ok' : 'ds.ok.' + task.solution, task.data.vars),
+    variant: (task, rng, lp) => drehsym.generate(task.level, lp, rng, task.kind === 'unterschied' ? 'unterschied' : 'windrad'),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      if (task.kind === 'unterschied') { const a = host(), b = host(); cur.wrap.append(panel(T('ds.vorher'), a), panel(T('ds.nachher'), b)); grid(a, { cells: d.base, edit: 'none', tools: false, palette: false }); grid(b, { cells: d.img, edit: 'none', tools: false, palette: false }); return; }
+      const a = host(); cur.wrap.classList.add('f4-view'); cur.wrap.append(panel(null, a)); cur.m = grid(a, { cells: d.full, edit: 'none', tools: false, palette: false });
+      cur.m.wrap.append(h('span', { class: 'f4-pivot', role: 'img', 'aria-label': T('dr.punkt') }));
+    },
+    applyHint(hi) { if ((hi.action || {}).turn && cur.m) { cur.m.wrap.classList.remove('f4-spin'); void cur.m.wrap.offsetWidth; cur.m.wrap.classList.add('f4-spin'); } },
+    resultText: resultText('drehsym')
+  };
+
+  /** Spiegeln an einer schrägen Achse mit dem Geodreieck: Spiegelpunkte A', B', C' setzen */
+  const MS = LA.Measure, GD = LA.Geodreieck;
+  const reflect = (p, s) => { const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, L2 = dx * dx + dy * dy, t = ((p.x - s.a.x) * dx + (p.y - s.a.y) * dy) / L2, f = { x: s.a.x + t * dx, y: s.a.y + t * dy }; return { x: 2 * f.x - p.x, y: 2 * f.y - p.y }; };
+  const NAMES = ['A', 'B', 'C', 'D'];
+  const schraeg = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const w = rng.pick(lp === 'F' ? [45, -45] : [45, -45, 30, 60, -30, -60]), c = { x: 75, y: 45 }, r = w * Math.PI / 180, axis = { a: { x: c.x - Math.cos(r) * 60, y: c.y - Math.sin(r) * 60 }, b: { x: c.x + Math.cos(r) * 60, y: c.y + Math.sin(r) * 60 }, given: true, noLen: true, name: 'a' };
+        const n = lp === 'F' ? 2 : 3, pts = [];
+        for (let i = 0; i < n; i++) pts.push({ x: 5 * rng.int(4, 26), y: 5 * rng.int(2, 16) });
+        const side = p => Math.sign((axis.b.x - axis.a.x) * (p.y - axis.a.y) - (axis.b.y - axis.a.y) * (p.x - axis.a.x));
+        if (!pts.every(p => side(p) === side(pts[0]) && MS.distToLine(p, axis) >= 8 && MS.distToLine(p, axis) <= 32)) continue;
+        const imgs = pts.map(p => reflect(p, axis));
+        if (!imgs.every(q => q.x > 6 && q.x < 144 && q.y > 6 && q.y < 84)) continue;
+        if (pts.some((p, i) => pts.some((q, j) => j > i && MS.dist(p, q) < 12))) continue;
+        const v = { n, w: Math.abs(w), names: NAMES.slice(0, n).map(x => x + "'").join(', ') };
+        return { key: 'sc' + w + pts.map(p => p.x + '.' + p.y).join('|'), kind: 'w' + Math.abs(w), prompt: T('sc.p', v), data: { w, axis, pts, imgs, grid45: Math.abs(w) === 45, vars: v }, answerType: 'component', solution: { points: imgs.map((q, i) => ({ x: q.x, y: q.y, name: NAMES[i] + "'" })) },
+          hints: [hint(1, 'sc.h1', v, {}), hint(2, 'sc.h2', v, { show: true })], meta: { ab: 'II', competence: 'spiegelbild' } };
+      }
+    },
+    check(task, ans) {
+      const d = task.data, got = ((ans && ans.points) || []).filter(p => !p.given), tol = 2.2;
+      if (got.length < d.imgs.length) return res(false);
+      const mine = got.slice(-d.imgs.length);
+      if (d.imgs.every((q, i) => MS.dist(q, mine[i]) <= tol)) return res(true);
+      // auf der Senkrechten, aber falscher Abstand · gleich weit, aber nicht senkrecht (verschoben)
+      const i = d.imgs.findIndex((q, k) => MS.dist(q, mine[k]) > tol), p = d.pts[i], m = mine[i], perpDist = MS.distToLine(m, { a: p, b: d.imgs[i] });
+      if (perpDist <= tol) return res(false, 'SPIEGEL_ABSTAND');
+      if (Math.abs(MS.distToLine(m, d.axis) - MS.distToLine(p, d.axis)) <= tol) return res(false, 'SPIEGEL_VERSCHOBEN');
+      return res(false);
+    },
+    brief: (ans, task) => ((ans && ans.points) || []).filter(p => !p.given).map(p => p.name + ' (' + Math.round(p.x) + '|' + Math.round(p.y) + ')').join(', ') || 'keine Punkte',
+    solve: task => ({ points: task.solution.points }),
+    label: task => 'Spiegeln an schräger Achse (' + task.data.w + '°)',
+    praise: () => T('sc.ok'),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const holder = h('div', { class: 'f4-sheet' }); cur.wrap.append(holder);
+      const sheet = new MS.Sheet(holder, { grid: 'karo', widthMm: 150, heightMm: 90, tool: 'point', snap: d.grid45, showLengths: false });
+      const base = { segments: [d.axis], points: d.pts.map((p, i) => ({ x: p.x, y: p.y, name: NAMES[i], given: true })) };
+      sheet.setValue(base);
+      let k = 0;
+      sheet.addPoint = function (p) { if (k >= d.pts.length) return null; const name = NAMES[k++] + "'"; this.commit(o => o.points.push({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, name })); return name; };
+      sheet.on('change', v => { k = v.points.filter(p => !p.given).length; });
+      // Antippen ohne Verschieben setzt auch auf dem Geodreieck einen Punkt (wie ein Bleistiftpunkt am Werkzeug)
+      const geo = new GD(sheet, { x: 75, y: 82, angle: 0, pencil: false, onTap: p => { const q = MS.snap(p, 'karo', sheet.o.snap), n = sheet.addPoint(q); if (n) sheet.live.textContent = 'Punkt ' + n; } });
+      cur.sheet = sheet; cur.geo = geo; cur.parts.push({ destroy: () => { geo.destroy(); sheet.destroy(); } });
+      cur.zone.append(h('div', { class: 'f4-tools' },
+        h('button', { type: 'button', class: 'btn f4-undo', text: T('sc.undo'), onclick: () => sheet.undo() }),
+        h('button', { type: 'button', class: 'btn f4-turn', text: T('sc.drehen'), onclick: () => geo.setPose({ angle: geo.pose.angle + 15 }) })));
+      LA.app.sheet = sheet;
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => cur.sheet.getValue(), () => { cur.sheet.setTool('none'); }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { const v = cur.sheet.getValue(); v.segments = v.segments.concat(task.data.pts.map((p, i) => ({ a: p, b: task.data.imgs[i], given: true, noLen: true }))); v.points = v.points.filter(p => p.given).concat(task.solution.points.map(p => Object.assign({ given: true }, p))); cur.sheet.setValue(v); } },
+    resultText: resultText('schraeg')
+  };
+
+  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel, drehen, drehsym, schraeg }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText, reflect, quarterFig };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

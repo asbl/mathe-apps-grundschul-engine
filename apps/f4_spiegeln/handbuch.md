@@ -27,3 +27,12 @@ Spiegelbilder mit Bildern für den Schulanfang: Neben einem Spiegel steht ein Bi
 
 ## Übung: forscher
 Spiegel-Fuchs: Eine Figur mit genau 1, 2 oder 4 Achsen färben. Welche Großbuchstaben haben eine waagerechte Achse? Was passiert beim Spiegeln an zwei Achsen? Warum ist eine Linie keine Achse? Die Kinder finden alle Lösungen und begründen.
+
+## Übung: drehen
+Drehen um einen Punkt (Kl. 4): Die Figur wird um den roten Punkt um 90°, 180° oder 270° im Uhrzeigersinn gedreht. Tipp: ein Transparentpapier auflegen und mit dem Finger auf dem Punkt drehen.
+
+## Übung: drehsym
+Drehsymmetrie: Passt ein Muster nach einer Drehung wieder auf sich selbst (Windrad)? Bewusst sind auch nur spiegelsymmetrische Muster dabei. Außerdem: Wurde gedreht oder gespiegelt?
+
+## Übung: schraeg
+Spiegeln an schrägen Achsen mit dem virtuellen Geodreieck: Mittellinie auf die Achse, Kante durch den Punkt, Abstand auf der anderen Seite abtragen. Danach mit dem echten Geodreieck im Heft.

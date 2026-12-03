@@ -74,3 +74,12 @@
 .f4-bs.is-a .sym-img{ transform:scaleX(-1); }
 .f4-bs.is-gedreht .sym-img{ transform:rotate(180deg); }
 .f4-bs.is-kopf .sym-img{ transform:scaleY(-1); }
+
+/* Erweiterung 1.1: Drehen, Drehsymmetrie, Spiegeln mit dem Geodreieck */
+.f4-pivot{ position:absolute; left:50%; top:50%; width:1.1rem; height:1.1rem; margin:-.55rem 0 0 -.55rem; border-radius:50%; background:#dc2626; box-shadow:0 0 0 .2rem #fff; pointer-events:none; z-index:2; }
+.f4-spin{ animation:f4spin 2.4s ease-in-out 1; }
+@keyframes f4spin{ 0%{ transform:rotate(0); } 40%{ transform:rotate(90deg); } 60%{ transform:rotate(90deg); } 100%{ transform:rotate(180deg); } }
+@media (prefers-reduced-motion: reduce){ .f4-spin{ animation:none; } }
+.f4-sheet{ display:flex; justify-content:center; }
+.f4-tools{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.f4-tools .btn{ min-height:3rem; }

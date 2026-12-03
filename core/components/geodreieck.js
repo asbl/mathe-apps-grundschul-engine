@@ -89,7 +89,7 @@
       if (part === 'kante' && this.o.pencil && this.pointers.size === 0) {
         this.pen = { id: e.pointerId, t0: Math.max(-HALF, Math.min(HALF, q.t)), t1: Math.max(-HALF, Math.min(HALF, q.t)) }; this.render(); return;
       }
-      this.pointers.set(e.pointerId, { p, start: p });
+      this.pointers.set(e.pointerId, { p, start: p, t: Date.now() });
       if (part === 'griff') { this.rot = { id: e.pointerId, a0: this.pose.angle, w0: Math.atan2(p.y - this.pose.y, p.x - this.pose.x) * 180 / Math.PI }; return; }
       this.gesture = this.snapshot();
     }
@@ -121,8 +121,11 @@
         if (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) >= 2) { const r1 = v => Math.round(v * 10) / 10; this.sheet.addSegment({ x: r1(a.x), y: r1(a.y) }, { x: r1(b.x), y: r1(b.y) }); this.emit('draw', this.sheet.getValue()); }
         this.render(); return;
       }
+      const was = this.pointers.get(e.pointerId);
       this.pointers.delete(e.pointerId);
       if (this.rot && this.rot.id === e.pointerId) this.rot = null;
+      // kurzes Antippen ohne Bewegung: an die Seite weitergeben (z. B. Punkt setzen), wenn gewünscht (Option onTap)
+      if (this.o.onTap && was && this.pointers.size === 0 && !this.rot && Math.hypot(was.p.x - was.start.x, was.p.y - was.start.y) < 1.2 && Date.now() - was.t < 600) { this.pose = this.gesture ? this.gesture.pose : this.pose; this.gesture = null; this.render(); this.o.onTap(was.start); return; }
       if (this.pointers.size === 0) {
         this.gesture = null;
         if (this.o.snap) { const s = Geodreieck.snapTo(this.pose, this.sheet.getValue().segments, this.o.tolMm, this.o.tolDeg); if (s) { this.pose = { x: s.x, y: s.y, angle: s.angle }; this.snapped = s.line; this.emit('snap', s.line); } else this.snapped = null; }

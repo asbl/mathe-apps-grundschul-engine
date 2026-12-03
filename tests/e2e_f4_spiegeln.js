@@ -41,7 +41,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Zauberspiegel', 'Spiegelbild ergänzen', 'Spiegelachse finden', 'Gespiegelt oder gedreht?', 'Faltschnitt', 'Spiegel-Duell', 'Spiegelbilder'], 'Standard: 7 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Zauberspiegel', 'Spiegelbild ergänzen', 'Spiegelachse finden', 'Gespiegelt oder gedreht?', 'Faltschnitt', 'Spiegel-Duell', 'Spiegelbilder', 'Drehen um einen Punkt', 'Drehsymmetrie: Windrad', 'Spiegeln mit dem Geodreieck'], 'Standard: 10 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Spiegel-Fuchs'), 'Fuchs: Spiegel-Fuchs');
@@ -212,6 +212,47 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   await page.locator('.f4-go').click();
   eq([(await du()).scores, (await du()).turn], [[0, 0], 0], 'Neues Spiel');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-F4): Drehen, Drehsymmetrie, Spiegeln mit dem Geodreieck');
+  const paintDreh = async g => { for (let y = 0; y < g.length; y++) for (let x = 0; x < g[0].length; x++) if (g[y][x] && !(x < 4 && y < 4)) await cellAt(page, x, y).click(); };
+  t = await seek(page, '?embed=1&profil=S&modus=drehen&stufe=5', x => x.data.k === 1);
+  eq(await page.locator('.f4-pivot').count(), 1, 'Drehpunkt in der Mitte');
+  if (full) await shotAll(page, 'drehen');
+  await paintDreh(await page.evaluate(k => { const d = LA.shell.task.data; return LA.MirrorGrid.rotate(d.given, 3); }));
+  await done(page);
+  eq(await errs(page), ['DREHRICHTUNG'], 'gegen den Uhrzeigersinn gedreht: DREHRICHTUNG');
+  t = await seek(page, '?embed=1&profil=S&modus=drehen&stufe=5', x => x.data.k === 2);
+  await paintDreh(t.data.image);
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig gedreht'), 'halbe Drehung gefärbt');
+  t = await seek(page, '?embed=1&profil=S&modus=drehsym&stufe=5', x => x.kind === 'keine');
+  if (full) await shotAll(page, 'drehsym');
+  await choose(page, t, 'halb');
+  eq(await errs(page), ['SPIEGELN_DREHEN'], 'spiegelsymmetrisch für drehsymmetrisch gehalten');
+  await choose(page, t, 'keine');
+  ok((await bubble(page)).includes('nicht drehsymmetrisch'), 'nicht drehsymmetrisch erkannt');
+  t = await seek(page, '?embed=1&profil=S&modus=drehsym&stufe=5', x => x.kind === 'viertel');
+  await choose(page, t, 'viertel');
+  ok((await bubble(page)).includes('Windrad'), 'Windrad erkannt');
+  t = await seek(page, '?embed=1&profil=S&modus=schraeg&stufe=5', x => x.data.grid45);
+  const scr4 = p => page.evaluate(p => { const r = LA.app.sheet.svg.getBoundingClientRect(), k = LA.app.sheet.px; return { x: r.left + p.x * k, y: r.top + p.y * k }; }, p);
+  // Geodreieck aus dem Weg, dann Spiegelpunkte setzen; der erste absichtlich zu weit
+  await page.evaluate(() => LA.Geodreieck.last.setPose({ x: 20, y: 300, angle: 0 }));
+  d = t.data; const far = { x: d.imgs[0].x + (d.imgs[0].x - d.pts[0].x) * 0.5, y: d.imgs[0].y + (d.imgs[0].y - d.pts[0].y) * 0.5 };
+  for (const q of [far].concat(d.imgs.slice(1))) { const c = await scr4(q); await page.mouse.click(c.x, c.y); }
+  if (full) await shotAll(page, 'schraeg');
+  await done(page);
+  eq(await errs(page), ['SPIEGEL_ABSTAND'], 'Spiegelpunkt zu weit: SPIEGEL_ABSTAND');
+  for (let i = 0; i < d.imgs.length; i++) await page.locator('.f4-undo').click();
+  // Punkt auch durch Antippen auf dem Geodreieck setzen (ohne es zu verschieben)
+  await page.evaluate(q => LA.Geodreieck.last.setPose({ x: q.x, y: q.y + 20, angle: 0 }), d.imgs[0]);
+  const pose0 = await page.evaluate(() => Object.assign({}, LA.Geodreieck.last.pose));
+  for (const q of d.imgs) { const c = await scr4(q); await page.mouse.click(c.x, c.y); }
+  const pose1 = await page.evaluate(() => Object.assign({}, LA.Geodreieck.last.pose));
+  eq([pose1.x, pose1.y], [pose0.x, pose0.y], 'Antippen auf dem Geodreieck verschiebt es nicht');
+  await done(page);
+  ok((await bubble(page)).startsWith('Richtig gespiegelt'), 'Spiegelpunkte an der schrägen Achse gesetzt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

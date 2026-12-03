@@ -15,7 +15,11 @@ Datei: `dist/f4_spiegeln.html` · Klassen 1–3 · Komponenten: `mirrorgrid` (ne
 | 8 | `bildspiegel` Spiegelbilder | Bild am Spiegel: Welches ist das Spiegelbild? (daneben unverändert, auf dem Kopf, an der falschen Achse); nur Bilder, die gespiegelt anders aussehen (Q3) | 4 | alle |
 | 7 | `forscher` Spiegel-Fuchs 🦊 | Figur mit genau 1, 2 oder 4 Achsen färben · Finde alle Großbuchstaben mit waagerechter/senkrechter Achse · Zahl der Spiegelachsen · Spiegeln an zwei Achsen · Begründe, warum die Linie keine Achse ist | 3 | Fuchs |
 
-Stufen (`stufe=`): 4 Spiegelbilder mit Bildern, eine Falte (W-F4 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 senkrechte Achse · 2 waagerechte Achse, zwei Farben, ein Faltschnitt · 3 schräge Achse, zwei Achsen, doppelt gefaltet.
+| 9 | `drehen` Drehen um einen Punkt | Figur im Viertel links oben um den Mittelpunkt drehen (90°, 180°, 270° im Uhrzeigersinn), Bild färben (Erweiterung 1.1, W-F4) | 5 | alle |
+| 10 | `drehsym` Drehsymmetrie: Windrad | drehsymmetrisch nach einer Viertel- oder halben Drehung oder nicht (Falle: nur spiegelsymmetrisch) · gedreht oder gespiegelt? | 5 | alle |
+| 11 | `schraeg` Spiegeln mit dem Geodreieck | Spiegelpunkte an einer schrägen Achse (45°, 30°, 60°) mit dem Geodreieck aus F7 setzen; Antippen auf dem Geodreieck setzt einen Punkt | 5 | alle |
+
+Stufen (`stufe=`): 4 Spiegelbilder mit Bildern, eine Falte (W-F4 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 senkrechte Achse · 2 waagerechte Achse, zwei Farben, ein Faltschnitt · 3 schräge Achse, zwei Achsen, doppelt gefaltet. · 5 Drehen und schräge Achsen (neu, Kl. 4).
 
 ## Kästchengitter (`LA.MirrorGrid`)
 
@@ -42,6 +46,8 @@ zuerst gespiegelt auf dem gefalteten Stück und öffnen sich nacheinander (erst 
   Faltlinien) und vergleicht; das Ergebnis hat zwei Achsen und viermal so viele Löcher. Der Browsertest prüft das Aufklappen.
 
 ## Diagnose
+
+- Neu (W-F4): `DREHRICHTUNG` (gegen den Uhrzeigersinn gedreht), `DREHWINKEL` (anderer Winkel); `SPIEGELN_DREHEN` auch beim Drehen (gespiegelt statt gedreht) und bei der Drehsymmetrie; `SPIEGEL_ABSTAND`/`SPIEGEL_VERSCHOBEN` auch beim Spiegeln mit dem Geodreieck.
 
 - `SPIEGEL_VERSCHOBEN` abgemalt statt gespiegelt · `SPIEGEL_ABSTAND` Spiegelbild im falschen Abstand · `SPIEGEL_FARBE` Farben vertauscht.
 - `ACHSE_FALSCH_JA` / `ACHSE_NICHT_ERKANNT` bei „Ist das eine Spiegelachse?“ · `ACHSE_VERSCHOBEN` Linie neben der Achse.

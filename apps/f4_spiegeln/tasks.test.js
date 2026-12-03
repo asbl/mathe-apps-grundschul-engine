@@ -5,7 +5,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', '..');
 const manifest = require('./manifest.json');
 globalThis.LA_DATA = { manifest, texts: Object.assign({}, require(path.join(root, 'core', 'texts.json')), require('./texts.json')), assets: { mascots: {}, icons: {} }, build: {} };
-['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/mirrorgrid.js'].forEach(f => require(path.join(root, 'core', f)));
+['base.js', 'rng.js', 'speech.js', 'storage.js', 'profiles.js', 'log.js', 'engine.js', 'components/cover.js', 'components/mirrorgrid.js', 'components/measure.js', 'components/geodreieck.js'].forEach(f => require(path.join(root, 'core', f)));
 require('./app.js');
 const LA = globalThis.LA, MG = LA.MirrorGrid, M = LA.app.modes, A = LA.app;
 const N = 10000;
@@ -108,8 +108,53 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { bildspiegel: 'spiegelbild', ergaenzen: 'spiegelbild', symmetrisch: 'achsen', gespiegelt: 'drehen', faltschnitt: 'faltschnitt', forscher: 'forschen' };
-const LIMIT = {};
+/* Erweiterung 1.1 (W-F4): Drehen (Kästchen unabhängig gedreht), Drehsymmetrie, Spiegeln an schrägen Achsen (Spiegelpunkt unabhängig berechnet) */
+const rot90 = g => { const n = g.length, o = g.map(r => r.map(() => 0)); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (g[y][x]) o[x][n - 1 - y] = g[y][x]; return o; };
+const rotK = (g, k) => { let q = g; for (let i = 0; i < k; i++) q = rot90(q); return q; };
+const eqG = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const orG = (a, b) => a.map((r, y) => r.map((v, x) => v || b[y][x]));
+VERIFY.drehen = (t, level, lp) => {
+  const d = t.data; assert.ok(d.given.every((r, y) => r.every((v, x) => !v || (x < 4 && y < 4))), 'Figur im Viertel links oben');
+  assert.ok(eqG(d.full, orG(d.given, rotK(d.given, d.k))), 'Bild = Drehung im Uhrzeigersinn um die Mitte');
+  if (lp === 'F') assert.ok(d.k <= 2);
+  const chk = g => M.drehen.check(t, { cells: g }).errorCode;
+  for (const k of [1, 2, 3]) if (k !== d.k) assert.strictEqual(chk(orG(d.given, rotK(d.given, k))), k === 4 - d.k ? 'DREHRICHTUNG' : 'DREHWINKEL');
+  const mv = d.given.map(r => r.slice().reverse()); assert.strictEqual(chk(orG(d.given, mv)), eqG(orG(d.given, mv), d.full) ? undefined : 'SPIEGELN_DREHEN');
+  return 'k' + d.k + 'w' + LA.MirrorGrid.crop(d.given)[0].length;
+};
+VERIFY.drehsym = (t) => {
+  const d = t.data;
+  if (t.kind === 'unterschied') {
+    // gedreht: das Bild ist eine Drehung der Vorlage; gespiegelt: nur ein Spiegelbild (keine Drehung) – unabhängig geprüft
+    const sq = g => { const n = Math.max(g.length, g[0].length), o = Array.from({ length: n }, (_, y) => Array.from({ length: n }, (_, x) => (g[y] && g[y][x]) || 0)); return o; };
+    const crop = g => { const ys = g.map((r, y) => (r.some(Boolean) ? y : -1)).filter(y => y >= 0), xs = g[0].map((_, x) => (g.some(r => r[x]) ? x : -1)).filter(x => x >= 0); return g.slice(ys[0], ys[ys.length - 1] + 1).map(r => r.slice(xs[0], xs[xs.length - 1] + 1)); };
+    const turned = [1, 2, 3].some(k => eqG(crop(rotK(sq(d.base), k)), crop(d.img)));
+    assert.strictEqual(t.solution, turned ? 'gedreht' : 'gespiegelt');
+    assert.strictEqual(M.drehsym.check(t, turned ? 'gespiegelt' : 'gedreht').errorCode, 'SPIEGELN_DREHEN');
+    return t.solution;
+  }
+  const sol = eqG(d.full, rotK(d.full, 1)) ? 'viertel' : eqG(d.full, rotK(d.full, 2)) ? 'halb' : 'keine';
+  assert.strictEqual(t.solution, sol, 'Drehsymmetrie nachgeprüft');
+  if (sol === 'keine') { assert.ok(d.mirror, 'Falle: spiegelsymmetrisch'); assert.strictEqual(M.drehsym.check(t, 'halb').errorCode, 'SPIEGELN_DREHEN'); }
+  return sol;
+};
+VERIFY.schraeg = (t, level, lp) => {
+  const d = t.data, A = d.axis, ux = A.b.x - A.a.x, uy = A.b.y - A.a.y, L = Math.hypot(ux, uy);
+  d.pts.forEach((p, i) => {
+    const q = d.imgs[i], mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2;
+    assert.ok(Math.abs((mx - A.a.x) * uy - (my - A.a.y) * ux) / L < 1e-6, 'Mitte liegt auf der Achse');
+    assert.ok(Math.abs((q.x - p.x) * ux + (q.y - p.y) * uy) < 1e-6, 'Verbindung senkrecht zur Achse');
+    if (d.grid45) assert.ok(Math.abs(q.x / 5 - Math.round(q.x / 5)) < 1e-9 && Math.abs(q.y / 5 - Math.round(q.y / 5)) < 1e-9, '45°: Spiegelpunkt auf dem Karo');
+  });
+  const chk = pts => M.schraeg.check(t, { points: pts }).errorCode;
+  // Abstand verdoppelt: auf der Senkrechten, aber zu weit
+  const far = d.imgs.map((q, i) => ({ x: q.x + (q.x - d.pts[i].x) * 0.5, y: q.y + (q.y - d.pts[i].y) * 0.5 }));
+  assert.strictEqual(chk(far), 'SPIEGEL_ABSTAND');
+  if (lp === 'F') assert.ok(d.grid45 && d.pts.length === 2);
+  return 'w' + d.w + 'p' + (d.pts[0].x / 5) % 4;
+};
+const COMP = { bildspiegel: 'spiegelbild', ergaenzen: 'spiegelbild', symmetrisch: 'achsen', gespiegelt: 'drehen', faltschnitt: 'faltschnitt', forscher: 'forschen', drehen: 'drehpunkt', drehsym: 'drehpunkt', schraeg: 'spiegelbild' };
+const LIMIT = { drehsym: 0.36, drehen: 0.36, schraeg: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -209,7 +254,7 @@ test('Forscher: fünf Aufgabenarten', () => {
   for (let i = 0; i < 400; i++) kinds.add(M.forscher.generate(3, 'Fuchs', rng).kind);
   assert.deepStrictEqual([...kinds].sort(), ['achsen', 'anzahl', 'buchstaben', 'doppelt', 'warum']);
   assert.deepStrictEqual([A.axesText(['v']), A.axesText(['v', 'h']), A.axesText(['v', 'h', 'd', 'e']), A.axesText(['d']), A.axesText(['d', 'e'])], ['senkrecht', 'senkrecht und waagerecht', 'senkrecht, waagerecht und zweimal schräg', 'schräg', 'zweimal schräg']);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SPIEGEL_VERSCHOBEN', 'SPIEGEL_ABSTAND', 'SPIEGEL_FARBE', 'ACHSE_FALSCH_JA', 'ACHSE_NICHT_ERKANNT', 'ACHSE_VERSCHOBEN', 'SPIEGELN_DREHEN', 'FALTSCHNITT_KOPIERT', 'FALTSCHNITT_EINE_LAGE'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SPIEGEL_VERSCHOBEN', 'SPIEGEL_ABSTAND', 'SPIEGEL_FARBE', 'ACHSE_FALSCH_JA', 'ACHSE_NICHT_ERKANNT', 'ACHSE_VERSCHOBEN', 'SPIEGELN_DREHEN', 'FALTSCHNITT_KOPIERT', 'FALTSCHNITT_EINE_LAGE', 'DREHRICHTUNG', 'DREHWINKEL'].includes(c));
 });
 
 console.log(n + ' Tests bestanden (f4_spiegeln).');
