@@ -4,6 +4,8 @@ In einer Zahlenmauer ist jeder Stein die Summe der beiden Steine darunter. Zahle
 ## Unterricht
 Die Stufen reichen von Dreier-Mauern bis 20 (Klasse 1) bis zu Vierer-Mauern bis 1000 und Mauern mit Minus-Regel. „Was passiert, wenn …?“ und „Alle Lösungen“ eignen sich für ein anschließendes Klassengespräch. Mit „Mauerbauer“ erfinden Kinder eigene Rätsel. Über einen kurzen Code lassen sie sich an andere Geräte weitergeben.
 
+Neu (Erweiterung 1.1): Stufe 8 „Mauern mit Plättchen bis 10“ für Klasse 1 (Begründen durch Legen, wird vorgelesen) sowie Stufen bis 10 000 und 1 000 000 mit glatten Grundsteinen für Klasse 4.
+
 ## Übung: hoch
 Die Grundsteine sind gegeben, alle Steine darüber werden berechnet. In Stufe 5 gilt die Minus-Regel: Oben steht der Unterschied. Das ist die Grundform zum Üben der Addition.
 

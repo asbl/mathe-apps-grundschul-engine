@@ -205,6 +205,25 @@ async function run(browser, name) {
   await put('1:0', 17); await put('1:1', 13); await put('2:0', 30); await okBtn();
   eq((await bs()).phase, 'done', 'geladene Mauer fertig gebaut');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-D1): bis 10 000 und 1 000 000, Plättchen bis 10');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tw = await seek(page, '?embed=1&profil=S&modus=hoch&stufe=7', () => true);
+  ok(await page.locator('.d1-wall.is-big').count() === 1 && (await page.locator('.d1-stone[data-id="0:0"]').textContent()).includes('\u202F'), 'große Mauer mit gruppierten Zahlen: ' + await page.locator('.d1-stone[data-id="0:0"]').textContent());
+  ok(tw.data.base.every(x => x % 5000 === 0), 'glatte Grundsteine: ' + tw.data.base.join(', '));
+  if (full) await shotAll(page, 'mauer_million');
+  await fillWall(page, tw.data.open, tw.solution);
+  ok((await bub()).startsWith('Richtig'), 'Mauer bis 1 000 000: Deckstein ' + tw.data.top + ' – ' + await bub() + JSON.stringify(await errs(page)));
+  tw = await seek(page, '?embed=1&profil=S&modus=luecken&stufe=6', () => true);
+  await fillWall(page, tw.data.open, tw.solution);
+  ok((await bub()).startsWith('Richtig'), 'Lückenmauer bis 10 000');
+  tw = await seek(page, '?embed=1&profil=S&modus=hoch&stufe=8', () => true);
+  eq(await page.locator('.d1-stone.is-pic').count(), 3, 'Grundsteine mit Plättchen');
+  eq(await page.locator('.d1-dot').count(), tw.data.base.reduce((a, x) => a + x, 0), 'so viele Plättchen wie die Zahlen');
+  if (full) await shotAll(page, 'mauer_plaettchen');
+  await fillWall(page, tw.data.open, tw.solution);
+  ok((await bub()).startsWith('Richtig'), 'Plättchen-Mauer');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 

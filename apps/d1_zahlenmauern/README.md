@@ -14,7 +14,7 @@ Datei: `dist/d1_zahlenmauern.html` · Klassen 1–3 · Komponenten: `cover` (die
 | 6 | `bauer` Mauerbauer 👥 | Kind 1 trägt Steine ein und gibt weiter (auch als Code), Kind 2 baut fertig | – | alle |
 | 7 | `forscher` Zählzahlen 🦊 | Deckstein ohne Bauen (1-2-1, 1-3-3-1) · Begründe „Mittelstein zählt doppelt“ · Finde alle Mauern mit geradem Deckstein · Wachstum in der Vierer-Mauer | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Dreier-Mauer bis 20 · 2 bis 100 · 3 Vierer-Mauer bis 100 · 4 bis 1000 · 5 Minus-Regel.
+Stufen (`stufe=`): 1 Dreier-Mauer bis 20 · 2 bis 100 · 3 Vierer-Mauer bis 100 · 4 bis 1000 · 5 Minus-Regel. · 6 Vierer-Mauer bis 10 000 · 7 Dreier-Mauer bis 1 000 000 (beide neu, Kl. 4; glatte Grundsteine, damit Kopfrechnen möglich bleibt) · 8 Mauern mit Plättchen bis 10 (W-D1 Stufe 0, Kl. 1, steht vorne, liest vor). Neue Stufen: `hoch` 6–8, `luecken` und `wenn` 6–7.
 
 ## „Was passiert, wenn …?“ (Gruppe D)
 

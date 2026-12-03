@@ -78,5 +78,7 @@
   "res.wenn.3": "Stark! Du sagst voraus, was sich ändert.",
   "res.ziel.3": "Stark! Du triffst die Zielzahl.",
   "res.alle.3": "Stark! Du findest alle Mauern.",
-  "res.forscher.3": "Stark geforscht! Du kennst die Zählzahlen."
+  "res.forscher.3": "Stark geforscht! Du kennst die Zählzahlen.",
+  "ho.p.bild": "Wie viele Plättchen sind es zusammen? Zwei Steine nebeneinander ergeben den Stein darüber.",
+  "ho.s.bild": "Zähle die Plättchen. Zwei Steine nebeneinander ergeben den Stein darüber."
 }

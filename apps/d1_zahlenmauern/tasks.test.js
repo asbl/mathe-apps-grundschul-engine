@@ -13,7 +13,7 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
 
-const ZR = { 1: 20, 2: 100, 3: 100, 4: 1000, 5: 100 };
+const ZR = { 1: 20, 2: 100, 3: 100, 4: 1000, 5: 100, 6: 10000, 7: 1000000, 8: 10 };
 /* unabhängig: Mauer von unten nach oben rechnen */
 const up = (base, minus) => { const rows = [base]; while (rows[rows.length - 1].length > 1) { const p = rows[rows.length - 1], n = []; for (let i = 0; i + 1 < p.length; i++) n.push(minus ? Math.abs(p[i] - p[i + 1]) : p[i] + p[i + 1]); rows.push(n); } return rows; };
 const wallOk = (d, level) => {
@@ -48,7 +48,7 @@ const VERIFY = {
     const d = t.data; wallOk(d, level);
     const base2 = d.base.slice(); base2[d.j] += d.dd; const top2 = up(base2).pop()[0];
     assert.strictEqual(t.solution, top2 - d.top, 'Veränderung durch Nachrechnen bestätigt'); assert.strictEqual(d.w * d.dd, t.solution);
-    assert.ok(top2 <= ZR[level], 'auch die veränderte Mauer bleibt im Zahlenraum'); assert.strictEqual(d.vars.top2, top2);
+    assert.ok(top2 <= ZR[level], 'auch die veränderte Mauer bleibt im Zahlenraum'); assert.strictEqual(Number(String(d.vars.top2).replace(/\D/g, '')), top2);
     return 'w' + d.w + 'd' + d.dd;
   },
   ziel(t, level, lp) {

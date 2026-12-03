@@ -9,7 +9,7 @@
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
   const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
-  const ZR = { 1: 20, 2: 100, 3: 100, 4: 1000, 5: 100 };
+  const ZR = { 1: 20, 2: 100, 3: 100, 4: 1000, 5: 100, 6: 10000, 7: 1000000, 8: 10 };      // 6–8: Erweiterung 1.1 (W-D1)
 
   /* ---------- Mauer rechnen ---------- */
   /** Reihen von unten nach oben: build([3, 5, 2]) → [[3, 5, 2], [8, 7], [15]] */
@@ -37,9 +37,10 @@
   const unique = (given, b) => rank(given.map(id => coef(id, b))) === b;
   /** Grundsteine einer Stufe – alle Steine bleiben im Zahlenraum */
   function genBase(level, lp, rng) {
-    const F = lp === 'F', X = lp === 'Fuchs', b = level >= 3 && level <= 4 ? 4 : level === 5 && X ? 4 : 3, minus = level === 5;
+    const F = lp === 'F', X = lp === 'Fuchs', b = (level >= 3 && level <= 4) || level === 6 ? 4 : level === 5 && X ? 4 : 3, minus = level === 5;
     for (;;) {
-      const one = () => (level === 1 ? rng.int(1, F ? 5 : 9) : level === 2 ? (F ? 5 * rng.int(1, 6) : rng.int(3, 40)) : level === 3 ? rng.int(1, F ? 10 : 20) : level === 4 ? (F ? 50 * rng.int(1, 4) : X ? rng.int(11, 150) : 5 * rng.int(1, 30)) : rng.int(1, F ? 20 : 50));
+      // Stufe 6/7: glatte Grundsteine (Stufenzahlen), damit Kopfrechnen möglich bleibt; Stufe 8: Plättchen bis 10
+      const one = () => (level === 6 ? (F ? 250 * rng.int(1, 5) : 50 * rng.int(2, 25)) : level === 7 ? (F ? 50000 * rng.int(1, 5) : 5000 * rng.int(2, 50)) : level === 8 ? rng.int(1, 3) : level === 1 ? rng.int(1, F ? 5 : 9) : level === 2 ? (F ? 5 * rng.int(1, 6) : rng.int(3, 40)) : level === 3 ? rng.int(1, F ? 10 : 20) : level === 4 ? (F ? 50 * rng.int(1, 4) : X ? rng.int(11, 150) : 5 * rng.int(1, 30)) : rng.int(1, F ? 20 : 50));
       const base = range(1, b).map(one), rows = build(base, minus), all = rows.flat();
       if (all.some(x => x > ZR[level] || x < (minus ? 1 : 0))) continue;
       if (minus && new Set(all).size < all.length - 1) continue;
@@ -60,7 +61,7 @@
   /** Mauer zeichnen. cell(id, wert) liefert { text | el, cls } je Stein */
   function wall(rows, cell, cls) {
     const b = rows.length;
-    return h('div', { class: 'd1-wall ' + (cls || ''), role: 'group', 'aria-label': 'Zahlenmauer' }, range(0, b - 1).reverse().map(r => h('div', { class: 'd1-row' }, rows[r].map((v, i) => { const c = cell(r + ':' + i, v) || {}; return h('div', { class: 'd1-stone ' + (c.cls || ''), 'data-id': r + ':' + i }, c.el || (c.text == null ? '' : String(c.text))); }))));
+    return h('div', { class: 'd1-wall ' + (cls || '') + (rows.flat().some(x => x >= 10000) ? ' is-big' : ''), role: 'group', 'aria-label': 'Zahlenmauer' }, range(0, b - 1).reverse().map(r => h('div', { class: 'd1-row' }, rows[r].map((v, i) => { const c = cell(r + ':' + i, v) || {}; return h('div', { class: 'd1-stone ' + (c.cls || ''), 'data-id': r + ':' + i }, c.el || (c.text == null ? '' : typeof c.text === 'number' ? LA.fmt(c.text) : String(c.text))); }))));
   }
   /** Lücken mit Ziffernblock; die Lücken sitzen in den Steinen (targets) */
   function cellInput(entry, count, submit, maxLen, targets) {
@@ -74,11 +75,13 @@
     return api;
   }
   /** Mauer mit offenen Steinen (open: Kennungen in Eingabereihenfolge) */
-  function gapWall(rows, open, hide) {
+  function gapWall(rows, open, hide, dots) {
     cur.targets = open.map(() => h('span', { class: 'd1-slot' }));
-    cur.wrap.append(wall(rows, (id, v) => { const k = open.indexOf(id); return k >= 0 ? { el: cur.targets[k], cls: 'is-open' } : { text: hide && hide(id) ? '?' : v, cls: hide && hide(id) ? 'is-calc' : '' }; }));
+    // Stufe 8 (Kl. 1): Grundsteine mit Plättchen und Zahl
+    const pic = v => h('span', { class: 'd1-pic' }, h('span', { class: 'd1-dots', 'aria-hidden': 'true' }, Array.from({ length: v }, () => h('i', { class: 'd1-dot' }))), h('b', { text: String(v) }));
+    cur.wrap.append(wall(rows, (id, v) => { const k = open.indexOf(id); return k >= 0 ? { el: cur.targets[k], cls: 'is-open' } : dots && id[0] === '0' ? { el: pic(v), cls: 'is-pic' } : { text: hide && hide(id) ? '?' : v, cls: hide && hide(id) ? 'is-calc' : '' }; }));
   }
-  const maxLenOf = level => (ZR[level] >= 1000 ? 4 : ZR[level] >= 100 ? 3 : 2);
+  const maxLenOf = level => (ZR[level] >= 1000000 ? 7 : ZR[level] >= 10000 ? 5 : ZR[level] >= 1000 ? 4 : ZR[level] >= 100 ? 3 : 2);
 
   /* =====================================================================================================
      1  Von unten nach oben (P4, AB I) – auch Mauern mit Minus-Regel
@@ -86,7 +89,7 @@
   const hoch = {
     generate(level, lp, rng) {
       const d = genBase(level, lp, rng), open = ids(d.b).filter(id => id[0] !== '0'), v = { a: d.base[0], b: d.base[1], top: d.top };
-      return { key: 'ho' + (d.minus ? 'm' : '') + d.base.join('-'), prompt: T(d.minus ? 'ho.p.minus' : 'ho.p'), data: Object.assign({ open, level, vars: v }, d), answerType: 'component', solution: open.map(id => at(d.rows, id)),
+      return { key: 'ho' + (d.minus ? 'm' : '') + d.base.join('-'), prompt: T(d.minus ? 'ho.p.minus' : level === 8 ? 'ho.p.bild' : 'ho.p'), spoken: level === 8 ? T('ho.s.bild') : undefined, data: Object.assign({ open, level, vars: v }, d), answerType: 'component', solution: open.map(id => at(d.rows, id)),
         hints: [hint(1, d.minus ? 'ho.h1.minus' : 'ho.h1', v, {}), hint(2, 'ho.h2', v, {})], meta: { ab: 'I', competence: 'rechnen' } };
     },
     check(task, ans) {
@@ -101,7 +104,7 @@
     solve: task => task.solution,
     label: task => (task.data.minus ? 'Minus-Mauer ' : 'Mauer ') + task.data.base.join(' | '),
     praise: task => T('ho.ok', task.data.vars),
-    render(stage, task, ctx) { mount(stage, ctx); gapWall(task.data.rows, task.data.open); },
+    render(stage, task, ctx) { mount(stage, ctx); gapWall(task.data.rows, task.data.open, null, task.data.level === 8); },
     input: (entry, task, submit) => cellInput(entry, task.data.open.length, submit, maxLenOf(task.data.level), cur.targets),
     resultText: resultText('hoch')
   };
@@ -151,9 +154,9 @@
   const wenn = {
     generate(level, lp, rng) {
       let d, j, dd, w;
-      do { d = genBase(level, lp, rng); j = rng.int(0, d.b - 1); dd = level === 4 ? 10 * rng.int(1, 5) : rng.pick(lp === 'F' ? [1, 2, 10] : [1, 2, 3, 5, 10]); w = weights(d.b)[j]; } while (d.top + w * dd > ZR[level]);
-      const v = { pos: T('pos.' + d.b + '.' + j), d: dd, w, s: w * dd, top: d.top, top2: d.top + w * dd };
-      return { key: 'we' + d.base.join('-') + ':' + j + ':' + dd, prompt: T('we.p', v), data: Object.assign({ j, dd, w, level, vars: v }, d), answerType: 'number', solution: w * dd, maxLen: 3,
+      do { d = genBase(level, lp, rng); j = rng.int(0, d.b - 1); dd = level === 4 ? 10 * rng.int(1, 5) : level === 6 ? 100 * rng.int(1, 5) : level === 7 ? 10000 * rng.int(1, 5) : rng.pick(lp === 'F' ? [1, 2, 10] : [1, 2, 3, 5, 10]); w = weights(d.b)[j]; } while (d.top + w * dd > ZR[level]);
+      const v = { pos: T('pos.' + d.b + '.' + j), d: LA.fmt(dd), w, s: LA.fmt(w * dd), top: LA.fmt(d.top), top2: LA.fmt(d.top + w * dd) };
+      return { key: 'we' + d.base.join('-') + ':' + j + ':' + dd, prompt: T('we.p', v), data: Object.assign({ j, dd, w, level, vars: v }, d), answerType: 'number', solution: w * dd, maxLen: level >= 6 ? 7 : 3,
         hints: [hint(1, 'we.h1', v, { path: true }), hint(2, 'we.h2', v, { show: true })], meta: { ab: 'II', competence: 'untersuchen' } };
     },
     check(task, ans) { const d = task.data, a = Number(ans); return a === task.solution ? res(true) : res(false, a === d.dd && d.w > 1 ? 'ADD_FEHLER' : undefined); },
