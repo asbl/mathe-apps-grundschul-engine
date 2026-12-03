@@ -30,3 +30,18 @@ Zu einer Rechnung wird aus Bausteinen eine Geschichte gebaut: Anfang, Handlung, 
 
 ## Übung: fermi
 Schätz-Forscher: Wie viele Gläser Wasser trinkt eine Klasse an einem Schultag? Für solche Fragen braucht man vernünftige Annahmen. Die Kinder wählen Annahmen, rechnen damit und begründen, warum ein geschätztes Ergebnis sinnvoll ist.
+
+## Übung: gross
+Sachaufgaben bis 1 000 000 mit allen Größen (Kl. 4). Der Taschenrechner kann im Lehrkraftbereich zugeschaltet werden; er erscheint dann als eigenes Fenster.
+
+## Übung: tabelle
+Zuordnungen in einer Tabelle: erst den Wert für 1 bestimmen, dann für die gesuchte Menge (informeller Dreisatz über Halbieren, Verdoppeln, Zwischenschritte).
+
+## Übung: rueckwaerts
+Rückwärtsarbeiten mit der Pfeilkette: vom Ergebnis aus mit Umkehraufgaben zur Startzahl.
+
+## Übung: fehlt
+Für Füchse: Welche Angabe fehlt, um die Frage zu beantworten?
+
+## Übung: widerspruch
+Für Füchse: Stimmt die Geschichte – oder passen die Zahlen nicht zusammen?

@@ -93,9 +93,32 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { zuordnen: 'verstehen', wichtig: 'verstehen', frage: 'verstehen', fra: 'loesen', zwei: 'loesen', skizze: 'verstehen', kapitaen: 'verstehen', erfinden: 'erfinden', fermi: 'forschen' };
+/* Erweiterung 1.1 (W-E6): unabhängig nachgerechnet */
+VERIFY.gross = (t) => {
+  const n = t.data.n, R = { lkw: n.a * n.b, wasser: n.a - n.b, kartoffeln: n.a / n.b, auto: (n.a - n.b) / n.c, zug: n.a * n.b, saft: n.a * 1000 / 250, stadt: n.a - n.b, flug: 2 * n.a * n.b }[t.kind];
+  assert.strictEqual(n.r, R); assert.ok(Number.isInteger(R) && R > 0 && R <= 1000000, 'bis 1 000 000');
+  for (const x of [t.data.text, t.data.q, t.data.ans]) assert.ok(!/[{}]|undefined|NaN/.test(x), x);
+  for (const x of [t.data.text]) for (const m of x.match(/\d[\d  ]*\d|\d/g) || []) if (Number(m.replace(/\D/g, '')) >= 10000) assert.ok(/\d \d{3}/.test(m), 'Q1: ' + x);
+  if (n.unit) assert.strictEqual(M.gross.check(t, { n: n.r, unit: null }).errorCode, 'EINHEIT_FEHLT');
+  if (n.step != null) assert.strictEqual(M.gross.check(t, { n: n.step, unit: n.unit }).errorCode, 'ANTWORT_FEHLT');
+  return t.kind + n.r % 3;
+};
+VERIFY.tabelle = (t) => { const d = t.data; assert.deepStrictEqual(t.solution, [d.u, d.n1 * d.u]); if (d.n0 * d.u + (d.n1 - d.n0) !== d.n1 * d.u) assert.strictEqual(M.tabelle.check(t, [d.u, d.n0 * d.u + (d.n1 - d.n0)]).errorCode, 'ZUORDNUNG_ADDITIV'); return t.kind + (d.n1 % 3); };
+VERIFY.rueckwaerts = (t) => {
+  const d = t.data; let x = d.end; const inv = { add: (a, k) => a - k, sub: (a, k) => a + k, mul: (a, k) => a / k, div: (a, k) => a * k };
+  for (const [o, k] of d.ops.slice().reverse()) x = inv[o](x, k);
+  assert.strictEqual(t.solution, x, 'rückwärts gerechnet');
+  if (d.fwd != null && d.fwd !== x) assert.strictEqual(M.rueckwaerts.check(t, d.fwd).errorCode, 'VORWAERTS');
+  return t.kind + d.ops.length + 's' + t.solution % 4;
+};
+VERIFY.fehlt = (t) => { assert.strictEqual(new Set(t.choices.map(c => c.value)).size, 3); return t.kind; };
+VERIFY.widerspruch = (t) => {
+  const v = t.data.vars, ok = { klasse: v.m + v.j === v.t, geld: v.g - v.a - v.b === v.r, zeit: v.s + v.d === v.e, alter: v.a - v.b === v.c, kugeln: v.r + v.b === v.t }[t.kind];
+  assert.strictEqual(t.solution, ok ? 'ja' : 'nein', 'Widerspruch nachgerechnet'); return t.kind + t.solution;
+};
+const COMP = { zuordnen: 'verstehen', wichtig: 'verstehen', frage: 'verstehen', fra: 'loesen', zwei: 'loesen', skizze: 'verstehen', kapitaen: 'verstehen', erfinden: 'erfinden', fermi: 'forschen', gross: 'loesen', tabelle: 'loesen', rueckwaerts: 'loesen', fehlt: 'verstehen', widerspruch: 'verstehen' };
 /* Stufe 3 kennt nur zwei Aufgabentypen (Z und Y), Stufe 1 vier */
-const LIMIT = { zuordnen: 0.30, wichtig: 0.55, frage: 0.55, fra: 0.55, zwei: 0.55, skizze: 0.36, kapitaen: 0.30 };
+const LIMIT = { zuordnen: 0.30, wichtig: 0.55, frage: 0.55, fra: 0.55, zwei: 0.55, skizze: 0.36, kapitaen: 0.30, gross: 0.2, tabelle: 0.2, rueckwaerts: 0.36, fehlt: 0.2, widerspruch: 0.15 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -114,7 +137,7 @@ for (const meta of manifest.modes.filter(m => !m.free)) {
         const texts = [t.prompt, mode.label(t), r.praise || mode.praise(t)].concat(t.hints.map(h => h.text), (t.choices || []).map(c => c.label));
         for (const x of texts) {
           assert.ok(typeof x === 'string' && x.length > 0 && !/[{}]|undefined|NaN|null/.test(x), `Text fehlerhaft (${t.key}): ${x}`);
-          for (const m of x.match(/(?<![−+·:] )\b\d+ [+−·:] \d+ = \d+\b(?! [+−·:])/g) || []) { const q = /(\d+) ([+−·:]) (\d+) = (\d+)/.exec(m), f = { '+': (p, r) => p + r, '−': (p, r) => p - r, '·': (p, r) => p * r, ':': (p, r) => p / r }[q[2]]; assert.strictEqual(f(+q[1], +q[3]), +q[4], 'Rechnung im Text: ' + x); }
+          for (const m of x.replace(/(\d)\u202F(?=\d{3})/g, '$1').match(/(?<![−+·:] )\b\d+ [+−·:] \d+ = \d+\b(?! [+−·:])/g) || []) { const q = /(\d+) ([+−·:]) (\d+) = (\d+)/.exec(m), f = { '+': (p, r) => p + r, '−': (p, r) => p - r, '·': (p, r) => p * r, ':': (p, r) => p / r }[q[2]]; assert.strictEqual(f(+q[1], +q[3]), +q[4], 'Rechnung im Text: ' + x); }
           assert.ok(!/\{[A-Za-z]\}|___/.test(x.replace(/___/g, '')) , 'Platzhalter im Text: ' + x);
         }
         assert.deepStrictEqual(t.hints.map(h => h.stage), [1, 2]);
@@ -173,7 +196,7 @@ test('Prüffunktionen: Fehlertypen', () => {
   assert.deepStrictEqual([18, 22, 26, 3].map(n => code(M.fra.check(t, { n, unit: null }))), [true, 'ANTWORT_FEHLT', 'ALLE_ZAHLEN', null]);
   t = mk('P', { unit: '€', x: 9 });
   assert.deepStrictEqual([{ n: 22, unit: '€' }, { n: 22, unit: null }, { n: 22, unit: 'm' }, { n: 31, unit: '€' }].map(a => code(M.fra.check(t, a))), [true, 'EINHEIT_FEHLT', 'EINHEIT_FEHLT', 'ALLE_ZAHLEN']);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SCHLUESSELWORT', 'ALLE_ZAHLEN', 'ANTWORT_FEHLT', 'EINHEIT_FEHLT'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['SCHLUESSELWORT', 'ALLE_ZAHLEN', 'ANTWORT_FEHLT', 'EINHEIT_FEHLT', 'ZUORDNUNG_ADDITIV', 'VORWAERTS', 'WIDERSPRUCH'].includes(c));
   assert.strictEqual(A.fill('{N} hat {a} und {M} {b}.', { N: 'Ida', M: 'Ben', a: 3, b: 4 }), 'Ida hat 3 und Ben 4.');
 });
 

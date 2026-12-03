@@ -57,3 +57,24 @@
   .e6-brick{ font-size:1.25rem; }
   .e6-mark{ line-height:2.3; }
 }
+
+/* Erweiterung 1.1: Zuordnungstabelle, Rückwärts-Pfeilkette, Rechner */
+.e6-ztab{ border-collapse:collapse; background:#fff; font-size:max(20px, 1.35rem); }
+.e6-ztab th, .e6-ztab td{ padding:.35rem 1.2rem; border:.14rem solid #2f3437; text-align:center; min-width:6rem; }
+.e6-ztab th{ background:#e6eaee; }
+.e6-ztab tr.is-step td{ background:#fff7d6; }
+.e6-ztab .e6-slot .slot{ min-width:4rem; }
+.e6-hinttxt{ margin:0; color:var(--mute); font-size:max(20px, 1rem); }
+.e6-rhost{ max-width:100%; overflow-x:auto; }
+.e6-rchain{ display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; justify-content:center; }
+.e6-rbox{ display:inline-grid; place-items:center; min-width:4rem; min-height:3.2rem; padding:0 .5rem; border:.16rem solid #2f3437; border-radius:.6rem; background:#fff; font-size:max(20px, 1.4rem); font-weight:700; }
+.e6-rbox.is-start{ border-color:var(--accent-d); background:var(--accent-soft); }
+.e6-rbox.is-end{ background:#e6eaee; }
+.e6-rarrow{ display:inline-flex; flex-direction:column; align-items:center; min-width:4.4rem; }
+.e6-rop{ font-weight:700; font-size:max(20px, 1.1rem); border-bottom:.16rem solid #2f3437; padding:0 .4rem; }
+.e6-rop::after{ content:' →'; }
+.e6-rinv{ font-weight:700; font-size:max(20px, 1rem); color:#b45309; }
+.e6-calc[hidden]{ display:none; }
+.e6-calctoggle{ min-height:3rem; }
+.e6-calc{ position:fixed; left:1rem; bottom:1rem; z-index:60; width:fit-content; max-width:calc(100vw - 2rem); max-height:calc(100vh - 6rem); overflow:auto; padding:.6rem; border-radius:1rem; background:#fff; box-shadow:0 .6rem 2rem rgba(0,0,0,.25); display:flex; flex-direction:column; gap:.4rem; }
+.e6-calcclose{ align-self:flex-end; min-height:3rem; }

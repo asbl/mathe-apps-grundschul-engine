@@ -16,7 +16,13 @@ Datei: `dist/e6_sachaufgaben.html` · Klassen 1–3 · Komponenten: `cover` · D
 | 8 | `erfinden` Rechengeschichte erfinden | zu einem Term aus Bausteinen eine Geschichte bauen (Anfang, Handlung, Frage) | 2 | Standard, Fuchs |
 | 9 | `fermi` Schätz-Forscher 🦊 | vernünftige Annahme wählen · mit Annahmen rechnen · Begründe das Schätzen · Finde alle nötigen Angaben · Größenordnung | 5 | Fuchs |
 
-Stufen (`stufe=`): 1 Bildgeschichten bis 20 · 2 Text bis 100, eine Rechnung · 3 zwei Rechnungen · 4 Infotafeln · 5 bis 1000 mit Größen.
+| 10 | `gross` Sachaufgaben bis 1 000 000 | alle Größen (km, l, t, €, auch Hohlmaße), ein oder zwei Rechenschritte, Antwortsatz mit Einheit; Rechner zuschaltbar (Einstellung `rechner`, Q9) (Erweiterung 1.1, W-E6) | 6 | alle |
+| 11 | `tabelle` Mit Tabellen rechnen | Zuordnungstabelle: gegeben → 1 → gesucht (informeller Dreisatz) | 6 | alle |
+| 12 | `rueckwaerts` Rückwärts rechnen | Pfeilkette mit Umkehraufgaben (Zahlenrätsel, Sparschwein) | 6 | alle |
+| 13 | `fehlt` Was musst du noch wissen? 🦊 | Aufgaben mit fehlenden Angaben | 6 | Fuchs |
+| 14 | `widerspruch` Stimmt etwas nicht? 🦊 | Geschichten mit (oder ohne) Widerspruch | 6 | Fuchs |
+
+Stufen (`stufe=`): 1 Bildgeschichten bis 20 · 2 Text bis 100, eine Rechnung · 3 zwei Rechnungen · 4 Infotafeln · 5 bis 1000 mit Größen. · 6 bis 1 000 000, alle Größen (neu, Kl. 4).
 
 ## Datenbank der Sachsituationen (`data.js`)
 
@@ -48,6 +54,8 @@ Dazu kommen fünf überflüssige Sätze (z. B. „Ida ist 9 Jahre alt.“), sech
 - Jede Aufgabe hat hinterlegte Lösung, Rechenweg und mögliche Fehlvorstellung: Logiktest für jede erzeugte Aufgabe.
 
 ## Diagnose
+
+- Neu (W-E6): `ZUORDNUNG_ADDITIV` (Tabelle additiv fortgesetzt), `VORWAERTS` (beim Rückwärtsrechnen vorwärts gerechnet), `WIDERSPRUCH` (Widerspruch übersehen); `EINHEIT_FEHLT` und `ANTWORT_FEHLT` auch in Stufe 6.
 
 - `SCHLUESSELWORT`: Rechenart nach dem Signalwort gewählt (Typen W und U), auch beim Zuordnen, bei der Skizze und beim Erfinden.
 - `ALLE_ZAHLEN`: alle Zahlen markiert oder verrechnet, auch die überflüssige; Kapitänsaufgabe für lösbar gehalten.

@@ -406,5 +406,187 @@
     resultText: resultText('fermi')
   };
 
-  LA.app = { modes: { zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E6): Stufe K4 bis 1 000 000 mit allen Größen (auch Hohlmaße), Zuordnungstabelle (Proportionalität),
+     Rückwärts-Pfeilkette, Fuchs-Formate „Was musst du noch wissen?“ und „Stimmt etwas nicht?“, Rechner zuschaltbar (Q9)
+     ===================================================================================================== */
+  let forced = {};
+  const setting = (k, def) => { if (k in forced) return forced[k]; try { const a = LA.profiles.settings.app; return a && a[k] != null ? a[k] : def; } catch (e) { return def; } };
+  const F = n => LA.fmt(n);
+  const nm2 = rng => rng.shuffle(NAMES).slice(0, 2);
+  /** Sachaufgaben bis 1 000 000: Zahlen, Rechnung, Einheit; step = Zwischenergebnis bei zwei Schritten */
+  const GROSS = {
+    lkw: rng => { const a = 10 * rng.int(20, 60), b = rng.int(50, 300); return { a, b, r: a * b, unit: 'km', term: F(a) + ' · ' + b }; },
+    wasser: rng => { const a = 1000 * rng.int(300, 900), b = 1000 * rng.int(50, Math.floor(a / 1000) - 50); return { a, b, r: a - b, unit: 'l', term: F(a) + ' − ' + F(b) }; },
+    kartoffeln: rng => { const b = rng.pick([25, 50]), n = rng.int(100, 2000), a = b * n; return { a, b, r: n, unit: null, term: F(a) + ' : ' + b }; },
+    auto: rng => { for (;;) { const c = rng.pick([12, 24, 36, 48]), q = 10 * rng.int(20, 90), b = 1000 * rng.int(2, 9), a = b + c * q; if (a <= 60000) return { a, b, c, r: q, unit: '€', step: a - b, term: '(' + F(a) + ' − ' + F(b) + ') : ' + c }; } },
+    zug: rng => { const a = rng.int(40, 90), b = rng.int(20, 60); return { a, b, r: a * b, unit: 't', term: b + ' · ' + a }; },
+    saft: rng => { const a = 10 * rng.int(10, 200); return { a, b: 250, r: a * 4, unit: null, term: F(a * 1000) + ' ml : 250 ml' }; },
+    stadt: rng => { const a = 1000 * rng.int(300, 990) + rng.int(0, 999), b = 1000 * rng.int(50, 290) + rng.int(0, 999); return { a, b, r: a - b, unit: null, term: F(a) + ' − ' + F(b) }; },
+    flug: rng => { const a = 100 * rng.int(20, 95), b = rng.int(10, 50); return { a, b, r: 2 * a * b, unit: 'km', step: 2 * a, term: '2 · ' + F(a) + ' · ' + b }; }
+  };
+  const GK = Object.keys(GROSS);
+  const UNITS6 = ['€', 'km', 'm', 'kg', 't', 'l', 'ml'];
+  const gross = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['lkw', 'wasser', 'kartoffeln', 'zug', 'stadt'] : GK), n = GROSS[kind](rng), [N, Mn] = nm2(rng);
+      const v = { N, M: Mn, a: F(n.a), b: F(n.b), c: n.c, r: F(n.r), term: n.term, z: n.step != null ? F(n.step) : '' };
+      const units = n.unit ? rng.shuffle([n.unit].concat(rng.shuffle(UNITS6.filter(u => u !== n.unit)).slice(0, 2))) : [];
+      return { key: 'gr' + kind + n.a + ':' + n.b + ':' + (n.c || ''), kind, prompt: T('gr.p'), data: { n, units, text: T('gr.t.' + kind, v), q: T('gr.q.' + kind, v), ans: T('gr.a.' + kind, v), vars: v }, answerType: 'component', solution: { n: n.r, unit: n.unit },
+        hints: [hint(1, n.step != null ? 'gr.h1.zwei' : 'gr.h1', v, {}), hint(2, 'gr.h2', v, {})], meta: { ab: n.step != null ? 'II' : 'I', competence: 'loesen' } };
+    },
+    check(task, ans) {
+      const d = task.data.n, a = ans || {};
+      if (a.n === d.r) return !d.unit || a.unit === d.unit ? res(true) : res(false, 'EINHEIT_FEHLT');
+      if (d.step != null && a.n === d.step) return res(false, 'ANTWORT_FEHLT');
+      return res(false);
+    },
+    brief: ans => F((ans || {}).n) + ((ans || {}).unit ? ' ' + ans.unit : ''),
+    solve: task => task.solution,
+    label: task => 'Bis 1 000 000 (' + task.kind + '): ' + task.data.vars.term,
+    praise: task => T('gr.ok', task.data.vars),
+    variant: (task, rng, lp) => gross.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data, parts = d.ans.split('___');
+      mount(stage, ctx);
+      cur.target = h('span', { class: 'e6-slot' }); cur.unit = null;
+      cur.unitSpot = h('span', { class: 'e6-unitspot', text: d.n.unit ? '…' : '' });
+      cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: d.text }), h('p', { class: 'e6-q', text: d.q })), h('p', { class: 'e6-answer' }, parts[0], cur.target, d.n.unit ? cur.unitSpot : null, parts[1] || ''));
+      const chips = d.units.map(u => h('button', { type: 'button', class: 'btn e6-unit', 'aria-pressed': 'false', text: u, onclick: () => { if (cur.locked) return; cur.unit = cur.unit === u ? null : u; cur.drawUnits(); } }));
+      cur.drawUnits = () => { chips.forEach((b, i) => { const on = d.units[i] === cur.unit; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-sel', on); }); if (d.n.unit) cur.unitSpot.textContent = ' ' + (cur.unit || '…'); };
+      if (chips.length) cur.wrap.append(h('div', { class: 'e6-units', role: 'group' }, chips));
+      if (setting('rechner', false)) {
+        // als schwebendes Fenster, damit Aufgabe und Ziffernblock sichtbar bleiben
+        const inner = h('div', { class: 'e6-calcbody' }), box = h('div', { class: 'e6-calc', role: 'dialog', 'aria-label': T('gr.rechner'), hidden: true }, inner);
+        const toggle = () => { box.hidden = !box.hidden; tg.setAttribute('aria-expanded', String(!box.hidden)); if (!cur.calc) cur.calc = new LA.Calculator(inner, { enabled: true, onUse: e => { LA.app.calcUsed = (LA.app.calcUsed || 0) + 1; LA.app.lastCalc = e; } }); };
+        const tg = h('button', { type: 'button', class: 'btn e6-calctoggle', text: T('gr.rechner'), 'aria-expanded': 'false', onclick: toggle });
+        box.prepend(h('button', { type: 'button', class: 'btn e6-calcclose', text: T('gr.schliessen'), onclick: toggle }));
+        cur.zone.append(tg); document.body.append(box); ctx.onLeave(() => box.remove());
+      }
+    },
+    input(entry, task, submit) {
+      const api = cellInput(entry, n => submit({ n, unit: cur.unit }), 7, cur.target);
+      api.solution = t => { api.fillNumber(t.data.n.r); cur.unit = t.data.n.unit || null; cur.drawUnits(); };
+      const lock = api.lock; api.lock = () => { cur.locked = true; if (lock) lock(); };
+      return api;
+    },
+    resultText: resultText('gross')
+  };
+
+  /** Zuordnungstabelle (Proportionalität): über die Einheit (1 Stück) zur gesuchten Menge – informeller Dreisatz */
+  const ZUO = [['hefte', 'Hefte', '€'], ['aepfel', 'kg Äpfel', '€'], ['tropfen', 'Minuten', 'ml'], ['fahrt', 'Stunden', 'km'], ['saft', 'Flaschen', 'l'], ['kekse', 'Packungen', 'Kekse']];
+  const tabelle = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const [id, what, unit] = rng.pick(ZUO), u = id === 'fahrt' ? 10 * rng.int(4, 9) : id === 'kekse' ? rng.pick([12, 15, 20, 24]) : rng.int(2, 9), n0 = rng.int(2, 5), n1 = rng.int(lp === 'F' ? 2 : 6, lp === 'F' ? 10 : 12);
+        if (n1 === n0 || n1 === 1) continue;
+        const v = { n0, n1, w: what, u, p0: F(n0 * u), p1: F(n1 * u), e: unit, add: F(n0 * u + (n1 - n0)) };
+        return { key: 'tb' + id + u + ':' + n0 + ':' + n1, kind: id, prompt: T('tb.p.' + id, v), data: { id, u, n0, n1, unit, what, vars: v }, answerType: 'component', solution: [u, n1 * u],
+          hints: [hint(1, 'tb.h1', v, {}), hint(2, 'tb.h2', v, {})], meta: { ab: 'II', competence: 'loesen' } };
+      }
+    },
+    check(task, ans) {
+      const d = task.data, a = ans || [];
+      if (a[1] === d.n1 * d.u) return a[0] === d.u ? res(true) : res(false);
+      if (a[1] === d.n0 * d.u + (d.n1 - d.n0)) return res(false, 'ZUORDNUNG_ADDITIV');
+      return res(false);
+    },
+    brief: ans => (ans || []).join(' / '),
+    solve: task => task.solution,
+    label: task => 'Tabelle: ' + task.data.n0 + ' → ' + task.data.vars.p0 + ', ' + task.data.n1 + ' → ?',
+    praise: task => T('tb.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      cur.cells = [h('span', { class: 'e6-slot' }), h('span', { class: 'e6-slot' })];
+      const row = (a, b, cls) => h('tr', { class: cls || '' }, h('td', { text: a }), h('td', {}, b));
+      cur.wrap.append(h('table', { class: 'e6-ztab' }, h('thead', {}, h('tr', {}, h('th', { text: d.what }), h('th', { text: d.unit }))),
+        h('tbody', {}, row(String(d.n0), d.vars.p0), row('1', cur.cells[0], 'is-step'), row(String(d.n1), cur.cells[1]))));
+      cur.wrap.append(h('p', { class: 'e6-hinttxt', text: T('tb.tipp', d.vars) }));
+    },
+    input(entry, task, submit) {
+      const tpl = [['_'], ['_']]; tpl.maxLen = 4;
+      const api = LA.inputs.slots(entry, 2, rows => submit(rows.map(r => r[0])), null, tpl), box = entry.querySelector('.slots'), slots = [...box.querySelectorAll('.slot')];
+      slots.forEach((sl, i) => cur.cells[i].replaceChildren(sl)); box.hidden = true;
+      const sol = api.solution; api.solution = t => sol(t.solution.map(x => [x]));
+      api.mark = k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); };
+      return api;
+    },
+    resultText: resultText('tabelle')
+  };
+
+  /** Rückwärts-Pfeilkette: Startzahl gesucht; Operationen rückwärts mit der Umkehraufgabe */
+  const OPS = { add: (x, k) => x + k, sub: (x, k) => x - k, mul: (x, k) => x * k, div: (x, k) => x / k };
+  const INV = { add: 'sub', sub: 'add', mul: 'div', div: 'mul' }, SYM = { add: '+', sub: '−', mul: '·', div: ':' };
+  const rueckwaerts = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const kind = rng.pick(['zahl', 'geld']), n = lp === 'F' ? 2 : rng.int(2, 3), ops = [];
+        for (let i = 0; i < n; i++) { const o = kind === 'geld' ? rng.pick(['add', 'sub']) : rng.pick(['add', 'sub', 'mul', 'div']); ops.push([o, o === 'mul' || o === 'div' ? rng.pick([2, 3, 4]) : rng.int(3, 25)]); }
+        const start = rng.int(kind === 'geld' ? 10 : 2, kind === 'geld' ? 60 : 40), vals = [start];
+        let ok = true; for (const [o, k] of ops) { const x = OPS[o](vals[vals.length - 1], k); if (!Number.isInteger(x) || x <= 0 || x > 500) ok = false; vals.push(x); }
+        if (!ok) continue;
+        const end = vals[vals.length - 1]; let fwd = end; for (const [o, k] of ops.slice().reverse()) fwd = OPS[o](fwd, k);
+        const [N] = nm2(rng), words = ops.map(([o, k]) => T('rw.' + kind + '.' + o, { k })).join(', ');
+        const v = { N, words, end: F(end), start, chain: ops.map(([o, k]) => SYM[o] + ' ' + k).join(' → '), back: ops.slice().reverse().map(([o, k]) => SYM[INV[o]] + ' ' + k).join(' → ') };
+        return { key: 'rw' + kind + start + ops.map(x => x.join('')).join(''), kind, prompt: T('rw.p.' + kind, v), data: { ops, vals, end, fwd: Number.isInteger(fwd) && fwd > 0 ? fwd : null, vars: v }, answerType: 'number', solution: start, maxLen: 3,
+          hints: [hint(1, 'rw.h1', v, { back: true }), hint(2, 'rw.h2', v, { back: true, show: true })], meta: { ab: 'II', competence: 'loesen' } };
+      }
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === task.solution ? res(true) : res(false, d.fwd != null && a === d.fwd && d.fwd !== task.solution ? 'VORWAERTS' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Rückwärts: ? ' + task.data.vars.chain + ' = ' + task.data.end,
+    praise: task => T('rw.ok', task.data.vars),
+    chain(task, mode) {
+      const d = task.data, box = (txt, cls) => h('span', { class: 'e6-rbox ' + (cls || ''), text: txt });
+      const kids = [box(mode === 2 ? String(d.vals[0]) : '?', 'is-start')];
+      d.ops.forEach(([o, k], i) => { kids.push(h('span', { class: 'e6-rarrow' }, h('span', { class: 'e6-rop', text: SYM[o] + ' ' + k }), mode ? h('span', { class: 'e6-rinv', text: '← ' + SYM[INV[o]] + ' ' + k }) : null)); kids.push(box(i === d.ops.length - 1 ? F(d.end) : mode === 2 ? String(d.vals[i + 1]) : '', i === d.ops.length - 1 ? 'is-end' : '')); });
+      return h('div', { class: 'e6-rchain', role: 'img', 'aria-label': T('rw.aria', d.vars) }, kids);
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.chainHost = h('div', { class: 'e6-rhost' }, rueckwaerts.chain(task, 0)); cur.wrap.append(cur.chainHost); },
+    applyHint(hi, task) { const a = hi.action || {}; if (a.back) cur.chainHost.replaceChildren(rueckwaerts.chain(task, a.show ? 2 : 1)); },
+    afterOk(task) { cur.chainHost.replaceChildren(rueckwaerts.chain(task, 2)); },
+    resultText: resultText('rueckwaerts')
+  };
+
+  /** Fuchs: Was musst du noch wissen? · Stimmt etwas nicht? */
+  const FEHLT = [
+    ['hefte', ['preis', 'alter', 'farbe']], ['kino', ['eintritt', 'uhr', 'film']], ['weg', ['tempo', 'schuhe', 'wetter']], ['pizza', ['stuecke', 'belag', 'ofen']],
+    ['zaun', ['laenge', 'farbe2', 'nachbar']], ['bus', ['plaetze', 'fahrer', 'nummer']], ['tank', ['verbrauch', 'marke', 'sitze']], ['beet', ['abstand', 'blume', 'giessen']]
+  ];
+  const fehlt = {
+    generate(level, lp, rng) {
+      const [id, opts] = rng.pick(FEHLT), [N] = nm2(rng), x = rng.int(3, 9), order = rng.shuffle(opts.slice()), v = { N, x };
+      return { key: 'fe' + id + x + order.join(''), kind: id, prompt: T('fw.p'), data: { id, text: T('fw.t.' + id, v), q: T('fw.q.' + id, v), vars: v }, answerType: 'choice', solution: opts[0],
+        choices: order.map(o => ({ value: o, label: T('fw.o.' + o, v) })), hints: [hint(1, 'fw.h1', v, {}), hint(2, 'fw.h2.' + id, v, {})], meta: { ab: 'III', competence: 'verstehen' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false)),
+    solve: task => task.solution,
+    label: task => 'Was fehlt? ' + task.kind,
+    praise: task => T('fw.ok', Object.assign({ o: T('fw.o.' + task.solution, task.data.vars) }, task.data.vars)),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: task.data.text }), h('p', { class: 'e6-q', text: task.data.q }))); },
+    resultText: resultText('fehlt')
+  };
+  const WID = ['klasse', 'geld', 'zeit', 'alter', 'kugeln'];
+  const widerspruch = {
+    generate(level, lp, rng) {
+      const id = rng.pick(WID), bad = rng.chance(0.55), [N, Mn] = nm2(rng);
+      let v;
+      if (id === 'klasse') { const m = rng.int(10, 15), j = rng.int(9, 14), t = m + j + (bad ? rng.pick([-1, 1, 2]) : 0); v = { m, j, t }; }
+      else if (id === 'geld') { const g = 5 * rng.int(4, 10), a = rng.int(3, 9), b = rng.int(3, 9), r = g - a - b + (bad ? rng.pick([-2, 1, 3]) : 0); v = { g, a, b, r }; }
+      else if (id === 'zeit') { const s = rng.int(8, 10), d = rng.int(2, 4), e = s + d + (bad ? rng.pick([-1, 1]) : 0); v = { s, d, e }; }
+      else if (id === 'alter') { const a = rng.int(7, 10), b = rng.int(2, 5), c = a - b + (bad ? rng.pick([1, 2, -1]) : 0); v = { a, b, c }; }
+      else { const r = rng.int(5, 12), b2 = rng.int(5, 12), t = r + b2 + (bad ? rng.pick([-1, 2]) : 0), x = r + b2 === t ? rng.int(1, r - 1) : 0; v = { r, b: b2, t }; void x; }
+      Object.assign(v, { N, M: Mn });
+      return { key: 'wi' + id + JSON.stringify(v), kind: id, prompt: T('wd.p'), data: { id, bad, text: T('wd.t.' + id, v), vars: v }, answerType: 'choice', solution: bad ? 'nein' : 'ja',
+        choices: [{ value: 'ja', label: T('wd.ja') }, { value: 'nein', label: T('wd.nein') }], hints: [hint(1, 'wd.h1', v, {}), hint(2, 'wd.h2.' + id, v, {})], meta: { ab: 'III', competence: 'verstehen' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, task.solution === 'nein' ? 'WIDERSPRUCH' : undefined)),
+    solve: task => task.solution,
+    label: task => 'Widerspruch? ' + task.kind + ' (' + (task.data.bad ? 'ja' : 'nein') + ')',
+    praise: task => T(task.data.bad ? 'wd.ok.nein' : 'wd.ok.ja', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: task.data.text }))); },
+    resultText: resultText('widerspruch')
+  };
+
+  LA.app = { setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; }, modes: { zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi, gross, tabelle, rueckwaerts, fehlt, widerspruch }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE, GROSS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

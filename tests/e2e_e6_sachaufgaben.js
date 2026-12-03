@@ -32,7 +32,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Bild – Text – Aufgabe', 'Was ist wichtig?', 'Welche Frage passt?', 'Frage – Rechnung – Antwort', 'Zwei Rechenschritte', 'Skizze hilft', 'Kapitänsaufgaben', 'Rechengeschichte erfinden'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Bild – Text – Aufgabe', 'Was ist wichtig?', 'Welche Frage passt?', 'Frage – Rechnung – Antwort', 'Zwei Rechenschritte', 'Skizze hilft', 'Kapitänsaufgaben', 'Rechengeschichte erfinden', 'Sachaufgaben bis 1 000 000', 'Mit Tabellen rechnen', 'Rückwärts rechnen'], 'Standard: 11 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Schätz-Forscher'), 'Fuchs: Schätz-Forscher');
@@ -193,6 +193,49 @@ async function run(browser, name) {
     }
   }
   eq([...kinds].sort(), ['annahme', 'bereich', 'finde', 'rechne', 'warum'], 'fünf Arten von Forscheraufgaben');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-E6): bis 1 000 000, Tabelle, rückwärts, Fuchs-Formate, Rechner');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tg = await seek(page, '?embed=1&profil=S&modus=gross&stufe=6', x => x.kind === 'auto');
+  ok((await page.locator('.e6-text').textContent()).includes(' '), 'große Zahlen in Dreiergruppen (Q1)');
+  eq(await page.locator('.e6-calctoggle').count(), 0, 'Rechner ist aus (Voreinstellung)');
+  if (full) await shotAll(page, 'gross');
+  await answerNum(page, tg.data.n.step);
+  eq(await errs(page), ['ANTWORT_FEHLT'], 'nur das Zwischenergebnis: ANTWORT_FEHLT');
+  await page.locator('.e6-slot .slot').click(); while (await page.locator('.np-del:enabled').count()) await page.locator('.np-del').click();
+  await keys(page, tg.solution.n); await page.locator('.e6-unit', { hasText: '€' }).click(); await page.locator('.np-ok').click();
+  ok((await bub()).startsWith('Richtig'), 'Rate mit Einheit: ' + tg.solution.n + ' €');
+  // Rechner zuschalten (Einstellung der Lehrkraft, gespeichert auf dem Gerät)
+  await page.evaluate(() => { LA.profiles.settings.app.rechner = true; LA.profiles.save(); });
+  tg = await seek(page, '?embed=1&profil=S&modus=gross&stufe=6', x => x.kind === 'lkw');
+  await page.locator('.e6-calctoggle').click();
+  ok(await page.locator('.e6-calc .calc-key, .e6-calc button').count() > 10, 'Rechner zugeschaltet und geöffnet');
+  if (full) await shotAll(page, 'gross_rechner');
+  await page.evaluate(() => { LA.profiles.settings.app.rechner = false; LA.profiles.save(); });
+  tg = await seek(page, '?embed=1&profil=S&modus=tabelle&stufe=6', x => x.data.n0 * x.data.u + (x.data.n1 - x.data.n0) !== x.data.n1 * x.data.u);
+  eq(await page.locator('.e6-ztab .slot').count(), 2, 'Tabelle mit zwei Lücken (1 und gesuchte Menge)');
+  if (full) await shotAll(page, 'tabelle');
+  await fill(page, [tg.data.u, tg.data.n0 * tg.data.u + (tg.data.n1 - tg.data.n0)]);
+  eq(await errs(page), ['ZUORDNUNG_ADDITIV'], 'additiv fortgesetzt');
+  await fill(page, tg.solution);
+  ok((await bub()).startsWith('Richtig.'), 'über die Einheit gerechnet');
+  tg = await seek(page, '?embed=1&profil=S&modus=rueckwaerts&stufe=6', x => x.data.fwd != null && x.data.fwd !== x.solution);
+  eq(await page.locator('.e6-rbox.is-start').count(), 1, 'Pfeilkette mit gesuchter Startzahl');
+  if (full) await shotAll(page, 'rueckwaerts');
+  await type(page, tg.data.fwd);
+  eq(await errs(page), ['VORWAERTS'], 'vorwärts statt rückwärts');
+  await type(page, tg.solution);
+  ok((await bub()).startsWith('Richtig.') && await page.locator('.e6-rinv').count() > 0, 'rückwärts mit Umkehraufgaben');
+  tg = await seek(page, '?embed=1&profil=Fuchs&modus=fehlt&stufe=6', () => true);
+  await choose(page, tg, tg.solution);
+  ok((await bub()).startsWith('Richtig'), 'fehlende Angabe gefunden');
+  tg = await seek(page, '?embed=1&profil=Fuchs&modus=widerspruch&stufe=6', x => x.solution === 'nein');
+  if (full) await shotAll(page, 'widerspruch');
+  await choose(page, tg, 'ja');
+  eq(await errs(page), ['WIDERSPRUCH'], 'Widerspruch übersehen');
+  await choose(page, tg, 'nein');
+  ok((await bub()).startsWith('Richtig erkannt'), 'Widerspruch erkannt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
