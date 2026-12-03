@@ -16,7 +16,10 @@ Datei: `dist/f5_legen.html` · Klassen 1–3 · Komponenten: `tiles` (neu), `cov
 | 9 | `formen` Formen | Kreis, Dreieck, Viereck: alle einer Art antippen (Farbe, Größe und Lage wechseln) · Ecken zählen (Kreis: 0) · Muster aus Formen fortsetzen | 4 | alle |
 | 8 | `forscher` Flächen-Fuchs 🦊 | größter und kleinster Umfang mit n Quadraten · Begründe „gleiche Fläche, gleicher Umfang?“ · Finde alle Figuren mit Umfang/Fläche k · Umfang bestimmen | 3 | Fuchs |
 
-Stufen (`stufe=`): 4 Kreis, Dreieck, Viereck (W-F5 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 Quadrate und Dreiecke · 2 Winkelsteine, Flächen, Tangram · 3 Tangram, Pentominos, Umfang.
+| 10 | `parkett` Parkett: lückenlos auslegen? | Quadrat, Rechteck, Dreieck, Sechseck, Parallelogramm, Trapez (ja) · Fünfeck, Achteck, Kreis (nein); danach wird das Parkett bzw. die Lücken gezeigt (Erweiterung 1.1, W-F5) | 5 | alle |
+| 11 | `zerschneiden` Parallelogramm zum Rechteck | richtige Schnittlinie wählen (Höhe) · Fläche als Grundseite · Höhe; das abgeschnittene Dreieck wandert nach rechts | 5 | alle |
+
+Stufen (`stufe=`): 4 Kreis, Dreieck, Viereck (W-F5 Stufe 0, Kl. 1, steht vorne, liest vor) · 1 Quadrate und Dreiecke · 2 Winkelsteine, Flächen, Tangram · 3 Tangram, Pentominos, Umfang. · 5 Parkett und Zerschneiden (neu, Kl. 4).
 Förderprofil: beim Tangram liegen vier Teile fest, bei den Pentominos eines; Figuren mit Kästchenlinien.
 
 ## Legeplättchen (`LA.Tiles`)

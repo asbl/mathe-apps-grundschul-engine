@@ -358,5 +358,120 @@
     resultText: resultText('formen')
   };
 
-  LA.app = { modes: { umriss, wieviele, groesser, quadrate, tangram, pentomino, duell: { free: duell }, forscher, formen }, FIG, FK, ECKEN, countSquares };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-F5): Parkettierung · Parallelogramm zerschneiden und zum Rechteck legen
+     ===================================================================================================== */
+  const NSV = 'http://www.w3.org/2000/svg';
+  const P2 = pts => pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+  const reg = (n, r, rot) => Array.from({ length: n }, (_, i) => { const a = (rot || 0) + i * 2 * Math.PI / n; return [r * Math.cos(a), r * Math.sin(a)]; });
+  const mv = (pts, dx, dy) => pts.map(p => [p[0] + dx, p[1] + dy]);
+  /** Formen für das Parkett: tiles = ob sie die Ebene lückenlos füllen; Winkel an einer Ecke (für die Begründung) */
+  const PARK = {
+    quadrat: { tiles: true, winkel: '4 · 90°' }, rechteck: { tiles: true, winkel: '4 · 90°' }, dreieck: { tiles: true, winkel: '6 · 60°' },
+    sechseck: { tiles: true, winkel: '3 · 120°' }, parallelogramm: { tiles: true, winkel: '2 spitze + 2 stumpfe Winkel' }, trapez: { tiles: true, winkel: '2 spitze + 2 stumpfe Winkel' },
+    fuenfeck: { tiles: false, winkel: '108°' }, achteck: { tiles: false, winkel: '135°' }, kreis: { tiles: false, winkel: 'keine Ecken' }
+  };
+  /** Ausschnitt einer Parkettierung (bzw. eines Versuchs mit Lücken) als SVG-Polygone im Rahmen W × H */
+  function parkett(kind, W, H) {
+    const out = [], gaps = [], u = 34;
+    const fill = (shape, vx, vy, extra) => { for (let j = -2; j < H / vy[1] + 3; j++) for (let i = -3; i < W / vx[0] + 3; i++) { const dx = i * vx[0] + j * vy[0], dy = i * vx[1] + j * vy[1]; out.push(mv(shape, dx, dy)); if (extra) out.push(mv(extra, dx, dy)); } };
+    if (kind === 'quadrat') fill([[0, 0], [u, 0], [u, u], [0, u]], [u, 0], [0, u]);
+    else if (kind === 'rechteck') fill([[0, 0], [2 * u, 0], [2 * u, u], [0, u]], [2 * u, 0], [u, u]);
+    else if (kind === 'parallelogramm') fill([[0, 0], [1.6 * u, 0], [2.3 * u, u], [0.7 * u, u]], [1.6 * u, 0], [0.7 * u, u]);
+    else if (kind === 'dreieck') { const hh = u * Math.sqrt(3) / 2; fill([[0, 0], [u, 0], [u / 2, hh]], [u, 0], [u / 2, hh], [[u, 0], [u / 2, hh], [1.5 * u, hh]]); }
+    else if (kind === 'trapez') { const hh = u * Math.sqrt(3) / 2; fill([[0, 0], [2 * u, 0], [1.5 * u, hh], [u / 2, hh]], [3 * u, 0], [1.5 * u, hh], [[2 * u, 0], [3 * u, 0], [3.5 * u, hh], [1.5 * u, hh]]); }
+    else if (kind === 'sechseck') { const r = u * 0.62, w = Math.sqrt(3) * r; fill(reg(6, r, Math.PI / 6), [w, 0], [w / 2, 1.5 * r]); }
+    else if (kind === 'kreis') { const r = u * 0.5; for (let j = 0; j < H / u + 1; j++) for (let i = 0; i < W / u + 1; i++) { out.push({ c: [i * u + r, j * u + r, r] }); gaps.push([[i * u + u, j * u + u - r * 0.35], [i * u + u + r * 0.35, j * u + u], [i * u + u, j * u + u + r * 0.35], [i * u + u - r * 0.35, j * u + u]]); } }
+    else if (kind === 'achteck') { const s = u * 0.6, a = s / Math.SQRT2, w = s + 2 * a; for (let j = 0; j < H / w + 1; j++) for (let i = 0; i < W / w + 1; i++) { const x = i * w, y = j * w; out.push([[x + a, y], [x + a + s, y], [x + w, y + a], [x + w, y + a + s], [x + a + s, y + w], [x + a, y + w], [x, y + a + s], [x, y + a]]); gaps.push([[x + w, y + a + s], [x + w + a, y + w], [x + w, y + w + a], [x + w - a, y + w]]); } }
+    else if (kind === 'fuenfeck') { const r = u * 0.62, pts = reg(5, r, -Math.PI / 2); for (let j = 0; j < H / (1.7 * r) + 1; j++) for (let i = 0; i < W / (1.9 * r) + 1; i++) out.push(mv(pts, i * 1.9 * r + r + (j % 2) * 0.95 * r, j * 1.7 * r + r)); }
+    return { out, gaps };
+  }
+  function parkettSvg(kind, W, H, cls) {
+    const svg = document.createElementNS(NSV, 'svg'), { out, gaps } = parkett(kind, W, H), cols = ['#f2b632', '#3d7fd8', '#43a35a', '#e0453a'];
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('class', 'f5-park ' + (cls || '')); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('pk.bild'));
+    svg.innerHTML = out.map((p, i) => (p.c ? `<circle cx="${p.c[0]}" cy="${p.c[1]}" r="${p.c[2]}" fill="${cols[i % 2]}" class="f5-pk"/>` : `<polygon points="${P2(p)}" fill="${cols[(i + Math.floor(i / 7)) % 3]}" class="f5-pk"/>`)).join('') + gaps.map(g => `<polygon points="${P2(g)}" class="f5-gap"/>`).join('');
+    return svg;
+  }
+  /** eine einzelne Form groß zeigen */
+  function shapeSvg(kind) {
+    const { out } = parkett(kind, 400, 400), svg = document.createElementNS(NSV, 'svg'), p = out.find(q => q.c || q.every(v => v[0] > 60 && v[1] > 60)) || out[0];
+    const pts = p.c ? null : p, xs = pts ? pts.map(v => v[0]) : [p.c[0] - p.c[2], p.c[0] + p.c[2]], ys = pts ? pts.map(v => v[1]) : [p.c[1] - p.c[2], p.c[1] + p.c[2]];
+    const x0 = Math.min(...xs) - 4, y0 = Math.min(...ys) - 4, w = Math.max(...xs) - x0 + 4, hh = Math.max(...ys) - y0 + 4;
+    svg.setAttribute('viewBox', `${x0} ${y0} ${w} ${hh}`); svg.setAttribute('width', w * 3.4); svg.setAttribute('height', hh * 3.4); svg.setAttribute('class', 'f5-shape'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('pk.form.' + kind));
+    svg.innerHTML = p.c ? `<circle cx="${p.c[0]}" cy="${p.c[1]}" r="${p.c[2]}" class="f5-pk1"/>` : `<polygon points="${P2(pts)}" class="f5-pk1"/>`;
+    return svg;
+  }
+  const PK = Object.keys(PARK);
+  const parkettMode = {
+    generate(level, lp, rng) {
+      const pool = lp === 'F' ? ['quadrat', 'rechteck', 'dreieck', 'sechseck', 'kreis', 'fuenfeck', 'achteck'] : PK, kind = rng.pick(pool), sol = PARK[kind].tiles ? 'ja' : 'nein', v = { f: T('pk.form.' + kind), w: PARK[kind].winkel };
+      return { key: 'pk' + kind, kind: sol, prompt: T('pk.p', v), data: { form: kind, vars: v }, answerType: 'choice', solution: sol,
+        choices: [{ value: 'ja', label: T('pk.ja') }, { value: 'nein', label: T('pk.nein') }], hints: [hint(1, 'pk.h1', v, {}), hint(2, 'pk.h2.' + sol, v, { show: true })], meta: { ab: 'II', competence: 'parkett' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, 'PARKETT')),
+    solve: task => task.solution,
+    label: task => 'Parkett mit ' + task.data.form + ': ' + task.solution,
+    praise: task => T('pk.ok.' + task.solution, task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'f5-figbox' }, shapeSvg(task.data.form))); },
+    applyHint(hi, task) { if ((hi.action || {}).show) cur.wrap.append(parkettSvg(task.data.form, 300, 180)); },
+    afterOk(task) { if (!cur.wrap.querySelector('.f5-park')) cur.wrap.append(parkettSvg(task.data.form, 300, 180)); },
+    resultText: resultText('parkett')
+  };
+
+  /** Parallelogramm zerschneiden: wo schneiden, damit ein Rechteck entsteht? · Fläche = Grundseite · Höhe */
+  const ZS = ['hoehe', 'diagonale', 'mitte'];
+  const zerschneiden = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['schnitt', 'flaeche']);
+      let b, hh; do { b = rng.int(3, 6); hh = rng.int(2, 4); } while (b * hh === 2 * (b + hh));          // Fläche ≠ Umfang (eindeutige Diagnose)
+      const sh = rng.int(1, Math.min(3, b - 1)), v = { b, h: hh, a: b * hh, s: sh };
+      if (kind === 'schnitt') {
+        const order = rng.shuffle(ZS.slice());
+        return { key: 'zs' + b + hh + sh + order.join(''), kind, prompt: T('zs.p.schnitt'), data: { b, h: hh, sh, order, vars: v }, answerType: 'choice', solution: 'hoehe',
+          choices: order.map((x, i) => ({ value: x, label: T('zs.linie', { n: i + 1 }) })), hints: [hint(1, 'zs.h1.schnitt', v, {}), hint(2, 'zs.h2.schnitt', v, { move: true })], meta: { ab: 'II', competence: 'zerlegen' } };
+      }
+      return { key: 'zf' + b + hh + sh, kind, prompt: T('zs.p.flaeche', v), data: { b, h: hh, sh, order: ['hoehe'], vars: v }, answerType: 'number', solution: b * hh, maxLen: 2,
+        hints: [hint(1, 'zs.h1.flaeche', v, {}), hint(2, 'zs.h2.flaeche', v, { move: true })], meta: { ab: 'II', competence: 'zerlegen' } };
+    },
+    check(task, ans) {
+      if (task.kind === 'schnitt') return ans === 'hoehe' ? res(true) : res(false, 'SCHNITT_FALSCH');
+      const n = Number(ans), d = task.data, side = Math.hypot(d.sh, d.h);
+      if (n === task.solution) return res(true);
+      if (n === (d.b + d.h) * 2 || Math.abs(n - 2 * (d.b + side)) < 0.5) return res(false, 'UMFANG_FLAECHE');
+      if (Math.abs(n - d.b * side) < 0.6 && n !== task.solution) return res(false, 'SCHNITT_FALSCH');
+      return res(false);
+    },
+    solve: task => task.solution,
+    label: task => 'Parallelogramm ' + task.data.b + ' × ' + task.data.h + ' (' + task.kind + ')',
+    praise: task => T('zs.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => zerschneiden.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data, u = 44, W = (d.b + d.sh + 1) * u, H = (d.h + 1) * u, svg = document.createElementNS(NSV, 'svg');
+      mount(stage, ctx);
+      svg.setAttribute('viewBox', `${-u / 2} ${-u / 2} ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('class', 'f5-zs'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('zs.aria', d.vars));
+      let s = '';
+      for (let x = 0; x <= d.b + d.sh; x++) s += `<line class="f5-zg" x1="${x * u}" y1="0" x2="${x * u}" y2="${d.h * u}"/>`;
+      for (let y = 0; y <= d.h; y++) s += `<line class="f5-zg" x1="0" y1="${y * u}" x2="${(d.b + d.sh) * u}" y2="${y * u}"/>`;
+      // Parallelogramm: unten links (0, h), unten rechts (b, h), oben rechts (b + sh, 0), oben links (sh, 0); abgeschnittenes Dreieck links
+      s += `<polygon class="f5-zp" points="${P2([[d.sh * u, 0], [(d.b + d.sh) * u, 0], [d.b * u, d.h * u], [d.sh * u, d.h * u]])}"/>`;
+      // beim Schneiden-Raten verrät die Farbe nichts: das Dreieck sieht zunächst aus wie der Rest
+      s += `<polygon class="f5-zt${task.kind === 'schnitt' ? ' is-same' : ''}" points="${P2([[0, d.h * u], [d.sh * u, 0], [d.sh * u, d.h * u]])}"/>`;
+      if (task.kind === 'schnitt') {
+        s = s.replace('class="f5-zp"', 'class="f5-zp is-plain"') + `<polygon class="f5-zo" points="${P2([[0, d.h * u], [d.b * u, d.h * u], [(d.b + d.sh) * u, 0], [d.sh * u, 0]])}"/>`;      // nur der äußere Rand
+        const L = { hoehe: [[d.sh * u, 0], [d.sh * u, d.h * u]], diagonale: [[d.sh * u, 0], [d.b * u, d.h * u]], mitte: [[d.sh * u / 2, d.h * u / 2], [(d.b + d.sh / 2) * u, d.h * u / 2]] };
+        const AT = { hoehe: 0.72, diagonale: 0.28, mitte: 0.86 };
+        d.order.forEach((k, i) => { const [a, b] = L[k], m = [a[0] + (b[0] - a[0]) * AT[k], a[1] + (b[1] - a[1]) * AT[k]]; s += `<line class="f5-zcut" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/><circle class="f5-znum-bg" cx="${m[0] + 14}" cy="${m[1] - 14}" r="13"/><text class="f5-znum" x="${m[0] + 14}" y="${m[1] - 14}">${i + 1}</text>`; });
+      } else s += `<line class="f5-zh" x1="${d.sh * u}" y1="0" x2="${d.sh * u}" y2="${d.h * u}"/>`;
+      svg.innerHTML = s;
+      cur.wrap.append(svg); cur.zs = svg;
+      LA.app.zs = { moved: false };
+    },
+    /** das abgeschnittene Dreieck wandert nach rechts: aus dem Parallelogramm wird ein Rechteck b × h */
+    applyHint(hi, task) { if ((hi.action || {}).move) zerschneiden.move(task); },
+    afterOk(task) { zerschneiden.move(task); },
+    move(task) { const t = cur.zs && cur.zs.querySelector('.f5-zt'); if (!t) return; t.classList.remove('is-same'); t.classList.add('is-moving'); t.style.transform = `translateX(${task.data.b * 44}px)`; LA.app.zs = { moved: true }; },
+    resultText: resultText('zerschneiden')
+  };
+
+  LA.app = { modes: { umriss, wieviele, groesser, quadrate, tangram, pentomino, duell: { free: duell }, forscher, formen, parkett: parkettMode, zerschneiden }, FIG, FK, ECKEN, countSquares, PARK, parkett };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

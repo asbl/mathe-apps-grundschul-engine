@@ -101,8 +101,25 @@ const EXT = {};
   }
   for (let n = 1; n <= 9; n++) { assert.strictEqual(EXT[n].max, 2 * n + 2); assert.strictEqual(EXT[n].min, 2 * Math.ceil(2 * Math.sqrt(n))); }
   for (const n of [10, 12]) EXT[n] = { max: 2 * n + 2, min: 2 * Math.ceil(2 * Math.sqrt(n)) }; }
-const COMP = { formen: 'formen', umriss: 'auslegen', wieviele: 'flaeche', groesser: 'flaeche', quadrate: 'zaehlen', tangram: 'auslegen', pentomino: 'auslegen', forscher: 'forschen' };
-const LIMIT = { groesser: 0.45, quadrate: 0.6, tangram: 0.4, pentomino: 0.5, umriss: 0.5 };
+/* Erweiterung 1.1 (W-F5): Parkett (Winkel an einer Ecke: 360° teilbar durch den Innenwinkel bzw. Vierecke/Dreiecke immer) und Zerschneiden */
+const INNEN = { quadrat: 90, rechteck: 90, dreieck: 60, sechseck: 120, fuenfeck: 108, achteck: 135 };
+VERIFY.parkett = (t) => {
+  const f = t.data.form, tiles = f === 'kreis' ? false : f in INNEN ? 360 % INNEN[f] === 0 : ['parallelogramm', 'trapez'].includes(f);
+  assert.strictEqual(t.solution, tiles ? 'ja' : 'nein', 'Parkett nachgeprüft: ' + f);
+  assert.strictEqual(M.parkett.check(t, tiles ? 'nein' : 'ja').errorCode, 'PARKETT');
+  return f;
+};
+VERIFY.zerschneiden = (t) => {
+  const d = t.data; int(d.b, 3, 6); int(d.h, 2, 4); assert.ok(d.sh >= 1 && d.sh < d.b);
+  if (t.kind === 'schnitt') { assert.strictEqual(t.solution, 'hoehe'); assert.strictEqual(M.zerschneiden.check(t, 'diagonale').errorCode, 'SCHNITT_FALSCH'); return 'schnitt' + d.order.indexOf('hoehe'); }
+  // Fläche: Parallelogramm mit der Schuhbandformel = Grundseite · Höhe
+  const P = [[0, d.h], [d.b, d.h], [d.b + d.sh, 0], [d.sh, 0]], A = Math.abs(P.reduce((s, a, i) => { const b = P[(i + 1) % 4]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+  assert.strictEqual(t.solution, A);
+  assert.strictEqual(M.zerschneiden.check(t, 2 * (d.b + d.h)).errorCode, 'UMFANG_FLAECHE');
+  return 'f' + A % 5;
+};
+const COMP = { formen: 'formen', umriss: 'auslegen', wieviele: 'flaeche', groesser: 'flaeche', quadrate: 'zaehlen', tangram: 'auslegen', pentomino: 'auslegen', forscher: 'forschen', parkett: 'parkett', zerschneiden: 'zerlegen' };
+const LIMIT = { groesser: 0.45, quadrate: 0.6, tangram: 0.4, pentomino: 0.5, umriss: 0.5, parkett: 0.2, zerschneiden: 0.36 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -176,7 +193,7 @@ test('Abnahme F5: Pentomino- und Tangram-Lösungen sind nicht hinterlegt – der
   assert.ok(!/sol\s*[:=]\s*\[\s*\{\s*type/.test(src), 'keine fest eingetragenen Lösungen im Quelltext');
   for (const name of Object.keys(LA.app.FIG)) { const m = TL.raster(LA.app.FIG[name][1]).map(q => TL.key(q[0], q[1], q[2])).sort((x, y) => x - y), s = TL.solve(m, TL.TANGRAM); assert.ok(s, name + ' ist mit den sieben Teilen legbar'); cover(s, m); }
   assert.ok(TL.canPlace(8, 8, [], ['pX'])); assert.strictEqual(TL.canPlace(2, 2, [], P), null); assert.strictEqual(TL.canPlace(5, 1, TL.cellMask([[2, 0]]), ['pI']), null);
-  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NUR_EINZELNE', 'UMFANG_FLAECHE'].includes(c));
+  for (const c of Object.keys(manifest.errorCodes)) assert.ok(['NUR_EINZELNE', 'UMFANG_FLAECHE', 'PARKETT', 'SCHNITT_FALSCH'].includes(c));
 });
 
 test('Forscher: fünf Aufgabenarten', () => {

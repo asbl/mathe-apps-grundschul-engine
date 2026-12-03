@@ -17,20 +17,29 @@
     {"id": "pentomino", "title": "Pentomino-Schachteln", "phase": 1, "ab": "III", "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "duell", "title": "Lege-Duell", "phase": 1, "ab": "II", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "formen", "title": "Formen", "spoken": "Formen. Kreis, Dreieck und Viereck.", "phase": 1, "ab": "I", "levels": [4], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "parkett", "title": "Parkett: lückenlos auslegen?", "phase": 2, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zerschneiden", "title": "Parallelogramm zum Rechteck", "phase": 1, "ab": "II", "levels": [5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "forscher", "title": "Flächen-Fuchs", "ab": "III", "levels": [3], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Quadrate und Dreiecke", "zr": 20},
     {"id": 2, "title": "Winkelsteine, Flächen, Tangram", "zr": 100},
     {"id": 3, "title": "Tangram, Pentominos, Umfang", "zr": 100},
-    {"id": 4, "title": "Kreis, Dreieck, Viereck", "zr": 10, "order": -1, "vorlesen": true}
+    {"id": 4, "title": "Kreis, Dreieck, Viereck", "zr": 10, "order": -1, "vorlesen": true},
+    {"id": 5, "title": "Parkett und Zerschneiden", "zr": 100, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
     "NUR_EINZELNE": "nur die kleinen Quadrate gezählt, größere Quadrate übersehen",
-    "UMFANG_FLAECHE": "Umfang und Fläche verwechselt"
+    "UMFANG_FLAECHE": "Umfang und Fläche verwechselt",
+    "PARKETT": "falsch eingeschätzt, ob die Form lückenlos auslegt",
+    "SCHNITT_FALSCH": "Parallelogramm nicht entlang der Höhe zerschnitten (bzw. schräge Seite statt Höhe gerechnet)"
   },
   "competences": [
+    {"id": "parkett", "title": "Parkettierung: Welche Formen legen lückenlos aus?", "modes": ["parkett"],
+     "hefte": {"standard": ["K4.flaechen S. ?"], "F": ["K4.flaechen S. ?"]}},
+    {"id": "zerlegen", "title": "Flächen zerschneiden und neu zusammensetzen", "modes": ["zerschneiden"],
+     "hefte": {"standard": ["K4.flaechen S. ?"], "F": ["K4.flaechen S. ?"]}},
     {"id": "auslegen", "title": "Umrisse mit Plättchen auslegen", "modes": ["umriss", "tangram", "pentomino", "duell"],
      "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
     {"id": "flaeche", "title": "Flächen mit Einheitsquadraten bestimmen und vergleichen", "modes": ["wieviele", "groesser"],

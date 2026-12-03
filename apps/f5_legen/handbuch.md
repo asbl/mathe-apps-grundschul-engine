@@ -30,3 +30,9 @@ Formen für den Schulanfang: Kreise, Dreiecke und Vierecke finden, auch wenn Far
 
 ## Übung: forscher
 Flächen-Fuchs: Wie lang ist der Umfang einer Figur? Was ist der größte und kleinste Umfang aus n Quadraten? Haben Figuren mit gleicher Fläche den gleichen Umfang? Alle Figuren mit einem bestimmten Umfang finden. Die Kinder unterscheiden Fläche und Umfang und begründen.
+
+## Übung: parkett
+Parkettierung (Kl. 4): Welche Formen legen eine Fläche lückenlos aus? Begründung über die Winkel an einer Ecke (zusammen 360°). Nach der Antwort zeigt die App das Parkett bzw. die Lücken.
+
+## Übung: zerschneiden
+Parallelogramm zerschneiden und zum Rechteck legen (Vorbereitung F8): Entlang der Höhe schneiden, das Dreieck rechts anlegen; die Fläche ist Grundseite mal Höhe.

@@ -47,3 +47,22 @@
 .f5-row{ display:flex; flex-wrap:wrap; justify-content:center; gap:.3rem; }
 .f5-cell{ width:3.6rem; height:3.6rem; display:grid; place-items:center; }
 .f5-q{ border:.16rem dashed var(--line); border-radius:.5rem; font-size:2rem; font-weight:700; }
+
+/* Erweiterung 1.1: Parkett, Zerschneiden */
+.f5-shape, .f5-park, .f5-zs{ max-width:100%; height:auto; }
+.f5-park{ border-radius:.5rem; box-shadow:0 0 0 .1rem var(--line); background:#fff; }
+.f5-pk{ stroke:#22262a; stroke-width:1.2; }
+.f5-pk1{ fill:#f2b632; stroke:#22262a; stroke-width:1.5; }
+.f5-gap{ fill:#fecaca; stroke:#b91c1c; stroke-width:1.5; }
+.f5-zg{ stroke:#dbe6ef; stroke-width:1; }
+.f5-zp{ fill:#cfe6fb; stroke:#1d4f80; stroke-width:2.5; }
+.f5-zt{ fill:#fde7b3; stroke:#7a4b0c; stroke-width:2.5; transition:transform 1.4s ease; }
+@media (prefers-reduced-motion: reduce){ .f5-zt{ transition:none; } }
+.f5-zcut{ stroke:#b91c1c; stroke-width:3; stroke-dasharray:7 5; }
+.f5-zh{ stroke:#b91c1c; stroke-width:2; stroke-dasharray:4 4; }
+.f5-znum-bg{ fill:#fff; stroke:#b91c1c; stroke-width:2; }
+.f5-znum{ font-size:16px; font-weight:700; text-anchor:middle; dominant-baseline:central; fill:#b91c1c; }
+.f5-zt.is-same{ fill:#cfe6fb; stroke:#1d4f80; }
+.f5-zp + .f5-zt.is-same{ stroke-dasharray:none; }
+.f5-zp.is-plain, .f5-zt.is-same{ stroke:none; }
+.f5-zo{ fill:none; stroke:#1d4f80; stroke-width:2.5; pointer-events:none; }

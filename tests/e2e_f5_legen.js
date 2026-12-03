@@ -44,7 +44,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Umriss auslegen', 'Wie viele Plättchen?', 'Welche Fläche ist größer?', 'Quadrate in der Figur', 'Tangram-Figuren', 'Pentomino-Schachteln', 'Lege-Duell', 'Formen'], 'Standard: 8 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Umriss auslegen', 'Wie viele Plättchen?', 'Welche Fläche ist größer?', 'Quadrate in der Figur', 'Tangram-Figuren', 'Pentomino-Schachteln', 'Lege-Duell', 'Formen', 'Parkett: lückenlos auslegen?', 'Parallelogramm zum Rechteck'], 'Standard: 10 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Flächen-Fuchs'), 'Fuchs: Flächen-Fuchs');
@@ -209,6 +209,32 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'duell_ende');
   await page.locator('.f5-new').click();
   eq([(await du()).used, (await du()).over], [[], false], 'neues Spiel');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-F5): Parkett, Parallelogramm zum Rechteck');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  t = await seek(page, '?embed=1&profil=S&modus=parkett&stufe=5', x => x.data.form === 'kreis');
+  eq(await page.locator('.f5-shape').count(), 1, 'Form groß gezeigt');
+  if (full) await shotAll(page, 'parkett');
+  await choose(page, t, 'ja');
+  eq(await errs(page), ['PARKETT'], 'Kreis legt nicht lückenlos aus');
+  await choose(page, t, 'nein');
+  ok((await bub()).includes('Lücken') && await page.locator('.f5-park .f5-gap').count() > 0, 'Lücken im Kreis-Parkett rot markiert');
+  t = await seek(page, '?embed=1&profil=S&modus=parkett&stufe=5', x => x.data.form === 'sechseck');
+  await choose(page, t, 'ja');
+  ok((await bub()).startsWith('Richtig.') && await page.locator('.f5-park .f5-pk').count() > 10, 'Sechseck-Parkett gezeigt');
+  t = await seek(page, '?embed=1&profil=S&modus=zerschneiden&stufe=5', x => x.kind === 'schnitt');
+  eq(await page.locator('.f5-zcut').count(), 3, 'drei Schnittlinien zur Wahl');
+  if (full) await shotAll(page, 'zerschneiden');
+  await choose(page, t, 'diagonale');
+  eq(await errs(page), ['SCHNITT_FALSCH'], 'Diagonale: SCHNITT_FALSCH');
+  await choose(page, t, 'hoehe');
+  ok((await bub()).startsWith('Richtig.') && (await page.evaluate(() => LA.app.zs.moved)), 'Dreieck wandert nach rechts: Rechteck');
+  t = await seek(page, '?embed=1&profil=S&modus=zerschneiden&stufe=5', x => x.kind === 'flaeche');
+  await type(page, 2 * (t.data.b + t.data.h));
+  eq(await errs(page), ['UMFANG_FLAECHE'], 'Umfang statt Fläche');
+  await type(page, t.solution);
+  ok((await bub()).includes(' = ' + t.solution), 'Fläche Grundseite · Höhe');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
