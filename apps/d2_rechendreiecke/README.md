@@ -16,7 +16,7 @@ Innen liegen drei Felder (oben, unten links, unten rechts). Außen steht an jede
 | 6 | `tausch` Dreieck-Tausch 👥 | Editor: Kind 1 erfindet ein Dreieck mit Lücken, Kind 2 löst es; Weitergabe auch als Code | – | alle |
 | 7 | `forscher` Dreieck-Fuchs 🦊 | Begründe „außen doppelt so groß wie innen“ · Lösbar oder nicht (mit Grund) · Finde alle lösbaren Dreiecke · Summe innen ohne Lösen · außen überall dieselbe Zahl | 3 | Fuchs |
 
-Stufen (`stufe=`): 1 Plättchen bis 10 · 2 Zahlen bis 20 · 3 bis 100 · 4 Zehner und Hunderter bis 1000. Die Grenze gilt für die Außenzahlen.
+Stufen (`stufe=`): 1 Plättchen bis 10 · 2 Zahlen bis 20 · 3 bis 100 · 4 Zehner und Hunderter bis 1000. Die Grenze gilt für die Außenzahlen. · 5 Hunderter bis 10 000 · 6 glatte Zahlen bis 1 000 000 (beide neu, Kl. 4; Modi `aussen` und `luecken`). Die Stufe 0 mit Plättchen bis 10 (W-D2) ist die bestehende Stufe 1.
 
 ## „Was passiert, wenn …?“ (Gruppe D)
 

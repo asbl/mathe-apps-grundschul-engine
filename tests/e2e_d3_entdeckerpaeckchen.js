@@ -169,6 +169,24 @@ async function run(browser, name) {
   await put('a', 50); await put('b', 20); await put('r', 30); await go();
   eq((await ra()).phase, 'done', 'geladenes Päckchen fortgesetzt');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-D3): bis 1 000 000, Summen-Forscher');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  const solveNow = () => page.evaluate(() => LA.shell.onAnswer(LA.shell.mode.solve(LA.shell.task)));
+  let te = await seek(page, '?embed=1&profil=S&modus=fortsetzen&stufe=5', () => true);
+  ok((await page.locator('.d3-num.is-big').count()) > 0, 'große Zahlen im Päckchen');
+  if (full) await shotAll(page, 'paeckchen_million');
+  await solveNow();
+  ok((await page.evaluate(() => LA.shell.round.st.err)).length === 0, 'Päckchen bis 1 000 000 fortgesetzt');
+  te = await seek(page, '?embed=1&profil=Fuchs&modus=summen&stufe=2', x => x.kind === 'gauss');
+  eq(await page.locator('.d3-stair').count(), Math.min(12, te.data.n), 'Plättchentreppe');
+  if (full) await shotAll(page, 'gauss');
+  await type(page, te.solution);
+  ok((await bub()).startsWith('Richtig'), 'Gauß-Summe ' + te.solution);
+  te = await seek(page, '?embed=1&profil=Fuchs&modus=summen&stufe=2', x => x.kind === 'drei');
+  await type(page, te.solution);
+  ok((await bub()).startsWith('Richtig'), 'drei aufeinanderfolgende Zahlen');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 

@@ -16,7 +16,7 @@ Datei: `dist/d3_entdeckerpaeckchen.html` · Klassen 1–3 · Komponenten: `cover
 | 8 | `raten` Muster-Raten 👥 | Kind 1 baut ein Päckchen (Editor), Kind 2 sieht zwei Aufgaben und schreibt die dritte; Weitergabe auch als Code | – | alle |
 | 9 | `forscher` Muster-Fuchs 🦊 | Finde alle Startzahlen zur Zielzahl · Anzahl der Startpaare · Begründe die Konstanz von Summe/Differenz · größte zweite Startzahl · Schritt des Ergebnisses | 2 | Fuchs |
 
-Stufen (`stufe=`): 1 bis 20 · 2 bis 100 · 3 bis 1000.
+Stufen (`stufe=`): 1 bis 20 · 2 bis 100 · 3 bis 1000. · 4 bis 10 000 · 5 bis 1 000 000 (beide neu, Kl. 4; glatte Zahlen; Modi `fortsetzen`, `regel`, `stoerer`). Neu für Füchse: `summen` Summen-Forscher (Summe zweier/dreier aufeinanderfolgender Zahlen, Gauß-Summen 1 + … + n mit Plättchentreppe; Verbindung zu D6).
 
 ## Päckchen aus Regeln
 

@@ -14,7 +14,7 @@ const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
 
 const texts = require('./texts.json');
-const ZR = { 1: 20, 2: 100, 3: 1000 };
+const ZR = { 1: 20, 2: 100, 3: 1000, 4: 10000, 5: 1000000 };
 const SG = { '+': '+', '-': '−' };
 const co = (op, a, b) => (op === '+' ? a + b : a - b);
 /* unabhängig: Päckchen Aufgabe für Aufgabe aufbauen */
@@ -93,8 +93,16 @@ const VERIFY = {
     return k;
   }
 };
-const COMP = { fortsetzen: 'muster', regel: 'regel', stoerer: 'muster', wenn: 'regel', erfinden: 'regel', kette: 'ketten', zug: 'ketten', forscher: 'forschen' };
-const LIMIT = { fortsetzen: 0.45, regel: 0.4, stoerer: 0.4, wenn: 0.45, erfinden: 0.4, zug: 0.45 };      // wenige Klassen (Rechenart × Richtung des Ergebnisses)
+/* Erweiterung 1.1 (W-D3): Summen aufeinanderfolgender Zahlen, Gauß – unabhängig nachgerechnet */
+VERIFY.summen = (t) => {
+  const v = t.data.vars;
+  if (t.kind === 'zwei') { const ok = x => { for (let n = 1; n < x; n++) if (n + n + 1 === x) return true; return false; }; t.choices.forEach(c => assert.strictEqual(ok(Number(c.value)), c.value === t.solution, c.value)); }
+  if (t.kind === 'drei') assert.strictEqual(t.solution + t.solution + 1 + t.solution + 2, v.z);
+  if (t.kind === 'gauss') { let s = 0; for (let i = 1; i <= v.n; i++) s += i; assert.strictEqual(t.solution, s); }
+  return t.kind;
+};
+const COMP = { fortsetzen: 'muster', regel: 'regel', stoerer: 'muster', wenn: 'regel', erfinden: 'regel', kette: 'ketten', zug: 'ketten', forscher: 'forschen', summen: 'forschen' };
+const LIMIT = { summen: 0.4, fortsetzen: 0.45, regel: 0.4, stoerer: 0.4, wenn: 0.45, erfinden: 0.4, zug: 0.45 };      // wenige Klassen (Rechenart × Richtung des Ergebnisses)
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {

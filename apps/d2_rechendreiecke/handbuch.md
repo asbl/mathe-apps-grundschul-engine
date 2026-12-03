@@ -4,6 +4,8 @@ Im Rechendreieck liegen innen drei Zahlen (oder Plättchen). Außen an jeder Sei
 ## Unterricht
 In Klasse 1 beginnt man mit Plättchen, die Stufen reichen bis zu Zehnern und Hundertern bis 1000. „Nur außen gegeben“ ist eine echte Problemlöseaufgabe; Probieren ist dabei ausdrücklich erlaubt. Mit „Dreieck-Tausch“ erfinden Kinder Rätsel füreinander, auch über einen Code zwischen Geräten.
 
+Neu (Erweiterung 1.1): Stufen bis 10 000 und 1 000 000 mit glatten Innenzahlen für Klasse 4.
+
 ## Übung: plaettchen
 Innen liegen Plättchen, außen werden die drei Summen eingetragen. Das Plättchenbild macht die Regel des Dreiecks anschaulich.
 

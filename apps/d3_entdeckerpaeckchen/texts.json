@@ -116,5 +116,19 @@
   "res.forscher.3": "Stark geforscht! Du kannst Muster begründen.",
   "dirs.up": "größer",
   "dirs.down": "kleiner",
-  "dirs.same": "gleich"
+  "dirs.same": "gleich",
+  "su.zwei.p": "Welche Zahl lässt sich als Summe von zwei aufeinanderfolgenden Zahlen schreiben (wie 4 + 5)?",
+  "su.zwei.h1": "Probiere: 1 + 2, 2 + 3, 3 + 4, 4 + 5 … Was fällt dir an den Ergebnissen auf?",
+  "su.zwei.h2": "Die Summe ist immer ungerade: {n} + {n1} = {z}.",
+  "su.zwei.ok": "Richtig: {z} = {n} + {n1}. Zwei aufeinanderfolgende Zahlen ergeben immer eine ungerade Zahl.",
+  "su.drei.p": "Schreibe {z} als Summe von drei aufeinanderfolgenden Zahlen. Mit welcher Zahl beginnt die Summe?",
+  "su.drei.h1": "Die mittlere Zahl ist ein Drittel von {z}.",
+  "su.drei.h2": "{n} + {n1} + {n2} = {z}.",
+  "su.drei.ok": "Richtig: {n} + {n1} + {n2} = {z}.",
+  "su.gauss.p": "Wie viel ist 1 + 2 + 3 + … + {n}? Rechne geschickt wie der kleine Gauß.",
+  "su.gauss.h1": "Lege die Treppe zweimal zu einem Rechteck: {n} Reihen mit je {d} Plättchen. Die Hälfte davon ist die Summe.",
+  "su.gauss.h2": "{n} · {d} = doppelt so viel; die Hälfte ist {s}.",
+  "su.gauss.ok": "Richtig: 1 + 2 + … + {n} = {s}.",
+  "su.treppe": "Plättchentreppe mit 1 bis {n} Plättchen",
+  "res.summen.3": "Stark! Du forschst mit Summen wie Gauß."
 }

@@ -10,8 +10,8 @@
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
   const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
-  const ZR = { 1: 20, 2: 100, 3: 1000 };
-  const maxLenOf = level => (level === 3 ? 4 : level === 2 ? 3 : 2);
+  const ZR = { 1: 20, 2: 100, 3: 1000, 4: 10000, 5: 1000000 };      // 4–5: Erweiterung 1.1 (W-D3)
+  const maxLenOf = level => (level === 5 ? 7 : level === 4 ? 5 : level === 3 ? 4 : level === 2 ? 3 : 2);
   const SIGN = { '+': '+', '-': '−' };
 
   /* ---------- Päckchen aus Regeln ---------- */
@@ -22,14 +22,15 @@
   const dr = R => (R.op === '+' ? R.da + R.db : R.da - R.db);
   const inRange = (R, max) => pack(R).every(t => t.a >= 0 && t.b >= 0 && t.r >= 0 && t.a <= max && t.b <= max && t.r <= max);
   const text = (R, t) => t.a + ' ' + SIGN[R.op] + ' ' + t.b + ' = ' + t.r;
-  const steps = level => (level === 1 ? [1, 2] : level === 2 ? [1, 2, 3, 5, 10] : [5, 10, 20, 50, 100]);
+  const steps = level => (level === 1 ? [1, 2] : level === 2 ? [1, 2, 3, 5, 10] : level === 4 ? [50, 100, 200, 500, 1000] : level === 5 ? [5000, 10000, 20000, 50000, 100000] : [5, 10, 20, 50, 100]);
   /** Regel einer Stufe. kind: 'const' (Ergebnis bleibt gleich) · 'one' (nur eine Zahl ändert sich) · 'both' (beide ändern sich, Ergebnis auch) */
   function rule(level, lp, rng, kind) {
     const max = ZR[level], st = steps(level), k = kind || rng.pick(lp === 'F' ? ['one', 'one', 'const'] : ['const', 'one', 'both']);
     for (;;) {
       const op = rng.pick(['+', '-']), x = rng.pick(st) * rng.pick([1, -1]), y = rng.pick(st) * rng.pick([1, -1]);
       const da = k === 'one' ? (rng.chance(0.5) ? x : 0) : x, db = k === 'one' ? (da ? 0 : y) : k === 'const' ? (op === '+' ? -x : x) : y;
-      const R = { op, a0: rng.int(Math.round(max / 10), max - 1), b0: rng.int(1, max - 1), da, db, n: 5 };
+      const u = level === 5 ? 5000 : level === 4 ? 50 : 0;                        // Stufe 4/5: glatte Zahlen (Kopfrechnen bleibt möglich)
+      const R = u ? { op, a0: u * rng.int(Math.round(max / 10 / u), max / u - 1), b0: u * rng.int(1, max / u - 1), da, db, n: 5 } : { op, a0: rng.int(Math.round(max / 10), max - 1), b0: rng.int(1, max - 1), da, db, n: 5 };
       if (k === 'both' && (dr(R) === 0 || Math.abs(da) === Math.abs(db) && op === '-' && da === db)) continue;
       if (!inRange(R, max) || (!da && !db)) continue;
       if (level === 3 && (R.a0 % 5 || R.b0 % 5)) continue;                      // Stufe 3: glatte Zahlen
@@ -68,7 +69,7 @@
   function card(R, tasks, cell, tap) {
     const box = h('div', { class: 'd3-card', role: tap ? 'group' : 'list', 'aria-label': T('card') });
     cur.lines = tasks.map((t, i) => {
-      const part = k => { const el = cell && cell(i, k); return el ? h('span', { class: 'd3-num is-open' }, el) : h('span', { class: 'd3-num', text: String(t[k]) }); };
+      const part = k => { const el = cell && cell(i, k); return el ? h('span', { class: 'd3-num is-open' }, el) : h('span', { class: 'd3-num' + (t[k] >= 10000 ? ' is-big' : ''), text: LA.fmt(t[k]) }); };
       const kids = [part('a'), h('span', { class: 'd3-op', text: SIGN[R.op] }), part('b'), h('span', { class: 'd3-op', text: '=' }), part('r')];
       const el = tap ? h('button', { type: 'button', class: 'btn d3-line', 'aria-pressed': 'false', 'aria-label': T('task.n', { i: i + 1 }) + ': ' + text(R, t), onclick: () => tap(i) }, kids) : h('div', { class: 'd3-line', role: 'listitem' }, kids);
       box.append(el); return el;
@@ -419,5 +420,42 @@
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { fortsetzen, regel, stoerer, wenn, erfinden, kette, zug, raten: { free: raten }, forscher }, rule, pack, dr, inRange, sentence, chain, run, apply, encode, decode, steps, calc };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-D3): Summen aufeinanderfolgender Zahlen und Gauß-Summen (Fuchs; Verbindung zu D6)
+     ===================================================================================================== */
+  const SK = ['zwei', 'drei', 'gauss'];
+  const summen = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(SK), meta = { ab: 'III', competence: 'forschen' };
+      if (kind === 'zwei') {
+        // Summe zweier aufeinanderfolgender Zahlen n + (n + 1) = 2n + 1: genau die ungeraden Zahlen ab 3
+        const odd = 2 * rng.int(1, 24) + 1, evens = rng.shuffle(range(2, 25).map(x => 2 * x)).slice(0, 2), opts = rng.shuffle([odd, ...evens]), v = { z: odd, n: (odd - 1) / 2, n1: (odd + 1) / 2 };
+        return { key: 'zwei' + opts.join('.'), kind, prompt: T('su.zwei.p'), data: { vars: v }, answerType: 'choice', solution: String(odd), choices: opts.map(o => ({ value: String(o), label: String(o) })), hints: [hint(1, 'su.zwei.h1', v, {}), hint(2, 'su.zwei.h2', v, {})], meta };
+      }
+      if (kind === 'drei') {
+        // n + (n + 1) + (n + 2) = 3n + 3: Vielfache von 3 (ab 6); gesucht die erste Zahl
+        const z = 3 * rng.int(2, 16), n = z / 3 - 1, v = { z, n, n1: n + 1, n2: n + 2 };
+        return { key: 'drei' + z, kind, prompt: T('su.drei.p', v), data: { z, vars: v }, answerType: 'number', solution: n, maxLen: 2, hints: [hint(1, 'su.drei.h1', v, {}), hint(2, 'su.drei.h2', v, {})], meta };
+      }
+      const n = rng.int(10, 20), s = n * (n + 1) / 2, v = { n, s, d: n + 1, h: n / 2 };
+      return { key: 'gauss' + n, kind, prompt: T('su.gauss.p', v), data: { n, vars: v }, answerType: 'number', solution: s, maxLen: 3, hints: [hint(1, 'su.gauss.h1', v, {}), hint(2, 'su.gauss.h2', v, {})], meta };
+    },
+    check: (task, ans) => res(task.answerType === 'choice' ? ans === task.solution : Number(ans) === task.solution),
+    solve: task => task.solution,
+    label: task => 'Summen: ' + task.kind,
+    praise: task => T('su.' + task.kind + '.ok', task.data.vars),
+    variant: (task, rng, lp) => summen.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      mount(stage, ctx);
+      if (task.kind === 'gauss') {
+        // Plättchentreppe 1 … n, verdoppelt zum Rechteck n · (n + 1)
+        const n = task.data.n, st = h('div', { class: 'd3-stairs', role: 'img', 'aria-label': T('su.treppe', task.data.vars) });
+        for (let i = 1; i <= Math.min(n, 12); i++) st.append(h('div', { class: 'd3-stair' }, Array.from({ length: i }, () => h('i', { class: 'd3-chip' }))));
+        cur.wrap.append(st);
+      } else cur.wrap.append(h('div', { class: 'd3-term', text: task.kind === 'drei' ? '__ + __ + __ = ' + task.data.z : 'n + (n + 1)' }));
+    },
+    resultText: resultText('summen')
+  };
+
+  LA.app = { modes: { fortsetzen, regel, stoerer, wenn, erfinden, kette, zug, raten: { free: raten }, forscher, summen }, rule, pack, dr, inRange, sentence, chain, run, apply, encode, decode, steps, calc };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -161,6 +161,19 @@ async function run(browser, name) {
   eq((await ta()).phase, 'done', 'geladenes Dreieck gelöst');
   if (full) await shotAll(page, 'tausch_code');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-D2): bis 10 000 und 1 000 000');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  const solveNow = () => page.evaluate(() => LA.shell.onAnswer(LA.shell.mode.solve(LA.shell.task)));
+  let tb = await seek(page, '?embed=1&profil=S&modus=aussen&stufe=6', () => true);
+  ok([tb.data.vals.a, tb.data.vals.b, tb.data.vals.c].every(x => x % 5000 === 0) && (await page.locator('.d2-val').first().textContent()).includes('\u202F'), 'glatte Zahlen, gruppiert: ' + await page.locator('.d2-val').first().textContent());
+  if (full) await shotAll(page, 'dreieck_million');
+  await solveNow();
+  ok((await bub()).length > 0 && (await page.evaluate(() => LA.shell.round.st.err)).length === 0, 'Dreieck bis 1 000 000 gelöst');
+  tb = await seek(page, '?embed=1&profil=S&modus=luecken&stufe=5', () => true);
+  await solveNow();
+  ok((await page.evaluate(() => LA.shell.round.st.err)).length === 0, 'Lücken bis 10 000');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 

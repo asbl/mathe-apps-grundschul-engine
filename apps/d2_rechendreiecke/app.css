@@ -63,3 +63,4 @@
   .d2-left{ flex:0 0 auto; width:100%; }
   .d2-host .d2-tri{ --d2-w:16rem; }
 }
+.d2-val.is-big{ font-size:max(20px, 1.15rem); }

@@ -13,7 +13,7 @@ let n = 0;
 const test = (name, fn) => { fn(); n++; console.log('  ✔ ' + name); };
 const int = (x, min, max) => assert.ok(Number.isInteger(x) && x >= min && x <= max, `Zahl ${x} außerhalb ${min}…${max}`);
 
-const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000 };
+const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000, 5: 10000, 6: 1000000 };
 const IN = ['a', 'b', 'c'], OUT = ['ab', 'bc', 'ac'], ALL = IN.concat(OUT);
 /* unabhängig: alle Dreiecke durchprobieren, die zu den gegebenen Feldern passen */
 function brute(given, max) {

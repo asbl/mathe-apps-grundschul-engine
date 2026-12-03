@@ -13,8 +13,8 @@
   const NS = 'http://www.w3.org/2000/svg';
   const ORDER = ['a', 'b', 'c', 'ab', 'bc', 'ac'], INNER = ['a', 'b', 'c'], OUTER = ['ab', 'bc', 'ac'];
   const PARTS = { ab: ['a', 'b'], bc: ['b', 'c'], ac: ['a', 'c'] };
-  const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000 };
-  const maxLenOf = level => (ZR[level] >= 1000 ? 4 : ZR[level] >= 100 ? 3 : 2);
+  const ZR = { 1: 10, 2: 20, 3: 100, 4: 1000, 5: 10000, 6: 1000000 };      // 5–6: Erweiterung 1.1 (W-D2)
+  const maxLenOf = level => (ZR[level] >= 1000000 ? 7 : ZR[level] >= 10000 ? 5 : ZR[level] >= 1000 ? 4 : ZR[level] >= 100 ? 3 : 2);
 
   /* ---------- Rechnen ---------- */
   const full = (a, b, c) => ({ a, b, c, ab: a + b, bc: b + c, ac: a + c });
@@ -38,7 +38,8 @@
   function inner(level, lp, rng) {
     const F = lp === 'F';
     for (;;) {
-      const one = () => (level === 1 ? rng.int(F ? 1 : 0, F ? 4 : 5) : level === 2 ? rng.int(1, F ? 6 : 12) : level === 3 ? (F ? 10 * rng.int(1, 4) : rng.int(5, 60)) : (rng.chance(0.5) || F ? 100 * rng.int(1, 5) : 10 * rng.int(2, 50)));
+      // Stufe 5/6: glatte Innenzahlen (Stufenzahlen), damit Kopfrechnen möglich bleibt
+      const one = () => (level === 5 ? (F ? 500 * rng.int(1, 9) : 100 * rng.int(2, 49)) : level === 6 ? (F ? 50000 * rng.int(1, 9) : 5000 * rng.int(2, 99)) : level === 1 ? rng.int(F ? 1 : 0, F ? 4 : 5) : level === 2 ? rng.int(1, F ? 6 : 12) : level === 3 ? (F ? 10 * rng.int(1, 4) : rng.int(5, 60)) : (rng.chance(0.5) || F ? 100 * rng.int(1, 5) : 10 * rng.int(2, 50)));
       const a = one(), b = one(), c = one(), v = full(a, b, c);
       if (a === b && b === c) continue;
       if (Math.max(v.ab, v.bc, v.ac) > ZR[level]) continue;
@@ -73,7 +74,7 @@
     cur.cells = {};
     for (const id of ORDER) {
       const c = cell(id) || {}, el = h('div', { class: 'd2-cell d2-' + id + (INNER.includes(id) ? ' d2-inner' : ' d2-outer') + (c.cls ? ' ' + c.cls : ''), 'data-id': id });
-      if (c.el) el.append(c.el); else if (c.dots != null) el.append(dots(c.dots)); else el.append(h('span', { class: 'd2-val', text: c.text == null ? '' : String(c.text) }));
+      if (c.el) el.append(c.el); else if (c.dots != null) el.append(dots(c.dots)); else el.append(h('span', { class: 'd2-val' + (typeof c.text === 'number' && c.text >= 10000 ? ' is-big' : ''), text: c.text == null ? '' : typeof c.text === 'number' ? LA.fmt(c.text) : String(c.text) }));
       cur.cells[id] = el; box.append(el);
     }
     return box;

@@ -9,20 +9,23 @@
   "components": ["cover"],
   "related": ["d1", "b2", "d4"],
   "modes": [
-    {"id": "fortsetzen", "title": "Rechnen und fortsetzen", "phase": 4, "ab": "I", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "regel", "title": "Regel beschreiben", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "stoerer", "title": "Störenfried finden", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "fortsetzen", "title": "Rechnen und fortsetzen", "phase": 4, "ab": "I", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "regel", "title": "Regel beschreiben", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "stoerer", "title": "Störenfried finden", "phase": 4, "ab": "II", "levels": [1, 2, 3, 4, 5], "profiles": ["F", "S", "Fuchs"]},
     {"id": "wenn", "title": "Was passiert, wenn …?", "phase": 2, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "erfinden", "title": "Päckchen erfinden", "phase": 4, "ab": "III", "levels": [2, 3], "profiles": ["S", "Fuchs"]},
     {"id": "kette", "title": "Zahlenkette mit Zielzahl", "phase": 4, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "zug", "title": "Rechenzug rückwärts", "phase": 4, "ab": "II", "levels": [1, 2, 3], "profiles": ["F", "S", "Fuchs"]},
     {"id": "raten", "title": "Muster-Raten", "phase": 4, "ab": "II", "partner": true, "free": true, "levels": [2], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Muster-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Muster-Fuchs", "ab": "III", "levels": [2], "profiles": ["Fuchs"]},
+    {"id": "summen", "title": "Summen-Forscher", "ab": "III", "levels": [2], "profiles": ["Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "bis 20", "zr": 20},
     {"id": 2, "title": "bis 100", "zr": 100},
-    {"id": 3, "title": "bis 1000", "zr": 1000}
+    {"id": 3, "title": "bis 1000", "zr": 1000},
+    {"id": 4, "title": "bis 10 000", "zr": 10000, "klasse": 4},
+    {"id": 5, "title": "bis 1 000 000", "zr": 1000000, "klasse": 4}
   ],
   "settings": {},
   "errorCodes": {
@@ -40,7 +43,7 @@
      "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?", "K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
     {"id": "ketten", "title": "Zahlenketten und Rechenzüge", "modes": ["kette", "zug"],
      "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?", "K3.zahlen_bis_1000 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
-    {"id": "forschen", "title": "Gesetzmäßigkeiten begründen (Forscher)", "modes": ["forscher"],
+    {"id": "forschen", "title": "Gesetzmäßigkeiten begründen (Forscher)", "modes": ["forscher", "summen"],
      "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
   ]
 }

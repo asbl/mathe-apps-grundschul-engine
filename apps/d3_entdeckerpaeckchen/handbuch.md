@@ -4,6 +4,8 @@ Entdeckerpäckchen sind Aufgabenfolgen mit einem Muster, zum Beispiel: Die erste
 ## Unterricht
 Die Stufen reichen von Zahlen bis 20 bis 1000. Die Beschreibung des Musters folgt dem Lückensatz aus den Heften („Die erste Zahl wird immer um _ größer …“). Das stützt auch sprachlich schwächere Kinder. „Was passiert, wenn …?“ und die Forscheraufgaben eignen sich als Impuls für ein Gespräch: „Warum ist das so?“
 
+Neu (Erweiterung 1.1): Stufen bis 10 000 und 1 000 000 mit glatten Zahlen für Klasse 4.
+
 ## Übung: fortsetzen
 Drei Aufgaben eines Päckchens werden gerechnet, die vierte schreibt das Kind selbst. Wer fortsetzen kann, hat das Muster erkannt.
 
@@ -30,3 +32,6 @@ Ein Partnerspiel: Kind 1 baut ein Päckchen. Kind 2 sieht zwei Aufgaben und schr
 
 ## Übung: forscher
 Muster-Fuchs: Alle Startzahlen zu einer Zielzahl finden. Begründen, warum die Summe gleich bleibt, wenn die eine Zahl wächst und die andere fällt. Den Schritt des Ergebnisses vorhersagen. Die Kinder verallgemeinern und begründen.
+
+## Übung: summen
+Für Füchse: Welche Zahlen sind Summen zweier oder dreier aufeinanderfolgender Zahlen? Und wie rechnet man 1 + 2 + … + 20 geschickt (Treppe verdoppeln → Rechteck, wie der kleine Gauß)?
