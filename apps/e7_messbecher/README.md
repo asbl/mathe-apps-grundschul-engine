@@ -33,4 +33,3 @@ Profil (halbe Breite über der Höhe) je Gefäßform; Querschnitt ∝ Breite², 
 
 - Umschütten per Ziehen ist als Knopf „In gleiche Gläser umschütten“ umgesetzt (animiert).
 - Keine Fotos (Q3); Gefäße sind gezeichnet.
-- Heftseiten sind Platzhalter (T16).

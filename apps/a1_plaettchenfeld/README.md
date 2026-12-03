@@ -32,7 +32,7 @@ Blitzzeit 500–2000 ms · Füllregel (frei / erst die obere Reihe / erst das er
 
 `Z±1`, `Z±10`, `ZAEHLT` (≥ 6 Plättchen einzeln angetippt; Blitzblick-Antwort „gezählt“), `STRUKT_IGN` (mit Lücken gelegt),
 `TAUSCH`, `ERG_FALSCH`, `MINUS_PLUS`. `ZAEHLT` und `STRUKT_IGN` sind Beobachtungen: Sie werden auch bei richtiger Antwort protokolliert
-und erscheinen im Lehrkraftbereich bei den Fehlertypen. Kompetenzen und Heftverweise (Platzhalter „S. ?“) stehen im Manifest.
+und erscheinen im Lehrkraftbereich bei den Fehlertypen. Kompetenzen und Heftverweise (ohne Seitenzahlen) stehen im Manifest.
 
 ## Abnahme A1 (aus der App-Karte)
 

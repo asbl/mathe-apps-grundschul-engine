@@ -35,14 +35,14 @@
   },
   "competences": [
     {"id": "anteil", "title": "Wahrscheinlichkeiten als Anteil ausdrücken und vergleichen", "modes": ["anteil"],
-     "hefte": {"standard": ["K4.zufall_und_kombinieren S. ?"], "F": ["K4.zufall_und_kombinieren S. ?"]}},
+     "hefte": {"standard": ["K4.zufall_und_kombinieren"], "F": ["K4.zufall_und_kombinieren"]}},
     {"id": "einschaetzen", "title": "Wahrscheinlichkeiten einschätzen (sicher, möglich, unmöglich)", "modes": ["sicher", "wahrscheinlicher"],
-     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "versuche", "title": "Zufallsversuche durchführen und auswerten", "modes": ["bauen", "vermuten", "labor", "rennen"],
-     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "fair", "title": "Fairness von Spielen beurteilen", "modes": ["fair"],
-     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren", "FK3.alle_moeglichkeiten_zufall"], "F": []}},
     {"id": "forschen", "title": "Augensummen und faire Spiele (Forscher)", "modes": ["forscher", "galilei"],
-     "hefte": {"standard": ["FK4.daten_zufall S. ?", "FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.daten_zufall", "FK2.alle_moeglichkeiten_zufall", "FK3.alle_moeglichkeiten_zufall"], "F": []}}
   ]
 }

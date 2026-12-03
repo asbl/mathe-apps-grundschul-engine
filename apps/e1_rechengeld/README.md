@@ -57,4 +57,3 @@ Stufen (`stufe=`): 7 Euro bis 10 € mit Bildern · 8 Cent bis 10 ct mit Bildern
 - Stufe 5 (Rechnen mit Kommazahlen) nutzt die Beträge der Stufe 3 in Kommaschreibweise; schriftliches Rechnen mit Komma steht in B5.
 - Preise schätzen: zwölf feste Waren mit ungefähren Preisen; bitte bei Bedarf an aktuelle Preise anpassen (`GOODS` in `app.js`).
 - Kaufladen: Preise sind glatte 10-Cent-Beträge bis 19 €.
-- Heftseiten sind Platzhalter (T16).

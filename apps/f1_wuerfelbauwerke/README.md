@@ -52,4 +52,3 @@ Profil Fuchs: ab Stufe 3 Gebäude auf 4 × 4 Feldern.
 - Nachbauen und Bauen nach Plan werten auch ein gedreht gebautes Gebäude als richtig; beim Schreiben des Bauplans zählt die Lage („vorn“).
 - Ansichten werden gewählt, nicht selbst gezeichnet. Die Ansicht von oben kommt nicht eigens vor (sie steckt im Bauplan).
 - Das Bau-Diktat prüft nur das Ergebnis; die Beschreibung geschieht mündlich zwischen den Kindern.
-- Heftseiten sind Platzhalter (T16).

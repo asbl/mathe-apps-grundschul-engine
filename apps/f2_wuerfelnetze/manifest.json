@@ -38,14 +38,14 @@
   },
   "competences": [
     {"id": "netz", "title": "Würfelnetze erkennen und ergänzen", "modes": ["istnetz", "ergaenzen", "jagd"],
-     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene", "K3.koerper_und_wuerfelnetze"], "F": []}},
     {"id": "gegenueber", "title": "Gegenüberliegende Flächen im Netz finden", "modes": ["gegenueber"],
-     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene S. ?", "K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wuerfelnetze_und_bauplaene", "K3.koerper_und_wuerfelnetze"], "F": []}},
     {"id": "wuerfel", "title": "Spielwürfel: Augensumme 7 und Kippen", "modes": ["spielwuerfel", "kippweg", "kippen"],
-     "hefte": {"standard": ["K3.koerper_und_wuerfelnetze S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.koerper_und_wuerfelnetze"], "F": []}},
     {"id": "forschen", "title": "Würfelnetze untersuchen (Forscher)", "modes": ["forscher", "hexominos"],
-     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}},
+     "hefte": {"standard": ["FK4.raum_fuechse"], "F": []}},
     {"id": "quader", "title": "Quadernetze erkennen (Kantenlängen beim Falten)", "modes": ["quader"],
-     "hefte": {"standard": ["K4.koerper_und_raeumliches_denken S. ?"], "F": ["K4.koerper_und_raeumliches_denken S. ?"]}}
+     "hefte": {"standard": ["K4.koerper_und_raeumliches_denken"], "F": ["K4.koerper_und_raeumliches_denken"]}}
   ]
 }

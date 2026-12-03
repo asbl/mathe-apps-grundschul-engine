@@ -45,16 +45,16 @@
   },
   "competences": [
     {"id": "drehpunkt", "title": "Drehen um einen Punkt, Drehsymmetrie", "modes": ["drehen", "drehsym"],
-     "hefte": {"standard": ["K4.symmetrie_und_drehen S. ?"], "F": ["K4.symmetrie_und_drehen S. ?"]}},
+     "hefte": {"standard": ["K4.symmetrie_und_drehen"], "F": ["K4.symmetrie_und_drehen"]}},
     {"id": "spiegelbild", "title": "Spiegelbilder im Gitter erzeugen", "modes": ["zauber", "ergaenzen", "duell", "bildspiegel", "schraeg"],
-     "hefte": {"standard": ["K1.symmetrie_a S. ?", "K1.symmetrie_und_falten S. ?", "K2.symmetrie_und_spiegelbilder S. ?"], "F": ["K1.symmetrie_a S. ?", "K1.symmetrie_und_falten S. ?"]}},
+     "hefte": {"standard": ["K1.symmetrie_a", "K1.symmetrie_und_falten", "K2.symmetrie_und_spiegelbilder"], "F": ["K1.symmetrie_a", "K1.symmetrie_und_falten"]}},
     {"id": "achsen", "title": "Spiegelachsen erkennen und finden", "modes": ["symmetrisch"],
-     "hefte": {"standard": ["K2.symmetrie_und_spiegelbilder S. ?", "K3.symmetrie_und_muster S. ?"], "F": ["K2.symmetrie_und_spiegelbilder S. ?"]}},
+     "hefte": {"standard": ["K2.symmetrie_und_spiegelbilder", "K3.symmetrie_und_muster"], "F": ["K2.symmetrie_und_spiegelbilder"]}},
     {"id": "drehen", "title": "Spiegeln und Drehen unterscheiden", "modes": ["gespiegelt"],
-     "hefte": {"standard": ["K3.wahrnehmung_und_freihandzeichnen S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.wahrnehmung_und_freihandzeichnen"], "F": []}},
     {"id": "faltschnitt", "title": "Faltschnitte vorhersagen", "modes": ["faltschnitt"],
-     "hefte": {"standard": ["K1.symmetrie_und_falten S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
+     "hefte": {"standard": ["K1.symmetrie_und_falten", "K3.symmetrie_und_muster"], "F": []}},
     {"id": "forschen", "title": "Symmetrie untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.rechenstrich S. ?", "K3.schriftlich_addieren S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.rechenstrich", "K3.schriftlich_addieren"], "F": []}}
   ]
 }

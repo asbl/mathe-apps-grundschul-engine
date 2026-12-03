@@ -49,4 +49,3 @@ Stufen (`stufe=`): 3 bis 6 mit Bildern (W-A9, Schulanfang, `order: -1`, liest au
 - Eierkartons kommen nicht eigens vor; die liegenden Türme mit Fünferstruktur übernehmen den Strukturvergleich.
 - Die Kinder der Warteschlange unterscheiden sich durch Farbe und Zeichen auf dem Pullover (kein Figurenmaterial).
 - Im Turm-Duell würfelt die App (1 bis 6) und zählt richtig gesetzte Zeichen gemeinsam, nicht je Kind.
-- Heftseiten sind Platzhalter (T16).

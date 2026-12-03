@@ -40,12 +40,12 @@
   },
   "competences": [
     {"id": "einstellig", "title": "Schriftlich mit einstelligem Faktor", "modes": ["malkreuz", "begleitet", "selbst", "kleckse"],
-     "hefte": {"standard": ["K4.schriftlich_multiplizieren_einstellig S. ?"], "F": ["K4.schriftlich_multiplizieren_einstellig S. ?"]}},
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_einstellig"], "F": ["K4.schriftlich_multiplizieren_einstellig"]}},
     {"id": "mehrstellig", "title": "Schriftlich mit mehrstelligem Faktor", "modes": ["zeilen", "ueberschlag"],
-     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"], "F": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"]}},
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig"], "F": ["K4.schriftlich_multiplizieren_mehrstellig"]}},
     {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["detektiv", "duell"],
-     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.schriftlich_multiplizieren_mehrstellig"], "F": []}},
     {"id": "forschen", "title": "Produkte untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher"], "F": []}}
   ]
 }

@@ -37,12 +37,12 @@
   },
   "competences": [
     {"id": "runden", "title": "Runden als Entscheidung für den nächsten Nachbarn", "modes": ["kugel", "runde", "detektiv"],
-     "hefte": {"standard": ["K4.runden S. ?", "K4.zahlen_bis_1_000_000 S. ?"], "F": ["K4.runden S. ?"]}},
+     "hefte": {"standard": ["K4.runden", "K4.zahlen_bis_1_000_000"], "F": ["K4.runden"]}},
     {"id": "bereich", "title": "Gerundete Zahlen als Bereich", "modes": ["bereich", "forscher"],
-     "hefte": {"standard": ["K4.runden S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": ["K4.runden S. ?"]}},
+     "hefte": {"standard": ["K4.runden", "FK4.zahlen_detektive_bis_zur_million"], "F": ["K4.runden"]}},
     {"id": "anwenden", "title": "Runden im Alltag und beim Überschlag", "modes": ["sache", "ueberschlag", "duell"],
-     "hefte": {"standard": ["K4.runden_und_daten S. ?", "K4.rechnen_bis_1_000_000 S. ?"], "F": ["K4.runden_und_daten S. ?"]}},
+     "hefte": {"standard": ["K4.runden_und_daten", "K4.rechnen_bis_1_000_000"], "F": ["K4.runden_und_daten"]}},
     {"id": "groesse", "title": "Größenvorstellung bis zur Million (Stützpunkte)", "modes": ["galerie"],
-     "hefte": {"standard": ["K4.zahlen_bis_1_000_000 S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": ["K4.zahlen_bis_1_000_000 S. ?"]}}
+     "hefte": {"standard": ["K4.zahlen_bis_1_000_000", "FK4.zahlen_detektive_bis_zur_million"], "F": ["K4.zahlen_bis_1_000_000"]}}
   ]
 }

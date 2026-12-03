@@ -40,4 +40,3 @@ Manifest-Feld `unlock` (neu in `engine.modesFor`): Ein Modus mit `profiles: ["Fu
 
 - Logicals: drei feste 3 × 3-Rätsel (keine 4 × 4).
 - Vermutungen werden als Bausteine gewählt; die Sprachaufnahme erscheint nur, wenn die Lehrkraft sie eingeschaltet hat (Q8).
-- Heftseiten sind Platzhalter (T16).

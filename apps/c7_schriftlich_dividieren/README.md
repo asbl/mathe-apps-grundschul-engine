@@ -37,4 +37,3 @@ Stufen (`stufe=`): 1 HZE : E ohne Rest, ohne Null · 2 mit Rest · 3 Nullen im E
 ## Abweichungen und bekannte Grenzen
 
 - Die Verteil-Ansicht zeichnet Plättchen auf Tellern (höchstens 9 Teller, sehr viele Plättchen werden als Zahl angegeben), keine Stellenwert-Komponente.
-- Heftseiten sind Platzhalter (T16).

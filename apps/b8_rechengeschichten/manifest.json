@@ -39,14 +39,14 @@
   },
   "competences": [
     {"id": "plus", "title": "Plus verstehen: dazukommen und zusammenfügen", "modes": ["passiert", "zusammen", "stellen"],
-     "hefte": {"standard": ["K1.addieren S. ?", "K1.wiederholung_bis_10 S. ?"], "F": ["K1.addieren S. ?"]}},
+     "hefte": {"standard": ["K1.addieren", "K1.wiederholung_bis_10"], "F": ["K1.addieren"]}},
     {"id": "minus", "title": "Minus verstehen: wegnehmen, ergänzen, vergleichen", "modes": ["mehr"],
-     "hefte": {"standard": ["K1.subtrahieren S. ?", "K1.umkehraufgaben_und_unterschied S. ?"], "F": ["K1.subtrahieren S. ?"]}},
+     "hefte": {"standard": ["K1.subtrahieren", "K1.umkehraufgaben_und_unterschied"], "F": ["K1.subtrahieren"]}},
     {"id": "operation", "title": "Plus oder Minus: die Handlung entscheidet", "modes": ["zeichen", "erzaehlen"],
-     "hefte": {"standard": ["K1.plus_oder_minus S. ?"], "F": ["K1.plus_oder_minus S. ?"]}},
+     "hefte": {"standard": ["K1.plus_oder_minus"], "F": ["K1.plus_oder_minus"]}},
     {"id": "umkehr", "title": "Umkehraufgabe als Film rückwärts", "modes": ["rueckwaerts"],
-     "hefte": {"standard": ["K1.umkehraufgabe_und_aufgabenfamilien S. ?", "K1.umkehraufgaben_und_unterschied S. ?"], "F": ["K1.umkehraufgabe_und_aufgabenfamilien S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgabe_und_aufgabenfamilien", "K1.umkehraufgaben_und_unterschied"], "F": ["K1.umkehraufgabe_und_aufgabenfamilien"]}},
     {"id": "forschen", "title": "Rechengeschichten erfinden (Forscher)", "modes": ["erfinder"],
-     "hefte": {"standard": ["FK1.rechen_forscher_plus_minus S. ?"], "F": []}}
+     "hefte": {"standard": ["FK1.rechen_forscher_plus_minus"], "F": []}}
   ]
 }

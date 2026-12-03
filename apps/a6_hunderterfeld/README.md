@@ -47,4 +47,3 @@ Stufen (`stufe=`): 1 Zehnerzahlen · 2 bis 100 mit Zehnern und Einern · 3 Ergä
 - Abdeckblatt: nur die L-Form mit sichtbarem Rechteck oben links; ein frei verschiebbares rechteckiges Blatt gibt es nicht.
 - Blitzblick mit fester Zeigedauer (2,5 s), nicht einstellbar.
 - Im Hochformat mit Ziffernblock (Plus/Minus, Punkte-Rätsel) ist das Feld klein; einzelne Punkte sind dann kleiner als 48 px. Rechteck-Aufziehen und Zeilenköpfe bleiben gut bedienbar; im Querformat ist das Feld groß.
-- Heftseiten sind Platzhalter (T16).

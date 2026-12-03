@@ -41,4 +41,3 @@ Stufen (`stufe=`): 1 auf Zehner bis 1000 · 2 auf Hunderter bis 10 000 · 3 auf 
 
 - Die Rundungsstelle wird genannt; das Antippen einer Stellentafel-Spalte zur Wahl der Rundungsstelle ist nicht umgesetzt.
 - Die Millionen-Galerie fragt Stützpunkte als Auswahl ab; Ordnen auf einem logarithmischen Strahl ist laut Spezifikation nicht vorgesehen.
-- Heftseiten sind Platzhalter (T16).

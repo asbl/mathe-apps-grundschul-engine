@@ -34,14 +34,14 @@
   },
   "competences": [
     {"id": "lage", "title": "Lagebeziehungen beschreiben und herstellen", "modes": ["wo", "lege"],
-     "hefte": {"standard": ["K1.formen_und_lage S. ?", "K2.lage_und_wege S. ?"], "F": ["K1.formen_und_lage S. ?"]}},
+     "hefte": {"standard": ["K1.formen_und_lage", "K2.lage_und_wege"], "F": ["K1.formen_und_lage"]}},
     {"id": "wege", "title": "Wege im Plan lesen, planen und beschreiben", "modes": ["ziel", "programmieren", "kuerzester", "schatz"],
-     "hefte": {"standard": ["K2.lage_und_wege S. ?", "K3.plaene_und_flaechen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.lage_und_wege", "K3.plaene_und_flaechen"], "F": []}},
     {"id": "muster", "title": "Muster erkennen, fortsetzen und in Tabellen übertragen", "modes": ["muster", "wachsend"],
-     "hefte": {"standard": ["K1.formen_und_lage S. ?", "K2.muster_und_formen S. ?", "K3.wahrnehmung_und_freihandzeichnen S. ?", "K3.symmetrie_und_muster S. ?"], "F": ["K1.formen_und_lage S. ?"]}},
+     "hefte": {"standard": ["K1.formen_und_lage", "K2.muster_und_formen", "K3.wahrnehmung_und_freihandzeichnen", "K3.symmetrie_und_muster"], "F": ["K1.formen_und_lage"]}},
     {"id": "forschen", "title": "Wege zählen und Muster begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.muster_folgen S. ?", "FK3.muster_folgen S. ?"], "F": []}},
+     "hefte": {"standard": ["FK2.muster_folgen", "FK3.muster_folgen"], "F": []}},
     {"id": "sehen", "title": "Genau wahrnehmen: Größe, Muster, Blickrichtung, Wege", "modes": ["sehen"],
-     "hefte": {"standard": ["K1.wahrnehmung_und_lage S. ?"], "F": ["K1.wahrnehmung_und_lage S. ?"]}}
+     "hefte": {"standard": ["K1.wahrnehmung_und_lage"], "F": ["K1.wahrnehmung_und_lage"]}}
   ]
 }

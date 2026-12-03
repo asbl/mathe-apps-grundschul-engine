@@ -37,14 +37,14 @@
   },
   "competences": [
     {"id": "vergleichen", "title": "Mengen und Zahlen vergleichen, Zeichen setzen", "modes": ["mehr", "gleich", "zeichen", "duell", "zuordnen"],
-     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.zahlenreihe S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe", "K1.rechentabellen_und_einspluseins"], "F": ["K1.zahlenreihe"]}},
     {"id": "gerade", "title": "Gerade und ungerade Zahlen über Paare erkennen", "modes": ["paare"],
-     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade"], "F": ["K1.gerade_und_ungerade"]}},
     {"id": "ordnungszahl", "title": "Ordnungszahlen verwenden", "modes": ["ordnung"],
-     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade"], "F": ["K1.gerade_und_ungerade"]}},
     {"id": "ordnen", "title": "Zahlen der Größe nach ordnen", "modes": ["ordnen"],
-     "hefte": {"standard": ["K1.gerade_und_ungerade S. ?"], "F": ["K1.gerade_und_ungerade S. ?"]}},
+     "hefte": {"standard": ["K1.gerade_und_ungerade"], "F": ["K1.gerade_und_ungerade"]}},
     {"id": "forschen", "title": "Gerade, ungerade und Ungleichungen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": []}}
   ]
 }

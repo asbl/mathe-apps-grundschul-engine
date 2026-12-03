@@ -45,4 +45,3 @@ Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
 - Muster: Formenfolgen mit Kreis, Quadrat, Dreieck in vier Farben. Drehmuster, Bandmuster auf Karopapier und eigenes Zeichnen fehlen.
 - Die Schatzsuche vergleicht jede Frage mit der vorigen (wärmer, kälter, gleich warm); der Abstand zählt in Feldern waagerecht plus senkrecht.
 - „Kürzeste Wege zählen“ lässt nur Schritte nach rechts und unten zu (Start A1 oben links).
-- Heftseiten sind Platzhalter (T16).

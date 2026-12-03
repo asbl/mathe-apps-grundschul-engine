@@ -39,4 +39,3 @@ Stufen (`stufe=`): 1 E · Z · 2 E · ZE · 3 E · HZE · 4 ZE : E ohne Rest · 
 - Division ohne Material (A8-Komponente); der Notizzettel zeigt die Vielfachen 1-, 2-, 5-, 10-, 20-, 50- und 100-mal.
 - Beim Zerlegen erscheint der Hinweis erst, wenn alle fünf Lücken gefüllt sind und OK gedrückt wird.
 - Wettstreit: beide Kinder spielen gleichzeitig am selben Bildschirm; verglichen wird nur die Zahl der Schritte.
-- Heftseiten sind Platzhalter (T16).

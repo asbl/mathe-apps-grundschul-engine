@@ -30,8 +30,8 @@
   },
   "competences": [
     {"id": "zahlwort", "title": "Zahlwörter verstehen und als Zahl schreiben", "modes": ["tippen"],
-     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K2.zahlen_bis_100 S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?"]}},
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel", "K2.zahlen_bis_100"], "F": ["K1.zwanzigerfeld_und_stellentafel"]}},
     {"id": "zahlbeziehung", "title": "Nachbarzahlen und Stellenwerte nutzen (Forscher)", "modes": ["tippen"],
-     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen"], "F": []}}
   ]
 }

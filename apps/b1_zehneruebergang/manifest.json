@@ -39,12 +39,12 @@
   },
   "competences": [
     {"id": "zerlegen", "title": "Zum Zehner ergänzen und die zweite Zahl passend zerlegen", "modes": ["zerlege", "bruecke"],
-     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"], "F": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"]}},
     {"id": "schritte", "title": "In Schritten über den Zehner rechnen (plus und minus)", "modes": ["zeig", "schritt", "augenzu"],
-     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K2.rechnen_mit_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang", "K2.rechnen_mit_ueberschreiten"], "F": ["K1.plus_mit_zehneruebergang", "K2.rechnen_mit_ueberschreiten"]}},
     {"id": "strategie", "title": "Eigene Rechenwege nutzen und Aufgaben ableiten", "modes": ["wie", "kette"],
-     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten"], "F": []}},
     {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.rechnen_mit_ueberschreiten"], "F": []}}
   ]
 }

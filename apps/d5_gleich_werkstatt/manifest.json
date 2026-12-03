@@ -36,12 +36,12 @@
   },
   "competences": [
     {"id": "waage", "title": "Gleichgewicht an der Balkenwaage herstellen", "modes": ["waage", "gewichte", "duell"],
-     "hefte": {"standard": ["FK1.gleich_waage S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
+     "hefte": {"standard": ["FK1.gleich_waage", "K1.rechentabellen_und_einspluseins"], "F": ["K1.rechentabellen_und_einspluseins"]}},
     {"id": "gleichung", "title": "Das Gleichheitszeichen als „ist so viel wie“ verstehen", "modes": ["waagegleichung", "stimmt", "platzhalter", "ketten"],
-     "hefte": {"standard": ["FK1.gleich_waage S. ?", "K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
+     "hefte": {"standard": ["FK1.gleich_waage", "K1.rechentabellen_und_einspluseins"], "F": ["K1.rechentabellen_und_einspluseins"]}},
     {"id": "symbol", "title": "Symbolrätsel lösen", "modes": ["symbol"],
-     "hefte": {"standard": ["FK2.groessen_sachsituationen S. ?", "FK4.knobel_fuechse S. ?"], "F": []}},
+     "hefte": {"standard": ["FK2.groessen_sachsituationen", "FK4.knobel_fuechse"], "F": []}},
     {"id": "forschen", "title": "Gleichungen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK4.knobel_fuechse S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.knobel_fuechse"], "F": []}}
   ]
 }

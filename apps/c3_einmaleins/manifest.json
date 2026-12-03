@@ -48,14 +48,14 @@
   },
   "competences": [
     {"id": "auswendig", "title": "Einmaleinssätze auswendig (Blitzrechnen)", "modes": ["blitz", "reihe"],
-     "hefte": {"standard": ["K2.einmaleins_tafel S. 3", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.einmaleins_tafel S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_tafel S. 3", "K3.einmaleins_wiederholen"], "F": ["K2.einmaleins_tafel"]}},
     {"id": "umkehr", "title": "Umkehraufgaben und Geteilt", "modes": ["umkehr"],
-     "hefte": {"standard": ["K3.dividieren_wiederholen S. ?"], "F": ["K3.dividieren_wiederholen S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_wiederholen"], "F": ["K3.dividieren_wiederholen"]}},
     {"id": "struktur", "title": "Aufbau der Einmaleins-Tafel nutzen", "modes": ["puzzle", "detektiv"],
-     "hefte": {"standard": ["K2.einmaleins_tafel S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.einmaleins_tafel"], "F": []}},
     {"id": "forschen", "title": "Muster in der Tafel untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.einmaleins_wiederholen S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.einmaleins_wiederholen"], "F": []}},
     {"id": "zehner", "title": "Zehnereinmaleins und Stufenzahlen (eigene Kartei)", "modes": ["zehner", "stufen", "zehnertafel"],
-     "hefte": {"standard": ["K4.wiederholung_multiplizieren S. ?", "K4.wiederholung_dividieren S. ?", "K4.mit_stufenzahlen_multiplizieren_und_dividieren S. ?"], "F": ["K4.mit_stufenzahlen_multiplizieren_und_dividieren S. ?"]}}
+     "hefte": {"standard": ["K4.wiederholung_multiplizieren", "K4.wiederholung_dividieren", "K4.mit_stufenzahlen_multiplizieren_und_dividieren"], "F": ["K4.mit_stufenzahlen_multiplizieren_und_dividieren"]}}
   ]
 }

@@ -52,4 +52,3 @@ Die App-Karte nennt für E3 keine Fehlercodes; diese sind aus den Übungsformen 
 - Kein Stundenplan; „Datum schreiben“ ist die Eingabe von Tag und Monat als Zahlen.
 - Das Kalender-Rätsel gibt immer dieselben drei Hinweisarten (Wochentag, Monatshälfte, gerade/ungerade).
 - Die Frage „Freitag, der 13.“ ist als Schluss vom Monatsersten auf den 13. umgesetzt.
-- Heftseiten sind Platzhalter (T16).

@@ -43,12 +43,12 @@
   },
   "competences": [
     {"id": "ort", "title": "Zahlen in der Hundertertafel und im Tausenderbuch finden", "modes": ["fuellen", "puzzle"],
-     "hefte": {"standard": ["K2.hundertertafel S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.hundertertafel S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"]}},
+     "hefte": {"standard": ["K2.hundertertafel", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": ["K2.hundertertafel", "K3.hundertertafel_zahlenstrahl_vergleichen"]}},
     {"id": "nachbar", "title": "Nachbarschaften nutzen: ±1 und ±10 (Ausschnitte, Pfeilwege)", "modes": ["ausschnitt", "pfeile"],
-     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.wiederholung_bis_20 S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": ["K2.wiederholung_bis_20"]}},
     {"id": "muster", "title": "Zahleigenschaften und Muster in der Tafel", "modes": ["raetsel", "muster"],
-     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?"], "F": ["K2.wiederholung_bis_20 S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20"], "F": ["K2.wiederholung_bis_20"]}},
     {"id": "forschen", "title": "Tafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
   ]
 }

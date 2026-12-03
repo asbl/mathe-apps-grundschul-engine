@@ -38,12 +38,12 @@
   },
   "competences": [
     {"id": "muster", "title": "Päckchen rechnen, Muster fortsetzen und Störungen finden", "modes": ["fortsetzen", "stoerer", "raten"],
-     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?", "K2.wiederholung_zehner_und_einer S. ?"], "F": ["K1.plus_im_zweiten_zehner S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner", "K1.minus_im_zweiten_zehner", "K2.wiederholung_zehner_und_einer"], "F": ["K1.plus_im_zweiten_zehner"]}},
     {"id": "regel", "title": "Muster beschreiben und Wirkungen vorhersagen", "modes": ["regel", "wenn", "erfinden"],
-     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?", "K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer", "K2.zehnerzahlen_und_buendeln"], "F": []}},
     {"id": "ketten", "title": "Zahlenketten und Rechenzüge", "modes": ["kette", "zug"],
-     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?", "K3.zahlen_bis_1000 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer", "K3.zahlen_bis_1000", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "forschen", "title": "Gesetzmäßigkeiten begründen (Forscher)", "modes": ["forscher", "summen"],
-     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
   ]
 }

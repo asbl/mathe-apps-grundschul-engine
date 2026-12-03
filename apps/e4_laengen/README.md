@@ -52,4 +52,3 @@ Kalibrierung (W-E4): „Lineal einstellen“ speichert für das ganze Gerät; di
   nicht an der Lage im Moment der Eingabe.
 - Die Fermi-Aufgabe gibt die Länge des Schulwegs vor; die eigene Schätzung des Kindes wird nicht ausgewertet.
 - Kalibrierung gilt je Gerät und Browser; wird der Browserspeicher gelöscht, ist neu einzustellen.
-- Heftseiten sind Platzhalter (T16).

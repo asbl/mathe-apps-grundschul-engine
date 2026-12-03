@@ -8,7 +8,7 @@ Zeigt alle Kernfunktionen an einem einfachen Inhalt: Ein Zahlwort wird gezeigt (
   Fuchs (6; zusätzlich Nachfolger/Vorgänger, 10 mehr/weniger, Zehner und Einer vertauschen).
 - **Hilfen:** Stufe 1 Punktebild mit Fünferstruktur bzw. Zahlwort in Teilen (Einer/Zehner); Stufe 2 Lösung mit Stellentafel bzw. Rechnung.
 - **Fehlercodes:** `DREHER`, `WIE_GESPROCHEN`, `ZEHNER_ALS_EINER`, `NACHBAR_RICHTUNG`, `Z±1`, `Z±10`.
-- **Kompetenzen:** `zahlwort`, `zahlbeziehung` (Heftverweise als Platzhalter „S. ?“).
+- **Kompetenzen:** `zahlwort`, `zahlbeziehung`.
 - **Einstellung:** `wortTeile` – Zahlwort bei der Hilfe in Teile zerlegen.
 - **Werkzeug** (`?werkzeug=1`): Zahl eintippen → Zahlwort, Teile und Stellentafel.
 

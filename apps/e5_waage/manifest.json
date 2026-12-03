@@ -31,12 +31,12 @@
   },
   "competences": [
     {"id": "vergleichen", "title": "Gewichte vergleichen (schwerer, leichter)", "modes": ["schwerer", "raetsel"],
-     "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.gewichte"], "F": []}},
     {"id": "wiegen", "title": "Mit Gewichtsstücken wiegen und ausgleichen", "modes": ["gleichgewicht", "bestimmen"],
-     "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.gewichte"], "F": []}},
     {"id": "einheiten", "title": "Gramm und Kilogramm: Einheiten wählen, umwandeln, ergänzen", "modes": ["einheit", "ergaenzen", "tonne"],
-     "hefte": {"standard": ["K3.gewichte S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.gewichte"], "F": []}},
     {"id": "forschen", "title": "Gleichungswaagen und Gewichtssätze (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.groessen_sachsituationen S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.groessen_sachsituationen"], "F": []}}
   ]
 }

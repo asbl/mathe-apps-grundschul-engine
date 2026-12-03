@@ -57,4 +57,3 @@ Die App-Karte nennt für F2 keine Fehlercodes; diese fünf sind aus den Übungsf
 - Die Lage der Augenbilder (zum Beispiel die Richtung der 2, 3 und 6) wird nicht mitgedreht.
 - Quadernetze entstehen aus einer Viererreihe (Mantel) mit Deckel und Boden; sie werden durch Nachrechnen der Kanten geprüft, nicht in 3D gefaltet. Kippfolgen gibt es nur mit dem Würfel, nicht mit Quadern (deren Standfläche sich beim Kippen ändert).
 - „Finde alle 11 Netze“ ist als Netz-Jagd umgesetzt (auch allein spielbar); die Forscheraufgaben fragen Teilmengen ab.
-- Heftseiten sind Platzhalter (T16).

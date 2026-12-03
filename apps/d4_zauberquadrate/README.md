@@ -41,4 +41,4 @@ Die App-Karte nennt für D4 keine Fehlercodes; diese sind aus den Übungsformen 
 - Karten werden angetippt, nicht gezogen.
 - Bei den Ziffernkarten-Zielen zählt eine Summe, die höchstens 10 (zweistellig: 3) schlechter ist als die beste; das Lob nennt die beste.
 - Ziffern-Duell: nur „größere Zahl gewinnt“ (keine Zielzahl).
-- Der Code wird über die Tastatur eingegeben. Heftseiten sind Platzhalter (T16).
+- Der Code wird über die Tastatur eingegeben.

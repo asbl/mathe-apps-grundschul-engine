@@ -45,12 +45,12 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Situation, Angaben und Frage verstehen", "modes": ["zuordnen", "wichtig", "frage", "kapitaen", "skizze", "fehlt", "widerspruch"],
-     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_mit_infotafeln S. ?"], "F": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_mit_infotafeln S. ?"]}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten", "K2.sachaufgaben_mit_infotafeln"], "F": ["K1.sachaufgaben_und_daten", "K2.sachaufgaben_mit_infotafeln"]}},
     {"id": "loesen", "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)", "modes": ["fra", "zwei", "gross", "tabelle", "rueckwaerts"],
-     "hefte": {"standard": ["K2.sachaufgaben_mit_infotafeln S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?", "K3.sachrechnen_mal_geteilt S. ?"], "F": ["K2.sachaufgaben_mit_infotafeln S. ?"]}},
+     "hefte": {"standard": ["K2.sachaufgaben_mit_infotafeln", "K3.sachrechnen_und_zahlenraetsel", "K3.sachrechnen_mal_geteilt"], "F": ["K2.sachaufgaben_mit_infotafeln"]}},
     {"id": "erfinden", "title": "Rechengeschichten erfinden", "modes": ["erfinden"],
-     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?"], "F": []}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten"], "F": []}},
     {"id": "forschen", "title": "Schätzen mit Annahmen (Forscher)", "modes": ["fermi"],
-     "hefte": {"standard": ["K3.sachrechnen_mit_groessen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.sachrechnen_mit_groessen"], "F": []}}
   ]
 }

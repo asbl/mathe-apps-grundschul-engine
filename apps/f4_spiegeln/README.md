@@ -63,4 +63,3 @@ Die App-Karte nennt für F4 keine Fehlercodes; diese sind aus den Übungsformen 
   Lagen gibt es dabei nicht.
 - Im Faltschnitt wird aus vorgegebenen Schnitten gewählt; selbst schneiden kann man nicht.
 - Die schräge Achse gibt es im Zauberspiegel und in Stufe 3 für alle Profile außer F (dort bleiben senkrecht und waagerecht).
-- Heftseiten sind Platzhalter (T16).

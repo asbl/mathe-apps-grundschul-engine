@@ -41,4 +41,3 @@ Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
 - Die Ordnungshilfe „Baum“ ist eine nach dem ersten Teil gegliederte Liste, kein gezeichnetes Baumdiagramm mit Ästen über alle Stufen.
 - „Ordne deine Lösungen“ ist als Ergänzen in einer vorgegebenen Ordnung umgesetzt; eigenes Umsortieren der Sammlung gibt es nicht.
 - Gefundene Möglichkeiten lassen sich nicht wieder aus der Sammlung nehmen (es können nur gültige, neue hineinkommen).
-- Heftseiten sind Platzhalter (T16).

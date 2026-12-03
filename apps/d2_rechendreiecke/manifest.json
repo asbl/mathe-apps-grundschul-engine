@@ -33,12 +33,12 @@
   },
   "competences": [
     {"id": "rechnen", "title": "Im Rechendreieck addieren und ergänzen", "modes": ["plaettchen", "aussen", "luecken", "tausch"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "umkehr", "title": "Umkehraufgaben lösen (nur außen gegeben)", "modes": ["nuraussen"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "struktur", "title": "Veränderungen vorhersagen (Was passiert, wenn …?)", "modes": ["wenn"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}},
     {"id": "forschen", "title": "Strukturen im Rechendreieck begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
   ]
 }

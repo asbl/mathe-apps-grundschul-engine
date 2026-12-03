@@ -43,20 +43,20 @@
   },
   "competences": [
     {"id": "zeichnen", "title": "Strecken mit dem Geodreieck zeichnen und messen", "modes": ["tour", "strecke"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel", "K3.plaene_und_flaechen"], "F": ["K4.strecken_geraden_winkel"]}},
     {"id": "begriffe", "title": "Strecke, Gerade, Halbgerade unterscheiden", "modes": ["begriff"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel"], "F": ["K4.strecken_geraden_winkel"]}},
     {"id": "senkrecht", "title": "Senkrechte zeichnen", "modes": ["senkrecht", "diktat"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel"], "F": ["K4.strecken_geraden_winkel"]}},
     {"id": "parallel", "title": "Parallelen zeichnen", "modes": ["parallel"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": ["K4.strecken_geraden_winkel S. ?"]}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel"], "F": ["K4.strecken_geraden_winkel"]}},
     {"id": "erkennen", "title": "Senkrecht und parallel erkennen", "modes": ["erkennen"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel"], "F": []}},
     {"id": "konstruieren", "title": "Rechtecke und Quadrate konstruieren", "modes": ["viereck"],
-     "hefte": {"standard": ["K4.strecken_geraden_winkel S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.strecken_geraden_winkel"], "F": []}},
     {"id": "muster", "title": "Muster mit Parallelen und Senkrechten", "modes": ["muster"],
-     "hefte": {"standard": ["K4.symmetrie_und_drehen S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.symmetrie_und_drehen"], "F": []}},
     {"id": "forschen", "title": "Geraden untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.raum_fuechse"], "F": []}}
   ]
 }

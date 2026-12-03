@@ -38,16 +38,16 @@
   },
   "competences": [
     {"id": "bauen", "title": "Würfelgebäude bauen und nachbauen", "modes": ["frei", "nachbauen", "diktat"],
-     "hefte": {"standard": ["K1.koerper_und_bauen S. ?", "K2.koerper_und_wuerfelbauten S. ?"], "F": ["K1.koerper_und_bauen S. ?"]}},
+     "hefte": {"standard": ["K1.koerper_und_bauen", "K2.koerper_und_wuerfelbauten"], "F": ["K1.koerper_und_bauen"]}},
     {"id": "zaehlen", "title": "Würfel zählen (auch verdeckte)", "modes": ["wieviele"],
-     "hefte": {"standard": ["K1.koerper_und_bauen S. ?", "K2.koerper_und_wuerfelbauten S. ?"], "F": ["K1.koerper_und_bauen S. ?"]}},
+     "hefte": {"standard": ["K1.koerper_und_bauen", "K2.koerper_und_wuerfelbauten"], "F": ["K1.koerper_und_bauen"]}},
     {"id": "bauplan", "title": "Baupläne lesen und schreiben", "modes": ["planschreiben", "nachplan", "welcherplan"],
-     "hefte": {"standard": ["K2.koerper_und_wuerfelbauten S. ?", "K3.wuerfelgebaeude_bauplaene_und_ansichten S. ?"], "F": ["K2.wuerfelnetze_und_bauplaene S. ?"]}},
+     "hefte": {"standard": ["K2.koerper_und_wuerfelbauten", "K3.wuerfelgebaeude_bauplaene_und_ansichten"], "F": ["K2.wuerfelnetze_und_bauplaene"]}},
     {"id": "ansichten", "title": "Ansichten zuordnen und nutzen", "modes": ["ansichten", "mitn"],
-     "hefte": {"standard": ["K2.lage_und_ansichten S. ?", "K3.wuerfelgebaeude_bauplaene_und_ansichten S. ?"], "F": ["K2.lage_und_ansichten S. ?"]}},
+     "hefte": {"standard": ["K2.lage_und_ansichten", "K3.wuerfelgebaeude_bauplaene_und_ansichten"], "F": ["K2.lage_und_ansichten"]}},
     {"id": "forschen", "title": "Gebäude untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.rechenstrich S. ?", "K3.schriftlich_addieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.rechenstrich", "K3.schriftlich_addieren"], "F": []}},
     {"id": "koerper", "title": "Körper erkennen: Kugel, Würfel, Quader", "modes": ["koerper"],
-     "hefte": {"standard": ["K1.koerper_und_bauen_a S. ?"], "F": ["K1.koerper_und_bauen_a S. ?"]}}
+     "hefte": {"standard": ["K1.koerper_und_bauen_a"], "F": ["K1.koerper_und_bauen_a"]}}
   ]
 }

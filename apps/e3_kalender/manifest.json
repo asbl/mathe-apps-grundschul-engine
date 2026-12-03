@@ -34,12 +34,12 @@
   },
   "competences": [
     {"id": "woche", "title": "Wochentage ordnen; gestern, heute, morgen", "modes": ["ordnen", "gestern"],
-     "hefte": {"standard": ["K1.kalender_und_tagesablauf S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.kalender_und_tagesablauf S. ?"]}},
+     "hefte": {"standard": ["K1.kalender_und_tagesablauf", "K2.uhrzeit_und_kalender"], "F": ["K1.kalender_und_tagesablauf"]}},
     {"id": "jahr", "title": "Monate und Jahreszeiten im Jahreskreis", "modes": ["monate", "geburtstage"],
-     "hefte": {"standard": ["K1.kalender_und_tagesablauf S. ?"], "F": ["K1.kalender_und_tagesablauf S. ?"]}},
+     "hefte": {"standard": ["K1.kalender_und_tagesablauf"], "F": ["K1.kalender_und_tagesablauf"]}},
     {"id": "datum", "title": "Datum lesen, finden und Tage zählen", "modes": ["datum", "tage", "raetsel", "zeitraum"],
-     "hefte": {"standard": ["K2.uhrzeit_und_kalender S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.uhrzeit_und_kalender"], "F": []}},
     {"id": "forschen", "title": "Kalender untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.uhrzeit_und_kalender S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.uhrzeit_und_kalender"], "F": []}}
   ]
 }

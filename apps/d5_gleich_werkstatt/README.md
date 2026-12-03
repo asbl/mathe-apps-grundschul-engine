@@ -31,4 +31,3 @@ Stufen (`stufe=`): 1 Waage mit Plättchen bis 10 (Kl. 1, liest vor) · 2 Gleichu
 
 - Symbole sind Emojis (keine neuen Bilder Q3); Plättchen werden angetippt, nicht gezogen.
 - Gleich-Ketten werden durch Auswahl gebildet, nicht durch Aneinanderlegen.
-- Heftseiten sind Platzhalter (T16).

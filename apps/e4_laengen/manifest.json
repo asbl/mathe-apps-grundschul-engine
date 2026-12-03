@@ -39,12 +39,12 @@
   },
   "competences": [
     {"id": "messen", "title": "Längen messen und Strecken zeichnen", "modes": ["messen", "zeichnen", "einstellen"],
-     "hefte": {"standard": ["K2.laengen_messen S. ?", "K2.zentimeter_und_millimeter S. ?", "K3.plaene_und_flaechen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.laengen_messen", "K2.zentimeter_und_millimeter", "K3.plaene_und_flaechen"], "F": []}},
     {"id": "vorstellen", "title": "Längen vergleichen und schätzen (Stützpunkte)", "modes": ["ordnen", "schaetzen", "duell", "vergleich"],
-     "hefte": {"standard": ["K2.meter S. ?", "K3.laengen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.meter", "K3.laengen"], "F": []}},
     {"id": "umwandeln", "title": "Längen umwandeln und mit Längen rechnen", "modes": ["umwandeln", "raetsel", "komma", "zweischritt"],
-     "hefte": {"standard": ["K3.laengen S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.laengen"], "F": []}},
     {"id": "forschen", "title": "Mit Längen forschen (Fermi-Aufgaben)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.laengen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.laengen"], "F": []}}
   ]
 }

@@ -49,14 +49,14 @@
   },
   "competences": [
     {"id": "einstellen100", "title": "Zahlen bis 100 als Zehner und Einer einstellen", "modes": ["stelle"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.wiederholung_rechnen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100", "K3.wiederholung_rechnen_bis_100"], "F": ["K2.zahlen_bis_100"]}},
     {"id": "ablesen100", "title": "Zahlen bis 100 ablesen, Zahlendreher vermeiden", "modes": ["wieviele", "dreher"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100"], "F": ["K2.zahlen_bis_100"]}},
     {"id": "nachbarzehner", "title": "Nachbarzehner bestimmen, zum Zehner und bis 100 ergänzen", "modes": ["nachbar", "ergaenzen"],
-     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": ["K2.zahlenstrahl_und_ordnen S. ?"]}},
+     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": ["K2.zahlenstrahl_und_ordnen"]}},
     {"id": "rechnen100", "title": "Plus und Minus bis 100 am Rahmen (erst Zehner, dann Einer), Analogien nutzen", "modes": ["rechnen", "analogie"],
-     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K2.rechnen_ohne_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten", "K2.rechnen_mit_ueberschreiten"], "F": ["K2.rechnen_ohne_ueberschreiten"]}},
     {"id": "forschen", "title": "Griffe am Hunderter-Rahmen untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100"], "F": []}}
   ]
 }

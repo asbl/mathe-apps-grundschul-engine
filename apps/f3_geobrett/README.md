@@ -59,4 +59,3 @@ Die App-Karte nennt für F3 keine Fehlercodes; diese sind aus den Übungsformen 
 - Spiegelachsen liegen auf einer Nagelreihe; eine diagonale Achse gibt es hier nicht (siehe F4).
 - Die Anzeige von Eckenzahl und Fläche gibt es nur beim freien Spannen und im Lob nach „Formen spannen“.
 - Das Geobrett-Diktat prüft nur das Ergebnis (dieselben Nägel); die Beschreibung geschieht mündlich.
-- Heftseiten sind Platzhalter (T16).

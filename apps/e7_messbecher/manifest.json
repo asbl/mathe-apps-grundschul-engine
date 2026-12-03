@@ -34,16 +34,16 @@
   },
   "competences": [
     {"id": "vergleichen", "title": "Rauminhalte vergleichen (umschütten)", "modes": ["vergleich"],
-     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen"]}},
     {"id": "ablesen", "title": "Messbecher ablesen und genau abfüllen", "modes": ["ablesen", "abfuellen", "duell"],
-     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen"]}},
     {"id": "umwandeln", "title": "Liter und Milliliter umwandeln", "modes": ["umwandeln"],
-     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"]}},
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": ["K4.rauminhalt_und_sachrechnen_mit_groessen"]}},
     {"id": "stuetzpunkte", "title": "Stützpunktvorstellungen zu Hohlmaßen", "modes": ["stuetz"],
-     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": []}},
     {"id": "sachrechnen", "title": "Sachaufgaben mit Hohlmaßen", "modes": ["sach"],
-     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.rauminhalt_und_sachrechnen_mit_groessen"], "F": []}},
     {"id": "forschen", "title": "Umfüll-Rätsel (Forscher)", "modes": ["umfuell"],
-     "hefte": {"standard": ["FK4.groessen_profis S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.groessen_profis"], "F": []}}
   ]
 }

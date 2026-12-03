@@ -40,16 +40,16 @@
   },
   "competences": [
     {"id": "umfang", "title": "Gleiche Fläche, anderer Umfang (Geobrett)", "modes": ["gleichflaeche"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
     {"id": "spannen", "title": "Figuren spannen und nachspannen", "modes": ["frei", "nachspannen", "diktat"],
-     "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen_und_geobrett S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
+     "hefte": {"standard": ["K1.flaechen_auslegen_muster", "K2.flaechen_und_geobrett"], "F": ["K1.flaechen_auslegen_muster"]}},
     {"id": "formen", "title": "Ebene Formen erzeugen (Ecken, Seiten, rechte Winkel)", "modes": ["formen"],
-     "hefte": {"standard": ["K1.flaechen_auslegen_muster S. ?", "K2.flaechen_und_geobrett S. ?", "K3.plaene_und_flaechen S. ?"], "F": ["K1.flaechen_auslegen_muster S. ?"]}},
+     "hefte": {"standard": ["K1.flaechen_auslegen_muster", "K2.flaechen_und_geobrett", "K3.plaene_und_flaechen"], "F": ["K1.flaechen_auslegen_muster"]}},
     {"id": "spiegeln", "title": "Figuren an einer Achse spiegeln", "modes": ["spiegeln"],
-     "hefte": {"standard": ["K2.flaechen_und_geobrett S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.flaechen_und_geobrett", "K3.symmetrie_und_muster"], "F": []}},
     {"id": "flaechen", "title": "Flächen vergleichen", "modes": ["flaechen"],
-     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?", "K3.symmetrie_und_muster S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.plaene_und_flaechen", "K3.symmetrie_und_muster"], "F": []}},
     {"id": "forschen", "title": "Figuren am Geobrett untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.plaene_und_flaechen"], "F": []}}
   ]
 }

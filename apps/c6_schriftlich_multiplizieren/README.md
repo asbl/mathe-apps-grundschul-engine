@@ -37,4 +37,3 @@ Stufen (`stufe=`): 1 HZE · E ohne Übertrag · 2 mit Übertrag · 3 bis 10 000 
 
 - Das Rechteckmodell als dritte Ansicht fehlt; Malkreuz und Schema laufen synchron (Farben, markierte Ziffer).
 - Eingetragen wird je Zeile eine Zahl, nicht Ziffer für Ziffer; die Sprechweise begleitet Ziffer für Ziffer.
-- Heftseiten sind Platzhalter (T16).

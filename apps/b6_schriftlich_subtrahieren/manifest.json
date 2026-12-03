@@ -42,12 +42,12 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Das Verfahren verstehen (Material, Sprechweise)", "modes": ["material", "begleitet"],
-     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ? (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen S. ? (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen", "K3.schriftlich_subtrahieren_ergaenzen"]}},
     {"id": "verfahren", "title": "Schriftlich subtrahieren", "modes": ["selbst", "nullen", "duell"],
-     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ? (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen S. ? (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen (Abziehen)", "K3.schriftlich_subtrahieren_ergaenzen (Ergänzen)"], "F": ["K3.schriftlich_subtrahieren_abziehen", "K3.schriftlich_subtrahieren_ergaenzen"]}},
     {"id": "pruefen", "title": "Probe rechnen und Fehler finden", "modes": ["probe", "detektiv"],
-     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.schriftlich_subtrahieren_abziehen", "K3.schriftlich_subtrahieren_ergaenzen"], "F": []}},
     {"id": "forschen", "title": "Zahlenmuster beim Subtrahieren (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.schriftlich_addieren"], "F": []}}
   ]
 }

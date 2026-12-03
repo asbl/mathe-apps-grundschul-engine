@@ -36,16 +36,16 @@
   },
   "competences": [
     {"id": "kritisch", "title": "Diagramme kritisch lesen", "modes": ["kritisch"],
-     "hefte": {"standard": ["K4.runden_und_daten S. ?", "FK4.daten_zufall S. ?"], "F": ["K4.runden_und_daten S. ?"]}},
+     "hefte": {"standard": ["K4.runden_und_daten", "FK4.daten_zufall"], "F": ["K4.runden_und_daten"]}},
     {"id": "mittel", "title": "Mittelwert informell: gerecht verteilen", "modes": ["mittel"],
-     "hefte": {"standard": ["K4.runden_und_daten S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.runden_und_daten"], "F": []}},
     {"id": "erfassen", "title": "Daten mit Strichliste erfassen (Fünferbündel)", "modes": ["zaehlen", "umfrage"],
-     "hefte": {"standard": ["K1.sachaufgaben_und_daten S. ?", "K2.sachaufgaben_und_kombinieren S. ?"], "F": ["K1.sachaufgaben_und_daten S. ?"]}},
+     "hefte": {"standard": ["K1.sachaufgaben_und_daten", "K2.sachaufgaben_und_kombinieren"], "F": ["K1.sachaufgaben_und_daten"]}},
     {"id": "darstellen", "title": "Daten in Tabelle und Diagramm darstellen", "modes": ["uebertragen", "skala"],
-     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "lesen", "title": "Diagramme lesen und prüfen", "modes": ["lesen", "fehler", "grosswerte"],
-     "hefte": {"standard": ["K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "forschen", "title": "Diagramme vergleichen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren"], "F": []}}
   ]
 }

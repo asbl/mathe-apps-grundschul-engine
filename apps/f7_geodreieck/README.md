@@ -43,4 +43,3 @@ Stufen (`stufe=`): 1 Strecken · 2 senkrecht · 3 parallel · 4 Vierecke · 5 Mu
 
 - Freihand-Stift gibt es nur im Muster-Modus (Linien auf dem Karo); in den Zeichenaufgaben wird ausschließlich an der Kante gezeichnet.
 - „Stadtpläne“ bei Übung 6 sind durch einfache Strecken-Paare ersetzt.
-- Heftseiten sind Platzhalter (T16).

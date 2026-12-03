@@ -39,12 +39,12 @@
   },
   "competences": [
     {"id": "mal", "title": "Halbschriftlich multiplizieren (Malkreuz)", "modes": ["rechteck", "malkreuz", "kleckse", "bruecke"],
-     "hefte": {"standard": ["K3.halbschriftlich_multiplizieren S. ?", "K3.halbschriftlich_dividieren S. ?"], "F": ["K3.halbschriftlich_multiplizieren S. ?"]}},
+     "hefte": {"standard": ["K3.halbschriftlich_multiplizieren", "K3.halbschriftlich_dividieren"], "F": ["K3.halbschriftlich_multiplizieren"]}},
     {"id": "zehner", "title": "Mit 10, 100 und Zehnerzahlen multiplizieren", "modes": ["zehner"],
-     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},
+     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen"]}},
     {"id": "teilen", "title": "Halbschriftlich dividieren (geschickt zerlegen)", "modes": ["teilen", "notiz", "wettstreit"],
-     "hefte": {"standard": ["K3.halbschriftlich_dividieren S. ?", "K3.halbschriftlich_dividieren_mit_rest S. ?"], "F": ["K3.halbschriftlich_dividieren S. ?"]}},
+     "hefte": {"standard": ["K3.halbschriftlich_dividieren", "K3.halbschriftlich_dividieren_mit_rest"], "F": ["K3.halbschriftlich_dividieren"]}},
     {"id": "forschen", "title": "Zerlegungen begründen und vergleichen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.nachbarzahlen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.nachbarzahlen"], "F": []}}
   ]
 }

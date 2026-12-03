@@ -46,4 +46,3 @@ Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
   ausgeschlossen ist ein abweichender Versuch nicht.
 - Das Fuchs-Spiel „erfinden“ prüft Fairness über gleich viele Möglichkeiten; eigene Spielregeln in Worten lassen sich nicht eingeben.
 - Sonderwürfel kommen nur in „Vermuten“ vor; im freien Experimentieren gibt es den normalen Würfel.
-- Heftseiten sind Platzhalter (T16).

@@ -53,4 +53,3 @@ Ein richtiges Ergebnis zählt auch ohne notierte Überträge.
 - Mit Komma gibt es kein Material.
 - „Überschlag als Pflicht vor jeder Rechnung“ ist nicht als Einstellung umgesetzt; dafür gibt es die Übungsform „Überschlag zuerst“.
 - Zielzahl-Spiel: Ziffern werden mit Zurücklegen gezogen.
-- Heftseiten sind Platzhalter (T16).

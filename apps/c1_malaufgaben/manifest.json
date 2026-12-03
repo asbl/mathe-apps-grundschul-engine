@@ -37,12 +37,12 @@
   },
   "competences": [
     {"id": "gruppen", "title": "Gleiche Gruppen herstellen und legen", "modes": ["gleich", "gruppen", "legen"],
-     "hefte": {"standard": ["K2.gleich_viele_plus_und_mal S. ?", "K2.malaufgaben_in_bildern S. ?", "K2.verteilen_und_aufteilen S. ?"], "F": ["K2.gleich_viele_plus_und_mal S. ?", "K2.malaufgaben_in_bildern S. ?", "K2.verteilen_und_aufteilen S. ?"]}},
+     "hefte": {"standard": ["K2.gleich_viele_plus_und_mal", "K2.malaufgaben_in_bildern", "K2.verteilen_und_aufteilen"], "F": ["K2.gleich_viele_plus_und_mal", "K2.malaufgaben_in_bildern", "K2.verteilen_und_aufteilen"]}},
     {"id": "term", "title": "Plus- und Malaufgabe zu Bildern finden, Tauschaufgaben sehen", "modes": ["bild", "passt", "tausch"],
-     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": ["K2.malaufgaben_verstehen S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": ["K2.malaufgaben_verstehen"]}},
     {"id": "geschichte", "title": "Rechengeschichten zu Malaufgaben", "modes": ["geschichte"],
-     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}},
     {"id": "forschen", "title": "Zerlegungen in gleiche Gruppen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.malaufgaben_verstehen"], "F": []}}
   ]
 }

@@ -51,4 +51,3 @@ Die App-Karte nennt für D2 keine Fehlercodes; diese sind an D1 angelehnt.
 - In Stufe 1 liegen die Plättchen schon in den Feldern; das Kind bestimmt die Außenzahlen (kein eigenes Legen).
 - Im Editor gibt es Zahlen bis 999, keine Plättchen.
 - Der Code wird über die Tastatur eingegeben.
-- Heftseiten sind Platzhalter (T16).

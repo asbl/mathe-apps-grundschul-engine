@@ -48,4 +48,3 @@ geben einen Punkt.
 - Pfeil „drehen“ geschieht durch Ausfüllen der Umkehrzeile, nicht durch eine Geste.
 - Rechengeschichten haben feste Satzmuster (dazu, abgeben, vergleichen) mit wechselnden Namen und Dingen.
 - Das Quartett ist ein offenes Sammelspiel am gemeinsamen Bildschirm, kein verdecktes Kartenspiel mit Fragen.
-- Heftseiten sind Platzhalter (T16).

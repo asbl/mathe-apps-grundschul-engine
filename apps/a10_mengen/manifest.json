@@ -44,14 +44,14 @@
   },
   "competences": [
     {"id": "zaehlen", "title": "Zählen: eins zu eins, die letzte Zahl sagt, wie viele", "modes": ["zaehlen", "gleich"],
-     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder"], "F": ["K1.mengen_und_wuerfelbilder"]}},
     {"id": "simultan", "title": "Anzahlen auf einen Blick erfassen (Würfel- und Fingerbilder)", "modes": ["blitz", "zoo"],
-     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder S. ?", "K1.zahlen_bis_10_darstellen S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+     "hefte": {"standard": ["K1.mengen_und_wuerfelbilder", "K1.zahlen_bis_10_darstellen"], "F": ["K1.mengen_und_wuerfelbilder"]}},
     {"id": "vergleichen", "title": "Mengen vergleichen, Anzahl bleibt beim Umordnen gleich", "modes": ["vergleich", "invarianz"],
-     "hefte": {"standard": ["K1.zahlenreihe_und_vergleichen S. ?"], "F": ["K1.zahlenreihe_und_vergleichen S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe_und_vergleichen"], "F": ["K1.zahlenreihe_und_vergleichen"]}},
     {"id": "darstellen", "title": "Zahlen verschieden darstellen und Mengen verändern", "modes": ["bilder", "ergaenzen"],
-     "hefte": {"standard": ["K1.zahlen_bis_10_darstellen S. ?"], "F": ["K1.zahlen_bis_10_darstellen S. ?"]}},
+     "hefte": {"standard": ["K1.zahlen_bis_10_darstellen"], "F": ["K1.zahlen_bis_10_darstellen"]}},
     {"id": "forschen", "title": "Zahleigenschaften erforschen (Forscher)", "modes": ["detektiv"],
-     "hefte": {"standard": ["FK1.zahl_detektive S. ?"], "F": []}}
+     "hefte": {"standard": ["FK1.zahl_detektive"], "F": []}}
   ]
 }

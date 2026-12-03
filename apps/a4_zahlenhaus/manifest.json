@@ -41,12 +41,12 @@
   },
   "competences": [
     {"id": "zerlegen", "title": "Zahlen bis 10 zerlegen (Teil-Ganzes)", "modes": ["schuetteln", "haus", "versteckt"],
-     "hefte": {"standard": ["K1.zahlen_zerlegen S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.zahlen_zerlegen S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
+     "hefte": {"standard": ["K1.zahlen_zerlegen", "K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": ["K1.zahlen_zerlegen", "K1.ergaenzen_verdoppeln_nachbaraufgaben"]}},
     {"id": "system", "title": "Zerlegungen ordnen und prüfen", "modes": ["ordnen", "falsch"],
-     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"]}},
     {"id": "freunde", "title": "Zehnerfreunde und Zwanzigerfreunde auswendig", "modes": ["blitz"],
-     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied"], "F": ["K1.umkehraufgaben_und_unterschied"]}},
     {"id": "forschen", "title": "Zerlegungen untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": []}}
   ]
 }

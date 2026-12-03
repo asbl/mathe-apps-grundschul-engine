@@ -40,10 +40,10 @@
   },
   "competences": [
     {"id": "fehler", "title": "Fehler finden und erklären", "modes": ["stimmt", "antippen", "warum", "fallen"],
-     "hefte": {"standard": ["K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?", "K3.schriftlich_addieren S. ?", "K3.schriftlich_subtrahieren_ergaenzen S. ?"], "F": ["K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten", "K3.schriftlich_addieren", "K3.schriftlich_subtrahieren_ergaenzen"], "F": ["K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"]}},
     {"id": "ueberschlag", "title": "Überschlagen und Ergebnisse prüfen", "modes": ["schnell", "ueberschlag", "rechner"],
-     "hefte": {"standard": ["K3.geld_schriftlich_rechnen S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.geld_schriftlich_rechnen"], "F": []}},
     {"id": "forschen", "title": "Fehler vorhersagen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000"], "F": []}}
   ]
 }

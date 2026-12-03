@@ -34,14 +34,14 @@
   },
   "competences": [
     {"id": "doppel", "title": "Verdoppeln und Halbieren", "modes": ["doppel"],
-     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?", "K1.halbieren S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben", "K1.halbieren"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"]}},
     {"id": "ableiten", "title": "Aufgaben aus Kernaufgaben ableiten (Nachbaraufgaben)", "modes": ["helfer", "memory"],
-     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?", "K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.plus_im_zweiten_zehner S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner", "K1.minus_im_zweiten_zehner", "K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": ["K1.plus_im_zweiten_zehner"]}},
     {"id": "analogie", "title": "Analogien nutzen (kleine Aufgabe hilft)", "modes": ["leiter"],
-     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?"], "F": ["K1.minus_im_zweiten_zehner S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner", "K1.minus_im_zweiten_zehner"], "F": ["K1.minus_im_zweiten_zehner"]}},
     {"id": "tafel", "title": "1+1-Tafel kennen und Muster nutzen", "modes": ["tafel", "muster", "leuchtturm"],
-     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": ["K1.rechentabellen_und_einspluseins S. ?"]}},
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": ["K1.rechentabellen_und_einspluseins"]}},
     {"id": "forschen", "title": "Ableitungen in der Tafel untersuchen (Forscher)", "modes": ["netz"],
-     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.rechentabellen_und_einspluseins"], "F": []}}
   ]
 }

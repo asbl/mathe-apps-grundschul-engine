@@ -34,14 +34,14 @@
   },
   "competences": [
     {"id": "vergroessern", "title": "Figuren im Gitter vergrößern", "modes": ["vergroessern", "detektiv"],
-     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+     "hefte": {"standard": ["K4.massstab_und_plaene"], "F": ["K4.massstab_und_plaene"]}},
     {"id": "verkleinern", "title": "Figuren im Gitter verkleinern", "modes": ["verkleinern"],
-     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+     "hefte": {"standard": ["K4.massstab_und_plaene"], "F": ["K4.massstab_und_plaene"]}},
     {"id": "massstab", "title": "Maßstab lesen und umrechnen", "modes": ["umrechnen"],
-     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": ["K4.massstab_und_plaene S. ?"]}},
+     "hefte": {"standard": ["K4.massstab_und_plaene"], "F": ["K4.massstab_und_plaene"]}},
     {"id": "plaene", "title": "Auf Plänen messen und Entfernungen bestimmen", "modes": ["messen", "moebel", "schatzkarte"],
-     "hefte": {"standard": ["K4.massstab_und_plaene S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.massstab_und_plaene"], "F": []}},
     {"id": "forschen", "title": "Vergrößern und Wachstum untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK4.groessen_profis S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.groessen_profis"], "F": []}}
   ]
 }

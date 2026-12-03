@@ -59,4 +59,3 @@ oder „viertel drei · halb drei · drei viertel drei“.
 - Der Zeitstrahl wird gezeigt (Bögen als Hilfe und nach der Lösung), nicht selbst gezeichnet.
 - „Mein Tag“ ordnet Ereignisse Uhrzeiten zu; ein Ordnen mehrerer Ereignisse gibt es nicht.
 - Fahrplan: eine Linie mit vier Haltestellen; Umsteigen kommt nur in der Forscheraufgabe vor.
-- Heftseiten sind Platzhalter (T16).

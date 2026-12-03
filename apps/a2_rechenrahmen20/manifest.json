@@ -41,14 +41,14 @@
   },
   "competences": [
     {"id": "einstellen20", "title": "Zahlen bis 20 mit einem Griff einstellen", "modes": ["stelle"],
-     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zehner_und_einer S. ?", "K1.zwanzigerfeld_und_stellentafel S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer", "K1.zwanzigerfeld_und_stellentafel"], "F": ["K1.zehner_und_einer", "K1.zwanzigerfeld_und_stellentafel"]}},
     {"id": "ablesen20", "title": "Zahlen bis 20 am Rechenrahmen ablesen", "modes": ["wieviele"],
-     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?"]}},
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel"], "F": ["K1.zwanzigerfeld_und_stellentafel"]}},
     {"id": "rechnen20", "title": "Plus und Minus am Rechenrahmen, Zehnerübergang über die volle Stange", "modes": ["plusminus", "sagmir", "doppelt"],
-     "hefte": {"standard": ["K1.plus_im_zweiten_zehner S. ?", "K1.minus_im_zweiten_zehner S. ?", "K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"]}},
+     "hefte": {"standard": ["K1.plus_im_zweiten_zehner", "K1.minus_im_zweiten_zehner", "K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"], "F": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"]}},
     {"id": "vorstellung20", "title": "Rechnen in der Vorstellung (Rahmen verdeckt)", "modes": ["augenzu"],
-     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang"], "F": ["K1.plus_mit_zehneruebergang"]}},
     {"id": "forschen", "title": "Griffe untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel"], "F": []}}
   ]
 }

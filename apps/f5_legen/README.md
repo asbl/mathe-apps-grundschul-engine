@@ -52,4 +52,3 @@ Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
 - Größter und kleinster Umfang sind für bis zu 9 Quadrate durch vollständige Suche bestätigt, für 10 und 12 nach der Formel.
 - Halbe Kästchen zählt der Flächenzähler nur beim Auslegen von Umrissen mit, nicht im Malmodus.
 - Im Lege-Duell wählt das Kind ein Teil aus einer Leiste; es liegt immer nur das aktuelle Teil neben dem Feld.
-- Heftseiten sind Platzhalter (T16).

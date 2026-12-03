@@ -33,4 +33,3 @@ Gezeichnete Vielecke gelten als gleich, wenn sie bis auf Verschiebung, Startecke
 
 - „Möbel einrichten“ ist als Auswahl umgesetzt (richtig gezeichnetes Möbelstück wählen), nicht als freies Verschieben im Wohnungsplan.
 - Himmelsrichtungen und Legende kommen in der Schatzkarte vor; ein Stadtplan mit Legende fehlt.
-- Heftseiten sind Platzhalter (T16).

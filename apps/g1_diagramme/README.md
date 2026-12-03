@@ -43,4 +43,3 @@ Die App-Karte nennt keine Fehlercodes; abgeleitet sind:
 - Die Tabelle steht neben dem Diagramm; ein eigener Zwischenschritt „Tabelle ausfüllen“ fehlt (im Förderprofil sind die Zahlen eingetragen).
 - Klassen-Umfrage: sechs feste Themen mit je vier Antworten; eigene Kategorien lassen sich nicht eintippen. Es wird nur gezählt,
   nichts gespeichert.
-- Heftseiten sind Platzhalter (T16).

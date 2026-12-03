@@ -49,4 +49,3 @@ des Kindes nach oben und zeigt, was herauskommt.
 - Steine werden nicht eingefärbt; die farbige Spur erscheint als Hilfe und nach der Antwort, nicht als frei bedienbarer Knopf.
 - „Alle Lösungen“ hat je Aufgabe zwei bis vier Mauern (gespiegelte Mauern zählen einzeln).
 - Der Code wird über die Tastatur eingegeben.
-- Heftseiten sind Platzhalter (T16).

@@ -35,12 +35,12 @@
   },
   "competences": [
     {"id": "rechnen", "title": "Zahlenmauern berechnen", "modes": ["hoch"],
-     "hefte": {"standard": ["K1.plus_mit_zehneruebergang S. ?", "K1.minus_mit_zehneruebergang S. ?", "K2.wiederholung_zehner_und_einer S. ?"], "F": ["K1.plus_mit_zehneruebergang S. ?"]}},
+     "hefte": {"standard": ["K1.plus_mit_zehneruebergang", "K1.minus_mit_zehneruebergang", "K2.wiederholung_zehner_und_einer"], "F": ["K1.plus_mit_zehneruebergang"]}},
     {"id": "ergaenzen", "title": "Lücken in Zahlenmauern ergänzen", "modes": ["luecken", "bauer"],
-     "hefte": {"standard": ["K1.minus_mit_zehneruebergang S. ?", "K2.wiederholung_zehner_und_einer S. ?"], "F": ["K1.minus_mit_zehneruebergang S. ?"]}},
+     "hefte": {"standard": ["K1.minus_mit_zehneruebergang", "K2.wiederholung_zehner_und_einer"], "F": ["K1.minus_mit_zehneruebergang"]}},
     {"id": "untersuchen", "title": "Veränderungen und Zielzahlen untersuchen", "modes": ["wenn", "ziel", "alle"],
-     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer S. ?"], "F": ["K2.wiederholung_zehner_und_einer S. ?"]}},
+     "hefte": {"standard": ["K2.wiederholung_zehner_und_einer"], "F": ["K2.wiederholung_zehner_und_einer"]}},
     {"id": "forschen", "title": "Zählzahlen der Grundsteine (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100", "K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
   ]
 }

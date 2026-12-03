@@ -55,4 +55,4 @@ Die App-Karte nennt für D3 keine Fehlercodes; diese sind aus den Übungsformen 
 - „Muster sichtbar machen“ (Pfeile, Farben) gibt es nicht; die Hilfen nennen die Zahlen, die zu vergleichen sind.
 - Der Lückensatz wird über Bausteine (Knöpfe) gefüllt, nicht über Aufklappmenüs.
 - Rechenzüge haben zwei oder drei Wagen (plus, minus; Fuchs auch „mal 2“).
-- Der Code wird über die Tastatur eingegeben. Heftseiten sind Platzhalter (T16).
+- Der Code wird über die Tastatur eingegeben.

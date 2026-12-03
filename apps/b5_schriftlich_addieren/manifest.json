@@ -44,14 +44,14 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Übertrag als Bündeln verstehen", "modes": ["material", "begleitet"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren"], "F": ["K3.schriftlich_addieren"]}},
     {"id": "verfahren", "title": "Schriftlich addieren", "modes": ["selbst", "kleckse", "zielzahl", "probe"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren", "K3.geld_schriftlich_rechnen"], "F": ["K3.schriftlich_addieren"]}},
     {"id": "stellen", "title": "Stellengerecht untereinander schreiben", "modes": ["untereinander"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren", "K3.geld_schriftlich_rechnen"], "F": ["K3.schriftlich_addieren"]}},
     {"id": "ueberschlag", "title": "Mit dem Überschlag kontrollieren", "modes": ["ueberschlag"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": ["K3.schriftlich_addieren S. ?"]}},
+     "hefte": {"standard": ["K3.schriftlich_addieren"], "F": ["K3.schriftlich_addieren"]}},
     {"id": "forschen", "title": "Ziffern geschickt anordnen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.schriftlich_addieren S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.schriftlich_addieren"], "F": []}}
   ]
 }

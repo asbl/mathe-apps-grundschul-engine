@@ -38,16 +38,16 @@
   },
   "competences": [
     {"id": "flaeche", "title": "Flächeninhalt durch Auslegen und Zählen bestimmen", "modes": ["auslegen", "werkstatt"],
-     "hefte": {"standard": ["K3.plaene_und_flaechen S. ?", "K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+     "hefte": {"standard": ["K3.plaene_und_flaechen", "K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
     {"id": "umfang", "title": "Umfang als Länge des Randes bestimmen", "modes": ["rand"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
     {"id": "rechnen", "title": "Fläche von Rechtecken berechnen (Reihen · Spalten)", "modes": ["rechteck"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
     {"id": "unterscheiden", "title": "Fläche und Umfang unterscheiden", "modes": ["situation", "gleich", "wasPassiert", "bauen"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": ["K4.flaecheninhalt_und_umfang S. ?"]}},
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": ["K4.flaecheninhalt_und_umfang"]}},
     {"id": "einheiten", "title": "cm² und m²: Einheiten und Stützpunkte", "modes": ["schaetzen", "einheit"],
-     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang S. ?"], "F": []}},
+     "hefte": {"standard": ["K4.flaecheninhalt_und_umfang"], "F": []}},
     {"id": "forschen", "title": "Umfang und Fläche untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK3.raum_fuechse S. ?", "FK4.raum_fuechse S. ?"], "F": []}}
+     "hefte": {"standard": ["FK3.raum_fuechse", "FK4.raum_fuechse"], "F": []}}
   ]
 }

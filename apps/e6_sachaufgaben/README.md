@@ -70,4 +70,3 @@ Dazu kommen fünf überflüssige Sätze (z. B. „Ida ist 9 Jahre alt.“), sech
 - Die Skizze wird gewählt, nicht ausgefüllt; Tabelle, Plättchen und Rechenstrich als Skizzenwerkzeuge fehlen.
 - „Rechengeschichte erfinden“ ohne Weitergabe an ein Partnerkind.
 - Schätzaufgaben haben fünf feste Themen mit hinterlegten Annahmen.
-- Heftseiten sind Platzhalter (T16).

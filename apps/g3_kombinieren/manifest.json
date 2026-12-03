@@ -32,12 +32,12 @@
   },
   "competences": [
     {"id": "finden", "title": "Alle Möglichkeiten systematisch finden", "modes": ["finde", "ordne", "duell"],
-     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "K3.daten_zufall_kombinieren S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren", "K2.daten_und_zufall", "K3.daten_zufall_kombinieren"], "F": []}},
     {"id": "zaehlen", "title": "Anzahl der Möglichkeiten bestimmen und begründen", "modes": ["wieviele", "grosszahl"],
-     "hefte": {"standard": ["K3.daten_zufall_kombinieren S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}},
+     "hefte": {"standard": ["K3.daten_zufall_kombinieren", "FK3.alle_moeglichkeiten_zufall"], "F": []}},
     {"id": "reihenfolge", "title": "Mit und ohne Reihenfolge unterscheiden", "modes": ["reihenfolge"],
-     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren S. ?", "K2.daten_und_zufall S. ?", "FK2.alle_moeglichkeiten_zufall S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.sachaufgaben_und_kombinieren", "K2.daten_und_zufall", "FK2.alle_moeglichkeiten_zufall"], "F": []}},
     {"id": "forschen", "title": "Anzahlen vorhersagen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall S. ?", "FK3.alle_moeglichkeiten_zufall S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.alle_moeglichkeiten_zufall", "FK3.alle_moeglichkeiten_zufall"], "F": []}}
   ]
 }

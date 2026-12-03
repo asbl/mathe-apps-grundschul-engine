@@ -42,10 +42,10 @@
   },
   "competences": [
     {"id": "schreiben", "title": "Ziffern formklar schreiben (Startpunkt, Richtung, Reihenfolge)", "modes": ["spuren", "schreiben", "diktat"],
-     "hefte": {"standard": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?"], "F": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?"]}},
+     "hefte": {"standard": ["K1.ziffern_1_bis_5", "K1.ziffern_6_bis_10_und_0"], "F": ["K1.ziffern_1_bis_5", "K1.ziffern_6_bis_10_und_0"]}},
     {"id": "menge", "title": "Ziffer, Menge und Zahlwort verbinden", "modes": ["menge"],
-     "hefte": {"standard": ["K1.ziffern_1_bis_5 S. ?", "K1.ziffern_6_bis_10_und_0 S. ?", "K1.mengen_und_wuerfelbilder S. ?"], "F": ["K1.mengen_und_wuerfelbilder S. ?"]}},
+     "hefte": {"standard": ["K1.ziffern_1_bis_5", "K1.ziffern_6_bis_10_und_0", "K1.mengen_und_wuerfelbilder"], "F": ["K1.mengen_und_wuerfelbilder"]}},
     {"id": "forschen", "title": "Ziffernformen untersuchen (Forscher)", "modes": ["raetsel"],
-     "hefte": {"standard": ["K1.ziffern_6_bis_10_und_0 S. ?"], "F": []}}
+     "hefte": {"standard": ["K1.ziffern_6_bis_10_und_0"], "F": []}}
   ]
 }

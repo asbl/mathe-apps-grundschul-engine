@@ -49,14 +49,14 @@
   },
   "competences": [
     {"id": "umrechnen", "title": "Zeiteinheiten umwandeln (s, min, h, Tage)", "modes": ["zeitumrechnen"],
-     "hefte": {"standard": ["K4.zeit S. ?"], "F": ["K4.zeit S. ?"]}},
+     "hefte": {"standard": ["K4.zeit"], "F": ["K4.zeit"]}},
     {"id": "uhr", "title": "Uhrzeiten stellen und lesen", "modes": ["stellen", "lesen", "zuordnen", "memory"],
-     "hefte": {"standard": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"]}},
+     "hefte": {"standard": ["K1.uhr_volle_stunden", "K2.uhrzeiten", "K2.uhrzeit_und_kalender"], "F": ["K1.uhr_volle_stunden", "K2.uhrzeiten", "K2.uhrzeit_und_kalender"]}},
     {"id": "tag", "title": "Tagesablauf und 24-Stunden-Zählung", "modes": ["vornach", "tag"],
-     "hefte": {"standard": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.uhr_volle_stunden S. ?"]}},
+     "hefte": {"standard": ["K1.uhr_volle_stunden", "K2.uhrzeiten", "K2.uhrzeit_und_kalender"], "F": ["K1.uhr_volle_stunden"]}},
     {"id": "spanne", "title": "Zeitpunkte und Zeitspannen berechnen", "modes": ["spaeter", "spanne", "fahrplan", "nacht", "umsteigen"],
-     "hefte": {"standard": ["K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?", "K3.uhrzeiten_h_min_s S. ?", "K3.zeitspannen_und_fahrplaene S. ?"], "F": ["K3.uhrzeiten_h_min_s S. ?"]}},
+     "hefte": {"standard": ["K2.uhrzeiten", "K2.uhrzeit_und_kalender", "K3.uhrzeiten_h_min_s", "K3.zeitspannen_und_fahrplaene"], "F": ["K3.uhrzeiten_h_min_s"]}},
     {"id": "forschen", "title": "Zeiger und Fahrpläne untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.zeitspannen_und_fahrplaene S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.zeitspannen_und_fahrplaene"], "F": []}}
   ]
 }

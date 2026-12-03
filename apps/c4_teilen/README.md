@@ -40,4 +40,3 @@ Stufen (`stufe=`): 1 Verteilen auf 2 und 3 · 2 Aufteilen · 3 alle Reihen ohne 
 - Die Term-Mitschrift erscheint erst im Lob (sie würde sonst das Ergebnis verraten).
 - Restekönig: Die Zahl entsteht aus zwei Würfeln als Zehner- und Einerziffer (11 bis 66).
 - Geschichten haben feste Satzmuster mit wechselnden Dingen.
-- Heftseiten sind Platzhalter (T16).

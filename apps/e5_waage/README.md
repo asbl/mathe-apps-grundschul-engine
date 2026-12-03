@@ -41,4 +41,3 @@ Die Gleichungs-Waage wird in die neue App D5 ausgelagert (Verknüpfung folgt mit
 - In den Gleichungswaagen heißt die Unbekannte immer „Kugel“.
 - Die Frage nach den 4 Gewichtsstücken ist eine Auswahl aus vier Sätzen; das Wiegen mit Stücken auf beiden Schalen kommt nicht vor.
 - Die App-Karte nennt für E5 keine Abnahmepunkte; geprüft sind Neigung, Rechnen in Gramm und beide Fehlercodes.
-- Heftseiten sind Platzhalter (T16).

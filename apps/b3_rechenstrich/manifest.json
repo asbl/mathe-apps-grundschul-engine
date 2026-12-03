@@ -44,12 +44,12 @@
   },
   "competences": [
     {"id": "schritte", "title": "Schrittweise am Rechenstrich rechnen", "modes": ["strahl", "schritt"],
-     "hefte": {"standard": ["K2.rechenstrich S. ?", "K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?", "K3.rechnen_ohne_ueberschreiten S. ?"], "F": ["K2.rechenstrich S. ?", "K3.rechnen_ohne_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.rechenstrich", "K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten", "K3.rechnen_ohne_ueberschreiten"], "F": ["K2.rechenstrich", "K3.rechnen_ohne_ueberschreiten"]}},
     {"id": "wege", "title": "Eigene Rechenwege zeichnen und prüfen", "modes": ["meinweg", "passt", "geschickt"],
-     "hefte": {"standard": ["K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?", "K3.rechnen_mit_ueberschreiten S. ?"], "F": ["K3.rechnen_mit_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten", "K3.rechnen_mit_ueberschreiten"], "F": ["K3.rechnen_mit_ueberschreiten"]}},
     {"id": "ergaenzen", "title": "Ergänzen und Unterschiede bestimmen", "modes": ["ergaenzen"],
-     "hefte": {"standard": ["K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"], "F": ["K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"], "F": ["K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"]}},
     {"id": "forschen", "title": "Rechenwege vergleichen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.rechnen_mit_ueberschreiten S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.rechnen_mit_ueberschreiten"], "F": []}}
   ]
 }

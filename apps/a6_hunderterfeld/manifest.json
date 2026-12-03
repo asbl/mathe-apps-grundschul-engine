@@ -32,12 +32,12 @@
   },
   "competences": [
     {"id": "darstellen", "title": "Zahlen bis 100 im Hunderterfeld zeigen und erfassen", "modes": ["zeigen", "wieviele"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100"], "F": ["K2.zahlen_bis_100"]}},
     {"id": "ergaenzen", "title": "Bis 100 ergänzen", "modes": ["bis100"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": ["K2.zahlen_bis_100 S. ?"]}},
+     "hefte": {"standard": ["K2.zahlen_bis_100"], "F": ["K2.zahlen_bis_100"]}},
     {"id": "rechnen", "title": "Im Hunderterfeld rechnen und zerlegen", "modes": ["rechnen", "zerlegen"],
-     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten S. ?", "K2.rechnen_mit_ueberschreiten S. ?"], "F": ["K2.rechnen_ohne_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K2.rechnen_ohne_ueberschreiten", "K2.rechnen_mit_ueberschreiten"], "F": ["K2.rechnen_ohne_ueberschreiten"]}},
     {"id": "forschen", "title": "Abdeckungen untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.zahlen_bis_100 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zahlen_bis_100"], "F": []}}
   ]
 }

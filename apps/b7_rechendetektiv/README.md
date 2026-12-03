@@ -49,4 +49,3 @@ mit dem falschen Zwischenergebnis richtig weitergerechnet. In Stufe 3 zeigt sie 
 - „Fallen stellen“ erkennt nur die drei Fehlermuster der Stufe 1; alles andere gilt als „ein anderer Fehler“.
 - Der Fehler-Fuchs wählt aus Erklärungen; frei geschriebene Erklärungen kann die App nicht prüfen.
 - Die App-Karte nennt außer `UEBERSCHLAG_RUNDUNG` keine Codes; die `F_…`-Codes setzen „misst Erkennungsquote je Fehlertyp“ um.
-- Heftseiten sind Platzhalter (T16).

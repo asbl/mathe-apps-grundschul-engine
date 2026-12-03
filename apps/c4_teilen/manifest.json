@@ -35,14 +35,14 @@
   },
   "competences": [
     {"id": "vorstellung", "title": "Aufteilen und Verteilen handelnd lösen", "modes": ["verteilen", "aufteilen"],
-     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?", "K3.dividieren_wiederholen S. ?"], "F": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen", "K2.einmaleins_tafel", "K3.dividieren_wiederholen"], "F": ["K2.malaufgaben_verstehen", "K2.einmaleins_tafel"]}},
     {"id": "zuordnen", "title": "Aufteilen und Verteilen unterscheiden", "modes": ["zuordnen"],
-     "hefte": {"standard": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"], "F": ["K2.malaufgaben_verstehen S. ?", "K2.einmaleins_tafel S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_verstehen", "K2.einmaleins_tafel"], "F": ["K2.malaufgaben_verstehen", "K2.einmaleins_tafel"]}},
     {"id": "denmal", "title": "Geteilt, denn mal (Umkehraufgaben)", "modes": ["denmal"],
-     "hefte": {"standard": ["K3.dividieren_wiederholen S. ?", "K3.dividieren_durch_10_100_zehner_und_einerzahlen S. ?"], "F": ["K3.dividieren_wiederholen S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_wiederholen", "K3.dividieren_durch_10_100_zehner_und_einerzahlen"], "F": ["K3.dividieren_wiederholen"]}},
     {"id": "rest", "title": "Dividieren mit Rest", "modes": ["rest", "restekoenig"],
-     "hefte": {"standard": ["K3.dividieren_mit_rest S. ?"], "F": ["K3.dividieren_mit_rest S. ?"]}},
+     "hefte": {"standard": ["K3.dividieren_mit_rest"], "F": ["K3.dividieren_mit_rest"]}},
     {"id": "forschen", "title": "Teiler untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.nachbarzahlen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.nachbarzahlen"], "F": []}}
   ]
 }

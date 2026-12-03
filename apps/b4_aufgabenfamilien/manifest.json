@@ -37,14 +37,14 @@
   },
   "competences": [
     {"id": "familie", "title": "Tausch- und Umkehraufgaben in Aufgabenfamilien", "modes": ["familie", "pfeil", "fremd", "quartett"],
-     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.aufgabenfamilien_und_sachaufgaben S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.aufgabenfamilien_und_sachaufgaben S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied", "K2.aufgabenfamilien_und_sachaufgaben"], "F": ["K1.umkehraufgaben_und_unterschied", "K2.aufgabenfamilien_und_sachaufgaben"]}},
     {"id": "ergaenzen", "title": "Ergänzen", "modes": ["ergaenzen", "freunde"],
-     "hefte": {"standard": ["K1.wiederholung_bis_10 S. ?", "K2.ergaenzen_und_unterschied S. ?"], "F": ["K1.wiederholung_bis_10 S. ?"]}},
+     "hefte": {"standard": ["K1.wiederholung_bis_10", "K2.ergaenzen_und_unterschied"], "F": ["K1.wiederholung_bis_10"]}},
     {"id": "unterschied", "title": "Unterschied als Vergleich bestimmen", "modes": ["unterschied"],
-     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied S. ?", "K2.ergaenzen_und_unterschied S. ?"], "F": ["K1.umkehraufgaben_und_unterschied S. ?"]}},
+     "hefte": {"standard": ["K1.umkehraufgaben_und_unterschied", "K2.ergaenzen_und_unterschied"], "F": ["K1.umkehraufgaben_und_unterschied"]}},
     {"id": "geschichte", "title": "Rechengeschichten und Aufgaben zuordnen", "modes": ["geschichte"],
-     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben S. ?"]}},
+     "hefte": {"standard": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"], "F": ["K1.ergaenzen_verdoppeln_nachbaraufgaben"]}},
     {"id": "forschen", "title": "Aufgabenfamilien untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.aufgabenfamilien_und_sachaufgaben S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.aufgabenfamilien_und_sachaufgaben"], "F": []}}
   ]
 }

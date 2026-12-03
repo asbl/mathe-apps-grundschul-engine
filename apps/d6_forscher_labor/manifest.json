@@ -31,12 +31,12 @@
   "errorCodes": {},
   "competences": [
     {"id": "zahlen", "title": "Zahlenmuster erforschen (Spiegelzahlen, Wunderzahlen, Zauberzahl)", "modes": ["spiegel", "kaprekar", "zauber"],
-     "hefte": {"standard": ["FK3.zahlen_detektive S. ?", "FK4.zahlen_detektive_bis_zur_million S. ?"], "F": []}},
+     "hefte": {"standard": ["FK3.zahlen_detektive", "FK4.zahlen_detektive_bis_zur_million"], "F": []}},
     {"id": "summen", "title": "Summen und Treppen (Gauß, aufeinanderfolgende Zahlen)", "modes": ["gauss", "folgen"],
-     "hefte": {"standard": ["FK4.rechen_forscher_plus_minus S. ?"], "F": []}},
+     "hefte": {"standard": ["FK4.rechen_forscher_plus_minus"], "F": []}},
     {"id": "strategien", "title": "Problemlösestrategien (Hanoi, Rückwärtsarbeiten, Logicals, Invarianten)", "modes": ["hanoi", "rueckwaerts", "logical", "invariante"],
-     "hefte": {"standard": ["FK4.knobel_fuechse S. ?"], "F": []}},
+     "hefte": {"standard": ["FK4.knobel_fuechse"], "F": []}},
     {"id": "geometrie", "title": "Quadrate im Gitter systematisch zählen", "modes": ["quadrate"],
-     "hefte": {"standard": ["FK4.raum_fuechse S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.raum_fuechse"], "F": []}}
   ]
 }

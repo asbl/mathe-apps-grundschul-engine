@@ -40,14 +40,14 @@
   },
   "competences": [
     {"id": "betrag", "title": "Geldbeträge bestimmen und legen", "modes": ["wieviel", "lege", "tauschen", "muenze"],
-     "hefte": {"standard": ["K1.euro_bis_10 S. ?", "K1.euro_legen_und_vergleichen S. ?", "K1.cent_bis_10 S. ?", "K1.euro_bis_20 S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K1.euro_bis_10 S. ?", "K1.cent_bis_10 S. ?", "K1.euro_bis_20 S. ?"]}},
+     "hefte": {"standard": ["K1.euro_bis_10", "K1.euro_legen_und_vergleichen", "K1.cent_bis_10", "K1.euro_bis_20", "K2.euro", "K2.geld_und_einkaufen"], "F": ["K1.euro_bis_10", "K1.cent_bis_10", "K1.euro_bis_20"]}},
     {"id": "einkaufen", "title": "Einkaufen und Rückgeld", "modes": ["reicht", "einkaufen", "rueckgeld", "kaufladen"],
-     "hefte": {"standard": ["K1.einkaufen_bis_10 S. ?", "K1.cent_und_einkaufen S. ?", "K2.euro S. ?", "K2.geld_und_einkaufen S. ?", "K3.geld_kommazahlen S. ?"], "F": ["K1.cent_und_einkaufen S. ?"]}},
+     "hefte": {"standard": ["K1.einkaufen_bis_10", "K1.cent_und_einkaufen", "K2.euro", "K2.geld_und_einkaufen", "K3.geld_kommazahlen"], "F": ["K1.cent_und_einkaufen"]}},
     {"id": "komma", "title": "Kommaschreibweise bei Geld", "modes": ["komma"],
-     "hefte": {"standard": ["K3.geld_kommaschreibweise S. ?", "K3.geld_schriftlich_rechnen S. ?"], "F": ["K3.geld_kommaschreibweise S. ?"]}},
+     "hefte": {"standard": ["K3.geld_kommaschreibweise", "K3.geld_schriftlich_rechnen"], "F": ["K3.geld_kommaschreibweise"]}},
     {"id": "schaetzen", "title": "Preise schätzen (Stützpunktwissen)", "modes": ["schaetzen"],
-     "hefte": {"standard": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"]}},
+     "hefte": {"standard": ["K2.euro", "K2.geld_und_einkaufen"], "F": ["K2.euro", "K2.geld_und_einkaufen"]}},
     {"id": "forschen", "title": "Möglichkeiten systematisch finden (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.euro S. ?", "K2.geld_und_einkaufen S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.euro", "K2.geld_und_einkaufen"], "F": []}}
   ]
 }

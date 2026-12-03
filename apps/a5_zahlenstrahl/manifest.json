@@ -49,14 +49,14 @@
   },
   "competences": [
     {"id": "lage", "title": "Zahlen am Zahlenstrahl ablesen und eintragen", "modes": ["ablesen", "setzen"],
-     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?", "K3.hundertertafel_zahlenstrahl_vergleichen S. ?", "K4.zahlenstrahl_und_vergleichen S. ?", "K4.zahlen_bis_1_000_000 S. ?"], "F": ["K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?", "K4.zahlenstrahl_und_vergleichen S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe", "K1.vergleichen", "K2.zahlenstrahl_und_ordnen", "K3.hundertertafel_zahlenstrahl_vergleichen", "K4.zahlenstrahl_und_vergleichen", "K4.zahlen_bis_1_000_000"], "F": ["K1.vergleichen", "K2.zahlenstrahl_und_ordnen", "K4.zahlenstrahl_und_vergleichen"]}},
     {"id": "nachbarn", "title": "Nachbarzahlen, Nachbarzehner, Nachbarhunderter; Zahlen ordnen", "modes": ["nachbarn", "ordnen", "nachbarng"],
-     "hefte": {"standard": ["K1.vergleichen S. ?", "K2.zahlenstrahl_und_ordnen S. ?", "K3.nachbarzahlen S. ?", "K4.zahlen_bis_1_000_000 S. ?"], "F": ["K1.vergleichen S. ?", "K3.nachbarzahlen S. ?", "K4.zahlen_bis_1_000_000 S. ?"]}},
+     "hefte": {"standard": ["K1.vergleichen", "K2.zahlenstrahl_und_ordnen", "K3.nachbarzahlen", "K4.zahlen_bis_1_000_000"], "F": ["K1.vergleichen", "K3.nachbarzahlen", "K4.zahlen_bis_1_000_000"]}},
     {"id": "schritte", "title": "In Schritten zählen, Rechnen als Springen", "modes": ["schritte", "springen"],
-     "hefte": {"standard": ["K1.zahlenreihe S. ?", "K1.vergleichen S. ?", "K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"], "F": ["K1.zahlenreihe S. ?", "K2.addieren_ohne_ueberschreiten S. ?", "K2.subtrahieren_ohne_ueberschreiten S. ?", "K2.addieren_mit_ueberschreiten S. ?", "K2.subtrahieren_mit_ueberschreiten S. ?"]}},
+     "hefte": {"standard": ["K1.zahlenreihe", "K1.vergleichen", "K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"], "F": ["K1.zahlenreihe", "K2.addieren_ohne_ueberschreiten", "K2.subtrahieren_ohne_ueberschreiten", "K2.addieren_mit_ueberschreiten", "K2.subtrahieren_mit_ueberschreiten"]}},
     {"id": "schaetzen", "title": "Zahlen am leeren Strahl schätzen, Zahlenrätsel lösen", "modes": ["schaetzen", "raetsel"],
-     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zahlenstrahl_und_ordnen", "K3.sachrechnen_und_zahlenraetsel"], "F": []}},
     {"id": "forschen", "title": "Skalen erschließen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.hundertertafel_zahlenstrahl_vergleichen"], "F": []}}
   ]
 }

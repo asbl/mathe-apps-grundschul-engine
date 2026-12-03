@@ -36,4 +36,3 @@ Figuren sind Polyominos (Liste von Kästchen). Fläche = Anzahl; Umfang = Kästc
 
 - Halbe Quadrate beim Auslegen sind nicht umgesetzt (nur ganze Kästchen).
 - Die 1-m²-Vorstellung kommt ohne Fotos aus (Stützpunkte als Text, keine neuen Bilder Q3).
-- Heftseiten sind Platzhalter (T16).

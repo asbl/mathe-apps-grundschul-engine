@@ -49,4 +49,3 @@ mit der Antwort „Nein, eins bleibt übrig“. Halbe Zahlen werden nie verlangt
 - Ableitungsnetz: Das Netz wird nicht gezeichnet; die Aufgaben fragen nach Nachbarn, Anzahl und Wegen in der Tafel.
 - Spiegelfeld mit Knöpfen „Dazu/Weg“ und „Linie nach links/rechts“ statt Ziehen.
 - Im Hochformat fehlt bei „1+1-Tafel füllen“ die zusätzliche Aufgabenkarte (die Aufgabe steht im Auftrag), damit die Felder 48 px groß bleiben.
-- Heftseiten sind Platzhalter (T16).

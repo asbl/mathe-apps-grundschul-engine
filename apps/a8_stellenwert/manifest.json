@@ -44,14 +44,14 @@
   },
   "competences": [
     {"id": "buendeln", "title": "Bündeln und Entbündeln: 10 Einer = 1 Zehner, 10 Zehner = 1 Hunderter", "modes": ["buendeln"],
-     "hefte": {"standard": ["K1.zehner_und_einer S. ?", "K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": ["K1.zehner_und_einer S. ?", "K3.zahlen_bis_1000 S. ?"]}},
+     "hefte": {"standard": ["K1.zehner_und_einer", "K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000"], "F": ["K1.zehner_und_einer", "K3.zahlen_bis_1000"]}},
     {"id": "darstellen", "title": "Zahlen mit Material und in der Stellentafel darstellen", "modes": ["material", "arten"],
-     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K2.zahlen_bis_100 S. ?", "K3.zahlen_bis_1000 S. ?"], "F": ["K1.zwanzigerfeld_und_stellentafel S. ?", "K3.zahlen_bis_1000 S. ?"]}},
+     "hefte": {"standard": ["K1.zwanzigerfeld_und_stellentafel", "K2.zahlen_bis_100", "K3.zahlen_bis_1000"], "F": ["K1.zwanzigerfeld_und_stellentafel", "K3.zahlen_bis_1000"]}},
     {"id": "schreibweise", "title": "Stellenwert-Schreibweise lesen (Geheimschrift, Nullstellen)", "modes": ["geheim"],
-     "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": ["K3.zahlen_bis_1000 S. ?"]}},
+     "hefte": {"standard": ["K3.zahlen_bis_1000"], "F": ["K3.zahlen_bis_1000"]}},
     {"id": "veraendern", "title": "Plättchen verschieben, mal 10 und durch 10", "modes": ["verschieben", "mal10", "stufen"],
-     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?", "K3.dividieren_durch_10_100_zehner_und_einerzahlen S. ?"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen S. ?"]}},
+     "hefte": {"standard": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen", "K3.dividieren_durch_10_100_zehner_und_einerzahlen"], "F": ["K3.multiplizieren_mit_10_100_und_zehnerzahlen"]}},
     {"id": "forschen", "title": "Stellentafel untersuchen und begründen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K3.zahlen_bis_1000 S. ?"], "F": []}}
+     "hefte": {"standard": ["K3.zahlen_bis_1000"], "F": []}}
   ]
 }

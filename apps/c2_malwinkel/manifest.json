@@ -38,12 +38,12 @@
   },
   "competences": [
     {"id": "feld", "title": "Malaufgaben am Punktefeld zeigen und ablesen", "modes": ["zeige", "siehst"],
-     "hefte": {"standard": ["K2.malaufgaben_in_bildern S. ?", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.malaufgaben_in_bildern S. ?"]}},
+     "hefte": {"standard": ["K2.malaufgaben_in_bildern", "K3.einmaleins_wiederholen"], "F": ["K2.malaufgaben_in_bildern"]}},
     {"id": "ableiten", "title": "Schwere Aufgaben aus Kernaufgaben ableiten (Zerlegen, Nachbaraufgaben)", "modes": ["kern", "zerlegen", "nachbar", "augenzu"],
-     "hefte": {"standard": ["K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?", "K3.einmaleins_wiederholen S. ?"], "F": ["K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_4_und_8", "K2.einmaleins_3_und_6", "K2.einmaleins_9_und_7", "K3.einmaleins_wiederholen"], "F": ["K2.einmaleins_4_und_8", "K2.einmaleins_3_und_6", "K2.einmaleins_9_und_7"]}},
     {"id": "reihen", "title": "Einmaleinsreihen über Kernaufgaben", "modes": ["reihe"],
-     "hefte": {"standard": ["K2.einmaleins_2_10_5 S. ?", "K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"], "F": ["K2.einmaleins_2_10_5 S. ?", "K2.einmaleins_4_und_8 S. ?", "K2.einmaleins_3_und_6 S. ?", "K2.einmaleins_9_und_7 S. ?"]}},
+     "hefte": {"standard": ["K2.einmaleins_2_10_5", "K2.einmaleins_4_und_8", "K2.einmaleins_3_und_6", "K2.einmaleins_9_und_7"], "F": ["K2.einmaleins_2_10_5", "K2.einmaleins_4_und_8", "K2.einmaleins_3_und_6", "K2.einmaleins_9_und_7"]}},
     {"id": "forschen", "title": "Muster im Einmaleins untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK2.mal_forscher S. ?"], "F": []}}
+     "hefte": {"standard": ["FK2.mal_forscher"], "F": []}}
   ]
 }

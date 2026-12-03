@@ -35,14 +35,14 @@
   },
   "competences": [
     {"id": "karten", "title": "Ziffernkarten-Puzzles zur schriftlichen Multiplikation", "modes": ["malkarten"],
-     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}},
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher"], "F": []}},
     {"id": "zauber", "title": "Zauberquadrate füllen und prüfen", "modes": ["fuellen", "legen", "tausch"],
-     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20", "K2.zehnerzahlen_und_buendeln"], "F": []}},
     {"id": "struktur", "title": "Zauberquadrate verändern (Was passiert, wenn …?)", "modes": ["wenn"],
-     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln"], "F": []}},
     {"id": "ziffern", "title": "Zahlen aus Ziffernkarten bilden (Stellenwert)", "modes": ["groesste", "ziel", "duell"],
-     "hefte": {"standard": ["K2.wiederholung_bis_20 S. ?", "K3.zahlen_bis_1000 S. ?", "K3.sachrechnen_und_zahlenraetsel S. ?"], "F": []}},
+     "hefte": {"standard": ["K2.wiederholung_bis_20", "K3.zahlen_bis_1000", "K3.sachrechnen_und_zahlenraetsel"], "F": []}},
     {"id": "forschen", "title": "Strukturen begründen und systematisch zählen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln S. ?", "K3.zahlen_bis_1000 S. ?"], "F": []}}
+     "hefte": {"standard": ["K2.zehnerzahlen_und_buendeln", "K3.zahlen_bis_1000"], "F": []}}
   ]
 }

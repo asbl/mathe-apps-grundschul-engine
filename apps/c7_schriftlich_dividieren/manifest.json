@@ -39,12 +39,12 @@
   },
   "competences": [
     {"id": "verstehen", "title": "Schriftliches Dividieren als Verteilen verstehen", "modes": ["verteilen", "begleitet", "stellen", "detektiv"],
-     "hefte": {"standard": ["K4.schriftlich_dividieren S. ?"], "F": ["K4.schriftlich_dividieren S. ?"]}},
+     "hefte": {"standard": ["K4.schriftlich_dividieren"], "F": ["K4.schriftlich_dividieren"]}},
     {"id": "verfahren", "title": "Schriftlich dividieren (auch mit Nullen und durch Zehnerzahlen)", "modes": ["selbst", "nullen", "zehner", "rennen"],
-     "hefte": {"standard": ["K4.schriftlich_dividieren S. ?", "K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"], "F": ["K4.schriftlich_dividieren S. ?"]}},
+     "hefte": {"standard": ["K4.schriftlich_dividieren", "K4.dividieren_mit_rest_und_bis_1_000_000"], "F": ["K4.schriftlich_dividieren"]}},
     {"id": "probe", "title": "Rest und Probe", "modes": ["probe"],
-     "hefte": {"standard": ["K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"], "F": ["K4.dividieren_mit_rest_und_bis_1_000_000 S. ?"]}},
+     "hefte": {"standard": ["K4.dividieren_mit_rest_und_bis_1_000_000"], "F": ["K4.dividieren_mit_rest_und_bis_1_000_000"]}},
     {"id": "forschen", "title": "Teilbarkeit und Reste untersuchen (Forscher)", "modes": ["forscher"],
-     "hefte": {"standard": ["FK4.mal_geteilt_forscher S. ?"], "F": []}}
+     "hefte": {"standard": ["FK4.mal_geteilt_forscher"], "F": []}}
   ]
 }
