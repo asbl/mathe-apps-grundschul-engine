@@ -183,6 +183,7 @@ details li small{ color:var(--mute); }
 /* ---------- Lehrkraftansicht: Zugang, Ansichten, Tabelle, Link-Generator ---------- */
 .views{ grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
 .views .chip{ font-weight:700; }
+.views a.chip{ text-decoration:none; color:inherit; }
 .views .to-kids{ margin-left:auto; }
 .tbl-wrap{ padding:1.6rem 1.25rem 4rem; overflow-x:auto; }
 .tbl{ width:100%; border-collapse:collapse; font-size:.95rem; background:#fff; }
@@ -278,6 +279,7 @@ details li small{ color:var(--mute); }
     <div class="views" role="group" aria-label="Ansicht">
       <button type="button" class="chip" id="v-cards" aria-pressed="true">Karten</button>
       <button type="button" class="chip" id="v-table" aria-pressed="false">Tabelle mit Heftbezug</button>
+      <a class="chip" id="to-baukasten" href="baukasten.html" title="Einzelne Übungen mit fester Einstellung als Moodle-Paket, HTML-Datei oder Link">Kursbaukasten: Übungen für Moodle</a>
       <button type="button" class="chip to-kids" id="to-kids">Zur Kinderansicht</button>
     </div>
   </div>

@@ -351,6 +351,42 @@ def build_index() -> Path:
     return out
 
 
+def build_baukasten() -> Path:
+    """Kursbaukasten dist/baukasten.html (nur für Lehrkräfte): Übungen einer App mit fester Vorgabe als HTML, SCORM-Paket oder Link.
+    Die Seite holt die fertige App-Datei per fetch von derselben Adresse und setzt die Vorgabe ein (core/baukasten/lib.js)."""
+    all_hefte = json.loads(read(CORE / "hefte.json"))
+    apps = []
+    for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
+        m = json.loads(read(adir / "manifest.json"))
+        if m.get("index") is False or not (DIST / m["file"]).exists():
+            continue
+        modes = link_data(m)
+        for mo, src in zip(modes, m["modes"]):
+            if src.get("unlock"):
+                mo["unlock"] = src["unlock"]
+        apps.append({"id": m["id"], "code": m["id"].upper(), "file": m["file"], "title": m["title"], "subtitle": m.get("subtitle", ""),
+                     "klassen": m["klassen"], "hefte": heft_labels(m, all_hefte), "modes": modes, "settings": m.get("settings", {}),
+                     "settingsInfo": m.get("settingsInfo", {}), "requiredSettings": m.get("requiredSettings", [])})
+    bdir = CORE / "baukasten"
+    parts = {
+        "__VERSION__": VERSION,
+        "__FONT400__": b64(ASSETS / "fonts" / "andika-400.woff2"),
+        "__FONT700__": b64(ASSETS / "fonts" / "andika-700.woff2"),
+        "__OWL__": svg_inline(ASSETS / "svg" / "eule-grau.svg").replace(' role="img" aria-label="Eule"', ""),
+        "__CSS__": read(bdir / "baukasten.css").rstrip(),
+        "__DATA__": js_json({"apps": apps, "web": WEB}),
+        "__LIB__": read(bdir / "lib.js").rstrip(),
+        "__UI__": read(bdir / "ui.js").rstrip(),
+    }
+    if re.search(r"</script", parts["__LIB__"] + parts["__UI__"], re.I):
+        raise SystemExit("core/baukasten: '</script' im JavaScript gefunden – als '<\\/script' schreiben.")
+    html = re.sub("|".join(map(re.escape, parts)), lambda mo: parts[mo.group(0)], read(bdir / "template.html"))
+    out = DIST / "baukasten.html"
+    out.write_text(html, encoding="utf-8")
+    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  (Kursbaukasten, {len(apps)} Apps)")
+    return out
+
+
 def main(argv: list[str]) -> int:
     flags = {a for a in argv if a.startswith("--")}
     names = [a for a in argv if not a.startswith("--")]
@@ -371,6 +407,7 @@ def main(argv: list[str]) -> int:
         handbuch.build_handbook()
     if flags & {"--all", "--index", "--handbuch"}:
         build_index()
+        build_baukasten()
     return 0 if ok else 1
 
 

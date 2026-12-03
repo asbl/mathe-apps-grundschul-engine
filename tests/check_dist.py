@@ -17,6 +17,12 @@ fails = 0
 def check(name: str, text: str) -> None:
     global fails
     for pat in FORBIDDEN:
+        if name == "baukasten.html" and pat == r"\bfetch\s*\(":      # Kursbaukasten: holt die App-Dateien von derselben Adresse (relativ)
+            bad = [m for m in re.finditer(r"\bfetch\s*\(([^,)]*)", text) if m.group(1).strip() != "app.file"]
+            for m in bad:
+                print(f"  ✘ {name}: fetch nur mit app.file erlaubt: {m.group(0)!r}")
+            fails += len(bad)
+            continue
         for m in re.finditer(pat, text):
             if pat.startswith("https?") and ALLOWED.match(text, m.start()):
                 continue

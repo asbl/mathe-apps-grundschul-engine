@@ -10,7 +10,7 @@
   const ascii = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
     .normalize('NFKD').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
   const utf8 = s => new TextEncoder().encode(s);
-  function b64url(s) {
+  function b64u(s) {
     const bytes = utf8(s);
     let bin = '';
     for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
@@ -67,11 +67,11 @@
     inject(html, preset, scorm) {
       const at = html.indexOf('var LA_DATA =');
       if (at < 0) throw new Error('Keine Lernapp-Datei (LA_DATA fehlt).');
-      const end = html.indexOf('</script>', at);
+      const end = html.indexOf('<\/script>', at);
       if (end < 0) throw new Error('Keine Lernapp-Datei (Skriptende fehlt).');
-      const pos = end + '</script>'.length;
+      const pos = end + '<\/script>'.length;
       const json = JSON.stringify(preset).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
-      const block = '\n<script>\nvar LA_PRESET = ' + json + ';\n' + (scorm ? 'LA_DATA.build.scorm = true;\n' : '') + '</script>';
+      const block = '\n<script>\nvar LA_PRESET = ' + json + ';\n' + (scorm ? 'LA_DATA.build.scorm = true;\n' : '') + '<\/script>';
       return html.slice(0, pos) + block + html.slice(pos);
     },
     imsmanifest(ident, title) { return IMSMANIFEST.replace(/\{ident\}/g, xml(ident)).replace(/\{title\}/g, xml(title)); },
@@ -105,8 +105,8 @@
       for (const a of all) { out.set(a, p); p += a.length; }
       return out;
     },
-    link(base, app, preset) { return base + app.file + '?vorgabe=' + b64url(JSON.stringify(preset)); },
-    b64url,
+    link(base, app, preset) { return base + app.file + '?vorgabe=' + b64u(JSON.stringify(preset)); },
+    b64u,
     /** SCORM-Paket für eine App-Datei und eine Vorgabe */
     scormZip(html, app, preset, key) {
       const ident = 'GGS-LERNAPP-' + String(app.id).replace(/[^A-Za-z0-9]/g, '').toUpperCase() + '-' + key;
