@@ -18,7 +18,10 @@
     {"id": "fahrplan", "title": "Fahrplan lesen", "phase": 4, "ab": "II", "levels": [7], "profiles": ["F", "S", "Fuchs"]},
     {"id": "tag", "title": "Mein Tag", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
     {"id": "memory", "title": "Uhren-Memory", "phase": 4, "ab": "I", "partner": true, "free": true, "levels": [3], "profiles": ["F", "S", "Fuchs"]},
-    {"id": "forscher", "title": "Uhren-Forscher", "ab": "III", "levels": [7], "profiles": ["Fuchs"]}
+    {"id": "forscher", "title": "Uhren-Forscher", "ab": "III", "levels": [7], "profiles": ["Fuchs"]},
+    {"id": "nacht", "title": "Über Mitternacht und mehrere Tage", "phase": 2, "ab": "II", "levels": [9], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umsteigen", "title": "Fahrplan mit Umsteigen", "phase": 2, "ab": "II", "levels": [9], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zeitumrechnen", "title": "Zeiteinheiten umwandeln", "phase": 4, "ab": "I", "levels": [10], "profiles": ["F", "S", "Fuchs"]}
   ],
   "levels": [
     {"id": 1, "title": "Volle Stunden", "zr": 12},
@@ -28,7 +31,9 @@
     {"id": 5, "title": "Minuten", "zr": 60},
     {"id": 6, "title": "24 Stunden", "zr": 24},
     {"id": 7, "title": "Zeitspannen", "zr": 1440},
-    {"id": 8, "title": "Sekunden", "zr": 1000}
+    {"id": 8, "title": "Sekunden", "zr": 1000},
+    {"id": 9, "title": "Über Mitternacht, Umsteigen", "zr": 10000, "klasse": 4},
+    {"id": 10, "title": "Sekunden, Minuten, Stunden, Tage", "zr": 10000, "klasse": 4}
   ],
   "settings": {"sprechweise": "nach"},
   "settingsInfo": {
@@ -38,14 +43,18 @@
     "ZEIGER_VERTAUSCHT": "Stunden- und Minutenzeiger verwechselt",
     "HALB_FALSCH": "„halb drei“ als 3:30 verstanden",
     "STUNDE_NICHT_MITGEFUEHRT": "Stundenzeiger bleibt auf der vollen Stunde stehen",
-    "ZEITSPANNE_100": "rechnet mit 100 Minuten pro Stunde (oder 100 Sekunden pro Minute)"
+    "ZEITSPANNE_100": "rechnet mit 100 Minuten pro Stunde (oder 100 Sekunden pro Minute)",
+    "TAGESWECHSEL": "Zeitspanne über Mitternacht ohne Tageswechsel gerechnet",
+    "ANSCHLUSS": "Anschluss genommen, der schon vor der Ankunft abgefahren ist"
   },
   "competences": [
+    {"id": "umrechnen", "title": "Zeiteinheiten umwandeln (s, min, h, Tage)", "modes": ["zeitumrechnen"],
+     "hefte": {"standard": ["K4.zeit S. ?"], "F": ["K4.zeit S. ?"]}},
     {"id": "uhr", "title": "Uhrzeiten stellen und lesen", "modes": ["stellen", "lesen", "zuordnen", "memory"],
      "hefte": {"standard": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"]}},
     {"id": "tag", "title": "Tagesablauf und 24-Stunden-Zählung", "modes": ["vornach", "tag"],
      "hefte": {"standard": ["K1.uhr_volle_stunden S. ?", "K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?"], "F": ["K1.uhr_volle_stunden S. ?"]}},
-    {"id": "spanne", "title": "Zeitpunkte und Zeitspannen berechnen", "modes": ["spaeter", "spanne", "fahrplan"],
+    {"id": "spanne", "title": "Zeitpunkte und Zeitspannen berechnen", "modes": ["spaeter", "spanne", "fahrplan", "nacht", "umsteigen"],
      "hefte": {"standard": ["K2.uhrzeiten S. ?", "K2.uhrzeit_und_kalender S. ?", "K3.uhrzeiten_h_min_s S. ?", "K3.zeitspannen_und_fahrplaene S. ?"], "F": ["K3.uhrzeiten_h_min_s S. ?"]}},
     {"id": "forschen", "title": "Zeiger und Fahrpläne untersuchen (Forscher)", "modes": ["forscher"],
      "hefte": {"standard": ["K3.zeitspannen_und_fahrplaene S. ?"], "F": []}}

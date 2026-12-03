@@ -23,7 +23,7 @@
 .choices .choice{ text-align:left; }
 
 /* Zeitstrahl */
-.e2-linehost{ width:100%; max-width:34rem; padding:3.4rem 2.2rem 2.6rem; }
+.e2-linehost{ width:100%; max-width:34rem; padding:3.4rem 2.2rem 4rem; }
 .e2-line{ position:relative; height:1rem; }
 .e2-axis{ position:absolute; left:-1rem; right:-1rem; top:.35rem; height:.3rem; border-radius:.2rem; background:#2f3437; }
 .e2-tick{ position:absolute; top:-.2rem; width:.26rem; height:1.4rem; margin-left:-.13rem; background:#2f3437; border-radius:.1rem; }
@@ -63,3 +63,12 @@
   .e2-linehost{ padding:3rem 1.6rem 2.4rem; }
   .e2-plan{ font-size:1.3rem; }
 }
+
+/* Erweiterung 1.1: Zeitstrahl mit Tageswechsel, Umsteigen */
+.e2-tick.is-midnight{ background:#b91c1c; width:.36rem; height:2rem; top:-.5rem; }
+.e2-tick.is-midnight span{ color:#b91c1c; top:3.3rem; }
+.e2-plans{ display:flex; flex-wrap:wrap; gap:1rem; justify-content:center; }
+.e2-plan-s{ font-size:max(20px, 1.15rem); }
+.e2-plan-s caption{ font-weight:700; font-size:max(20px, 1.15rem); padding-bottom:.2rem; }
+.e2-plan tr.is-hl td{ background:#fde68a; }
+.e2-merke{ font-size:max(20px, 1.2rem); }

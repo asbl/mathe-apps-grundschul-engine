@@ -411,9 +411,135 @@
     resultText: resultText('forscher')
   };
 
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E2): Zeitspannen über Mitternacht und mehrere Tage · Zeiteinheiten umwandeln · Fahrplan mit Umsteigen
+     Zeitpunkte über mehrere Tage: Minuten seit Montag 0:00 (Tag = Math.floor(t / 1440)).
+     ===================================================================================================== */
+  const WTAG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+  const dfmt = t => WTAG[Math.floor(t / 1440) % 7] + ' ' + CK.fmt(t % 1440);
+  /** Teilstücke über Mitternacht: bis 0:00, ganze Tage, ab 0:00 */
+  function dayLegs(a, b) {
+    const out = [], m1 = (Math.floor(a / 1440) + 1) * 1440, m2 = Math.floor(b / 1440) * 1440;
+    if (m1 > b) return [[a, b]];
+    out.push([a, m1]); if (m2 > m1) out.push([m1, m2]); if (b > m2) out.push([m2, b]);
+    return out;
+  }
+  const dspan = min => { const d = Math.floor(min / 1440), r = min % 1440; return (d ? d + (d === 1 ? ' Tag ' : ' Tage ') : '') + (r ? CK.span(r) : '').trim(); };
+  const nacht = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || (lp === 'F' ? 'mitternacht' : rng.pick(['mitternacht', 'mitternacht', 'tage'])), st = lp === 'Fuchs' ? 1 : 5;
+      let a, b;
+      if (kind === 'mitternacht') { a = 60 * rng.int(18, 23) + st * rng.int(1, 60 / st - 1); b = 1440 + 60 * rng.int(0, 9) + st * rng.int(0, 60 / st - 1); }
+      else { const d0 = rng.int(0, 4); a = d0 * 1440 + 60 * rng.int(7, 21) + st * rng.int(0, 60 / st - 1); b = (d0 + rng.int(1, 3)) * 1440 + 60 * rng.int(6, 20) + st * rng.int(0, 60 / st - 1); }
+      const dur = b - a, ls = dayLegs(a, b), d = Math.floor(dur / 1440), r = dur % 1440;
+      const v = { a: kind === 'tage' ? dfmt(a) : CK.fmt(a), b: kind === 'tage' ? dfmt(b) : CK.fmt(b % 1440), span: dspan(dur), steps: ls.map(x => dspan(x[1] - x[0])).join(' + ') };
+      const wrongNoWrap = Math.abs((b % 1440) - (a % 1440));          // ohne Tageswechsel gerechnet
+      const sol = kind === 'tage' ? [[d, Math.floor(r / 60), r % 60]] : [[Math.floor(dur / 60), dur % 60]];
+      return { key: 'na' + kind + a + ':' + b, kind, prompt: T('na.p.' + kind, v), data: { a, b, dur, legs: ls, wrongNoWrap, vars: v }, answerType: 'component', solution: sol,
+        hints: [hint(1, 'na.h1.' + kind, v, { legs: true }), hint(2, 'na.h2', v, { show: true })], meta: { ab: 'II', competence: 'spanne' } };
+    },
+    check(task, ans) {
+      const d = task.data, row = (ans || [])[0] || [], tot = task.kind === 'tage' ? (row[0] * 1440 + row[1] * 60 + row[2]) : (row[0] * 60 + row[1]);
+      const okParts = task.kind === 'tage' ? row[1] < 24 && row[2] < 60 : row[1] < 60;
+      if (row.every(Number.isInteger) && tot === d.dur && okParts) return res(true);
+      if (tot === d.wrongNoWrap || tot === 1440 - d.dur % 1440) return res(false, 'TAGESWECHSEL');
+      if (tot === d.dur && !okParts) return res(false, 'ZEITSPANNE_100');
+      return res(false);
+    },
+    brief: (ans, task) => ((ans || [])[0] || []).join(task.kind === 'tage' ? ' / ' : ' h ') + (task.kind === 'tage' ? ' (Tage / h / min)' : ' min'),
+    solve: task => task.solution,
+    label: task => 'Zeitspanne ' + task.data.vars.a + ' bis ' + task.data.vars.b,
+    praise: task => T('na.ok', task.data.vars),
+    variant: (task, rng, lp) => nacht.generate(task.level, lp, rng, task.kind),
+    /** Zeitstrahl mit Tageswechsel: Mitternacht ist markiert */
+    line(task, mode) {
+      const d = task.data, tot = d.b - d.a, pos = t => (100 * (t - d.a) / tot).toFixed(2) + '%', lab = t => (task.kind === 'tage' ? WTAG[Math.floor(t / 1440) % 7].slice(0, 2) + ' ' : '') + CK.fmt(t % 1440).replace(' Uhr', '');
+      const pts = [...new Set(d.legs.flat())];
+      return h('div', { class: 'e2-line', role: 'img', 'aria-label': 'Zeitstrahl von ' + d.vars.a + ' bis ' + d.vars.b },
+        h('div', { class: 'e2-axis' }),
+        pts.map(t => h('div', { class: 'e2-tick' + (t % 1440 === 0 ? ' is-midnight' : ''), style: 'left:' + pos(t) }, h('span', { text: t % 1440 === 0 ? T('na.mitternacht') : lab(t) }))),
+        mode ? d.legs.map(l => h('div', { class: 'e2-arc', style: 'left:' + pos(l[0]) + ';width:' + (100 * (l[1] - l[0]) / tot).toFixed(2) + '%' }, h('span', { text: mode === 2 ? dspan(l[1] - l[0]) : '?' }))) : null);
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.lineHost = h('div', { class: 'e2-linehost' }, nacht.line(task, 0)); cur.wrap.append(cur.lineHost); },
+    input: (entry, task, submit) => slotInput(entry, [task.kind === 'tage' ? ['_', T('na.tage'), '_', 'h', '_', 'min'] : ['_', 'h', '_', 'min']], submit, 2),
+    applyHint(hi, task) { const a = hi.action || {}; if (a.legs) cur.lineHost.replaceChildren(nacht.line(task, 1)); if (a.show) cur.lineHost.replaceChildren(nacht.line(task, 2)); },
+    afterOk(task) { cur.lineHost.replaceChildren(nacht.line(task, 2)); },
+    resultText: resultText('nacht')
+  };
+
+  /** Zeiteinheiten umwandeln: s, min, h, Tage (Faktoren 60, 60, 24 – nicht 100) */
+  const UM = ['h2min', 'min2s', 'd2h', 'min2h', 's2min', 'h2d', 'mix'];
+  const zeitumrechnen = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['h2min', 'min2s', 'd2h', 'min2h'] : UM);
+      let v, sol, wrong, tpl = null;
+      if (kind === 'h2min') { const x = rng.int(2, 9); v = { x }; sol = 60 * x; wrong = 100 * x; }
+      else if (kind === 'min2s') { const x = rng.int(2, 9); v = { x }; sol = 60 * x; wrong = 100 * x; }
+      else if (kind === 'd2h') { const x = rng.int(2, 7); v = { x }; sol = 24 * x; wrong = 100 * x; }
+      else if (kind === 'min2h') { const x = rng.int(2, 9); v = { x: 60 * x }; sol = x; wrong = 60 * x / 100; }
+      else if (kind === 's2min') { const x = rng.int(2, 9); v = { x: 60 * x }; sol = x; wrong = 60 * x / 100; }
+      else if (kind === 'h2d') { const x = rng.int(2, 7); v = { x: 24 * x }; sol = x; wrong = null; }
+      else { const x = rng.int(1, 3), y = rng.int(5, 55); v = { x: 60 * x + y }; sol = [[x, y]]; wrong = [[Math.floor((60 * x + y) / 100), (60 * x + y) % 100]]; tpl = [['_', 'h', '_', 'min']]; }
+      const base = { key: 'zu' + kind + JSON.stringify(v), kind, prompt: T('ze.p.' + kind, v), data: { wrong, tpl, vars: Object.assign({ s: Array.isArray(sol) ? sol[0].join(' h ') + ' min' : sol }, v) }, solution: sol,
+        hints: [hint(1, 'ze.h1', v, {}), hint(2, 'ze.h2.' + kind, Object.assign({ s: Array.isArray(sol) ? sol[0].join(' h ') + ' min' : sol }, v), {})], meta: { ab: 'I', competence: 'umrechnen' } };
+      return Object.assign(base, tpl ? { answerType: 'component' } : { answerType: 'number', maxLen: 4 });
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (task.data.tpl) { const r = (ans || [])[0] || []; if (r[0] === task.solution[0][0] && r[1] === task.solution[0][1]) return res(true); return res(false, d.wrong && r[0] === d.wrong[0][0] && r[1] === d.wrong[0][1] ? 'ZEITSPANNE_100' : undefined); }
+      const n = Number(ans); return n === task.solution ? res(true) : res(false, d.wrong != null && n === d.wrong ? 'ZEITSPANNE_100' : undefined);
+    },
+    brief: (ans, task) => (task.data.tpl ? ((ans || [])[0] || []).join(' h ') + ' min' : String(ans)),
+    solve: task => task.solution,
+    label: task => 'Umwandeln ' + task.kind + ' ' + task.data.vars.x,
+    praise: task => T('ze.ok', task.data.vars),
+    variant: (task, rng, lp) => zeitumrechnen.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e2-term e2-merke', text: T('ze.merke') })); },
+    input(entry, task, submit) { if (task.data.tpl) return slotInput(entry, task.data.tpl, submit, 2); },
+    resultText: resultText('zeitumrechnen')
+  };
+
+  /** Fahrplan mit Umsteigen: Linie 1 von A nach U, Linie 2 von U nach Z; der nächste Anschluss nach der Ankunft zählt */
+  const umsteigen = {
+    generate(level, lp, rng) {
+      const st = rng.shuffle(STOPS.slice()), A = st[0], U = st[1], Z = st[2], step = lp === 'F' ? 30 : rng.pick([15, 20, 30]);
+      const dep1 = [], dep2 = [], t1 = rng.int(8, 25), t2 = rng.int(8, 25), off = 5 * rng.int(0, step / 5 - 1);
+      const s0 = 60 * rng.int(7, 15) + 5 * rng.int(0, 11);
+      for (let i = 0; i < 3; i++) dep1.push(s0 + i * step);
+      for (let i = 0; i < 4; i++) dep2.push(s0 + t1 - 10 + off + i * step);
+      const k = rng.int(0, 2), start = dep1[k], arrU = start + t1, next = dep2.find(x => x >= arrU), arr = next + t2, missed = dep2.filter(x => x < arrU).pop();
+      if (next == null) return umsteigen.generate(level, lp, rng);
+      const v = { A, U, Z, t: CK.fmt(start), t1, t2, au: CK.fmt(arrU), nx: CK.fmt(next), z: CK.fmt(arr), w: next - arrU };
+      return { key: 'us' + A + U + Z + start + ':' + dep2.join(','), kind: next - arrU === 0 ? 'direkt' : 'warten', prompt: T('us.p', v), data: { A, U, Z, dep1, dep2, t1, t2, start, arrU, next, arr, wrong: missed != null ? missed + t2 : null, vars: v },
+        answerType: 'component', solution: [[Math.floor(arr / 60), arr % 60]], hints: [hint(1, 'us.h1', v, { rows: true }), hint(2, 'us.h2', v, { rows: true })], meta: { ab: 'II', competence: 'spanne' } };
+    },
+    check(task, ans) {
+      const d = task.data, r = (ans || [])[0] || [], t = r[0] * 60 + r[1];
+      if (t === d.arr && r[1] < 60) return res(true);
+      if (d.wrong != null && t === d.wrong) return res(false, 'ANSCHLUSS');
+      if (t === d.arrU + d.t2) return res(false, 'ANSCHLUSS');
+      return res(false);
+    },
+    brief: ans => ((ans || [])[0] || []).join(':') + ' Uhr',
+    solve: task => task.solution,
+    label: task => 'Umsteigen in ' + task.data.U + ', Ankunft ' + task.data.vars.z,
+    praise: task => T('us.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const tbl = (title, from, to, deps, dur) => h('table', { class: 'e2-plan e2-plan-s' }, h('caption', { text: title }),
+        h('thead', {}, h('tr', {}, h('th', { text: from }), h('th', { text: to }))),
+        h('tbody', {}, deps.map(x => h('tr', { 'data-t': x }, h('td', { class: 'e2-time', text: CK.fmt(x).replace(' Uhr', '') }), h('td', { class: 'e2-time', text: CK.fmt(x + dur).replace(' Uhr', '') })))));
+      cur.t1 = tbl(T('us.linie', { n: 1 }), d.A, d.U, d.dep1, d.t1); cur.t2 = tbl(T('us.linie', { n: 2 }), d.U, d.Z, d.dep2, d.t2);
+      cur.wrap.append(h('div', { class: 'e2-plans' }, cur.t1, cur.t2));
+    },
+    input: (entry, task, submit) => slotInput(entry, [['_', ':', '_', 'Uhr']], submit, 2),
+    applyHint(hi, task) { if ((hi.action || {}).rows) { const d = task.data; for (const r of cur.t1.querySelectorAll('tr[data-t]')) r.classList.toggle('is-hl', Number(r.dataset.t) === d.start); for (const r of cur.t2.querySelectorAll('tr[data-t]')) r.classList.toggle('is-hl', Number(r.dataset.t) === d.next); } },
+    resultText: resultText('umsteigen')
+  };
+
   LA.app = {
     setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; },
-    modes: { stellen, lesen, zuordnen, vornach, spaeter, spanne, fahrplan, tag, memory: { free: memory }, forscher },
-    timeOf, swapped, legs, dayTime, STEP, DAYS
+    modes: { stellen, lesen, zuordnen, vornach, spaeter, spanne, fahrplan, tag, memory: { free: memory }, forscher, nacht, zeitumrechnen, umsteigen },
+    timeOf, swapped, legs, dayTime, STEP, DAYS, dayLegs, dspan
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

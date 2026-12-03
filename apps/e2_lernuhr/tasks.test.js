@@ -93,8 +93,31 @@ const VERIFY = {
 /* Zeiger übereinander: sekundenweise nachgezählt, Anfang zählt mit, das Ende des Zeitraums nicht (halboffen) */
 const OVERLAPS = {};
 for (const n of [12, 24]) { let c = 0; const total = n * 3600, gap = s => ((s / 3600 * 360 - s / 43200 * 360) % 360 + 360) % 360; for (let s = 0; s < total; s++) if (s === 0 || (s + 1 < total && gap(s + 1) < gap(s))) c++; OVERLAPS[n] = c; }
-const COMP = { stellen: 'uhr', lesen: 'uhr', zuordnen: 'uhr', vornach: 'tag', spaeter: 'spanne', spanne: 'spanne', fahrplan: 'spanne', tag: 'tag', forscher: 'forschen' };
-const LIMIT = { spaeter: 0.40 /* Stufe 3: nur 15, 30, 45 Minuten */, spanne: 0.36, fahrplan: 0.36, zuordnen: 0.30 };
+/* Erweiterung 1.1 (W-E2): über Mitternacht/mehrere Tage, Umwandeln, Umsteigen – unabhängig nachgerechnet */
+VERIFY.nacht = (t, level, lp) => {
+  const d = t.data; assert.ok(d.b > d.a && Math.floor(d.b / 1440) > Math.floor(d.a / 1440), 'über Mitternacht');
+  const row = t.solution[0], tot = t.kind === 'tage' ? row[0] * 1440 + row[1] * 60 + row[2] : row[0] * 60 + row[1];
+  assert.strictEqual(tot, d.b - d.a); if (t.kind === 'tage') assert.ok(row[1] < 24 && row[2] < 60); else assert.ok(row[1] < 60 && row[0] < 24);
+  const naive = Math.abs((d.b % 1440) - (d.a % 1440));
+  if (naive !== d.b - d.a) { const c = t.kind === 'tage' ? [[Math.floor(naive / 1440), Math.floor(naive % 1440 / 60), naive % 60]] : [[Math.floor(naive / 60), naive % 60]]; assert.strictEqual(M.nacht.check(t, c).errorCode, 'TAGESWECHSEL'); }
+  if (lp === 'F') assert.strictEqual(t.kind, 'mitternacht');
+  return t.kind + (d.b - d.a) % 7;
+};
+VERIFY.zeitumrechnen = (t) => {
+  const v = t.data.vars, F = { h2min: v.x * 60, min2s: v.x * 60, d2h: v.x * 24, min2h: v.x / 60, s2min: v.x / 60, h2d: v.x / 24 };
+  if (t.kind === 'mix') assert.deepStrictEqual(t.solution, [[Math.floor(v.x / 60), v.x % 60]]); else assert.strictEqual(t.solution, F[t.kind]);
+  if (t.data.wrong != null) assert.strictEqual(M.zeitumrechnen.check(t, t.data.wrong).errorCode, 'ZEITSPANNE_100');
+  return t.kind;
+};
+VERIFY.umsteigen = (t) => {
+  const d = t.data, arrU = d.start + d.t1, next = d.dep2.filter(x => x >= arrU).sort((a, b) => a - b)[0];
+  assert.ok(d.dep1.includes(d.start)); assert.strictEqual(d.next, next, 'nächster Anschluss nach der Ankunft');
+  assert.deepStrictEqual(t.solution, [[Math.floor((next + d.t2) / 60), (next + d.t2) % 60]]);
+  if (d.wrong != null) { assert.ok(d.wrong - d.t2 < arrU); assert.strictEqual(M.umsteigen.check(t, [[Math.floor(d.wrong / 60), d.wrong % 60]]).errorCode, 'ANSCHLUSS'); }
+  return 'w' + Math.min(4, Math.floor((next - arrU) / 5));
+};
+const COMP = { stellen: 'uhr', lesen: 'uhr', zuordnen: 'uhr', vornach: 'tag', spaeter: 'spanne', spanne: 'spanne', fahrplan: 'spanne', tag: 'tag', forscher: 'forschen', nacht: 'spanne', umsteigen: 'spanne', zeitumrechnen: 'umrechnen' };
+const LIMIT = { spaeter: 0.40 /* Stufe 3: nur 15, 30, 45 Minuten */, spanne: 0.36, fahrplan: 0.36, zuordnen: 0.30, umsteigen: 0.36, zeitumrechnen: 0.3 };
 const pools = {};
 
 for (const meta of manifest.modes.filter(m => !m.free)) {
@@ -167,7 +190,7 @@ test('Lernuhr: Zeiger, vertauschte Zeiger, Zeitstrahl', () => {
   assert.strictEqual(c.t, 785, 'Ziehen zurück über die 12 und wieder vor: die Stunde geht mit und kommt zurück');
   CK.prototype.dragTo.call(c, 354); assert.strictEqual(c.t, 780, 'Ziehen kurz vor die 12 rastet im 5-Minuten-Raster auf der vollen Stunde ein');
   CK.prototype.dragTo.call(c, 330); assert.strictEqual(c.t, 775, 'weiter zurück auf die 11: Der Zeiger läuft über die 12, die Stunde geht mit (12:55)');
-  for (const k of Object.keys(manifest.errorCodes)) assert.ok(['ZEIGER_VERTAUSCHT', 'HALB_FALSCH', 'STUNDE_NICHT_MITGEFUEHRT', 'ZEITSPANNE_100'].includes(k));
+  for (const k of Object.keys(manifest.errorCodes)) assert.ok(['ZEIGER_VERTAUSCHT', 'HALB_FALSCH', 'STUNDE_NICHT_MITGEFUEHRT', 'ZEITSPANNE_100', 'TAGESWECHSEL', 'ANSCHLUSS'].includes(k));
 });
 
 test('Prüffunktionen: Fehlertypen', () => {

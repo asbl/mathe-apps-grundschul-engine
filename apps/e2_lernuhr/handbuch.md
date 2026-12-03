@@ -33,3 +33,12 @@ Uhren-Memory für zwei Kinder: Paare aus Uhr und Uhrzeit. Ablesen wird spieleris
 
 ## Übung: forscher
 Uhren-Forscher: Wann stehen die Zeiger übereinander (mit einer Uhr zum Ausprobieren)? Warum steht der kurze Zeiger um halb zwischen zwei Zahlen? Finde alle Uhrzeiten zu einer Zeigerstellung. Die Kinder vermuten, prüfen und begründen.
+
+## Übung: nacht
+Zeitspannen über Mitternacht und über mehrere Tage (Kl. 4): in Schritten bis Mitternacht, ganze Tage, ab Mitternacht. Der Zeitstrahl markiert den Tageswechsel.
+
+## Übung: umsteigen
+Fahrplan mit Umsteigen: Ankunft an der Umsteigehaltestelle bestimmen und den nächsten Anschluss wählen.
+
+## Übung: zeitumrechnen
+Sekunden, Minuten, Stunden und Tage umwandeln – mit 60 und 24, nicht mit 100.

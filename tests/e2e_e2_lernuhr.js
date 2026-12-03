@@ -37,7 +37,7 @@ async function run(browser, name) {
 
   section('Startbildschirm');
   await page.goto(URL0 + '?embed=1&profil=S');
-  eq(await page.locator('.mode-title').allTextContents(), ['Uhr stellen', 'Uhr lesen', 'Welche Uhr passt?', 'Vormittag oder Nachmittag?', 'Später und früher', 'Zeitspannen am Zeitstrahl', 'Fahrplan lesen', 'Mein Tag', 'Uhren-Memory'], 'Standard: 9 Übungen');
+  eq(await page.locator('.mode-title').allTextContents(), ['Uhr stellen', 'Uhr lesen', 'Welche Uhr passt?', 'Vormittag oder Nachmittag?', 'Später und früher', 'Zeitspannen am Zeitstrahl', 'Fahrplan lesen', 'Mein Tag', 'Uhren-Memory', 'Über Mitternacht und mehrere Tage', 'Fahrplan mit Umsteigen', 'Zeiteinheiten umwandeln'], 'Standard: 12 Übungen');
   if (full) await shotAll(page, 'start_S');
   await page.goto(URL0 + '?embed=1&profil=Fuchs');
   ok((await page.locator('.mode-title').allTextContents()).includes('Uhren-Forscher'), 'Fuchs: Uhren-Forscher');
@@ -205,6 +205,36 @@ async function run(browser, name) {
   for (let i = 0; i < 12; i++) { m = await ms(); if (m.cards[i].done) continue; await page.locator('.e2-mcard').nth(i).click(); await page.locator('.e2-mcard').nth(partner(i)).click(); if (i === 0 && full) await shotAll(page, 'memory_paar'); }
   m = await ms();
   eq([m.over, m.pts, await say()], [true, [0, 6], 'Alle Paare gefunden. Kind 1: 0 · Kind 2: 6.'], 'alle Paare gefunden');
+  eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Erweiterung 1.1 (W-E2): über Mitternacht, mehrere Tage, Umsteigen, Umwandeln');
+  const bub = async () => { await page.waitForFunction(() => { const b = document.querySelector('.bubble-text'); return b && b.textContent.trim(); }, null, { timeout: 4000 }).catch(() => {}); return bubble(page); };
+  let tn = await seek(page, '?embed=1&profil=S&modus=nacht&stufe=9', x => x.kind === 'mitternacht');
+  eq(await page.locator('.e2-tick.is-midnight').count(), 1, 'Zeitstrahl mit Tageswechsel (Mitternacht markiert)');
+  if (full) await shotAll(page, 'nacht');
+  const naive = Math.abs(tn.data.b % 1440 - tn.data.a % 1440);
+  await fill(page, [Math.floor(naive / 60), naive % 60]);
+  eq(await errs(page), ['TAGESWECHSEL'], 'ohne Tageswechsel gerechnet: TAGESWECHSEL');
+  await fill(page, tn.solution[0]);
+  ok((await bub()).startsWith('Richtig.') && await page.locator('.e2-arc').count() >= 2, 'Schlafdauer über Mitternacht, Bögen am Zeitstrahl');
+  tn = await seek(page, '?embed=1&profil=S&modus=nacht&stufe=9', x => x.kind === 'tage');
+  await fill(page, tn.solution[0]);
+  ok((await bub()).startsWith('Richtig.'), 'Zeitspanne über mehrere Tage: ' + tn.data.vars.span);
+  tn = await seek(page, '?embed=1&profil=S&modus=umsteigen&stufe=9', x => x.data.wrong != null);
+  eq(await page.locator('.e2-plan-s').count(), 2, 'zwei Fahrpläne');
+  if (full) await shotAll(page, 'umsteigen');
+  await fill(page, [Math.floor(tn.data.wrong / 60), tn.data.wrong % 60]);
+  eq(await errs(page), ['ANSCHLUSS'], 'abgefahrenen Anschluss genommen');
+  await fill(page, tn.solution[0]);
+  ok((await bub()).startsWith('Richtig.'), 'Ankunft nach dem Umsteigen: ' + tn.data.vars.z);
+  tn = await seek(page, '?embed=1&profil=S&modus=zeitumrechnen&stufe=10', x => x.kind === 'h2min');
+  await type(page, tn.data.wrong);
+  eq(await errs(page), ['ZEITSPANNE_100'], 'mit 100 statt 60 gerechnet');
+  await type(page, tn.solution);
+  ok((await bub()).startsWith('Richtig'), 'Stunden in Minuten');
+  tn = await seek(page, '?embed=1&profil=S&modus=zeitumrechnen&stufe=10', x => x.kind === 'mix');
+  await fill(page, tn.solution[0]);
+  ok((await bub()).startsWith('Richtig'), 'Minuten in h und min');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

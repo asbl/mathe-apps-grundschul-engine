@@ -17,7 +17,11 @@ Datei: `dist/e2_lernuhr.html` · Klassen 1–3 · Komponenten: `clock` (neu), `c
 | 9 | `memory` Uhren-Memory 👥 | Paare aus Uhr und Uhrzeit | – | alle |
 | 10 | `forscher` Uhren-Forscher 🦊 | Zeiger übereinander (mit Uhr zum Ausprobieren) · Umsteigezeit · Begründe den Stundenzeiger um „halb“ · Finde alle Uhrzeiten zu einer Zeigerstellung · Minuten zwischen zwei Zahlen | 7 | Fuchs |
 
-Stufen (`stufe=`): 1 volle Stunden · 2 halbe · 3 Viertelstunden · 4 fünf Minuten · 5 Minuten · 6 24 Stunden · 7 Zeitspannen · 8 Sekunden.
+| 11 | `nacht` Über Mitternacht und mehrere Tage | Schlafdauer über Mitternacht, Klassenfahrt über mehrere Tage (Wochentag + Uhrzeit); Zeitstrahl mit Tageswechsel (Erweiterung 1.1, W-E2) | 9 | alle |
+| 12 | `umsteigen` Fahrplan mit Umsteigen | zwei Linien, nächster Anschluss nach der Ankunft | 9 | alle |
+| 13 | `zeitumrechnen` Zeiteinheiten umwandeln | s ↔ min ↔ h ↔ Tage, min in h und min | 10 | alle |
+
+Stufen (`stufe=`): 1 volle Stunden · 2 halbe · 3 Viertelstunden · 4 fünf Minuten · 5 Minuten · 6 24 Stunden · 7 Zeitspannen · 8 Sekunden. · 9 über Mitternacht, Umsteigen (neu, Kl. 4) · 10 Sekunden, Minuten, Stunden, Tage (neu, Kl. 4).
 
 ## Uhr (`LA.Clock`)
 
@@ -40,6 +44,8 @@ oder „viertel drei · halb drei · drei viertel drei“.
 - Keine ungültigen Uhrzeiten: Alle Zeiten liegen zwischen 0:00 und 23:59; der Logiktest prüft jede erzeugte Zeit und jede Uhrzeit in den Texten.
 
 ## Diagnose
+
+- Neu (W-E2): `TAGESWECHSEL` (über Mitternacht ohne Tageswechsel gerechnet), `ANSCHLUSS` (Anschluss genommen, der schon abgefahren war); `ZEITSPANNE_100` auch beim Umwandeln.
 
 - `ZEIGER_VERTAUSCHT`: Zeiger beim Stellen, Lesen oder Auswählen verwechselt.
 - `HALB_FALSCH`: „halb drei“ als 3:30 gestellt oder gelesen.
