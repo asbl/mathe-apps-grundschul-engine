@@ -315,6 +315,8 @@ def build_index() -> Path:
             "area": area_id[m["leitidee"]], "kid": kid, "file": m["file"], "present": True, "size": out.stat().st_size,
             "hefte": heft_labels(m, all_hefte), "lp": [p for p in LP_ALL if any(p in mo.get("profiles", LP_ALL) for mo in m["modes"])],
             "link": link_data(m),
+            **({"settings": {k: v for k, v in m.get("settings", {}).items() if k in m.get("settingsInfo", {})}, "settingsInfo": m["settingsInfo"],
+                "requiredSettings": m.get("requiredSettings", [])} if m.get("settingsInfo") else {}),      # Einstellungen der App für den Link-Generator
             "scorm": f"scorm/{scorm.name}" if scorm.exists() else None, "scormSize": scorm.stat().st_size if scorm.exists() else 0,
             "shot": f"vorschau/{shot.name}" if shot.exists() else None,
             "partner": any(mo.get("partner") for mo in m["modes"]), "modes": modes,

@@ -205,6 +205,24 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
     REGAL.validate('a1_plaettchenfeld.html?modus=blitz&runde=0'), REGAL.validate('a1_plaettchenfeld.html?modus=blitz&embed=ja'),
     REGAL.validate('a1_plaettchenfeld.html?farbe=rot'), REGAL.validate('gibtsnicht.html')].map(x => x.length > 0));
   eq(neg, [true, true, true, true, true, true], 'Prüfung erkennt ungültige Parameter');
+  // Einstellungen der App im Link (Vorgabe wie beim Kursbaukasten)
+  await page.evaluate(() => REGAL.openLink('b3'));
+  eq(await page.$$eval('#lg-sets [data-set]', e => e.map(x => x.dataset.set)), ['material', 'rechenart'], 'B3: Einstellungen der App im Link-Generator');
+  ok(!(await page.locator('#lg-url').inputValue()).includes('vorgabe='), 'Voreinstellungen: Link ohne Vorgabe');
+  await page.selectOption('#lg-sets select[data-set="rechenart"]', 'minus');
+  {
+    const r = await page.evaluate(() => { const u = document.getElementById('lg-url').value, v = new URL(u).searchParams.get('vorgabe'); return { bad: REGAL.validate(u), v: JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, '+').replace(/_/g, '/'))))), cap: document.getElementById('lg-cap').textContent }; });
+    eq([r.bad, r.v], [[], { v: 1, app: 'b3', app_settings: { rechenart: 'minus' } }], 'geänderte Rechenart: gültiger Link mit Vorgabe');
+    ok(r.cap.endsWith('mit eigenen Einstellungen'), 'Beschriftung nennt eigene Einstellungen');
+  }
+  ok(await page.locator('#lg-sets').isHidden() === false, 'Abschnitt sichtbar');
+  await page.locator('#lg-close').click();
+  await page.evaluate(() => REGAL.openLink('g3'));
+  ok(await page.locator('#lg-sets').isHidden(), 'App ohne Einstellungen: kein Abschnitt');
+  await page.locator('#lg-close').click();
+  const vneg = await page.evaluate(() => { const V = o => 'b3_rechenstrich.html?modus=schritt&vorgabe=' + btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    return [V({ v: 1, app: 'a5', app_settings: { rechenart: 'minus' } }), V({ v: 1, app: 'b3', app_settings: { farbe: 'rot' } }), V({ v: 1, app: 'b3', app_settings: { rechenart: 'mal' } }), 'b3_rechenstrich.html?vorgabe=%%%'].map(u => REGAL.validate(u).length > 0); });
+  eq(vneg, [true, true, true, true], 'Prüfung erkennt falsche Vorgaben (andere App, unbekannte Einstellung, ungültiger Wert, unlesbar)');
   const fuchsOnly = manifests.flatMap(m => m.modes.filter(mo => mo.profiles && !mo.profiles.includes('S')).map(mo => [m.file, mo.id]))[0];
   if (fuchsOnly) ok((await page.evaluate(([f, mo]) => REGAL.validate(f + '?modus=' + mo + '&profil=S'), fuchsOnly)).length > 0, 'Lernweg, den die Übung nicht hat, wird erkannt');
   await page.evaluate(() => REGAL.openLink('a1'));
@@ -239,6 +257,14 @@ const heftNrs = m => { const s = new Set(); for (const c of m.competences || [])
     if (st.screen !== 'round' || st.mode !== mo.id || (want.get('stufe') && String(st.level) !== want.get('stufe'))) bad.push(m.id + ' ' + url.split('/').pop() + ' → ' + JSON.stringify(st)); else started++;
   }
   ok(!bad.length, started + ' Links starten genau die gewählte Übung und Stufe' + (bad.length ? ': ' + bad.slice(0, 4).join(' | ') : ''));
+  {
+    await page.goto(ORIGIN + 'index.html#lehrkraft');
+    const url = await page.evaluate(() => REGAL.linkFor('b3', { modus: 'schritt', stufe: 3, profil: 'S', settings: { rechenart: 'minus' } }));
+    await page.goto(url);
+    if (await page.locator('.profile-tile').count()) await page.locator('.profile-tile').last().click();
+    if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
+    eq(await page.evaluate(() => [LA.profiles.settings.app.rechenart, LA.shell.round.modeId, LA.shell.task.data.t.op]), ['minus', 'schritt', '−'], 'Link mit Einstellung „nur Minus“ startet B3 mit Minusaufgaben');
+  }
 
   section('Fehlende Datei im Ordner: Kachel ausgegraut (beim Bauen)');
   await page.goto(ORIGIN + 'index.html#kinder=2');

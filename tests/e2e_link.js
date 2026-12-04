@@ -86,6 +86,43 @@ async function run(browser, name) {
   eq(await p2.locator('.link-dlg select[aria-label="Übung"]').inputValue(), 'ordne', 'während der Runde: laufende Übung vorausgewählt');
   eq(await p2.locator('.link-dlg select[aria-label="Stufe"]').inputValue(), '2', 'während der Runde: laufende Stufe vorausgewählt');
 
+  section('Einstellungen der App im Link (B3 Rechenart, A5 Figur)');
+  {
+    const B3 = 'file://' + path.join(ROOT, 'dist', 'b3_rechenstrich.html');
+    await page.goto(B3 + '?profil=S');
+    await page.locator('.profile-tile').click();
+    await page.locator('.top-btn.link').click();
+    eq(await page.locator('.link-sets legend').textContent(), 'Einstellungen der App', 'Abschnitt „Einstellungen der App“');
+    eq(await page.locator('.link-sets [data-set]').evaluateAll(e => e.map(x => x.dataset.set)), ['material', 'rechenart'], 'alle Einstellungen der App wählbar');
+    ok(!(await url()).includes('vorgabe='), 'Voreinstellungen: Link ohne Vorgabe (wie bisher)');
+    await page.locator('.link-sets select[data-set="rechenart"]').selectOption('minus');
+    const u = await url(), vg = new URL(u).searchParams.get('vorgabe');
+    ok(u.includes('modus=') && vg, 'geänderte Einstellung: Link mit Vorgabe');
+    eq(await page.evaluate(v => { const b = v.replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(b)))); }, vg), { v: 1, app: 'b3', app_settings: { rechenart: 'minus' } }, 'Vorgabe enthält nur die geänderte Einstellung');
+    ok((await page.locator('.link-cap').textContent()).endsWith('mit eigenen Einstellungen'), 'Beschriftung unter dem QR-Code nennt eigene Einstellungen');
+    await pick('Übung', 'schritt'); await pick('Stufe', '3');
+    const q = (await url()).replace(WEB, 'file://' + path.join(ROOT, 'dist') + '/');
+    const p4 = await newPage(ctx);
+    await p4.goto(q);
+    if (await p4.locator('.profile-tile').count()) await p4.locator('.profile-tile').click();
+    await p4.waitForSelector('.screen.round');
+    if (await p4.locator('.stage.is-example').count()) await p4.locator('.bubble-actions .btn').click();
+    eq(await p4.evaluate(() => [LA.profiles.settings.app.rechenart, LA.shell.round.modeId, LA.shell.task.data.t.op]), ['minus', 'schritt', '−'], 'der Link startet mit „nur Minus“');
+    await p4.close();
+    await page.locator('.link-dlg .btn', { hasText: 'Schließen' }).click();
+    const A5 = 'file://' + path.join(ROOT, 'dist', 'a5_zahlenstrahl.html');
+    await page.goto(A5 + '?profil=S');
+    await page.locator('.profile-tile').click();
+    await page.locator('.top-btn.link').click();
+    await page.locator('.link-sets input[data-set="figur"]').uncheck();
+    const vg2 = new URL(await url()).searchParams.get('vorgabe');
+    eq((await page.evaluate(v => JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, '+').replace(/_/g, '/'))))), vg2)).app_settings, { figur: false }, 'Ankreuzfeld: Figur aus');
+    if (name === 'Chromium') await shotAll(page, 'link_einstellungen');
+    else { const issues = await layoutIssues(page); ok(!issues.length, 'Layout mit Einstellungen: ' + issues.join('; ')); }
+    await page.locator('.link-dlg .btn', { hasText: 'Schließen' }).click();
+    await page.goto(URL0 + '?profil=S');
+  }
+
   section('Online-Fassung: Link auf die eigene Adresse');
   {
     const http = require('http');

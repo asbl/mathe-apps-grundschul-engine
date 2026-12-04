@@ -268,9 +268,15 @@ body.no-speech .speak{ display:none; }
 .link-row span{ font-weight:700; }
 .link-row select, .link-url{ width:100%; min-height:44px; padding:4px 8px; border:2px solid #8a9399; border-radius:8px; background:#fff; font-size:17px; }
 .link-url{ font-size:15px; color:var(--mute); }
-.link-check{ display:flex; gap:.5rem; align-items:flex-start; font-size:16px; }
-.link-check input{ width:1.3rem; height:1.3rem; flex:none; margin-top:.15rem; }
+.link-check, .link-scheck{ display:flex; gap:.5rem; align-items:flex-start; font-size:16px; }
+.link-check input, .link-scheck input{ width:1.3rem; height:1.3rem; flex:none; margin-top:.15rem; }
 .link-note{ font-size:15px; color:#8a4b0d; }
+.link-sets{ display:flex; flex-direction:column; gap:.5rem; margin:0; padding:.5rem .8rem .6rem; border:2px solid #d4d9dc; border-radius:10px; min-width:0; }
+.link-sets legend{ font-weight:700; padding:0 .3rem; }
+.link-set{ grid-template-columns:minmax(0,1fr) minmax(0,12rem); }
+.link-set span{ font-weight:400; }
+.link-set input[type=number]{ width:100%; min-height:44px; padding:4px 8px; border:2px solid #8a9399; border-radius:8px; font-size:17px; }
+.link-hint{ font-size:14px; color:var(--mute); margin:0; }
 .link-fig{ margin:0; display:flex; flex-direction:column; align-items:center; gap:.4rem; }
 .link-qr{ width:14rem; height:14rem; }
 .link-qr svg{ display:block; width:100%; height:100%; }

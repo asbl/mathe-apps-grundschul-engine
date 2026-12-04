@@ -19,6 +19,13 @@
   const preset = {
     active: null,
 
+    /** Vorgabe als base64url-JSON für ?vorgabe= (Gegenstück zu decode; gleiches Format wie der Kursbaukasten) */
+    encode(o) {
+      const s = unescape(encodeURIComponent(JSON.stringify(o)));
+      const b = typeof g.btoa === 'function' ? g.btoa(s) : Buffer.from(s, 'binary').toString('base64');
+      return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    },
+
     parse(raw, m) {
       let o = raw;
       if (typeof raw === 'string') { try { o = decode(raw); } catch (e) { return null; } }

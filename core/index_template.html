@@ -217,6 +217,11 @@ details li small{ color:var(--mute); }
 .lg-form select{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; font:inherit; min-width:0; }
 .lg-check{ display:flex; align-items:center; gap:.5rem; min-height:2.4rem; font-size:.95rem; }
 .lg-check input{ width:1.3rem; height:1.3rem; flex:none; }
+.lg-sets{ display:flex; flex-direction:column; gap:.4rem; margin:0; padding:.4rem .7rem .5rem; border:2px solid var(--line); border-radius:.5rem; min-width:0; }
+.lg-sets legend{ font-weight:700; font-size:.92rem; padding:0 .3rem; }
+#lg-sets-in{ display:flex; flex-direction:column; gap:.4rem; }
+.lg-set{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,11rem); align-items:center; gap:.5rem; font-size:.92rem; }
+.lg-set input[type=number]{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; font:inherit; min-width:0; }
 .lg-url{ width:100%; min-height:2.6rem; padding:.2rem .5rem; border:2px solid var(--line); border-radius:.4rem; font-size:.85rem; }
 .lg-note{ font-size:.85rem; color:var(--mute); }
 .lg-fig{ margin:0; text-align:center; }
@@ -326,6 +331,8 @@ details li small{ color:var(--mute); }
         <label class="lg-check"><input type="checkbox" id="lg-embed"> Einbetten (ohne Kopfzeile, z. B. in Moodle oder im Heft)</label>
         <label class="lg-check"><input type="checkbox" id="lg-lock"> Nur diese Übung anbieten</label>
         <label class="lg-check"><input type="checkbox" id="lg-noread"> Für Kinder, die noch nicht lesen</label>
+        <fieldset class="lg-sets" id="lg-sets" hidden><legend>Einstellungen der App</legend><div id="lg-sets-in"></div>
+          <p class="lg-note">Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.</p></fieldset>
         <input type="text" readonly class="lg-url" id="lg-url" aria-label="Link">
         <p class="lg-note" id="lg-off" hidden>Die Seite ist als Datei geöffnet: Der Link zeigt auf die Online-Fassung.</p>
       </div>
@@ -560,7 +567,34 @@ const DATA = __DATA__;
   const online = /^https?:$/.test(location.protocol);
   const baseFor = app => online ? new URL(app.file, location.href).href : DATA.web + app.file;
   let lgApp = null, lgReturn = null, lgCurrent = null;
-  /** Adresse aus gewählten Werten. o: { modus, stufe, profil, runde, embed, lock, nichtleser } */
+  const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+  /** Einstellungen der App, die der Link mitnimmt: Abweichungen von der Voreinstellung und Pflicht-Einstellungen */
+  let lgVals = {};
+  const lgChanged = app => { const def = app.settings || {}, need = app.requiredSettings || [], out = {}; for (const k of Object.keys(lgVals)) if (lgVals[k] !== def[k] || (need.includes(k) && lgVals[k] !== '')) out[k] = lgVals[k]; return out; };
+  function lgSettings(app) {
+    const info = app.settingsInfo || {}, def = app.settings || {}, need = app.requiredSettings || [];
+    lgVals = Object.assign({}, def);
+    const rows = Object.keys(def).map(k => {
+      const i = info[k], d = def[k];
+      if (i.options) {
+        const s = h('select', { 'data-set': k, 'aria-label': i.label }, ...((need.includes(k) || d === '') ? [h('option', { value: '', text: '– bitte wählen –' })] : []), ...i.options.map(o => h('option', { value: String(o[0]), text: o[1] })));
+        s.value = String(d);
+        s.addEventListener('change', () => { const o = i.options.find(x => String(x[0]) === s.value); lgVals[k] = o ? o[0] : s.value; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), s);
+      }
+      if (typeof d === 'boolean') { const cb = h('input', { type: 'checkbox', 'data-set': k }); cb.checked = d; cb.addEventListener('change', () => { lgVals[k] = cb.checked; lgDraw(); }); return h('label', { class: 'lg-check' }, cb, ' ' + i.label); }
+      if (typeof d === 'number') {
+        const n = h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: d, 'aria-label': i.label });
+        n.addEventListener('input', () => { const v = Number(n.value); lgVals[k] = n.value !== '' && Number.isFinite(v) ? Math.max(i.min != null ? i.min : v, Math.min(i.max != null ? i.max : v, v)) : d; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), n);
+      }
+      return null;
+    }).filter(Boolean);
+    $('lg-sets-in').replaceChildren(...rows);
+    $('lg-sets').hidden = !rows.length;
+  }
+  /** Adresse aus gewählten Werten. o: { modus, stufe, profil, runde, embed, lock, nichtleser, settings } */
   REGAL.linkFor = (code, o) => {
     const app = DATA.apps.find(a => a.code.toLowerCase() === String(code).toLowerCase());
     const q = new URLSearchParams();
@@ -569,6 +603,7 @@ const DATA = __DATA__;
     if (o.profil) q.set('profil', o.profil);
     if (o.runde) q.set('runde', String(o.runde));
     for (const f of ['embed', 'lock', 'nichtleser']) if (o[f]) q.set(f, '1');
+    if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', b64u(JSON.stringify({ v: 1, app: app.code.toLowerCase(), app_settings: o.settings })));      // Format von core/preset.js
     const qs = q.toString();
     return baseFor(app) + (qs ? '?' + qs : '');
   };
@@ -578,7 +613,18 @@ const DATA = __DATA__;
     const app = DATA.apps.find(a => a.file === file && a.present);
     if (!app) return ['unbekannte Datei ' + file];
     const bad = [], p = u.searchParams, mode = app.link.find(m => m.id === p.get('modus'));
-    for (const k of p.keys()) if (!['modus', 'stufe', 'profil', 'runde', 'embed', 'lock', 'nichtleser'].includes(k)) bad.push('unbekannter Parameter ' + k);
+    for (const k of p.keys()) if (!['modus', 'stufe', 'profil', 'runde', 'embed', 'lock', 'nichtleser', 'vorgabe'].includes(k)) bad.push('unbekannter Parameter ' + k);
+    if (p.has('vorgabe')) {
+      let v = null; try { v = unb64u(p.get('vorgabe')); } catch (e) { bad.push('Vorgabe nicht lesbar'); }
+      if (v) {
+        if (v.v !== 1 || v.app !== app.code.toLowerCase()) bad.push('Vorgabe gehört nicht zu dieser App');
+        for (const [k, x] of Object.entries(v.app_settings || {})) {
+          const i = (app.settingsInfo || {})[k], d = (app.settings || {})[k];
+          if (!i) bad.push('unbekannte Einstellung ' + k);
+          else if (i.options ? !i.options.some(o => o[0] === x) : typeof x !== typeof d || (typeof x === 'number' && ((i.min != null && x < i.min) || (i.max != null && x > i.max)))) bad.push('Einstellung ' + k + ' = ' + x);
+        }
+      }
+    }
     if (p.has('modus') && !mode) bad.push('unbekannte Übung ' + p.get('modus'));
     if (p.has('stufe') && !(mode && mode.levels.some(l => String(l.id) === p.get('stufe')))) bad.push('Stufe ' + p.get('stufe') + ' gibt es in dieser Übung nicht');
     if (p.has('profil') && !(mode && mode.profiles.includes(p.get('profil')))) bad.push('Lernweg ' + p.get('profil') + ' passt nicht zur Übung');
@@ -602,10 +648,10 @@ const DATA = __DATA__;
   function lgDraw() {
     const mode = lgApp.link.find(m => m.id === lgSel.mode.value);
     const o = { modus: mode.id, stufe: $('lg-level-row').hidden ? null : lgSel.level.value, profil: lgSel.lp.value,
-      runde: $('lg-runde-row').hidden ? '' : lgSel.runde.value, embed: $('lg-embed').checked, lock: $('lg-lock').checked, nichtleser: $('lg-noread').checked };
+      runde: $('lg-runde-row').hidden ? '' : lgSel.runde.value, embed: $('lg-embed').checked, lock: $('lg-lock').checked, nichtleser: $('lg-noread').checked, settings: lgChanged(lgApp) };
     const url = REGAL.linkFor(lgApp.code, o);
     const lv = mode.levels.find(l => String(l.id) === String(o.stufe));
-    const cap = [lgApp.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.profil ? (LP_LONG.find(x => x[0] === o.profil) || [])[1] : null].filter(Boolean);
+    const cap = [lgApp.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.profil ? (LP_LONG.find(x => x[0] === o.profil) || [])[1] : null, Object.keys(o.settings).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
     $('lg-url').value = url;
     $('lg-qr').innerHTML = LA.qr.svg(url, { label: 'QR-Code: ' + cap.join(', ') });
     $('lg-cap').textContent = cap.join(' · ');
@@ -620,6 +666,7 @@ const DATA = __DATA__;
     lgSel.runde.replaceChildren(h('option', { value: '', text: 'wie eingestellt' }), ...RUNDEN.map(n => h('option', { value: String(n), text: n + ' Aufgaben' })));
     for (const id of ['lg-embed', 'lg-lock', 'lg-noread']) $(id).checked = false;
     lgSel.lp.replaceChildren();
+    lgSettings(lgApp);
     $('lg-off').hidden = online;
     lgFill(false);
     lgReturn = from || null;
@@ -649,7 +696,7 @@ const DATA = __DATA__;
     cap.forEach((t, i) => { ctx.font = (i === 0 ? '700 ' : '') + '24px "Lernapps Schrift", sans-serif'; ctx.fillText(t, w / 2, (qd.size + 2 * z) * cell + 30 + 34 * i, w - 20); });
     const a = document.createElement('a');
     a.href = c.toDataURL('image/png');
-    a.download = ['qr', lgApp.code.toLowerCase(), o.modus, o.stufe != null ? 'stufe' + o.stufe : null, o.profil || null].filter(Boolean).join('_') + '.png';
+    a.download = ['qr', lgApp.code.toLowerCase(), o.modus, o.stufe != null ? 'stufe' + o.stufe : null, o.profil || null, Object.keys(o.settings || {}).length ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
     document.body.append(a); a.click(); a.remove();
   });
 
