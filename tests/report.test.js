@@ -82,6 +82,22 @@ test('report: im SCORM-Build nie aktiv (Seite läuft schon im LMS)', () => {
   teardown();
 });
 
+test('report: http nur für localhost aktiv, sonst inaktiv', () => {
+  let teardown = setupEnv({ hash: '#code=ABCD-EFGH', protocol: 'http:' });
+  globalThis.location.hostname = 'material.it-teaching.de';
+  globalThis.location.origin = 'http://material.it-teaching.de';
+  LA.report.init();
+  assert.strictEqual(LA.report.active, false);          // http + nicht-lokal: nie melden
+  teardown();
+  teardown = setupEnv({ hash: '#code=ABCD-EFGH', protocol: 'http:' });
+  globalThis.location.hostname = '127.0.0.1';
+  globalThis.location.origin = 'http://127.0.0.1:8000';
+  LA.report.init();
+  assert.strictEqual(LA.report.active, true);           // lokale Entwicklung ok
+  assert.strictEqual(LA.report.endpoint, 'http://127.0.0.1:8000/api/events');
+  teardown();
+});
+
 test('report: ohne Code bleibt alles lokal (No-Op)', () => {
   const teardown = setupEnv({ hash: '' });
   LA.report.init();

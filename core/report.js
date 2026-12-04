@@ -47,6 +47,8 @@
       const b = (LA.data && LA.data.build) || {};
       if (b.report) report.endpoint = String(b.report);                            // Server-Build kann den Endpunkt fest vorgeben
       else if (g.location && g.location.protocol === 'https:') report.endpoint = g.location.origin + '/api/events';
+      else if (g.location && g.location.protocol === 'http:' && /^(localhost|127\.0\.0\.1|\[::1\])/.test(g.location.hostname || ''))
+        report.endpoint = g.location.origin + '/api/events';                        // lokale Entwicklung (nie produktiv: http sonst inaktiv)
       if (!report.active) return;
       let q = null;
       try { q = JSON.parse(storageGet(QUEUE_KEY) || '[]'); } catch (e) { q = []; }
@@ -58,10 +60,12 @@
       report.flush();
     },
 
-    /** Nur https und nie im SCORM-Paket (dort ist die Seite schon im LMS — Meldung ginge an die falsche Adresse). */
+    /** Nur https (lokal http://localhost für Entwicklung) und nie im SCORM-Paket. */
     get active() {
       const b = (LA.data && LA.data.build) || {};
-      return !!(report.code && report.endpoint && report.endpoint.indexOf('https://') === 0 && !b.scorm);
+      const okScheme = report.endpoint && (report.endpoint.indexOf('https://') === 0
+        || (report.endpoint.indexOf('http://') === 0 && /\/\/(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(report.endpoint)));
+      return !!(report.code && okScheme && !b.scorm);
     },
 
     /** set/stunde aus der URL (vom Zeitstrahl an die App angehängt) — nie der Code. */
