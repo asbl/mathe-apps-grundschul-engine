@@ -26,6 +26,8 @@
       LA.speech.enabled = !!s.speech;
       LA.speech.init();
       LA.scorm.init();
+      LA.report.init();
+      LA.report.session('start');
 
       document.title = (preset && preset.titel) || m.title;
       const root = document.getElementById('app');
@@ -356,7 +358,7 @@
       shell.round = new LA.engine.Round({
         appId: shell.manifest.id, modeId, mode, level, lp: shell.lp, size: p.runde || meta.size /* feste Rundenlänge einer Übungsform */ || LA.profiles.roundSize(shell.lp), rng: LA.rng.mulberry32(seed),
         competence: ((shell.manifest.competences || []).find(c => (c.modes || []).includes(modeId)) || {}).id,
-        onLog: entry => { LA.log.add(s.pdata, entry); shell.save(); LA.scorm.interaction(entry); }
+        onLog: entry => { LA.log.add(s.pdata, entry); shell.save(); LA.scorm.interaction(entry); LA.report.task(entry); }
       });
       shell.round.seed = seed;
 
@@ -558,6 +560,7 @@
       shell.lastSummary = sum;
       LA.embed.post(sum);
       LA.scorm.roundDone(sum, s.pdata, r.lp, shell.manifest);
+      LA.report.round(sum);
 
       const stars = h('div', { class: 'stars', role: 'img', 'aria-label': t('result.stars', { n: sum.stars }) });
       stars.innerHTML = [0, 1, 2].map(i => '<span class="star ' + (i < sum.stars ? 'is-on' : '') + '">' + LA.icon(i < sum.stars ? 'star' : 'star-empty') + '</span>').join('');

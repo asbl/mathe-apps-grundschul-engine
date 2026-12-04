@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """Prüft die gebauten Dateien in dist/ (T13.5): Dateigröße und keine Netzwerkzugriffe im Quelltext.
 Erlaubt sind nur Namespace-URIs (z. B. http://www.w3.org/2000/svg) und die veröffentlichte Adresse der Apps
-(build.WEB: Ziel der Direktlinks und QR-Codes, wird nie geladen)."""
+(build.WEB: Ziel der Direktlinks und QR-Codes, wird nie geladen).
+
+Einzige Ausnahme: der Abschnitt core/report.js (Markierung „/* ===== core/report.js ===== */“ bis zur
+nächsten Abschnittsmarkierung) wird vor der Prüfung entfernt. report.js ist das einzige Modul mit
+Netzwerkzugriff — und es ist nur aktiv mit Schüler-Code (#code=…) UND https-Endpunkt UND nicht im
+SCORM-Build (siehe core/report.js). Die Prüfung stellt sicher, dass sonst nirgends Netzwerkcode steht."""
 import re
 import sys
 import zipfile
@@ -11,11 +16,13 @@ DIST = Path(__file__).resolve().parent.parent / "dist"
 TARGET, LIMIT = 400 * 1024, 800 * 1024
 ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/mathe_lernapps/|symbole\.urff\.app|creativecommons\.org/licenses/by/4\.0/)")
 FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\bEventSource\b", r"sendBeacon", r"\bimport\s*\(", r"<link\b", r"<script[^>]+\bsrc=", r"@import", r"url\(\s*(?!['\"]?data:)"]
+REPORT_SECTION = re.compile(r"/\* ===== core/report\.js ===== \*/\n.*?(?=/\* ===== |\Z)", re.S)
 fails = 0
 
 
 def check(name: str, text: str) -> None:
     global fails
+    text = REPORT_SECTION.sub("", text)      # siehe Modul-Docstring: einziger erlaubter Netzabschnitt
     for pat in FORBIDDEN:
         if name == "baukasten.html" and pat == r"\bfetch\s*\(":      # Kursbaukasten: holt die App-Dateien von derselben Adresse (relativ)
             bad = [m for m in re.finditer(r"\bfetch\s*\(([^,)]*)", text) if m.group(1).strip() != "app.file"]
