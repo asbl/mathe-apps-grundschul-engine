@@ -4,11 +4,13 @@ Der Rechenstrich ist eine Notationshilfe für halbschriftliches Rechnen: ein lee
 ## Unterricht
 Der Übergang vom Zahlenstrahl (App A5) zum Rechenstrich wird in der ersten Übung ausdrücklich gezeigt. Empfohlen ist die Reihenfolge: „Vom Zahlenstrahl zum Rechenstrich“, „Schrittweise“, „Mein Weg“ und dann „Welcher Weg passt?“. „Geschickt rechnen“ ist für Kinder gedacht, die den Standardweg sicher beherrschen. In Klasse 4 führen die Stufen 9 bis 11 den Rechenstrich bis 1 000 000 fort: über den Tausender und mit glatten großen Zahlen (340 000 + 70 000). Rechenwege eignen sich als Gesprächsanlass: Kinder vergleichen ihre Sprünge an der Tafel.
 
+Unter „Einstellungen“ legt die Lehrkraft die Rechenart fest: Plus und Minus (Voreinstellung), nur Plus oder nur Minus. Das gilt für alle Übungen mit Aufgaben außer „Wege vergleichen“ und dem Sprungkarten-Spiel.
+
 ## Übung: strahl
 Das Kind springt am Zahlenstrahl von 0 bis 100. Darunter zeigt der leere Rechenstrich denselben Weg. So wird verständlich, dass der Rechenstrich eine vereinfachte Skizze des Strahls ist.
 
 ## Übung: schritt
-Bögen und Sprünge sind vorgegeben, das Kind trägt die Zwischen- und Zielzahlen ein. Im Profil „Kleine Schritte“ werden die Einer am Zehner geteilt, damit der Übergang in zwei kleinen Sprüngen gelingt. Die Übung macht mit der Notation vertraut.
+Die Bögen sind vorgegeben. Bei einem Zehnerübergang werden die Einer am Zehner geteilt (47 + 8: erst + 3 bis 50, dann + 5). Im Lernweg „Kleine Schritte“ (lila Eule) steht an jedem Bogen schon, wie weit gesprungen wird; das Kind trägt die Zwischen- und Zielzahlen ein. Im Standard- und Forscherprofil bleiben die Bögen leer: Das Kind bestimmt selbst, wie weit es bis zum Zehner ist, und trägt Sprung und Zahl ein. Jeder richtige Weg über die vorgegebenen Bögen zählt. Die Übung macht mit der Notation vertraut.
 
 ## Übung: meinweg
 Das Kind zeichnet die Sprünge selbst und beschriftet sie. Jeder richtige Weg zählt, ob in zwei, drei oder mehr Sprüngen. Hier entsteht der individuelle Rechenweg.

@@ -48,8 +48,8 @@ const VERIFY = {
     const step = t.kind === 'zahl' ? 1 : t.kind === 'zehner' ? 10 : 100;
     const lo = step === 1 ? d.n - 1 : Math.floor(d.n / step) * step, hi = step === 1 ? d.n + 1 : lo + step;
     assert.deepStrictEqual(t.solution, [[lo, hi]]); assert.ok(lo < d.n && d.n < hi && lo >= 0 && hi <= max);
-    if (level === 2) assert.strictEqual(t.kind, 'zahl'); if (level === 3) assert.notStrictEqual(t.kind, 'hunderter');
-    return t.kind + (d.n % 5);
+    if (level <= 3) assert.notStrictEqual(t.kind, 'hunderter');
+    return t.kind + (t.kind === 'hunderter' ? Math.floor(d.n / 10) % 5 : d.n % 5);
   },
   nachbarng(t, level) {
     const d = t.data, max = zr(level), step = { tausender: 1000, zehntausender: 10000, hunderttausender: 100000 }[t.kind];
@@ -167,6 +167,28 @@ test('Runden: keine Wiederholung derselben Aufgabe, solange der Vorrat reicht; T
   }
 });
 
+test('Nachbarn: beide Formen in jedem Lernweg, Lernweg F mit Hilfe am Strahl', () => {
+  for (const lp of ['F', 'S', 'Fuchs']) for (const level of [2, 3, 5]) {
+    const rng = LA.rng.mulberry32(7), kinds = new Set(), helps = new Set();
+    for (let i = 0; i < 300; i++) { const t = M.nachbarn.generate(level, lp, rng); kinds.add(t.kind); helps.add(t.kind + ':' + t.data.help); }
+    assert.ok(kinds.has('zahl') && kinds.has('zehner'), lp + ' Stufe ' + level + ': Nachbarzahlen und Nachbarzehner');
+    if (level === 5) assert.ok(kinds.has('hunderter'));
+    if (lp === 'F') {
+      assert.ok(helps.has('zehner:flags'), 'F: Fragezeichen an den Nachbarzehnern');
+      assert.ok(helps.has('zahl:gap'), 'F: Nachbarzahlen fehlen in der Beschriftung');
+      const rng2 = LA.rng.mulberry32(11);
+      for (let i = 0; i < 200; i++) {
+        const t = M.nachbarn.generate(level, lp, rng2), c = t.data.cfg;
+        assert.ok(c.min <= t.data.lo && t.data.hi <= c.max, 'Ausschnitt enthält beide Nachbarn');
+        if (t.kind === 'zahl') assert.ok(!c.labels.includes(t.data.lo) && !c.labels.includes(t.data.hi) && c.labels.includes(t.data.n), 'nur die Nachbarn fehlen');
+        if (level > 2) assert.strictEqual((c.max - c.min) / c.unit, 20, '20 Schritte, gut lesbar');
+        assert.ok(c.labels.includes(t.data.n) && (t.data.n - c.min) % c.unit === 0, 'die Zahl steht beschriftet am Strich');
+        if (t.kind !== 'zahl') assert.ok(c.labels.includes(t.data.lo) && c.labels.includes(t.data.hi), 'Nachbarzehner unter den Fragezeichen beschriftet');
+      }
+    } else assert.ok([...helps].every(x => x.endsWith(':null')), lp + ': ohne zusätzliche Hilfe');
+  }
+});
+
 test('Prüffunktionen: Fehlertypen', () => {
   const find = (mode, level, lp, pred) => { const rng = LA.rng.mulberry32(99); for (let i = 0; i < 400000; i++) { const t = M[mode].generate(level, lp, rng); if (pred(t)) return t; } throw new Error('nicht erzeugbar: ' + mode); };
   const code = r => (r.ok ? true : r.errorCode || null);
@@ -185,10 +207,12 @@ test('Prüffunktionen: Fehlertypen', () => {
   // Nachbarn
   t = find('nachbarn', 3, 'S', x => x.kind === 'zehner' && x.data.n === 47);
   assert.deepStrictEqual([[40, 50], [50, 40], [46, 48], [4, 5], [50, 60], [30, 50]].map(x => code(M.nachbarn.check(t, [x]))), [true, 'NACHBAR_RICHTUNG', 'SKALA', 'SKALA', 'GROESSER_KLEINER', null]);
-  t = find('nachbarn', 2, 'S', x => x.data.n === 13);
+  t = find('nachbarn', 2, 'S', x => x.kind === 'zahl' && x.data.n === 13);
   assert.deepStrictEqual([[12, 14], [14, 12], [12, 15], [11, 14]].map(x => code(M.nachbarn.check(t, [x]))), [true, 'NACHBAR_RICHTUNG', 'Z±1', 'Z±1']);
   t = find('nachbarn', 5, 'S', x => x.kind === 'hunderter' && x.data.n > 340 && x.data.n < 350);
   assert.deepStrictEqual([[300, 400], [340, 350]].map(x => code(M.nachbarn.check(t, [x]))), [true, null]);
+  t = find('nachbarn', 2, 'F', x => x.kind === 'zehner' && x.data.n === 14);
+  assert.deepStrictEqual([[10, 20], [13, 15], [20, 10]].map(x => code(M.nachbarn.check(t, [x]))), [true, 'SKALA', 'NACHBAR_RICHTUNG']);
   // Ordnen
   t = find('ordnen', 3, 'S', () => true);
   const v = t.data.vals, marks = f => ({ marks: Object.fromEntries(v.map((x, i) => ['c' + i, f(x, i)])) }), sorted = t.solution;

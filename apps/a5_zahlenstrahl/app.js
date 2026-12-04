@@ -139,13 +139,24 @@
   /* =====================================================================================================
      3  Nachbarn (P2, AB I): Vorgänger/Nachfolger, Nachbarzehner, Nachbarhunderter
      ===================================================================================================== */
+  /** Strahl für die Hilfe im Lernweg F: Zahlenreihe bis 20 bleibt, sonst ein Ausschnitt von 20 Schritten um die Nachbarn */
+  function nbHelpCfg(level, n, lo, hi, step) {
+    const range = (a, b, u) => { const out = []; for (let x = a; x <= b; x += u) out.push(x); return out; };
+    if (level === 2) return Object.assign(lineCfg(2, 0, true), { labels: step === 1 ? range(0, 20, 1).filter(x => x !== lo && x !== hi) : [0, 5, 10, 15, 20, n] });
+    const max = level === 3 ? 100 : 1000, u = step === 100 ? 10 : 1, span = 20 * u, min = Math.max(0, Math.min(max - span, step === 1 ? Math.round((n - 10) / 5) * 5 : lo - 5 * u));
+    return { mode: 'line', min, max: min + span, unit: u, labelStep: 10 * u, labels: step === 1 ? range(min, min + span, 1).filter(x => x !== lo && x !== hi) : range(Math.ceil(min / (10 * u)) * 10 * u, min + span, 10 * u).concat([n]) };      // Nachbarzehner: Zehner und die Zahl selbst beschriftet
+  }
   const nachbarn = {
     generate(level, lp, rng) {
-      const u = rng.next(), kind = level === 2 ? 'zahl' : level === 3 ? (u < 0.4 ? 'zahl' : 'zehner') : (u < 0.5 ? 'hunderter' : u < 0.8 ? 'zehner' : 'zahl');
+      // beide Formen (Nachbarzahlen und Nachbarzehner) in jedem Lernweg; bis 1000 auch Nachbarhunderter
+      const u = rng.next(), kind = level === 2 ? (u < 0.6 ? 'zahl' : 'zehner') : level === 3 ? (u < 0.5 ? 'zahl' : 'zehner') : (u < 0.45 ? 'hunderter' : u < 0.75 ? 'zehner' : 'zahl');
       const step = kind === 'zahl' ? 1 : kind === 'zehner' ? 10 : 100, max = level === 2 ? 20 : level === 3 ? 100 : 1000;
-      let n; do { n = rng.int(step === 100 ? 101 : step === 10 ? 11 : 1, max - 1); } while (step > 1 && n % step === 0);
+      let n; do { n = rng.int(step === 100 ? 101 : step === 10 ? 11 : 1, max - 1); if (lp === 'F' && step === 100) n -= n % 10; } while (step > 1 && n % step === 0);      // F: Nachbarhunderter von Zehnerzahlen (sie stehen am Strich)
       const lo = step === 1 ? n - 1 : n - n % step, hi = step === 1 ? n + 1 : lo + step, vars = { n, lo, hi };
-      return { key: 'nb' + kind[0] + kind.length + '-' + n, kind, prompt: T('nb.p.' + kind, vars), data: { n, lo, hi, step, level, vars, cfg: lineCfg(level, 0, true) }, answerType: 'slots', solution: [[lo, hi]],
+      // Lernweg F (lila Eule): mehr Unterstützung – vergrößerter Ausschnitt; bei Nachbarzahlen fehlen nur die beiden Nachbarn in der Beschriftung,
+      // bei Nachbarzehnern und -hundertern zeigen Fragezeichen, wo sie liegen
+      const help = lp === 'F' ? (step === 1 ? 'gap' : 'flags') : null, cfg = help ? nbHelpCfg(level, n, lo, hi, step) : lineCfg(level, 0, true);
+      return { key: 'nb' + kind[0] + kind.length + '-' + n, kind, prompt: T('nb.p.' + kind, vars) + (help ? ' ' + T('nb.f.' + help) : ''), data: { n, lo, hi, step, level, vars, cfg, help }, answerType: 'slots', solution: [[lo, hi]],
         hints: [hint(1, 'nb.h1.' + kind, vars, { point: true }), hint(2, 'nb.h2', vars, { flags: true })], meta: { ab: 'I', competence: 'nachbarn' } };
     },
     check(task, rows) {
@@ -160,12 +171,20 @@
     solve: task => task.solution,
     label: task => ({ zahl: 'Nachbarzahlen von ', zehner: 'Nachbarzehner von ', hunderter: 'Nachbarhunderter von ' }[task.kind]) + task.data.n,
     praise: task => T('nb.ok.' + task.kind, task.data.vars),
-    render(stage, task, ctx) { const f = mount(stage, ctx, task.data.cfg); f.cards = [{ id: 'n', label: task.data.n, cls: 'is-target' }]; f.marks = { n: task.data.n }; f.active = null; f.render(); },
+    render(stage, task, ctx) {
+      const d = task.data, f = mount(stage, ctx, d.cfg);
+      f.active = null;
+      if (d.help) {                                          // Lernweg F: die Zahl ist auf dem Strahl eingekreist, so bleibt über ihr Platz
+        f.cards = []; f.marks = {}; f.hl = d.n;
+        if (d.help === 'flags') { f.cards.push({ id: 'qlo', label: '?' }, { id: 'qhi', label: '?' }); f.marks.qlo = d.lo; f.marks.qhi = d.hi; }
+      } else { f.cards = [{ id: 'n', label: d.n, cls: 'is-target' }]; f.marks = { n: d.n }; }
+      f.render();
+    },
     input: (entry, task, submit) => slotInput(entry, task, submit, [['_', '<', String(task.data.n), '<', '_']], 4),
     applyHint(hi, task) {
       const f = cur.f, d = task.data, a = hi.action || {};
       if (a.point) { f.highlight('labels'); f.highlight(d.n); }
-      if (a.flags) { f.cards.push({ id: 'lo', label: d.lo, cls: 'is-ok' }, { id: 'hi', label: d.hi, cls: 'is-ok' }); f.marks.lo = d.lo; f.marks.hi = d.hi; f.highlight('labels'); }
+      if (a.flags) { f.cards = f.cards.filter(c => c.id[0] !== 'q'); delete f.marks.qlo; delete f.marks.qhi; f.cards.push({ id: 'lo', label: d.lo, cls: 'is-ok' }, { id: 'hi', label: d.hi, cls: 'is-ok' }); f.marks.lo = d.lo; f.marks.hi = d.hi; f.highlight('labels'); }
     },
     example: (level, lp, rng) => nachbarn.generate(level, lp, rng),
     resultText: resultText('nachbarn')

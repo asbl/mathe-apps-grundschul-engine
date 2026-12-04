@@ -175,6 +175,19 @@ async function run(browser, name) {
   await page.locator('.slot').nth(1).click(); await type(page, t.data.hi);
   ok((await bubble(page)).includes('Nachbarzehner'), 'richtig: ' + await bubble(page));
   await confirm(page); await finishRound(page);
+  // Lernweg F (lila): beide Formen, mehr Hilfe am Strahl
+  const seekF = async (q, pred) => { for (let seed = 1; seed <= 300; seed++) { await start(page, q + '&seed=' + seed); const x = await task(page); if (pred(x)) return x; } throw new Error('Aufgabe nicht gefunden'); };
+  t = await seekF('?embed=1&profil=F&modus=nachbarn&stufe=2', x => x.kind === 'zahl');
+  let labs = (await page.locator('.nl-svg text, .nl-cell + text, .nl-svg .nl-num').allTextContents()).map(Number);
+  ok(!labs.includes(t.data.lo) && !labs.includes(t.data.hi) && labs.includes(t.data.n), 'F, Nachbarzahlen: am Strahl fehlen genau die Nachbarn');
+  ok((await page.locator('.prompt').first().textContent()).includes('fehlen genau die beiden Nachbarn'), 'F: Auftrag erklärt die Hilfe');
+  await type(page, t.data.lo); await type(page, t.data.hi);
+  ok((await bubble(page)).startsWith('Richtig'), 'F, Nachbarzahlen gelöst');
+  t = await seekF('?embed=1&profil=F&modus=nachbarn&stufe=3', x => x.kind === 'zehner');
+  eq(await page.locator('.nl-flag text').allTextContents(), ['?', '?'], 'F, Nachbarzehner: Fragezeichen an beiden Nachbarzehnern');
+  eq(await page.evaluate(() => LA.NumberLine.last.marks), { qlo: t.data.lo, qhi: t.data.hi }, 'Fragezeichen stehen an den richtigen Stellen');
+  await type(page, t.data.lo); await type(page, t.data.hi);
+  ok((await bubble(page)).includes('Nachbarzehner'), 'F, Nachbarzehner gelöst');
 
   section('4 Ordnen');
   await start(page, '?embed=1&profil=S&modus=ordnen&stufe=3&seed=1');

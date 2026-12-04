@@ -11,10 +11,16 @@
   const W = op => (op === '+' ? 'plus' : 'minus');
   const sgn = op => (op === '+' ? 1 : -1);
 
+  /* ---------- Einstellung: Rechenart ---------- */
+  let forced = {};
+  const setting = (k, def) => { if (k in forced) return forced[k]; try { const a = LA.profiles.settings.app; return a && a[k] != null ? a[k] : def; } catch (e) { return def; } };
+  /** Rechenart der Lehrkraft: 'plus' · 'minus' · 'beides' (Voreinstellung, dann zufällig) */
+  const pickOp = rng => { const r = setting('rechenart', 'beides'); return r === 'plus' ? '+' : r === 'minus' ? '−' : rng.pick(['+', '−']); };
+
   /* ---------- Rechnen ---------- */
   /** Aufgabe a ± b für eine Stufe (siehe Manifest) */
   function gen(level, rng) {
-    const op = rng.pick(['+', '−']), plus = op === '+';
+    const op = pickOp(rng), plus = op === '+';
     let a, b;
     if (level === 1) { do { a = plus ? rng.int(11, 79) : rng.int(21, 99); } while (a % 10 === 0); b = 10 * rng.int(1, plus ? Math.floor((99 - a) / 10) : Math.floor((a - 1) / 10)); }
     else if (level === 2) { if (plus) { const u = rng.int(1, 7); a = 10 * rng.int(1, 9) + u; b = rng.int(1, 9 - u); } else { const u = rng.int(2, 9); a = 10 * rng.int(1, 9) + u; b = rng.int(1, u); } }
@@ -181,20 +187,42 @@
   /* =====================================================================================================
      2  Schrittweise (P2, AB I): Bögen vorgegeben, Zielzahlen eintragen
      ===================================================================================================== */
+  /** Hilfe 1 bei offenen Bögen: was der erste Sprung macht (Zehner springen · bis zum Zehner · alles auf einmal) */
+  function firstHint(t, w) {
+    const j = w.jumps[0], z = j.to;
+    if (w.jumps.length === 1) return 'st.h1f.ganz.';
+    return (!t.big && z % 10 === 0 && Math.abs(t.a - z) < 10 && t.a % 10 !== 0) ? 'st.h1f.bis.' : 'st.h1f.zehner.';
+  }
+  /* Lernweg F (lila): Bögen beschriftet, nur die Zielzahlen eintragen. S und Fuchs: gleiche Bögen (Einer am Zehner geteilt),
+     aber Sprung und Zielzahl selbst bestimmen – jeder richtige Weg über die vorgegebenen Bögen zählt. */
   const schritt = {
     generate(level, lp, rng) {
-      const t = gen(level, rng), w = way(t, stdSteps(t, lp)), v = vars(t, { weg: wayText(w), s1: w.jumps[0].size });
-      return { key: 'st' + t.a + t.op + t.b, kind: t.w, prompt: T('st.p.' + t.w, v), data: { t, w, vars: v }, answerType: 'slots', solution: w,
-        hints: [hint(1, 'st.h1.' + t.w, v, { first: true }), hint(2, 'h2', v, { show: true })], meta: { ab: 'I', competence: 'schritte' } };
+      const open = lp !== 'F', t = gen(level, rng), w = way(t, stdSteps(t, 'F')), j0 = w.jumps[0], v = vars(t, { weg: wayText(w), s1: j0.size, z: LA.fmt(j0.to) });
+      const h1 = open ? hint(1, firstHint(t, w) + t.w, v, { first: true }) : hint(1, 'st.h1.' + t.w, v, { first: true });
+      return { key: 'st' + t.a + t.op + t.b, kind: t.w, prompt: T((open ? 'st.po.' : 'st.p.') + t.w, v), data: { t, w, vars: v, open }, answerType: 'slots', solution: w,
+        hints: [h1, hint(2, 'h2', v, { show: true })], meta: { ab: 'I', competence: 'schritte' } };
     },
     check(task, ans) {
       const w = task.data.w, t = task.data.t;
+      if (task.data.open) {
+        const js = ans.jumps || [];
+        let prev = t.a;
+        for (let i = 0; i < w.jumps.length; i++) {
+          const j = js[i];
+          if (!j || j.size == null || j.to == null || j.size <= 0) return res(false, 'SPRUNG_FALSCH', { bad: i });
+          const want = prev + j.sign * j.size;
+          if (j.to !== want) return res(false, j.to === prev - j.sign * j.size ? 'RICHTUNG' : Math.abs(j.to - want) === 10 ? 'Z±10' : 'SPRUNG_FALSCH', { bad: i });
+          prev = j.to;
+        }
+        if (prev !== t.r) return res(false, Math.abs(prev - t.r) === 10 ? 'Z±10' : 'SPRUNG_FALSCH', { bad: w.jumps.length - 1 });
+        return { ok: true, praise: T('st.ok.' + t.w, Object.assign({}, task.data.vars, { weg: OL.text(t.a, js) })) };
+      }
       const bad = w.jumps.findIndex((j, i) => !ans.jumps[i] || ans.jumps[i].to !== j.to);
       if (bad < 0) return res(true);
       const got = ans.jumps[bad] ? ans.jumps[bad].to : null, prev = bad ? w.jumps[bad - 1].to : t.a, j = w.jumps[bad];
       return res(false, got === prev - j.sign * j.size ? 'RICHTUNG' : got != null && Math.abs(got - j.to) === 10 ? 'Z±10' : 'SPRUNG_FALSCH', { bad });      // gilt unverändert auch für große Zahlen
     },
-    brief: ans => ans.jumps.map(j => j.to).join(' '),
+    brief: (ans, task) => (task && task.data.open ? OL.text(task.data.t.a, ans.jumps.map(j => ({ sign: j.sign, size: j.size == null ? '?' : j.size, to: j.to == null ? '?' : j.to }))) : ans.jumps.map(j => j.to).join(' ')),
     solve: task => task.solution,
     label: task => 'Schrittweise: ' + task.data.t.a + ' ' + task.data.t.op + ' ' + task.data.t.b,
     praise: task => T('st.ok.' + task.data.t.w, task.data.vars),
@@ -202,7 +230,7 @@
       const d = task.data, c = mount(stage, ctx), low = h('div', { class: 'b3-line' });
       c.task = task;
       c.wrap.append(low);
-      c.f = line(low, { start: d.t.a, jumps: d.w.jumps.map(j => ({ sign: j.sign, size: j.size, to: null })), mode: 'fill' });
+      c.f = line(low, { start: d.t.a, jumps: d.w.jumps.map(j => ({ sign: j.sign, size: d.open ? null : j.size, to: null })), mode: 'fill' });
       if (ctx.settings.material && d.t.r <= 999 && d.t.a <= 999) {      // Material-Brücke: zeigt immer die zuletzt eingetragene Zahl
         const box = h('div', { class: 'b3-pv' }); c.wrap.append(box);
         c.pv = new PV(box, { places: d.t.a > 99 || d.t.r > 99 ? 'HZE' : 'ZE', view: 'material', interactive: false, controls: false, exchange: false });
@@ -259,7 +287,7 @@
      ===================================================================================================== */
   const ergaenzen = {
     generate(level, lp, rng) {
-      const minus = rng.chance(0.4);
+      const r = setting('rechenart', 'beides'), minus = r === 'plus' ? false : r === 'minus' ? true : rng.chance(0.4);
       let a, z;
       do { a = rng.int(12, 78); z = a + (minus ? rng.int(3, 15) : rng.int(13, 45)); } while (a % 10 === 0 || z > 99 || z % 10 === 0 || Math.floor(a / 10) === Math.floor(z / 10));
       const tn = Math.floor(a / 10) * 10 + 10, s = z - a, steps = [tn - a]; if (z - z % 10 > tn) steps.push(z - z % 10 - tn); steps.push(z % 10);
@@ -452,6 +480,7 @@
 
   LA.app = {
     gen, stdSteps, helpSteps, judge, notes,                  // für Tests
+    force: o => { forced = o || {}; },
     modes: { strahl, schritt, meinweg, passt, geschickt, ergaenzen, karten: { free: karten }, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

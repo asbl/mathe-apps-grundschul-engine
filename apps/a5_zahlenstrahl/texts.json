@@ -37,6 +37,8 @@
   "nb.p.zahl": "Welche Zahlen sind die Nachbarn von {n}?",
   "nb.p.zehner": "Zwischen welchen Zehnerzahlen liegt {n}?",
   "nb.p.hunderter": "Zwischen welchen Hunderterzahlen liegt {n}?",
+  "nb.f.gap": "Am Strahl fehlen genau die beiden Nachbarn.",
+  "nb.f.flags": "Die Fragezeichen zeigen, wo die Nachbarn liegen.",
   "nb.h1.zahl": "Der Vorgänger ist 1 kleiner. Der Nachfolger ist 1 größer.",
   "nb.h1.zehner": "Schau auf die langen Striche links und rechts von {n}.",
   "nb.h1.hunderter": "Schau auf die Hunderter links und rechts von {n}.",

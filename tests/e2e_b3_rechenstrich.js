@@ -78,10 +78,10 @@ async function run(browser, name) {
   eq(page.errors, [], 'keine Fehler in der Konsole');
 
   section('2 Schrittweise');
-  t = await seek(page, '?embed=1&profil=S&modus=schritt&stufe=5', x => x.t.op === '+');
+  t = await seek(page, '?embed=1&profil=F&modus=schritt&stufe=4', x => x.t.op === '+');
   ({ a, b, r } = t.t);
   const w = t.data.w.jumps;
-  eq([await page.locator('.ol-slot').count(), await page.locator('.ol-num.ol-size').allTextContents()], [2, w.map(j => '+' + j.size)], 'Bögen und Sprünge vorgegeben, Zielzahlen sind Lücken');
+  eq([await page.locator('.ol-slot').count(), await page.locator('.ol-num.ol-size').allTextContents()], [2, w.map(j => '+' + j.size)], 'Lernweg F: Bögen und Sprünge vorgegeben, Zielzahlen sind Lücken');
   if (full) await shotAll(page, 'schritt');
   await fill(page, { t0: a - w[0].size, t1: r });
   eq([await errs(page), await bubble(page)], [['RICHTUNG'], AGAIN], 'in die falsche Richtung gerechnet → RICHTUNG');
@@ -92,6 +92,18 @@ async function run(browser, name) {
   eq(await bubble(page), `Richtig. ${txt(a, w.map(j => j.size))}. Also ${a} + ${b} = ${r}.`, 'Lob nennt den Weg');
   eq(await notes(page), [`${a} + ${w[0].size} = ${w[0].to}`, `${w[0].to} + ${w[1].size} = ${r}`], 'Begleitnotation: jeder Sprung als Gleichung');
   if (full) await shotAll(page, 'schritt_richtig');
+  // Lernweg S (grau): dieselben Bögen (Einer am Zehner geteilt), Sprung und Zielzahl trägt das Kind selbst ein
+  t = await seek(page, '?embed=1&profil=S&modus=schritt&stufe=3', x => x.t.op === '+');
+  ({ a, b, r } = t.t);
+  const z = Math.ceil(a / 10) * 10;
+  eq([await page.locator('.ol-slot').count(), await page.locator('.ol-num.ol-size').count(), t.data.w.jumps.map(j => j.to)], [4, 0, [z, r]], 'Lernweg S: zwei leere Bögen, über den Zehner');
+  ok((await page.locator('.prompt').first().textContent()).includes('wie weit du springst'), 'Auftrag nennt die Beschriftung der Bögen');
+  if (full) await shotAll(page, 'schritt_offen');
+  await fill(page, { s0: z - a, t0: z, s1: b - (z - a), t1: r + 1 });
+  eq(await errs(page), ['SPRUNG_FALSCH'], 'Zielzahl passt nicht zum Sprung → SPRUNG_FALSCH');
+  ok(t.hints[0].includes('bis zum nächsten Zehner') && t.hints[0].includes(String(z)), 'Hilfe 1: erst bis zum Zehner');
+  await fill(page, { t1: r });
+  eq(await bubble(page), `Richtig. ${txt(a, [z - a, b - (z - a)])}. Also ${a} + ${b} = ${r}.`, 'Lernweg S: eigener Weg über den Zehner zählt');
   await start(page, '?embed=1&profil=F&modus=schritt&stufe=7&seed=2');
   t = await task(page);
   ok(t.t.a >= 100 && t.t.b >= 100, 'Stufe 7: bis 1000');
@@ -253,7 +265,7 @@ async function run(browser, name) {
   section('W-B3: Rechenstrich bis 10 000, 100 000, 1 000 000');
   ctx = await newContext(browser); page = await newPage(ctx);
   for (const lv of [9, 10, 11]) {
-    t = await seek(page, '?embed=1&profil=S&modus=schritt&stufe=' + lv, x => x.data.w.jumps.length >= (lv === 11 ? 1 : 2));
+    t = await seek(page, '?embed=1&profil=F&modus=schritt&stufe=' + lv, x => x.data.w.jumps.length >= (lv === 11 ? 1 : 2));
     const w = t.data.w.jumps;
     const want = w.map(j => (j.sign > 0 ? '+' : '−') + String(j.size).replace(/\B(?=(\d{3})+(?!\d))/g, j.size >= 10000 ? '\u202F' : ''));
     eq(await page.locator('.ol-num.ol-size').allTextContents(), want, 'Stufe ' + lv + ': Sprungbeschriftung nach Q1');
@@ -282,7 +294,8 @@ async function run(browser, name) {
   await page.locator('.btn-go').click();
   if (await page.locator('.stage.is-example').count()) await page.locator('.bubble-actions .btn').click();
   t = await task(page);
-  await fill(page, { t0: t.t.r + 3 });
+  const wv = {}; t.data.w.jumps.forEach((j, i) => { if (t.data.open) wv['s' + i] = j.size; wv['t' + i] = i === t.data.w.jumps.length - 1 ? j.to + 3 : j.to; });
+  await fill(page, wv);
   await auto(page); await finishRound(page);
   await page.locator('.result-actions .btn', { hasText: 'Andere Übung' }).click();
   await openTeacher(page);
@@ -298,6 +311,16 @@ async function run(browser, name) {
   await fill(page, { t0: t.data.w.jumps[0].to }, true);
   eq([await page.evaluate(() => LA.app.material), await page.evaluate(() => LA.PlaceValue.last.getValue().total)], [t.data.w.jumps[0].to, t.data.w.jumps[0].to], 'Material folgt der eingetragenen Zahl (synchron)');
   if (full) await shotAll(page, 'schritt_material');
+  // Einstellung Rechenart: nur Minus
+  await page.goto(URL0);
+  if (await page.locator('.profile-tile').count()) await page.locator('.profile-tile').first().click();
+  await openTeacher(page);
+  await tab(page, 'Einstellungen');
+  await page.locator('.t-row', { hasText: 'Rechenart' }).locator('select').selectOption('minus');
+  await closeTeacher(page);
+  const ops = [];
+  for (const q of ['modus=schritt&stufe=3', 'modus=meinweg&stufe=5', 'modus=strahl&stufe=1', 'modus=ergaenzen&stufe=6']) for (let seed = 1; seed <= 4; seed++) { await start(page, '?embed=1&profil=S&' + q + '&seed=' + seed); const x = await task(page); ops.push(x.t.op || (x.kind === 'minus' ? '−' : '+')); }
+  eq([...new Set(ops)], ['−'], 'Rechenart „nur Minus“ gilt in allen Übungen');
   eq(page.errors, [], 'keine Fehler in der Konsole');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();

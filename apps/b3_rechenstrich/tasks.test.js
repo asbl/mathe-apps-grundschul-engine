@@ -49,7 +49,8 @@ const VERIFY = {
     assert.ok(d.w.jumps.length >= 1 && d.w.jumps.length <= 4);
     assert.ok(d.w.jumps.every(j => j.sign === (d.t.op === '+' ? 1 : -1)), 'alle Sprünge in Rechenrichtung');
     const sizes = d.w.jumps.map(j => j.size); for (let i = 1; i < sizes.length; i++) assert.ok(String(sizes[i]).length <= String(sizes[i - 1]).length, 'erst die großen Stellen');
-    if (lp !== 'F') assert.ok(sizes.length <= String(d.t.b).replace(/0/g, '').length, 'ein Sprung je Stelle');
+    assert.deepStrictEqual(sizes, LA.app.stdSteps(d.t, 'F').map(Math.abs), 'Bögen in jedem Lernweg: Einer am Zehner geteilt');
+    assert.strictEqual(d.open, lp !== 'F', 'S und Fuchs: Sprünge selbst beschriften');
     assert.ok(!M.schritt.check(t, { start: d.t.a, jumps: d.w.jumps.map(j => ({ sign: j.sign, size: j.size, to: j.to + 1 })) }).ok);
     return c + sizes.length;
   },
@@ -151,15 +152,36 @@ test('Abnahme B3: jeder mathematisch richtige Weg wird anerkannt (30 vorgegebene
   for (const [t, w, code] of bad) { const j = J(t, w.start, w.jumps); assert.ok(!j.ok); assert.strictEqual(j.code || null, code, `${t.a} ${t.op} ${t.b}: ${JSON.stringify(w.jumps.map(x => x.sign * x.size))}`); }
 });
 
+test('Einstellung Rechenart: nur Plus, nur Minus, beides', () => {
+  for (const [r, ops] of [['plus', ['+']], ['minus', ['−']], ['beides', ['+', '−']]]) {
+    LA.app.force({ rechenart: r });
+    const rng = LA.rng.mulberry32(3), seen = new Set();
+    for (const id of ['strahl', 'schritt', 'meinweg', 'passt', 'geschickt']) for (let i = 0; i < 200; i++) seen.add(M[id].generate(id === 'geschickt' ? 8 : 3, 'S', rng).data.t.op);
+    for (let i = 0; i < 200; i++) seen.add(M.ergaenzen.generate(6, 'S', rng).kind === 'plus' ? '+' : '−');
+    for (let i = 0; i < 100; i++) seen.add(M.schritt.generate(10, 'S', rng).data.t.op);
+    assert.deepStrictEqual([...seen].sort(), ops.slice().sort(), r);
+  }
+  LA.app.force({});
+});
+
 test('Prüffunktionen: Fehlertypen in den Übungen', () => {
   const find = (mode, level, lp, pred) => { const rng = LA.rng.mulberry32(99); for (let i = 0; i < 600000; i++) { const t = M[mode].generate(level, lp, rng); if (pred(t)) return t; } throw new Error('nicht erzeugbar: ' + mode); };
   const code = r => (r.ok ? true : r.errorCode || null), is = (op, a, b) => x => x.data.t.op === op && x.data.t.a === a && x.data.t.b === b;
   const A = (start, tos, w) => ({ start, jumps: w.jumps.map((j, i) => ({ sign: j.sign, size: j.size, to: tos[i] })) });
-  let t = find('schritt', 5, 'S', is('+', 47, 28));
-  assert.deepStrictEqual(t.data.w.jumps.map(j => j.sign * j.size), [20, 8]);
-  assert.deepStrictEqual([[67, 75], [27, 75], [57, 75], [67, 76], [67, 59], [68, 75]].map(x => code(M.schritt.check(t, A(47, x, t.data.w)))), [true, 'RICHTUNG', 'Z±10', 'SPRUNG_FALSCH', 'RICHTUNG', 'SPRUNG_FALSCH']);
-  t = find('schritt', 5, 'F', is('+', 47, 28));
+  let t = find('schritt', 5, 'F', is('+', 47, 28));
   assert.deepStrictEqual(t.data.w.jumps.map(j => j.sign * j.size), [20, 3, 5], 'F-Profil: Einer am Zehner geteilt');
+  assert.deepStrictEqual([[67, 70, 75], [27, 70, 75], [57, 70, 75], [67, 70, 76], [67, 70, 65], [68, 70, 75]].map(x => code(M.schritt.check(t, A(47, x, t.data.w)))), [true, 'RICHTUNG', 'Z±10', 'SPRUNG_FALSCH', 'RICHTUNG', 'SPRUNG_FALSCH']);
+  // S: gleiche Bögen, Sprung und Zielzahl offen – jeder richtige Weg über die drei Bögen zählt
+  t = find('schritt', 5, 'S', is('+', 47, 28));
+  assert.strictEqual(t.data.open, true);
+  assert.deepStrictEqual(t.data.w.jumps.map(j => j.sign * j.size), [20, 3, 5]);
+  const O = list => ({ start: 47, jumps: list.map(([size, to]) => ({ sign: 1, size, to })) });
+  assert.deepStrictEqual([[[20, 67], [3, 70], [5, 75]], [[20, 67], [4, 71], [4, 75]], [[20, 67], [3, 70], [4, 74]], [[20, 67], [3, 70], [5, 76]], [[20, 77], [3, 80], [5, 85]], [[20, 27], [3, 30], [5, 35]], [[null, 67], [3, 70], [5, 75]]].map(x => code(M.schritt.check(t, O(x)))),
+    [true, true, 'SPRUNG_FALSCH', 'SPRUNG_FALSCH', 'Z±10', 'RICHTUNG', 'SPRUNG_FALSCH']);
+  assert.ok(M.schritt.check(t, O([[20, 67], [3, 70], [5, 75]])).praise.includes('47 +20 → 67'), 'Lob nennt den eigenen Weg');
+  t = find('schritt', 3, 'S', is('+', 47, 8));
+  assert.deepStrictEqual(t.data.w.jumps.map(j => j.sign * j.size), [3, 5], 'S: ZE + E über den Zehner mit Zwischenschritt');
+  assert.ok(t.hints[0].text.includes('bis zum nächsten Zehner') && t.hints[0].text.includes('50'));
   t = find('schritt', 3, 'F', is('−', 63, 8));
   assert.deepStrictEqual(t.data.w.jumps.map(j => j.sign * j.size), [-3, -5]);
   t = find('schritt', 7, 'S', x => x.data.t.b % 100 === 0);

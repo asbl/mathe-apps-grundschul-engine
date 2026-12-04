@@ -16,7 +16,7 @@ Ein Zahlkärtchen wird an die richtige Stelle gezogen oder getippt und rastet am
 Zum Einstieg in Klasse 1 gibt es die Stufe „Zahlenreihe bis 10 mit Bildkarten“: Auf der Karte steht keine Zahl, sondern ein Würfelbild (ab 7 als Fünf und Rest). Das Kind bestimmt die Anzahl und legt die Karte an die passende Zahl der Zahlenreihe. So verbindet es Menge, Zahlwort und Lage in der Reihe. Aufträge und Hilfen werden vorgelesen. Beim Ordnen liegen drei oder vier Bildkarten bereit.
 
 ## Übung: nachbarn
-Vorgänger und Nachfolger, Nachbarzehner oder Nachbarhunderter einer Zahl: „_ < 22 < _“. Nachbarzahlen sind Grundlage für das Runden und Überschlagen und für die Orientierung im Zahlenraum.
+Vorgänger und Nachfolger, Nachbarzehner oder Nachbarhunderter einer Zahl: „_ < 22 < _“. Nachbarzahlen und Nachbarzehner kommen in jedem Lernweg vor, schon an der Zahlenreihe bis 20 („Zwischen welchen Zehnerzahlen liegt 14?“); bis 1000 kommen die Nachbarhunderter dazu. Im Lernweg „Kleine Schritte“ (lila Eule) gibt es mehr Unterstützung: Der Strahl zeigt einen vergrößerten Ausschnitt, die Zahl ist eingekreist. Bei Nachbarzahlen sind alle Zahlen beschriftet außer den beiden Nachbarn. Bei Nachbarzehnern und -hundertern stehen Fragezeichen an den gesuchten Stellen. Nachbarzahlen sind Grundlage für das Runden und Überschlagen und für die Orientierung im Zahlenraum.
 
 ## Übung: ordnen
 Fünf Zahlkärtchen werden auf den Strahl gesetzt. Dabei entsteht zugleich eine Ordnung der Zahlen der Größe nach. Das verbindet Vergleichen mit der Lage am Strahl.

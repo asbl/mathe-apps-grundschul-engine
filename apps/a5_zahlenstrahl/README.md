@@ -9,7 +9,7 @@ Datei: `dist/a5_zahlenstrahl.html` · Klassen 1–3 · Komponenten: `numberline`
 | – | `frei` Zahlenstrahl erkunden | Werkzeug: Reihe bis 20, Strahl bis 100/1000/10 000/1 000 000 (Zoom über vier Zehnerpotenzen), Sprünge zeichnen und löschen, Zoom und Verschieben (zusätzlich zur App-Karte) | – | alle |
 | 1 | `ablesen` Zahl ablesen | Pfeil am Strahl → Zahl eintippen | 1–6, 8–11 | alle |
 | 2 | `setzen` Zahl setzen | Kärtchen antippen oder ziehen, es rastet auf den Strich ein; Stufe 12: Bildkarte (Würfelbild) an die Zahl legen; Stufen 8–10 mit Zoom („Größer“, „Kleiner“, Pinch, Mausrad), Toleranz halbe Schrittweite | 12, 1–6, 8–11 | alle |
-| 3 | `nachbarn` Nachbarn | Vorgänger/Nachfolger, Nachbarzehner, Nachbarhunderter (`_ < n < _`) | 2, 3, 5 | alle |
+| 3 | `nachbarn` Nachbarn | Vorgänger/Nachfolger, Nachbarzehner (ab Stufe 2), Nachbarhunderter (Stufe 5) (`_ < n < _`) in allen Profilen; F: Ausschnitt mit 20 Schritten, Zahl eingekreist, bei Nachbarzahlen fehlen nur die Nachbarn in der Beschriftung, bei Nachbarzehnern/-hundertern Fragezeichen an den Nachbarn | 2, 3, 5 | alle |
 | 4 | `ordnen` Ordnen | 5 Zahlkärtchen auf den Strahl; Stufe 12: 3–4 Bildkarten an die Zahlenreihe | 12, 2, 3, 5 | alle |
 | 5 | `schritte` Schritte zählen | 2er-, 5er-, 10er-, 50er-, 100er-Schritte vorwärts und rückwärts | 1, 2, 3, 5 | alle |
 | 6 | `springen` Springen = Rechnen | F/Standard zeichnen Sprünge (jeder richtige Weg zählt); Fuchs: Strahl ohne Zahlen, nur Bögen | 2, 3, 5 | alle |
