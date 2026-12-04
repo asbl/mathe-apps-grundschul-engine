@@ -53,12 +53,14 @@
       return out;
     },
 
-    load(m, search) {
+    /** fallback: Vorgabe aus der Vorlage einer LearningView-Aufgabe (gilt nur ohne Vorgabe in Datei oder Link). */
+    load(m, search, fallback) {
       let p = null;
       if (g.LA_PRESET) p = preset.parse(g.LA_PRESET, m);
       else {
         const v = new URLSearchParams(search || '').get('vorgabe');
         if (v) p = preset.parse(v, m);
+        else if (fallback) p = preset.parse(fallback, m);
       }
       preset.active = p;
       return p;

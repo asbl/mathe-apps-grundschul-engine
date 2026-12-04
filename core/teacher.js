@@ -156,8 +156,17 @@
       const p = P.get(teacher.child), pd = P.loadData(p.id);
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Kind:' }),
         teacher.select(kids.map(k => [k.id, k.name]), p.id, v => { teacher.child = v; teacher.show('auswertung'); }, 'Kind'),
-        h('span', { class: 't-mute', text: P.LP[p.lp] + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') })));
-
+        teacher.childSummary(p, pd)));
+      teacher.childReport(box, p, pd, false);
+      box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
+        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
+    },
+    childSummary(p, pd) {
+      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') });
+    },
+    /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
+    childReport(box, p, pd, readonly) {
+      const m = LA.data.manifest;
       box.append(h('h3', { text: 'Kompetenzen' }));
       for (const c of LA.log.competenceStats(pd, m)) {
         const cl = LA.log.CLASSES[c.cls];
@@ -179,22 +188,24 @@
         h('thead', {}, h('tr', {}, ['Fehlertyp', 'Code', 'Anzahl', 'Beispiele (Aufgabe → Antwort)'].map(x => h('th', { text: x })))),
         h('tbody', {}, errs.map(e => h('tr', {}, h('td', { text: e.title }), h('td', {}, h('code', { text: e.code })), h('td', { text: String(e.n) }), h('td', { text: e.examples.join(' · ') })))))));
 
-      if (LA.recorder) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
+      if (LA.recorder && !readonly) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
       // eigener Abschnitt der App (z. B. Stand der Leitner-Kartei)
       if (LA.app && LA.app.teacherView) { const sec = h('div', { class: 't-app' }); LA.app.teacherView(sec, pd, p); box.append(sec); }
-
-      box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
-        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
 
     /* ---------- Klassenübersicht ---------- */
     tab_klasse(box) {
-      const P = LA.profiles, m = LA.data.manifest, comps = m.competences || [];
-      const rows = teacher.children().map(p => ({ p, stats: LA.log.competenceStats(P.loadData(p.id), m) }));
+      const P = LA.profiles, m = LA.data.manifest;
+      teacher.classTable(box, teacher.children().map(p => ({ name: p.name, lp: p.lp, stats: LA.log.competenceStats(P.loadData(p.id), m) })));
+    },
+    /** rows: [{ name, lp, stats, pick? }] – mit pick wird der Name zum Knopf (LearningView: Auswertung des Kindes öffnen). */
+    classTable(box, rows) {
+      const comps = LA.data.manifest.competences || [];
       box.append(h('div', { class: 't-scroll' }, h('table', { class: 't-table t-class' },
         h('thead', {}, h('tr', {}, h('th', { text: 'Kind' }), h('th', { text: 'Profil' }), comps.map(c => h('th', { text: c.title })))),
-        h('tbody', {}, rows.map(r => h('tr', {}, h('td', { text: r.p.name }), h('td', { text: r.p.lp }),
-          r.stats.map(c => h('td', {}, h('span', { class: 'amp amp-' + c.cls, text: LA.log.CLASSES[c.cls].symbol }), ' ' + LA.log.CLASSES[c.cls].label + (c.recentN ? ' (' + c.recentPct + ' %)' : '')))))))));
+        h('tbody', {}, rows.map(r => h('tr', {}, h('td', {}, r.pick ? h('button', { type: 'button', class: 'btn btn-small t-pick', text: r.name, onclick: r.pick }) : r.name), h('td', { text: r.lp || '–' }),
+          r.stats ? r.stats.map(c => h('td', {}, h('span', { class: 'amp amp-' + c.cls, text: LA.log.CLASSES[c.cls].symbol }), ' ' + LA.log.CLASSES[c.cls].label + (c.recentN ? ' (' + c.recentPct + ' %)' : '')))
+            : h('td', { colspan: String(comps.length || 1), class: 't-mute', text: r.note || '' })))))));
       box.append(h('p', { class: 't-legend' }, Object.entries(LA.log.CLASSES).map(([k, c]) => h('span', {}, h('span', { class: 'amp amp-' + k, text: c.symbol }), ' ' + c.label))));
     },
 

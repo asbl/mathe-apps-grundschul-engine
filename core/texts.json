@@ -224,5 +224,11 @@
   "cb.clear": "Leeren", "cb.build": "Bauplatz: {k} von {n} Teilen gewählt",
   "cb.coll": "Sammlung mit {n} Möglichkeiten", "cb.count": "Gefunden: {n}",
   "cb.new": "Neu!", "cb.dup": "Hast du schon.", "cb.dup.order": "Hast du schon. Hier ist die Reihenfolge egal.",
-  "cb.table": "Tabelle", "cb.tree": "Baum"
+  "cb.table": "Tabelle", "cb.tree": "Baum",
+
+  "prof.me": "Ich",
+  "lv.loading": "Einen Moment …",
+  "lv.savefail": "Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.",
+  "lv.loadfail": "Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.",
+  "lv.preview": "Vorschau: Es wird nichts gespeichert."
 }

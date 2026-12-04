@@ -62,7 +62,15 @@ Dieses Handbuch stellt jede App mit ihrem didaktischen Kern, Hinweisen zum Einsa
 
 **Ein Kurs mit mehreren Übungen:** Jede App wird ein eigenes Lernpaket. Für einen Kurs werden mehrere Pakete nacheinander angelegt, etwa „Ergänzen bis 1000“ und danach „Probe“. Für ein Förderkind kann ein eigenes Paket mit kleineren Schritten und fester Stufe entstehen.
 
-**In LearningView:** Den Link oder die HTML-Datei als Material in den Förderplan aufnehmen. Ob LearningView auch SCORM-Pakete annimmt, ist noch nicht geprüft – bitte in der Schule klären. Über Link oder HTML-Datei bleibt der Lernstand auf dem jeweiligen Gerät.
+**In LearningView:** Die Apps arbeiten mit LearningView zusammen. Dann speichert LearningView den Lernstand jedes Kindes, und die Lehrkraft sieht die Ergebnisse der ganzen Klasse.
+- **Aufgabe anlegen:** Die HTML-Datei der App (Übersichtsseite, Knopf „HTML“) als Anhang einer Aufgabe hochladen. Als Abgabeform „keine“ wählen. Pro Aufgabe nur eine App anhängen.
+- **Einstellen:** Im Aufgaben-Editor erscheint neben „Inhalt anzeigen“ der Knopf „Einstellungen“. Dort werden Übungen, Stufe (auf Wunsch festgehalten), Lernweg, Aufgaben je Runde, der Nichtleser-Modus und die Einstellungen der App gewählt. Gespeichert wird automatisch; LearningView übernimmt die Einstellung beim Speichern der Aufgabe. Ohne Auswahl stehen alle Übungen offen. Bei Aufgaben mit Niveaustufen gilt die Einstellung je Niveau, so können Kinder mit kleinen Schritten und Forscherkinder dieselbe Aufgabe in verschiedenen Fassungen bekommen.
+- **Üben:** Das Kind öffnet die Aufgabe und übt sofort, ohne Profilwahl. Ist kein Lernweg festgelegt, wählt es beim ersten Start selbst. Stufen, Sterne und Protokoll speichert LearningView, deshalb gilt der Stand auf jedem Gerät. Nach jeder Runde meldet die App den Anteil der Aufgaben, die ohne Hilfe richtig waren; LearningView zeigt ihn als Prozentwert auf der Aufgabenkachel.
+- **Klassenübersicht:** Öffnet die Lehrkraft die Aufgabe im Kurs ohne ausgewähltes Kind, zeigt die App alle Kinder mit ihrer Einstufung je Kompetenz. Ein Tipp auf einen Namen öffnet die Auswertung dieses Kindes mit Fehlertypen. Beim ersten Mal fragt LearningView, ob die Lernstände an die App übergeben werden dürfen.
+- **Lösung eines Kindes:** In der Einzelansicht zeigt die App die Auswertung des gewählten Kindes, nur zum Lesen.
+- **Grenzen:** In LearningView gibt es keinen Bereich für Lehrkräfte in der App, keinen QR-Code, keine Links zu anderen Apps und keinen CSV-Export. Dateien aus dem Kursbaukasten laufen ebenfalls, ihre Vorgaben sind dann aber fest. Die Anbindung ist neu: Bitte zuerst mit einer Testaufgabe ausprobieren.
+
+Ein Link oder eine HTML-Datei, die nur als Material in den Förderplan aufgenommen wird, speichert den Lernstand weiterhin auf dem jeweiligen Gerät.
 
 ## So ist jede App aufgebaut
 Nach dem Start wählt das Kind sein Tier (sein Profil) oder tippt auf „Gast“. Ein Gast wählt danach, wie er üben möchte: Kleine Schritte, Standard oder Forscher. Auf der Startseite der App wählt das Kind eine Übung und eine Stufe und tippt auf „Los“. Eine Runde besteht aus mehreren Aufgaben, oben zeigen Punkte den Fortschritt. Am Ende gibt es eine kurze Rückmeldung und bis zu drei Sterne für den eigenen Fortschritt. Aufgaben, die nur mit Hilfe gelöst wurden, kommen am Ende der Runde noch einmal in veränderter Form.
@@ -185,7 +193,7 @@ Grundlage sind die letzten 20 Aufgaben je Kompetenz. Bei weniger als 10 Aufgaben
 ![Die häufigsten Fehlertypen eines Kindes mit Beispielen, hier Zahlendreher am Rechenrahmen (Beispieldaten).](grundlagen_lk_fehler.jpg)
 
 ## Datenschutz
-Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand. Sprachaufnahmen sind ausgeschaltet, bis die Lehrkraft sie erlaubt. Sie bleiben auf dem Gerät, werden nie exportiert und nicht an eine Lernplattform übertragen.
+Die Apps übertragen nichts ins Internet. Alle Daten bleiben im Browser des Geräts: Vorname oder Spitzname, Tiersymbol, Einstellungen und Arbeitsergebnisse. Nachnamen sollen nicht eingetragen werden. Im privaten Modus des Browsers oder beim Start per Doppelklick in Safari kann der Browser nichts dauerhaft speichern; die App weist im Bereich für Lehrkräfte darauf hin. Im SCORM-Paket speichert die Lernplattform den Arbeitsstand. In einer LearningView-Aufgabe speichert LearningView den Arbeitsstand. Die App erhält beim Üben keinen Namen; Namen sieht nur die Lehrkraft in der Klassenübersicht, nachdem sie die Übergabe in LearningView erlaubt hat. Sprachaufnahmen sind ausgeschaltet, bis die Lehrkraft sie erlaubt. Sie bleiben auf dem Gerät, werden nie exportiert und nicht an eine Lernplattform übertragen.
 
 ## Zeichen in diesem Handbuch
 Bei jeder Spielvariante stehen kurze Angaben:

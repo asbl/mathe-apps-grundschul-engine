@@ -17,8 +17,9 @@
       const m = shell.manifest = LA.data.manifest;
       shell.app = LA.app || { modes: {} };
       shell.params = LA.embed.params;
-      const preset = LA.preset.load(m, g.location ? g.location.search : '');      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
-      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id);       // eigener Speicherbereich, die normale App bleibt unberührt
+      const lv = LA.lv.detect();                                                  // LearningView: Stand und Vorgabe kommen aus der Plattform
+      const preset = LA.preset.load(m, g.location ? g.location.search : '', lv ? LA.lv.templatePreset() : null);      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
+      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id, lv ? false : undefined);       // eigener Speicherbereich, die normale App bleibt unberührt
       LA.profiles.load();
       if (preset) { LA.preset.applySettings(LA.profiles.settings, preset, m); LA.preset.applyParams(shell.params, preset); }
       const s = LA.profiles.settings;
@@ -37,6 +38,7 @@
       document.documentElement.classList.toggle('layout-side', m.layout === 'side');      // Material links in voller Höhe, Aufgabe und Eingabe rechts
       document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = document.querySelector('.overlay:last-of-type [data-esc]'); if (o) o.click(); } });
 
+      if (lv) return LA.lvui.start();
       if (shell.params.werkzeug) return shell.showTool();
       const student = LA.scorm.student();
       if (student) {
@@ -48,7 +50,7 @@
       shell.showProfiles();
     },
 
-    get fixedProfile() { return shell.params.embed || LA.scorm.active; },
+    get fixedProfile() { return shell.params.embed || LA.scorm.active || LA.lv.active; },
     get lp() { return shell.session ? shell.session.lp : (shell.params.profil || 'S'); },
     /** Q2: Kind kann noch nicht lesen → alles wird vorgelesen, Knöpfe zeigen Symbole. */
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
@@ -61,7 +63,7 @@
       return { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null,
         noread: shell.params.nichtleser || LA.profiles.noread(p), klasse: shell.params.klasse || p.klasse || null };
     },
-    save() { const s = shell.session; if (s) LA.profiles.saveData(s.profile.id, s.pdata); },
+    save() { const s = shell.session; if (s) { LA.profiles.saveData(s.profile.id, s.pdata); LA.lv.queue(s); } },
 
     selectProfile(p) {
       shell.session = shell.makeSession(p);
@@ -129,9 +131,10 @@
       }, 'top-btn sound');
       snd.setAttribute('aria-pressed', String(LA.feedback.soundOn));
       right.append(snd);
-      if (!slim && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
-      if (!slim) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
-      if (!slim) {
+      const inLv = LA.lv.active;      // LearningView: keine Links zu anderen Apps, keine Downloads, Einstellungen über die Aufgabe
+      if (!slim && !inLv && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
+      if (!slim && !inLv) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
+      if (!slim && !inLv) {
         if (document.fullscreenEnabled) right.append(LA.iconBtn('fullscreen', t('top.full'), () => {
           if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
         }, 'top-btn full'));
@@ -228,17 +231,17 @@
 
     /** Gast: Das Kind wählt, wie es üben möchte (kleine Schritte, Standard, Forscher). Markiert ist die Voreinstellung
         der Lehrkraft („Lernprofil Gast“). Die Wahl gilt für diese Sitzung; mit ?profil=… in der Adresse entfällt sie. */
-    showGuestLevels() {
+    showGuestLevels(onPick) {                      // onPick (LearningView): eigene Übernahme der Wahl, ohne Zurück zur Profilwahl
       shell.session = null;
       shell.currentText = () => t('prof.lp.title');
       const guest = LA.profiles.guest(), list = h('div', { class: 'profile-grid' });
       for (const lp of ['F', 'S', 'Fuchs']) {
         const b = h('button', { type: 'button', class: 'lp-tile' + (guest.lp === lp ? ' is-last' : ''), 'data-lp': lp,
-          onclick: () => shell.selectProfile(Object.assign(LA.profiles.guest(), { lp })) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
+          onclick: () => (onPick ? onPick(lp) : shell.selectProfile(Object.assign(LA.profiles.guest(), { lp }))) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
         list.append(b);
       }
       const node = h('section', { class: 'screen profiles' }, h('div', { class: 'hello' }, h('h2', { class: 'big-q', text: t('prof.lp.title') })), list);
-      shell.setScreen('guestlp', node, { back: () => shell.showProfiles() });
+      shell.setScreen('guestlp', node, onPick ? {} : { back: () => shell.showProfiles() });
     },
 
     /* ---------- Startbildschirm ---------- */
@@ -261,7 +264,9 @@
         input.addEventListener('keydown', e => { if (e.key === 'Enter') { check(); dlg.close(); } });
         input.focus();
       };
-      const node = h('section', { class: 'screen home setup' }, coach.el, h('div', { class: 'setup-box' }, h('button', { type: 'button', class: 'btn btn-primary setup-open adult', text: t('setup.open'), onclick: gate })));
+      const node = h('section', { class: 'screen home setup' }, coach.el, h('div', { class: 'setup-box' }, LA.lv.active
+        ? h('p', { class: 'adult-note lv-setup', text: 'Für Lehrkräfte: In LearningView bei dieser Aufgabe „Einstellungen“ öffnen und „' + info.label + '“ wählen.' })
+        : h('button', { type: 'button', class: 'btn btn-primary setup-open adult', text: t('setup.open'), onclick: gate })));
       shell.setScreen('setup', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
       shell.currentText = () => t('setup.wait');
       coach.say(t('setup.wait'), {});
@@ -273,8 +278,9 @@
       const s = shell.session, modes = shell.modes();
       shell.round = null;
       let sel = modes.find(m => m.id === s.pdata.lastMode) || modes[0];
-      const hello = s.profile.guest ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
-      const helloSpoken = s.noread ? LA.ts(s.profile.guest ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
+      const anon = s.profile.guest || s.profile.anon;
+      const hello = anon ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
+      const helloSpoken = s.noread ? LA.ts(anon ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
       let armed = null;                                         // Q2: erstes Tippen liest vor, zweites Tippen startet
       shell.currentText = () => hello;
       const coach = shell.coach = new LA.feedback.Coach(shell.lp);
@@ -558,6 +564,7 @@
       shell.lastSummary = sum;
       LA.embed.post(sum);
       LA.scorm.roundDone(sum, s.pdata, r.lp, shell.manifest);
+      LA.lv.score(sum.pct);
 
       const stars = h('div', { class: 'stars', role: 'img', 'aria-label': t('result.stars', { n: sum.stars }) });
       stars.innerHTML = [0, 1, 2].map(i => '<span class="star ' + (i < sum.stars ? 'is-on' : '') + '">' + LA.icon(i < sum.stars ? 'star' : 'star-empty') + '</span>').join('');

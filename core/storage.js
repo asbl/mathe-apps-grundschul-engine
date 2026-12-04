@@ -24,6 +24,7 @@
       storage.backend = null;
       storage.persistent = false;
       try {
+        if (backend === false) throw new Error('nur Arbeitsspeicher');      // LearningView: der Stand liegt in der Plattform
         const b = backend || g.localStorage;
         const probe = PREFIX + appId + ':__probe';
         b.setItem(probe, '1');

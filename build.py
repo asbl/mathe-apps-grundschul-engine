@@ -25,7 +25,7 @@ WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fa
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
-                "numpad", "inputs", "embed", "preset", "scorm", "hefte", "recorder", "teacher", "qr", "link", "shell"]
+                "numpad", "inputs", "embed", "preset", "scorm", "learningview", "hefte", "recorder", "teacher", "lvui", "qr", "link", "shell"]
 
 SIZE_TARGET, SIZE_LIMIT = 400 * 1024, 800 * 1024
 
