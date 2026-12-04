@@ -102,13 +102,13 @@ async function run(browser, name) {
     ok((await page.locator('.link-cap').textContent()).endsWith('mit eigenen Einstellungen'), 'Beschriftung unter dem QR-Code nennt eigene Einstellungen');
     await pick('Übung', 'schritt'); await pick('Stufe', '3');
     const q = (await url()).replace(WEB, 'file://' + path.join(ROOT, 'dist') + '/');
-    const p4 = await newPage(ctx);
+    const c4 = await newContext(browser), p4 = await newPage(c4);   // eigener Kontext: p4.close() im selben Kontext lässt WebKit hängen
     await p4.goto(q);
     if (await p4.locator('.profile-tile').count()) await p4.locator('.profile-tile').click();
     await p4.waitForSelector('.screen.round');
     if (await p4.locator('.stage.is-example').count()) await p4.locator('.bubble-actions .btn').click();
     eq(await p4.evaluate(() => [LA.profiles.settings.app.rechenart, LA.shell.round.modeId, LA.shell.task.data.t.op]), ['minus', 'schritt', '−'], 'der Link startet mit „nur Minus“');
-    await p4.close();
+    await c4.close();
     await page.locator('.link-dlg .btn', { hasText: 'Schließen' }).click();
     const A5 = 'file://' + path.join(ROOT, 'dist', 'a5_zahlenstrahl.html');
     await page.goto(A5 + '?profil=S');
