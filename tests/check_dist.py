@@ -14,7 +14,7 @@ from pathlib import Path
 
 DIST = Path(__file__).resolve().parent.parent / "dist"
 TARGET, LIMIT = 400 * 1024, 800 * 1024
-ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/mathe_lernapps/|symbole\.urff\.app|creativecommons\.org/licenses/by/4\.0/)")
+ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|asbl\.github\.io/mathe_lernapps/|symbole\.urff\.app|creativecommons\.org/licenses/by/4\.0/)")
 FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\bEventSource\b", r"sendBeacon", r"\bimport\s*\(", r"<link\b", r"<script[^>]+\bsrc=", r"@import", r"url\(\s*(?!['\"]?data:)"]
 REPORT_SECTION = re.compile(r"/\* ===== core/report\.js ===== \*/\n.*?(?=/\* ===== |\Z)", re.S)
 fails = 0

@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 CORE, APPS, ASSETS, DIST = ROOT / "core", ROOT / "apps", ROOT / "assets", ROOT / "dist"
 VERSION = "1.0"
-WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
+WEB = "https://asbl.github.io/mathe_lernapps/"          # eigene Pages-Adresse des Forks: Ziel der Direktlinks und QR-Codes (core/link.js)
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
