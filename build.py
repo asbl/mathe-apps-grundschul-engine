@@ -366,7 +366,10 @@ def build_baukasten() -> Path:
                 mo["unlock"] = src["unlock"]
         apps.append({"id": m["id"], "code": m["id"].upper(), "file": m["file"], "title": m["title"], "subtitle": m.get("subtitle", ""),
                      "klassen": m["klassen"], "hefte": heft_labels(m, all_hefte), "modes": modes, "settings": m.get("settings", {}),
-                     "settingsInfo": m.get("settingsInfo", {}), "requiredSettings": m.get("requiredSettings", [])})
+                     "settingsInfo": m.get("settingsInfo", {}), "requiredSettings": m.get("requiredSettings", []),
+                     # Einheit/Blatt je Kompetenz (optional): der Baukasten zeigt sie als Materialzeile und nimmt sie in die Suche auf.
+                     "competences": [{"id": c.get("id"), "title": c.get("title", ""), "material": c["material"]}
+                                     for c in m.get("competences", []) if isinstance(c, dict) and isinstance(c.get("material"), dict)]})
     bdir = CORE / "baukasten"
     parts = {
         "__VERSION__": VERSION,

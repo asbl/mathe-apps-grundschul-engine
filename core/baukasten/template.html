@@ -31,11 +31,20 @@ __CSS__
     <label class="search"><span class="sr-only">App suchen</span>
       <input type="search" id="q" placeholder="Suchen, z. B. Uhr, B6 oder K3-12" autocomplete="off">
     </label>
+    <div class="klassenfilter" role="group" aria-label="Nach Klasse filtern">
+      <span class="sr-only">Klasse:</span>
+      <button type="button" data-klasse="1" aria-pressed="false">Klasse 1</button>
+      <button type="button" data-klasse="2" aria-pressed="false">Klasse 2</button>
+      <button type="button" data-klasse="3" aria-pressed="false">Klasse 3</button>
+      <button type="button" data-klasse="4" aria-pressed="false">Klasse 4</button>
+      <button type="button" data-klasse="5" aria-pressed="false">Klasse 5</button>
+    </div>
     <ul class="apps" id="apps" aria-label="Apps"></ul>
   </section>
 
   <form class="step" id="form" hidden aria-labelledby="h-set" onsubmit="return false">
     <h2 id="h-set"><span class="nr">2</span> <span id="app-title"></span> <button type="button" class="link-btn" id="change">andere App</button></h2>
+    <p class="app-material" id="app-material" hidden></p>
 
     <fieldset class="grp"><legend>Übungen</legend><div class="opts" id="modes"></div></fieldset>
 

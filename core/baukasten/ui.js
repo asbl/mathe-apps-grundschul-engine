@@ -15,12 +15,15 @@
   const offline = location.protocol === 'file:';
   const cache = {};
   let app = null, titleTouched = false;
+  const klassenFilter = new Set();
 
   /* ---------- 1. App wählen ---------- */
   const norm = s => String(s).toLowerCase().replace(/\s+/g, ' ').trim();
   function listApps() {
     const q = norm($('q').value), ul = $('apps');
-    const hits = D.apps.filter(a => !q || norm([a.code, a.title, a.subtitle, (a.hefte || []).join(' '), a.modes.map(m => m.title).join(' ')].join(' ')).includes(q));
+    const hits = D.apps.filter(a => (!klassenFilter.size || a.klassen.some(k => klassenFilter.has(k)))
+      && (!q || norm([a.code, a.title, a.subtitle, (a.hefte || []).join(' '), a.modes.map(m => m.title).join(' '),
+        (a.competences || []).map(c => c.material ? [c.material.einheit, c.material.blatt].join(' ') : '').join(' ')].join(' ')).includes(q)));
     ul.replaceChildren(...hits.map(a => h('li', {}, h('button', { type: 'button', 'data-app': a.id, onclick: () => pick(a) },
       h('b', { text: a.code + ' ' + a.title }), h('small', { text: 'Klasse ' + a.klassen.join(', ') + ' · ' + a.modes.length + ' Übungen' })))));
     if (!hits.length) ul.append(h('li', { class: 'none', text: 'Keine App gefunden.' }));
@@ -29,6 +32,9 @@
   function pick(a) {
     app = a; titleTouched = false;
     $('app-title').textContent = a.code + ' ' + a.title;
+    const mat = (a.competences || []).map(c => c.material).find(Boolean), matEl = $('app-material');
+    matEl.hidden = !mat;
+    matEl.textContent = mat ? 'Material: ' + [mat.einheit, mat.blatt].filter(Boolean).join(' · ') : '';
     $('modes').replaceChildren(...a.modes.map(m => h('label', { class: 'chk' }, h('input', { type: 'checkbox', name: 'modus', value: m.id, onchange: update }),
       ' ' + m.title, m.profiles.length === 1 && m.profiles[0] === 'Fuchs' ? h('small', { text: ' (Forscher)' }) : null)));
     const box = $('appset'), info = a.settingsInfo || {};
@@ -142,6 +148,12 @@
 
   /* ---------- Start ---------- */
   $('q').addEventListener('input', listApps);
+  for (const b of document.querySelectorAll('[data-klasse]')) b.addEventListener('click', () => {
+    const k = Number(b.dataset.klasse);
+    klassenFilter.has(k) ? klassenFilter.delete(k) : klassenFilter.add(k);
+    b.setAttribute('aria-pressed', String(klassenFilter.has(k)));
+    listApps();
+  });
   $('change').addEventListener('click', () => { $('form').hidden = true; $('apps').closest('.step').hidden = false; $('q').focus(); });
   $('titel').addEventListener('input', () => { titleTouched = $('titel').value.trim() !== ''; });
   for (const id of ['stufe', 'stufeFest', 'profil', 'runde', 'nichtleser', 'abschluss']) $(id).addEventListener('change', update);
