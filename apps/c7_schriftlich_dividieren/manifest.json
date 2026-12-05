@@ -3,7 +3,7 @@
   "file": "c7_schriftlich_dividieren.html",
   "title": "Schriftliche Division",
   "subtitle": "Verteilen und umtauschen: das Normalverfahren mit Rest, Nullen im Ergebnis und Probe",
-  "klassen": [4],
+  "klassen": [4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],

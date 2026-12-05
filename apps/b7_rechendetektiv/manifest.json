@@ -3,7 +3,7 @@
   "file": "b7_rechendetektiv.html",
   "title": "Rechendetektiv und Überschlag",
   "subtitle": "Fehler finden, erklären, verbessern – und mit dem Überschlag prüfen",
-  "klassen": [2, 3, 4],
+  "klassen": [2, 3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "scheme", "calculator"],

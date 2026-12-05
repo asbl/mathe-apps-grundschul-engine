@@ -10,6 +10,7 @@ set -e
 python3 build.py "$app" --scorm
 node tests/core.test.js | tail -1
 node tests/report.test.js | tail -1
+node tests/foerderkurs.test.js | tail -1
 node "apps/$app/tasks.test.js" | tail -1
 python3 tests/check_dist.py
 node "tests/e2e_$app.js" "${flags[@]}"

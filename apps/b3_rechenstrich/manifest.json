@@ -3,7 +3,7 @@
   "file": "b3_rechenstrich.html",
   "title": "Rechenstrich",
   "subtitle": "Plus und Minus bis 100 und 1000 in Schritten",
-  "klassen": [2, 3, 4],
+  "klassen": [2, 3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover", "numberline", "openline", "placevalue"],

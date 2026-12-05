@@ -3,7 +3,7 @@
   "file": "c6_schriftlich_multiplizieren.html",
   "title": "Schriftliche Multiplikation",
   "subtitle": "Vom Malkreuz zum Normalverfahren: einstellig, mit Zehnerzahlen und mehrstellig",
-  "klassen": [4],
+  "klassen": [4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],

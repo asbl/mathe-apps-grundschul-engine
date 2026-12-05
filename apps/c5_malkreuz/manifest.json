@@ -3,7 +3,7 @@
   "file": "c5_malkreuz.html",
   "title": "Malkreuz",
   "subtitle": "Halbschriftlich multiplizieren und dividieren: zerlegen, Teilaufgaben rechnen, zusammensetzen",
-  "klassen": [3, 4],
+  "klassen": [3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],

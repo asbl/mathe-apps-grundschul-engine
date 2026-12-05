@@ -3,7 +3,7 @@
   "file": "c4_teilen.html",
   "title": "Aufteilen und Verteilen",
   "subtitle": "Division verstehen: verteilen, aufteilen, geteilt denn mal, Rest",
-  "klassen": [2, 3, 4],
+  "klassen": [2, 3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "layout": "side",
   "components": ["cover"],

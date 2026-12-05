@@ -3,7 +3,7 @@
   "file": "a5_zahlenstrahl.html",
   "title": "Zahlenstrahl",
   "subtitle": "Zahlenreihe bis 20, Zahlenstrahl bis 100, 1000 und 1 000 000",
-  "klassen": [1, 2, 3, 4],
+  "klassen": [1, 2, 3, 4, 5],
   "leitidee": "Zahlen und Operationen",
   "components": ["cover", "numberline", "zahlbilder"],
   "related": ["a7", "a3", "b3"],
