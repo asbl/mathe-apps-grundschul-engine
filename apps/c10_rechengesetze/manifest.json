@@ -1,0 +1,36 @@
+{
+  "id": "c10",
+  "file": "c10_rechengesetze.html",
+  "title": "Rechengesetze und Nachbaraufgaben",
+  "subtitle": "Partnerzahlen, geschickt rechnen, Gesetze erkennen, Nachbaraufgaben und zusammenfassen",
+  "klassen": [4, 5],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": [],
+  "related": ["c8", "c5"],
+  "modes": [
+    {"id": "nachbar", "title": "Nachbaraufgaben", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "partner", "title": "Partnerzahlen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "geschickt", "title": "Geschickt rechnen", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "gesetz", "title": "Welches Gesetz?", "phase": 2, "ab": "II", "levels": [1], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zusammenfassen", "title": "Zusammenfassen", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Partner zu 10 und 100, Felder bis 12", "zr": 1000},
+    {"id": 2, "title": "Partner zu 1000, Felder bis 20", "zr": 10000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "NUR_EINS": "bei der Nachbaraufgabe nur 1 addiert oder abgezogen (12 · 15 = 180, 13 · 15 = 181)",
+    "FALSCHER_STREIFEN": "bei der Nachbaraufgabe die Länge der anderen Seite genommen",
+    "PLUS_STATT_MAL": "Partnerzahl ergänzt statt multipliziert (25 + 75 = 100)",
+    "FAKTOR_VERGESSEN": "einen Faktor nicht mitmultipliziert (25 · 13 · 4 = 100)",
+    "SUMME_GENOMMEN": "beim Zusammenfassen nur die Summe der Faktoren genommen",
+    "PAAR_GEFUNDEN": "Beobachtung: Partnerzahlen vor dem Rechnen angetippt"
+  },
+  "competences": [
+    {"id": "nachbar", "title": "Aus einer Nachbaraufgabe ein Produkt ableiten", "modes": ["nachbar"], "hefte": {"standard": [], "F": []}},
+    {"id": "partner", "title": "Partnerzahlen nutzen und geschickt rechnen", "modes": ["partner", "geschickt"], "hefte": {"standard": [], "F": []}},
+    {"id": "gesetze", "title": "Rechengesetze erkennen und zum Zusammenfassen nutzen", "modes": ["gesetz", "zusammenfassen"], "hefte": {"standard": [], "F": []}}
+  ]
+}
