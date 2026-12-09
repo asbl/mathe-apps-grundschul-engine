@@ -55,6 +55,13 @@ python3 build.py --all --scorm       # alle Apps
 ./test.sh z0_demo --shots --webkit   # bauen + alle Tests + Bildschirmfotos (tests/screenshots/)
 ```
 
+**Apps aus einem anderen Ordner** (z. B. einer App-Sammlung in einem eigenen Repository): `--apps <ordner>` (mehrfach möglich, sonst Umgebungsvariable `LA_APPS`, mehrere Ordner getrennt mit `:`), `--dist <ordner>` und `--web <adresse>` (Ziel der Direktlinks und QR-Codes). Ohne diese Angaben gilt wie bisher `apps/`, `dist/` und die veröffentlichte Adresse. Tests und Werkzeuge, die alle Apps durchgehen (`core.test.js`, `e2e_regal.js`, `e2e_index.js`, `vorschau.js`, `handbuch_bilder.js`, `tools/hefte_bauen.py`), lesen ebenfalls `LA_APPS` (`tests/appdirs.js`). Gleiche Ordnernamen, Kennungen oder Dateinamen in zwei Ordnern brechen den Build ab.
+
+```bash
+python3 build.py --apps ../mathe-apps/grundschule/apps --dist ../mathe-apps/dist --all --scorm
+python3 tests/check_dist.py --dist ../mathe-apps/dist
+```
+
 Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht:
 `PW_PATH` = Pfad zum playwright-Modul, `CHROME_PATH` = Chromium, `WEBKIT_PATH` = WebKit-Startskript (`pw_run.sh`).
 `test.sh` liest diese Pfade aus `tests/env.local.sh`, falls die Datei vorhanden ist.
@@ -64,6 +71,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Kernlogik | `node tests/core.test.js` | Zahlwörter, Zufall, Speicher/Migration/Fallback, Profile, Export/Import, Rundenablauf, Stufenlogik, Phasenlogik, Leitner, Protokoll/Einstufung, SCORM-Stand |
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Profil, Prüffunktion mit Fehlercodes |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe im Quelltext |
+| Apps-Ordner | `python3 tests/apps_test.py` | `--apps`, `--dist`, `--web`, `LA_APPS`, doppelte Kennungen |
 | Browser | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, Layout in 4 Formaten (Helfer in `tests/e2e_lib.js`) |
 
 ## Aufbau

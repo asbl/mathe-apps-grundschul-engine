@@ -10,12 +10,12 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'dist', 'handbuch', 'bilder');
 
 (async () => {
-  const names = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(path.join(ROOT, 'apps')).filter(a => fs.existsSync(path.join(ROOT, 'apps', a, 'manifest.json'))).sort();
+  const names = process.argv.slice(2).length ? process.argv.slice(2) : require('./appdirs.js').appDirs().map(d => path.basename(d));
   fs.mkdirSync(OUT, { recursive: true });
   const browser = await pw.chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
   let fails = 0, count = 0;
   for (const name of names) {
-    const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'apps', name, 'manifest.json'), 'utf8'));
+    const m = JSON.parse(fs.readFileSync(path.join(require('./appdirs.js').appDir(name), 'manifest.json'), 'utf8'));
     if (m.index === false) continue;
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 768 }, deviceScaleFactor: 0.75, locale: 'de-DE' });
     await ctx.route('**/*', r => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));

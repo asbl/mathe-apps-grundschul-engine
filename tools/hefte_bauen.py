@@ -10,6 +10,7 @@ Eine spätere Umnummerierung der Hefte ist eine Änderung der Spalte „heft“ 
 die Themen-IDs bleiben dabei gleich."""
 import csv
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -112,7 +113,8 @@ def convert_manifests(hefte):
             obj[k] = new
         return '"hefte": ' + json.dumps(obj, ensure_ascii=False)
 
-    for f in sorted(ROOT.glob('apps/*/manifest.json')):
+    dirs = [Path(p) for p in os.environ.get('LA_APPS', '').split(os.pathsep) if p] or [ROOT / 'apps']      # wie build.py
+    for f in sorted(m for d in dirs for m in d.glob('*/manifest.json')):
         text = f.read_text(encoding='utf-8')
         new = re.sub(r'"hefte": (\{[^{}]*\})', repl, text)
         json.loads(new)

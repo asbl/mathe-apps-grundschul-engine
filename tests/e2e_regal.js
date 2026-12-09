@@ -25,7 +25,7 @@ const serve = () => new Promise(res => {
   srv.listen(0, '127.0.0.1', () => res(srv));
 });
 
-const manifests = fs.readdirSync(path.join(ROOT, 'apps')).map(a => path.join(ROOT, 'apps', a, 'manifest.json')).filter(f => fs.existsSync(f))
+const manifests = require('./appdirs.js').appDirs().map(d => path.join(d, 'manifest.json'))
   .map(f => JSON.parse(fs.readFileSync(f, 'utf8'))).filter(m => m.index !== false);
 const hefte = JSON.parse(fs.readFileSync(path.join(ROOT, 'core', 'hefte.json'), 'utf8'));
 const KID = { a: 'zahl', b: 'rechnen', c: 'mal', d: 'knobeln', e: 'groessen', f: 'geo', g: 'knobeln' };

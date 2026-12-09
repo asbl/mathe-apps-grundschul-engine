@@ -15,7 +15,7 @@ let fails = 0, checks = 0;
 const ok = (c, msg) => { checks++; if (!c) { fails++; console.log('  ✘ ' + msg); } };
 const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ' (erhalten: ' + JSON.stringify(a) + ', erwartet: ' + JSON.stringify(b) + ')');
 
-const manifests = fs.readdirSync(path.join(ROOT, 'apps')).map(a => path.join(ROOT, 'apps', a, 'manifest.json')).filter(f => fs.existsSync(f)).map(f => JSON.parse(fs.readFileSync(f, 'utf8'))).filter(m => m.index !== false);
+const manifests = require('./appdirs.js').appDirs().map(d => path.join(d, 'manifest.json')).map(f => JSON.parse(fs.readFileSync(f, 'utf8'))).filter(m => m.index !== false);
 const shown = page => page.$$eval('.app:not([hidden])', els => els.map(e => e.id).sort());
 const want = pred => manifests.filter(pred).map(m => m.id).sort();
 

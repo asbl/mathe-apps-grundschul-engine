@@ -7,9 +7,12 @@ import sys
 import zipfile
 from pathlib import Path
 
-DIST = Path(__file__).resolve().parent.parent / "dist"
+# python3 tests/check_dist.py [--dist <ordner>] [--web <adresse>]   (wie build.py: anderer Ausgabeordner, eigene Adresse)
+_args = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+DIST = Path(_args["--dist"]).resolve() if "--dist" in _args else Path(__file__).resolve().parent.parent / "dist"
+_WEB = re.escape(re.sub(r"^https?://", "", _args["--web"]).rstrip("/") + "/") + "|" if "--web" in _args else ""
 TARGET, LIMIT = 400 * 1024, 800 * 1024
-ALLOWED = re.compile(r"https?://(www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/mathe_lernapps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
+ALLOWED = re.compile(r"https?://(" + _WEB + r"www\.w3\.org/|www\.imsproject\.org/xsd/|www\.adlnet\.org/xsd/|www\.imsglobal\.org/xsd/|bingenberger\.github\.io/mathe_lernapps/|symbole\.urff\.app|learningview\.org(?![/\w.])|creativecommons\.org/licenses/by/4\.0/)")
 FORBIDDEN = [r"https?://", r"\bfetch\s*\(", r"XMLHttpRequest", r"\bWebSocket\b", r"\bEventSource\b", r"sendBeacon", r"\bimport\s*\(", r"<link\b", r"<script[^>]+\bsrc=", r"@import", r"url\(\s*(?!['\"]?data:)"]
 fails = 0
 

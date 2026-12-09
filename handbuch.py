@@ -34,7 +34,11 @@ BILDER = OUT / "bilder"
 PDF_NAME, DOCX_NAME = "mathe_lernapps_lehrerhandbuch.pdf", "mathe_lernapps_lehrerhandbuch.docx"
 SEITEN = OUT / "seiten.json"            # Seitenzahlen im PDF (für Verweise auf der Übersichtsseite)
 LP = {"F": "Kleine Schritte", "S": "Standard", "Fuchs": "Forscher"}
-WEB = "bingenberger.github.io/mathe_lernapps"
+WEB = None                              # Adresse im Handbuch: build.WEB ohne https:// (siehe web())
+
+
+def web() -> str:
+    return re.sub(r"^https?://|/$", "", B.WEB)
 
 
 # ---------------------------------------------------------------- Texte lesen
@@ -138,7 +142,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
     secs = dict(sections(src))
     for need in ("Kern", "Unterricht"):
         if need not in secs:
-            raise SystemExit(f"{src.relative_to(B.ROOT)}: Abschnitt „## {need}“ fehlt")
+            raise SystemExit(f"{B.rel(src)}: Abschnitt „## {need}“ fehlt")
     stem = Path(m["file"]).stem
     modes, missing = [], []
     for mo in m["modes"]:
@@ -151,7 +155,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
                       "img": f"handbuch/bilder/{img.name}" if img.exists() else None, "_path": img})
     extra = [k[7:] for k in secs if k.startswith("Übung: ") and k[7:] not in {mo["id"] for mo in m["modes"]}]
     if missing or extra:
-        raise SystemExit(f"{src.relative_to(B.ROOT)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
+        raise SystemExit(f"{B.rel(src)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
     info = m.get("settingsInfo") or {}
     return {
         "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": klassen(m["klassen"]),
@@ -169,7 +173,7 @@ def all_apps() -> list[dict]:
     order = {title: i for i, (_, title) in enumerate(B.AREAS)}
     aid = {title: a for a, title in B.AREAS}
     apps = []
-    for adir in sorted(p for p in B.APPS.iterdir() if (p / "manifest.json").exists()):
+    for adir in B.all_app_dirs():
         m = json.loads(B.read(adir / "manifest.json"))
         if m.get("index") is False:
             continue
@@ -340,7 +344,7 @@ def print_html(apps: list[dict], chapters: list[dict], pages: dict) -> str:
 <h1>Lehrerhandbuch</h1><p class="sub">Mathe-Lernapps für die Klassen 1 bis 3</p>
 <p class="lead">{len(apps)} Apps und {n_modes} Spielvarianten, jede mit Bildschirmfoto und didaktischer Funktion. Dazu Grundlagen zu Lernprofilen, Rückmeldung, Diagnose und dem Bereich für Lehrkräfte.</p>
 <div class="dots">{"".join(f'<span style="background:var(--{aid})"></span>' for aid, _ in B.AREAS)}</div>
-<p class="foot">Stand {today} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p></section>'''
+<p class="foot">Stand {today} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {web()}</p></section>'''
     css = CSS.replace("__FONT400__", B.b64(B.ASSETS / "fonts" / "andika-400.woff2")).replace("__FONT700__", B.b64(B.ASSETS / "fonts" / "andika-700.woff2"))
     return f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Lehrerhandbuch Mathe-Lernapps</title><style>{css}</style></head><body>{cover}{"".join(toc)}{"".join(basics)}{"".join(body)}</body></html>'
 
@@ -396,7 +400,7 @@ def docx_html(apps: list[dict], chapters: list[dict]) -> str:
            ' p{margin:0 0 4pt 0} .cap{font-size:9pt;color:#5c656b;margin-bottom:8pt} td{vertical-align:top;font-size:10pt} .meta{font-size:8.5pt;color:#5c656b}</style></head><body>',
            '<h1>Lehrerhandbuch Mathe-Lernapps</h1>',
            f'<p>Mathe-Lernapps für die Klassen 1 bis 3: {len(apps)} Apps und {sum(len(a["modes"]) for a in apps)} Spielvarianten mit Bildschirmfoto und didaktischer Funktion.</p>',
-           f'<p>Stand {date.today().strftime("%d.%m.%Y")} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {WEB}</p>',
+           f'<p>Stand {date.today().strftime("%d.%m.%Y")} · Version {B.VERSION} · gemeinfrei (CC0 1.0) · Apps und Übersicht: {web()}</p>',
            '<h2>Inhalt</h2><p><b>Grundlagen:</b> ' + e(" · ".join(c["title"] for c in chapters)) + "</p>"]
     for aid, title in B.AREAS:
         group = [a for a in apps if a["area"] == aid]
@@ -468,12 +472,12 @@ def build_handbook() -> None:
             to_pdf(src, pdf)
         shutil.move(pdf, OUT / PDF_NAME)
         SEITEN.write_text(json.dumps(pages or {}, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{(OUT / PDF_NAME).relative_to(B.ROOT)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
+        print(f"{B.rel(OUT / PDF_NAME)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
         dsrc = tmp / "lehrerhandbuch_docx.html"
         dsrc.write_text(docx_html(apps, chapters), encoding="utf-8")
         to_docx(dsrc, OUT / DOCX_NAME)
         if (OUT / DOCX_NAME).exists():
-            print(f"{(OUT / DOCX_NAME).relative_to(B.ROOT)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
+            print(f"{B.rel(OUT / DOCX_NAME)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
 
 
 def pdf_pages(pdf: Path) -> str:

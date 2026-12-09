@@ -310,8 +310,8 @@ test('Q4 Heftverweise über Themen-IDs', () => {
   assert.strictEqual(LA.hefte.label('K2 „Geld“ S. ?'), 'K2 „Geld“ S. ?');            // Klartext bleibt
   const all = require('../core/hefte.json');
   assert.ok(Object.keys(all).length >= 190 && all['K4.schriftlich_multiplizieren_einstellig'].heft === '15');
-  for (const f of require('fs').readdirSync(path.join(__dirname, '..', 'apps'))) {
-    const m = require('../apps/' + f + '/manifest.json');
+  for (const d of require('./appdirs.js').appDirs()) {
+    const f = path.basename(d), m = require(path.join(d, 'manifest.json'));
     for (const c of m.competences) for (const refs of Object.values(c.hefte || {})) for (const r of refs) assert.ok(all[r.split(' ')[0]], f + ': ' + r);
   }
 });

@@ -7,11 +7,18 @@
     python3 build.py --index            # nur die Übersichtsseite und die Sammel-ZIPs neu schreiben
     python3 build.py --handbuch         # Lehrerhandbuch (PDF, DOCX) nach dist/handbuch/, dann die Übersichtsseite (siehe handbuch.py)
 
+Apps aus einem anderen Ordner (z. B. einer App-Sammlung in einem eigenen Repository):
+    python3 build.py --apps ../mathe-apps/grundschule/apps --dist ../mathe-apps/dist --all
+    --apps <ordner>   Ordner mit App-Ordnern, mehrfach möglich (sonst Umgebungsvariable LA_APPS, getrennt mit „:“, sonst apps/)
+    --dist <ordner>   Ausgabeordner (sonst dist/)
+    --web <adresse>   veröffentlichte Adresse für Direktlinks und QR-Codes (sonst WEB)
+
 Nur Python-Standardbibliothek. Die fertige HTML-Datei läuft ohne Build-Umgebung (Doppelklick, offline).
 Der Quelltext wird nicht minifiziert (Lesbarkeit für spätere Anpassungen ist wichtiger).
 """
 import base64
 import json
+import os
 import re
 import sys
 import zipfile
@@ -22,6 +29,10 @@ ROOT = Path(__file__).resolve().parent
 CORE, APPS, ASSETS, DIST = ROOT / "core", ROOT / "apps", ROOT / "assets", ROOT / "dist"
 VERSION = "1.0"
 WEB = "https://bingenberger.github.io/mathe_lernapps/"     # veröffentlichte Fassung: Ziel der Direktlinks und QR-Codes (core/link.js)
+sys.modules.setdefault("build", sys.modules[__name__])   # handbuch.py („import build“) sieht dieselben Einstellungen wie der Aufruf
+
+# Ordner mit App-Ordnern, durchsucht in dieser Reihenfolge: --apps, sonst LA_APPS, sonst apps/ dieses Repositorys.
+APP_DIRS = [Path(p).resolve() for p in os.environ.get("LA_APPS", "").split(os.pathsep) if p] or [APPS]
 
 # Reihenfolge ist wichtig: base zuerst, shell zuletzt.
 CORE_MODULES = ["base", "rng", "speech", "storage", "profiles", "log", "engine", "feedback",
@@ -75,6 +86,39 @@ def js_json(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
+def rel(path: Path) -> str:
+    """Pfad für Ausgaben und Abschnittsmarken: relativ zu diesem Repository, sonst relativ zum Arbeitsordner."""
+    path = Path(path).resolve()
+    for base in (ROOT, Path.cwd()):
+        if path.is_relative_to(base):
+            return path.relative_to(base).as_posix()
+    return str(path)
+
+
+def all_app_dirs() -> list[Path]:
+    """Alle App-Ordner aus APP_DIRS, sortiert nach Ordnername. Gleiche Ordnernamen, Kennungen oder Dateinamen
+    in zwei Ordnern sind ein Fehler."""
+    seen, out = {}, []
+    for base in APP_DIRS:
+        if not base.is_dir():
+            raise SystemExit(f"Apps-Ordner fehlt: {base}")
+        for adir in sorted(p for p in base.iterdir() if (p / "manifest.json").exists()):
+            m = json.loads(read(adir / "manifest.json"))
+            for key, val in (("Ordner", adir.name), ("Kennung", m.get("id")), ("Datei", m.get("file"))):
+                if (key, val) in seen:
+                    raise SystemExit(f"{key} {val!r} doppelt: {rel(seen[(key, val)])} und {rel(adir)}")
+                seen[(key, val)] = adir
+            out.append(adir)
+    return sorted(out, key=lambda p: p.name)
+
+
+def app_dir(app: str) -> Path:
+    for base in APP_DIRS:
+        if (base / app / "manifest.json").exists():
+            return base / app
+    raise SystemExit(f"App nicht gefunden: {app} (gesucht in {', '.join(rel(b) for b in APP_DIRS)})")
+
+
 def check_manifest(app: str, m: dict) -> None:
     need = ["id", "file", "title", "klassen", "leitidee", "components", "modes", "levels", "settings", "errorCodes", "competences"]
     missing = [k for k in need if k not in m]
@@ -88,7 +132,7 @@ def check_manifest(app: str, m: dict) -> None:
 
 
 def build_html(app: str, scorm: bool) -> tuple[dict, str]:
-    adir = APPS / app
+    adir = app_dir(app)
     manifest = json.loads(read(adir / "manifest.json"))
     check_manifest(app, manifest)
     texts = json.loads(read(CORE / "texts.json"))
@@ -107,7 +151,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         raise SystemExit(f"{app}/manifest.json: unbekannte Heft-Themen: {', '.join(unknown)} (core/hefte.json)")
     related = []
     for rid in manifest.get("related", []):                 # Q7: „Mehr dazu“ – Titel der Nachbar-Apps (Dateien im selben Ordner)
-        rm = next((json.loads(read(f)) for f in sorted(APPS.glob("*/manifest.json")) if json.loads(read(f))["id"] == rid), None)
+        rm = next((json.loads(read(f)) for f in sorted(d / "manifest.json" for d in all_app_dirs()) if json.loads(read(f))["id"] == rid), None)
         if rm is None:
             raise SystemExit(f"{app}/manifest.json: related nennt unbekannte App {rid}")
         related.append({"id": rm["id"], "file": rm["file"], "title": rm["title"], "subtitle": rm.get("subtitle", "")})
@@ -143,13 +187,13 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
     }
 
     def module(path: Path) -> str:
-        return f"/* ===== {path.relative_to(ROOT)} ===== */\n{read(path).rstrip()}\n"
+        return f"/* ===== {rel(path)} ===== */\n{read(path).rstrip()}\n"
 
     core_js = "\n".join(module(CORE / f"{name}.js") for name in CORE_MODULES)
     for comp in manifest.get("components", []):          # nur die im Manifest gelisteten Komponenten
         cpath = CORE / "components" / f"{comp}.js"
         if not cpath.exists():
-            raise SystemExit(f"{app}: Komponente {comp} fehlt ({cpath.relative_to(ROOT)})")
+            raise SystemExit(f"{app}: Komponente {comp} fehlt ({rel(cpath)})")
         core_js += "\n" + module(cpath)
 
     css = read(CORE / "core.css")
@@ -158,7 +202,7 @@ def build_html(app: str, scorm: bool) -> tuple[dict, str]:
         if ccss.exists():
             css += f"\n/* ===== core/components/{comp}.css ===== */\n" + read(ccss)
     if (adir / "app.css").exists():
-        css += f"\n/* ===== apps/{app}/app.css ===== */\n" + read(adir / "app.css")
+        css += f"\n/* ===== {rel(adir / 'app.css')} ===== */\n" + read(adir / "app.css")
 
     parts = {
         "__VERSION__": VERSION,
@@ -185,7 +229,7 @@ def write_texts(app: str) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"Kindertexte der App {app} – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).",
              "Platzhalter in {Klammern} werden von der App ersetzt.", ""]
-    for title, path in (("App-Texte (apps/%s/texts.json)" % app, APPS / app / "texts.json"), ("Gemeinsame Texte aller Apps (core/texts.json)", CORE / "texts.json")):
+    for title, path in (("App-Texte (%s)" % rel(app_dir(app) / "texts.json"), app_dir(app) / "texts.json"), ("Gemeinsame Texte aller Apps (core/texts.json)", CORE / "texts.json")):
         lines += [title, "-" * len(title)]
         for key, val in json.loads(read(path)).items():
             spoken = None
@@ -196,7 +240,7 @@ def write_texts(app: str) -> Path:
             for v in (spoken if isinstance(spoken, list) else [spoken] if spoken else []):
                 lines.append(f"[{key} · vorgelesen]  {v}")
         lines.append("")
-    manifest = json.loads(read(APPS / app / "manifest.json"))
+    manifest = json.loads(read(app_dir(app) / "manifest.json"))
     lines += ["Titel im Manifest", "-----------------", f"[title]  {manifest['title']}", f"[subtitle]  {manifest.get('subtitle', '')}"]
     lines += [f"[modus {m['id']}]  {m['title']}" for m in manifest["modes"]]
     lines += [f"[stufe {l['id']}]  {l['title']}" for l in manifest["levels"]]
@@ -206,13 +250,13 @@ def write_texts(app: str) -> Path:
 
 def build(app: str, scorm: bool) -> bool:
     manifest, html = build_html(app, scorm=False)
-    DIST.mkdir(exist_ok=True)
+    DIST.mkdir(parents=True, exist_ok=True)
     out = DIST / manifest["file"]
     out.write_text(html, encoding="utf-8")
     size = out.stat().st_size
     note = "" if size <= SIZE_TARGET else ("  (über dem Ziel von 400 KB)" if size <= SIZE_LIMIT else "  FEHLER: über 800 KB")
-    print(f"{out.relative_to(ROOT)}  {size / 1024:.0f} KB{note}")
-    print(f"{write_texts(app).relative_to(ROOT)}")
+    print(f"{rel(out)}  {size / 1024:.0f} KB{note}")
+    print(f"{rel(write_texts(app))}")
     if scorm:
         _, shtml = build_html(app, scorm=True)
         zdir = DIST / "scorm"
@@ -226,7 +270,7 @@ def build(app: str, scorm: bool) -> bool:
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = 0o644 << 16
                 z.writestr(info, content)
-        print(f"{zpath.relative_to(ROOT)}  {zpath.stat().st_size / 1024:.0f} KB")
+        print(f"{rel(zpath)}  {zpath.stat().st_size / 1024:.0f} KB")
     return size <= SIZE_LIMIT
 
 
@@ -288,7 +332,7 @@ def build_index() -> Path:
     area_id = {title: aid for aid, title in AREAS}
     all_hefte = json.loads(read(CORE / "hefte.json"))
     apps, htmls, zips = [], [], []
-    for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
+    for adir in all_app_dirs():
         m = json.loads(read(adir / "manifest.json"))
         out = DIST / m["file"]
         if m.get("index") is False:                           # Demo-Apps stehen nicht in der Übersicht
@@ -349,7 +393,7 @@ def build_index() -> Path:
     out.write_text(html, encoding="utf-8")
     missing = sum(1 for a in apps if a["present"] and not a["shot"])
     absent = [a["code"] for a in apps if not a["present"]]
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
+    print(f"{rel(out)}  {out.stat().st_size / 1024:.0f} KB  ({len(apps) - len(absent)} Apps" + (f", ausgegraut: {', '.join(absent)}" if absent else "") + (f", {missing} ohne Vorschaubild – node tests/vorschau.js" if missing else "") + ")")
     return out
 
 
@@ -358,7 +402,7 @@ def build_baukasten() -> Path:
     Die Seite holt die fertige App-Datei per fetch von derselben Adresse und setzt die Vorgabe ein (core/baukasten/lib.js)."""
     all_hefte = json.loads(read(CORE / "hefte.json"))
     apps = []
-    for adir in sorted(p for p in APPS.iterdir() if (p / "manifest.json").exists()):
+    for adir in all_app_dirs():
         m = json.loads(read(adir / "manifest.json"))
         if m.get("index") is False or not (DIST / m["file"]).exists():
             continue
@@ -385,24 +429,48 @@ def build_baukasten() -> Path:
     html = re.sub("|".join(map(re.escape, parts)), lambda mo: parts[mo.group(0)], read(bdir / "template.html"))
     out = DIST / "baukasten.html"
     out.write_text(html, encoding="utf-8")
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size / 1024:.0f} KB  (Kursbaukasten, {len(apps)} Apps)")
+    print(f"{rel(out)}  {out.stat().st_size / 1024:.0f} KB  (Kursbaukasten, {len(apps)} Apps)")
     return out
 
 
+def take_options(argv: list[str]) -> list[str]:
+    """--apps (mehrfach), --dist und --web aus der Befehlszeile übernehmen; übrig bleiben Apps und Schalter."""
+    global APP_DIRS, DIST, WEB
+    rest, apps = [], []
+    it = iter(argv)
+    for a in it:
+        key, eq, val = a.partition("=")
+        if key in ("--apps", "--dist", "--web"):
+            val = val if eq else next(it, "")
+            if not val:
+                raise SystemExit(f"{key} braucht einen Wert")
+            if key == "--apps":
+                apps.append(Path(val).resolve())
+            elif key == "--dist":
+                DIST = Path(val).resolve()
+            else:
+                WEB = val if val.endswith("/") else val + "/"
+        else:
+            rest.append(a)
+    if apps:
+        APP_DIRS = apps
+    return rest
+
+
 def main(argv: list[str]) -> int:
+    argv = take_options(argv)
     flags = {a for a in argv if a.startswith("--")}
     names = [a for a in argv if not a.startswith("--")]
     unknown = flags - {"--scorm", "--all", "--index", "--handbuch"}
     if unknown:
         raise SystemExit(f"Unbekannte Option: {', '.join(sorted(unknown))}\n{__doc__}")
     if "--all" in flags:
-        names = sorted(p.name for p in APPS.iterdir() if (p / "manifest.json").exists())
+        names = [p.name for p in all_app_dirs()]
     if not names and not flags & {"--index", "--handbuch"}:
         raise SystemExit(__doc__)
     ok = True
     for app in names:
-        if not (APPS / app / "manifest.json").exists():
-            raise SystemExit(f"App nicht gefunden: apps/{app}/manifest.json")
+        app_dir(app)                                      # bricht mit Meldung ab, wenn es die App nicht gibt
         ok = build(app, "--scorm" in flags) and ok
     if "--handbuch" in flags:
         import handbuch
