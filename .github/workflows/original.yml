@@ -1,0 +1,42 @@
+# Holt wöchentlich das Original (Bingenberger/mathe_lernapps) und öffnet einen PR mit dem Merge.
+# Apps, App-Tests und dist/ bleiben draußen (tools/original_mergen.py); sie übernimmt die App-Sammlung.
+name: Original abgleichen
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mergen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Original mergen
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Bingenberger/mathe_lernapps.git
+          git switch -c original-abgleich
+          set +e
+          python3 tools/original_mergen.py | tee merge.log
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" = 2 ]; then git add -A && git commit -qm "Original übernommen – KONFLIKTE von Hand lösen" ; fi
+          if git diff --quiet origin/main HEAD; then echo "neu=nein" >> "$GITHUB_OUTPUT"; else echo "neu=ja" >> "$GITHUB_OUTPUT"; fi
+      - name: PR öffnen
+        if: steps.merge.outputs.neu == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git push -f origin original-abgleich
+          gh pr view original-abgleich >/dev/null 2>&1 || gh pr create --base main --head original-abgleich \
+            --title "Original übernehmen ($(git rev-parse --short upstream/main))" \
+            --body "$(printf 'Automatischer Abgleich mit Bingenberger/mathe_lernapps.\n\n```\n%s\n```\n\nVor dem Mergen die Tests laufen lassen (Actions → Tests → Run workflow auf diesem Zweig). Änderungen an Apps übernimmt die App-Sammlung (asbl/mathe-apps) mit ihrem eigenen Abgleich.' "$(cat merge.log)")"

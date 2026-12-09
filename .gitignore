@@ -5,3 +5,6 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Ausgabe wird gebaut, nicht versioniert (Apps liegen in der App-Sammlung mathe-apps)
+dist/

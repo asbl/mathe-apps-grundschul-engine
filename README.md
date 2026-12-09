@@ -1,3 +1,19 @@
+> **mathe-apps-grundschul-engine** – die Engine der [Mathe-Lernapps von Bingenberger](https://github.com/Bingenberger/mathe_lernapps)
+> (Kern, Komponenten, Build, Lernapp-Regal, Kursbaukasten, Lehrerhandbuch, SCORM, LearningView), **ohne die Apps**.
+> Die Apps liegen in der App-Sammlung [asbl/mathe-apps](https://github.com/asbl/mathe-apps) (`grundschule/apps/`) und
+> werden mit `--apps` gebaut. Einzige Abweichung vom Original: einstellbarer Apps-Ordner (Commit „Build: Apps-Ordner
+> einstellbar“, als PR für das Original gedacht) und das Herauslösen von `apps/`, den App-Tests und `dist/`.
+> Das Original wird wöchentlich gemergt (`.github/workflows/original.yml`, `tools/original_mergen.py`).
+> Hier werden keine eigenen Funktionen entwickelt – die gehören in [asbl/mathe-apps-sek-engine](https://github.com/asbl/mathe-apps-sek-engine)
+> oder als PR ins Original. `apps/z0_demo` bleibt als Test-App des Kerns.
+>
+> ```bash
+> git clone https://github.com/asbl/mathe-apps.git ../mathe-apps
+> python3 build.py --apps ../mathe-apps/grundschule/apps --all --scorm      # nach dist/
+> ```
+>
+> Der folgende Text stammt aus dem Original; „apps/“ meint dort die Apps der Sammlung.
+
 # Lernapps Mathematik (GGS Niederkassel)
 
 Arbeitsgrundlage ist `../LERNAPPS.md`. Dieser Ordner enthält den **Kern** (Auftrag 0 aus T14), die Demo-App `z0_demo` und die Apps der Stufe 1.
