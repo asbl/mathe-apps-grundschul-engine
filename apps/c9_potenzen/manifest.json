@@ -1,0 +1,35 @@
+{
+  "id": "c9",
+  "file": "c9_potenzen.html",
+  "title": "Quadratzahlen und Potenzen",
+  "subtitle": "Quadratzahlen am Feld, Potenzen schreiben, berechnen und vergleichen",
+  "klassen": [5, 6],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": [],
+  "related": ["c8", "c3"],
+  "modes": [
+    {"id": "quadrat", "title": "Quadratzahlen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "schreiben", "title": "Als Potenz schreiben", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "berechnen", "title": "Potenzen berechnen", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vergleichen", "title": "Vergleichen", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "richtig", "title": "Richtig oder falsch?", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Kleine Basen und Exponenten", "zr": 1000},
+    {"id": 2, "title": "Bis 20², Zehnerpotenzen bis 10⁶", "zr": 1000000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "BASIS_MAL_EXPONENT": "Basis mal Exponent gerechnet (2⁵ = 10)",
+    "VERTAUSCHT": "Basis und Exponent vertauscht (2⁵ als 5²)",
+    "EXPONENT_FALSCH": "einen Faktor zu viel oder zu wenig (3⁴ = 27)",
+    "QUADRAT_VERDOPPELT": "beim Quadrieren verdoppelt (13² = 26)",
+    "NULLEN_FALSCH": "bei Zehnerpotenzen die Zahl der Nullen verfehlt"
+  },
+  "competences": [
+    {"id": "quadrat", "title": "Quadratzahlen erkennen und ihre Basis finden", "modes": ["quadrat"], "hefte": {"standard": [], "F": []}},
+    {"id": "potenz", "title": "Potenzen schreiben und berechnen", "modes": ["schreiben", "berechnen"], "hefte": {"standard": [], "F": []}},
+    {"id": "vergleich", "title": "Potenzen vergleichen und Aussagen prüfen", "modes": ["vergleichen", "richtig"], "hefte": {"standard": [], "F": []}}
+  ]
+}

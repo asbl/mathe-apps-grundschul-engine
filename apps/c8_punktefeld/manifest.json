@@ -1,0 +1,134 @@
+{
+  "id": "c8",
+  "file": "c8_punktefeld.html",
+  "title": "Punktefeld: Zerlegen und Ergänzen",
+  "subtitle": "Malaufgaben am Punktefeld zerlegen oder zur Nachbaraufgabe ergänzen",
+  "klassen": [
+    4,
+    5
+  ],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": [],
+  "related": [
+    "c5",
+    "c6"
+  ],
+  "modes": [
+    {
+      "id": "zerlegen",
+      "title": "Zerlegen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "ergaenzen",
+      "title": "Ergänzen",
+      "phase": 1,
+      "ab": "I",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    },
+    {
+      "id": "waehlen",
+      "title": "Zerlegen oder ergänzen?",
+      "phase": 2,
+      "ab": "II",
+      "levels": [
+        2,
+        3
+      ],
+      "profiles": [
+        "F",
+        "S",
+        "Fuchs"
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "title": "Einer mal Zahl bis 20",
+      "zr": 200
+    },
+    {
+      "id": 2,
+      "title": "Einer mal Zahl bis 50",
+      "zr": 500
+    },
+    {
+      "id": 3,
+      "title": "Einer mal Zahl bis 100",
+      "zr": 1000
+    }
+  ],
+  "settings": {},
+  "errorCodes": {
+    "TEILPRODUKT_FEHLT": "ein Teil nicht multipliziert (9 · 18 = 9 · 10 + 8)",
+    "TEILPRODUKT_FALSCH": "ein Teilprodukt passt nicht zur Linie im Feld",
+    "NUR_SPALTEN_ABGEZOGEN": "beim Ergänzen nur die Spaltenzahl abgezogen (9 · 18 = 180 − 2)",
+    "PLUS_STATT_MINUS": "beim Ergänzen den Überschuss addiert statt abgezogen",
+    "WEG_ZERLEGT": "Beobachtung: Rechenweg Zerlegen gewählt",
+    "WEG_ERGAENZT": "Beobachtung: Rechenweg Ergänzen gewählt",
+    "WEG_OHNE_FELD": "Beobachtung: ohne das Feld gerechnet"
+  },
+  "competences": [
+    {
+      "id": "zerlegen",
+      "title": "Ein Punktefeld zerlegen und die Teilprodukte addieren",
+      "modes": [
+        "zerlegen"
+      ],
+      "hefte": {
+        "standard": [
+          "K3.halbschriftlich_multiplizieren"
+        ],
+        "F": [
+          "K3.halbschriftlich_multiplizieren"
+        ]
+      }
+    },
+    {
+      "id": "ergaenzen",
+      "title": "Mit einer Nachbaraufgabe rechnen (ergänzen und abziehen)",
+      "modes": [
+        "ergaenzen"
+      ],
+      "hefte": {
+        "standard": [
+          "K3.halbschriftlich_multiplizieren"
+        ],
+        "F": []
+      }
+    },
+    {
+      "id": "waehlen",
+      "title": "Einen geschickten Rechenweg wählen",
+      "modes": [
+        "waehlen"
+      ],
+      "hefte": {
+        "standard": [],
+        "F": []
+      }
+    }
+  ]
+}

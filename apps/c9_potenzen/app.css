@@ -1,0 +1,19 @@
+/* C9 Quadratzahlen und Potenzen – Layout „side“ */
+.c9-mat{ width:100%; border-radius:.8rem; border:.16rem solid transparent; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem 1.6rem; padding:.4rem; }
+.stage{ overflow:auto; justify-content:safe center; }
+.c9-square{ width:min(22rem, 100%); max-height:40vh; height:auto; }
+@media (orientation: portrait){ .c9-square{ max-height:28vh; } }
+.c9-mat.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.c9-mat.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.c9-potbox{ display:flex; align-items:flex-start; gap:.3rem; font-size:2.2rem; font-weight:700; }
+.c9-eq{ align-self:center; margin-right:.4rem; }
+.c9-base .slot{ min-width:4.4rem; height:4rem; font-size:2rem; margin-top:1.2rem; }
+.c9-exp .slot{ min-width:3rem; height:2.8rem; font-size:1.4rem; }
+.c9-dot{ fill:#d1495b; }
+.c9-side{ font-size:8px; font-weight:700; text-anchor:middle; fill:#2f3437; }
+.c9-term{ padding:.35rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2.4rem; font-weight:700; white-space:nowrap; }
+.c9-cardbox{ display:flex; flex-direction:column; align-items:center; gap:.3rem; }
+.c9-cards{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.35rem; }
+.c9-card{ min-width:3rem; padding:.3rem .6rem; border:.14rem solid #2f3437; border-radius:.5rem; background:#fff3c4; font-size:1.8rem; font-weight:700; text-align:center; }
+.c9-op{ font-size:1.6rem; font-weight:700; }
+.c9-brace{ align-self:stretch; border-top:.2rem solid #3f72af; border-radius:0 0 .6rem .6rem; padding-top:.2rem; text-align:center; font-weight:700; color:#3f72af; }
