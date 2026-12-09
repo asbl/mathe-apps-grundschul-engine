@@ -1,0 +1,12 @@
+/* C12 Potenzfunktionen – Layout „side“ */
+.c12-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.8rem; padding:.4rem; }
+.stage{ overflow:auto; justify-content:safe center; }
+.c12-term{ padding:.4rem 1.2rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:1.9rem; font-weight:700; white-space:nowrap; max-width:100%; overflow-x:auto; }
+.c12-terms{ display:flex; flex-wrap:wrap; justify-content:center; gap:.6rem 1rem; }
+.c12-points{ font-size:1.5rem; font-weight:700; white-space:pre; }
+.mt{ display:inline-flex; align-items:center; flex-wrap:nowrap; white-space:nowrap; line-height:1.15; }
+.mt-sup{ font-size:max(20px, .62em); align-self:flex-start; margin-left:.04em; line-height:1; }
+.mt-frac{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 .12em; font-size:.85em; }
+.mt-num{ padding:0 .15em; border-bottom:.08em solid currentColor; }
+.mt-den{ padding:0 .15em; }
+.c12-ctx{ max-width:34rem; margin:0; font-size:1.35rem; line-height:1.4; text-align:center; }
