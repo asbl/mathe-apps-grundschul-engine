@@ -149,10 +149,11 @@
   /* ---------- gemeinsame Rechenaufgabe ---------- */
   function calcTask(id, level, lp, rng, promptKey) {
     const d = gen(level, lp, rng), m = model(d.a, d.b), est = round1(d.a) * round1(d.b);
-    const v = { a: F(d.a), b: F(d.b), p: F(d.p), rows: m.rows.map(r => F(r.value)).join(' + '), est: F(est), plain: m.rows.map(r => r.plain).join(', '), b1: String(d.b).replace(/0+$/, ''), z: (String(d.b).match(/0+$/) || [''])[0] };
+    const zeile = r => T(r.k === 0 ? 'h2.zeile' : r.k === 1 ? 'h2.zeile1' : 'h2.zeilek', { a: F(d.a), d: r.d, w: F(r.plain), v: F(r.value), k: r.k });
+    const v = { a: F(d.a), b: F(d.b), p: F(d.p), ra: F(round1(d.a)), rb: F(round1(d.b)), zeilen: m.rows.filter(r => r.d).map(zeile).join(' '), summe: m.rows.filter(r => r.d).map(r => F(r.value)).join(' + '), rows: m.rows.map(r => F(r.value)).join(' + '), est: F(est), plain: m.rows.map(r => r.plain).join(', '), b1: String(d.b).replace(/0+$/, ''), z: (String(d.b).match(/0+$/) || [''])[0] };
     const sol = m.multi ? m.rows.map(r => r.plain).concat([d.p]) : [d.p];
     return { key: id + d.a + 'x' + d.b, prompt: T(promptKey || 'p.calc', v), data: { a: d.a, b: d.b, p: d.p, multi: m.multi, level, est, vars: v }, answerType: 'component', solution: sol,
-      hints: [hint(1, m.multi ? 'h1.multi' : d.b % 10 === 0 ? 'h1.zehner' : 'h1', v, { kreuz: true }), hint(2, 'h2', v, { show: true })], meta: { ab: 'I', competence: m.multi ? 'mehrstellig' : 'einstellig' } };
+      hints: [hint(1, m.multi ? 'h1.multi' : d.b % 10 === 0 ? 'h1.zehner' : 'h1', v, { kreuz: true }), hint(2, m.multi ? 'h2.multi' : 'h2', v, { show: true })], meta: { ab: 'I', competence: m.multi ? 'mehrstellig' : 'einstellig' } };
   }
   const round1 = n => { const p = 10 ** (String(n).length - 1); return Math.floor((n + p / 2) / p) * p; };
   function calcCheck(task, ans) {

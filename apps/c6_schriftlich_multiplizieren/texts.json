@@ -15,7 +15,7 @@
   "h1": "Fange rechts an. Rechne jede Ziffer mal {b} und denke an den Übertrag. Das Malkreuz hilft.",
   "h1.zehner": "Rechne erst {a} · {b1}. Dann hänge {z} an: {b} sind {b1} Zehner.",
   "h1.multi": "Rechne für jede Ziffer von {b} eine Zeile. Die Zeile endet unter ihrer Ziffer. Dann alle Zeilen addieren.",
-  "h1.ue": "Runde beide Zahlen auf ihre höchste Stelle: Überschlag {est}.",
+  "h1.ue": "Runde beide Zahlen auf ihre höchste Stelle: {a} ≈ {ra} und {b} ≈ {rb}. Überschlag: {ra} · {rb} = {est}.",
   "h2": "{a} · {b} = {p}.",
   "ok": "Richtig. {a} · {b} = {p}.",
   "sach.bus": "Ein Bus fährt jeden Tag {a} km. Wie viele Kilometer fährt er in {b} Tagen?",
@@ -67,5 +67,9 @@
   "res.ueberschlag.3": "Stark! Überschlag und Ergebnis passen.",
   "res.kleckse.3": "Stark! Du findest jede Ziffer.",
   "res.detektiv.3": "Stark! Du findest jeden Fehler.",
-  "res.forscher.3": "Stark! Du denkst wie ein Produkt-Forscher."
+  "res.forscher.3": "Stark! Du denkst wie ein Produkt-Forscher.",
+  "h2.multi": "{zeilen} Zusammen: {summe} = {p}.",
+  "h2.zeile": "{a} · {d} = {w}.",
+  "h2.zeile1": "{a} · {d} = {w}, eine Stelle nach links gerückt: {v}.",
+  "h2.zeilek": "{a} · {d} = {w}, {k} Stellen nach links gerückt: {v}."
 }

@@ -386,6 +386,21 @@ body.embed .top-title{ font-size:1rem; }
   .round[data-side="right"] .numpad{ margin-left:auto; }
   .tool-box{ flex-direction:column; }
 }
+/* Handy hochkant: nur das Nötigste – Aufgabe, Material, Eingabe. Das Maskottchen weicht dem Material (die
+   Sprechblase mit Hilfe und Rückmeldung bleibt), der Ziffernblock wird flacher, zu hohes Material scrollt im
+   Arbeitsbereich statt unten abgeschnitten zu werden. */
+@media (max-width: 600px) and (max-aspect-ratio: 1/1){
+  .round,.round[data-side="left"]{ gap:.35rem; }
+  .round .work{ padding:.5rem .65rem .4rem; gap:.35rem; overflow-y:auto; }
+  .round .prompt{ font-size:1.05rem; line-height:1.3; }
+  .round .coach{ min-height:0; }
+  .round .coach .mascot{ display:none; }
+  .round .coach .bubble{ margin:0; border-radius:.8rem; }
+  .round .stage{ flex:0 0 auto; min-height:9rem; overflow:visible; }
+  .round .np-key{ height:2.9rem; }
+  .round .np-display{ height:2.6rem; font-size:1.7rem; }
+  .round .progress{ min-height:.9rem; }
+}
 @media (max-height: 560px){
   .np-key{ height:2.6rem; min-height:48px; }
   .np-display{ height:2.8rem; font-size:1.9rem; }
@@ -1119,7 +1134,7 @@ var LA_DATA = {
   "au.h1": "Fülle eine Tüte nach der anderen. In jede kommen {k}.",
   "au.h2": "Es werden {q} Tüten voll. {q} · {k} = {n}.",
   "au.h2.rest": "Es werden {q} Tüten voll, {r} bleiben übrig. {q} · {k} + {r} = {n}.",
-  "zu.p": "Passt zu der Geschichte Aufteilen oder Verteilen?",
+  "zu.p": "Aufteilen oder Verteilen: Was passt zur Geschichte?",
   "zu.story.v": "{n} {ding} werden gerecht an {k} Kinder verteilt. Wie viele bekommt jedes Kind?",
   "zu.story.a": "{n} {ding} werden in Tüten gepackt. In jede Tüte kommen {k}. Wie viele Tüten werden voll?",
   "zu.story.v2": "{k} Freunde teilen sich {n} {ding}. Jeder bekommt gleich viele. Wie viele sind das?",
@@ -1145,7 +1160,7 @@ var LA_DATA = {
   "re.rechne.p": "Rechne mit Rest: {n} : {k}",
   "re.rechne.h1": "Welche Zahl der {k}er-Reihe liegt knapp unter {n}?",
   "re.rechne.h1.gross": "Zerlege: Erst {zq} · {k} = {z}. Wie oft passt {k} dann noch in den Rest?",
-  "re.rechne.h2": "{q} · {k} = {m}. Bis {n} fehlen {r}. Also {n} : {k} = {q} Rest {r}.",
+  "re.rechne.h2": "{q} · {k} = {m}. Rest: {n} − {m} = {r}. Also {n} : {k} = {q} Rest {r}.",
   "rk.p": "Würfelt eine Zahl. Wählt, durch welche Zahl ihr teilt. Der Rest gibt Punkte.",
   "rk.roll": "Würfeln",
   "rk.turn": "Kind {p}: Deine Zahl ist {n}. Durch welche Zahl teilst du?",
@@ -1228,7 +1243,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-04",
+  "date": "2026-12-09",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -2310,6 +2325,7 @@ var LA_DATA = {
       active = s;
       for (const x of slots) x.classList.toggle('is-active', x === s);
       np.text = s.textContent; np.stale = !!s.textContent; np.render();
+      try { s.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ältere Browser */ }      // Handy: die aktive Lücke bleibt im Bild
     };
     for (let r = 0; r < rowsN; r++) {
       const row = h('div', { class: 'slot-row' }), tpl = (templates && templates[r]) || ['_', '+', '_', '=', '_'];
@@ -2393,6 +2409,8 @@ var LA_DATA = {
       lock: flag('lock'),
       seed: q.get('seed') || null,
       werkzeug: flag('werkzeug'),
+      leise: flag('leise'),                                           // keine automatische Sprachausgabe (Klassenzimmer, Handys); der Lautsprecherknopf bleibt
+      beispiel: flag('beispiel'),                                     // vor der ersten Aufgabe einer Übungsform ein vorgerechnetes Beispiel zeigen (auch bei Apps ohne eigenes)
       nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
       klasse: int('klasse', 1, 4)
     };
@@ -2416,6 +2434,56 @@ var LA_DATA = {
     }
   };
   LA.embed = embed;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/ext.js ===== */
+/* ext.js – Erweiterungen: Ergänzungen am Ablauf, ohne den Kern zu ändern (z. B. Meldung an einen eigenen
+   Server, zusätzliche Knöpfe auf der Ergebnisseite). Eine Erweiterung ist ein Objekt mit optionalen Haken
+   und meldet sich mit LA.ext.register({...}) an. Sie kommt aus einem App-Paket (build.py --paket, Eintrag
+   „module“ in paket.json) und steht in der fertigen Datei nach den Kernmodulen und vor dem App-Code.
+
+     name                          Name für Fehlermeldungen
+     start(shell)                  nach dem Laden von Einstellungen und SCORM, vor dem ersten Bildschirm
+     task(entry, shell)            nach jeder gewerteten Aufgabe (Protokollsatz aus engine.js)
+     round(summary, shell)         nach jeder Runde (engine.Round.summary)
+     resultActions(ctx)            Ergebnisseite, ctx = { shell, summary, round, locked }; Rückgabe null oder
+                                   { buttons: [Knoten], primary: true|false, back: function }
+                                   buttons stehen nach „Noch eine Runde“; primary nimmt diesem Knopf die Hervorhebung;
+                                   back ersetzt das Ziel des Zurück-Pfeils.
+
+   Ohne angemeldete Erweiterung ändert sich nichts. Ein Fehler in einer Erweiterung wird protokolliert und hält
+   die App nicht an. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const list = [];
+
+  function each(hook, args) {
+    const out = [];
+    for (const e of list) {
+      if (typeof e[hook] !== 'function') continue;
+      try {
+        const r = e[hook].apply(e, args);
+        if (r != null) out.push(r);
+      } catch (err) {
+        if (g.console) g.console.error('Erweiterung ' + (e.name || '?') + '.' + hook + ':', err);
+      }
+    }
+    return out;
+  }
+
+  LA.ext = {
+    register(e) { if (e && typeof e === 'object') list.push(e); return e; },
+    get list() { return list.slice(); },
+    start(shell) { each('start', [shell]); },
+    task(entry, shell) { each('task', [entry, shell]); },
+    round(summary, shell) { each('round', [summary, shell]); },
+    resultActions(ctx) {
+      const rs = each('resultActions', [ctx]).filter(r => typeof r === 'object');
+      const back = rs.map(r => r.back).find(b => typeof b === 'function') || null;
+      return { buttons: [].concat(...rs.map(r => r.buttons || [])).filter(Boolean), primary: rs.some(r => r.primary), back };
+    }
+  };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/preset.js ===== */
@@ -3856,6 +3924,7 @@ var LA_DATA = {
       LA.speech.enabled = !!s.speech;
       LA.speech.init();
       LA.scorm.init();
+      LA.ext.start(shell);                                                       // Erweiterungen aus einem App-Paket (core/ext.js)
 
       document.title = (preset && preset.titel) || m.title;
       const root = document.getElementById('app');
@@ -3885,7 +3954,7 @@ var LA_DATA = {
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
     get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
     /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
-    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
+    autoSpeak() { if (shell.params.leise && !shell.noread) return false; return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF) || shell.levelSpeaks(); },
     /** Stufe mit „vorlesen: true“ im Manifest (Stufen für Nichtleser, z. B. W-A4): Aufträge und Hilfen immer vorlesen */
     levelSpeaks() { const r = shell.round, l = r && (LA.data.manifest.levels || []).find(x => x.id === r.level); return !!(l && l.vorlesen); },
     makeSession(p) {
@@ -4191,7 +4260,7 @@ var LA_DATA = {
       shell.round = new LA.engine.Round({
         appId: shell.manifest.id, modeId, mode, level, lp: shell.lp, size: p.runde || meta.size /* feste Rundenlänge einer Übungsform */ || LA.profiles.roundSize(shell.lp), rng: LA.rng.mulberry32(seed),
         competence: ((shell.manifest.competences || []).find(c => (c.modes || []).includes(modeId)) || {}).id,
-        onLog: entry => { LA.log.add(s.pdata, entry); shell.save(); LA.scorm.interaction(entry); }
+        onLog: entry => { LA.log.add(s.pdata, entry); shell.save(); LA.scorm.interaction(entry); LA.ext.task(entry, shell); }
       });
       shell.round.seed = seed;
 
@@ -4211,7 +4280,7 @@ var LA_DATA = {
       shell.currentText = () => shell.promptEl.textContent;
 
       const key = modeId + ':' + level;
-      if (shell.lp === 'F' && mode.example && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
+      if ((shell.lp === 'F' || shell.params.beispiel) && shell.exampleFn(mode) && !shell.exampleShown[key]) { shell.exampleShown[key] = true; shell.showExample(); }
       else shell.nextTask();
     },
 
@@ -4229,9 +4298,17 @@ var LA_DATA = {
       mode.free(box, shell.ctx({ level, mode: meta }));
     },
 
-    /** F-Profil: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */
+    /** Beispielaufgabe einer Übungsform: eigene `example`-Funktion der App, sonst (nur mit beispiel=1) eine
+        feste, leichte Aufgabe aus dem Generator – ihre Hilfe 2 zeigt den Lösungsweg. */
+    exampleFn(mode) {
+      if (mode.example) return mode.example;
+      if (!shell.params.beispiel || !mode.generate || !mode.render) return null;
+      return (level, lp) => mode.generate(level, lp, LA.rng.mulberry32(20261209));
+    },
+
+    /** F-Profil oder beispiel=1: gelöstes Beispiel vor der ersten Aufgabe (wird nicht gewertet). */
     showExample() {
-      const r = shell.round, task = shell.mode.example(r.level, r.lp, r.rng);
+      const r = shell.round, task = shell.exampleFn(shell.mode)(r.level, r.lp, r.rng);
       shell.runCleanups();
       shell.drawProgress();
       shell.promptEl.textContent = t('round.example');
@@ -4247,7 +4324,7 @@ var LA_DATA = {
       shell.markEntry(task);
       if (task.answerType === 'number') {
         shell.numpad = new LA.Numpad(shell.entry, {});
-        shell.numpad.text = String(task.solution);
+        shell.numpad.text = String(task.solution).replace('.', ',');
         shell.numpad.off();
       }
     },
@@ -4345,7 +4422,9 @@ var LA_DATA = {
         if (mode.afterOk) mode.afterOk(task, ctx, shell.round.last, res);
       } else if (res.result === 'again') {
         mark('again'); retry();
-        coach.say(t('round.again'), { state: 'think', kind: 'again', spoken: LA.ts('round.again') });
+        // Die App kann den erkannten Fehler schon beim ersten Mal in einem kurzen Satz benennen (check.tip).
+        const tip = res.check && typeof res.check.tip === 'string' && res.check.tip ? res.check.tip : null;
+        coach.say(tip || t('round.again'), { state: 'think', kind: 'again', spoken: tip || LA.ts('round.again') });
       } else if (res.result === 'hint1') {
         if (res.check) { mark('again'); retry(); }
         const hi = hint(1);
@@ -4394,6 +4473,7 @@ var LA_DATA = {
       LA.embed.post(sum);
       LA.scorm.roundDone(sum, s.pdata, r.lp, shell.manifest);
       LA.lv.score(sum.pct);
+      LA.ext.round(sum, shell);
 
       const stars = h('div', { class: 'stars', role: 'img', 'aria-label': t('result.stars', { n: sum.stars }) });
       stars.innerHTML = [0, 1, 2].map(i => '<span class="star ' + (i < sum.stars ? 'is-on' : '') + '">' + LA.icon(i < sum.stars ? 'star' : 'star-empty') + '</span>').join('');
@@ -4412,13 +4492,16 @@ var LA_DATA = {
         advice.append(h('p', { text: t('result.down') }),
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.down.yes'), onclick: () => shell.startRound(r.modeId, adv.down) }));
       }
+      const ext = LA.ext.resultActions({ shell, summary: sum, round: r, locked: !!locked });      // Knöpfe aus Erweiterungen (core/ext.js)
       const buttons = h('div', { class: 'result-actions' },
-        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
-        locked ? null : LA.symLabel(h('button', { type: 'button', class: 'btn', onclick: () => shell.showHome() }), t('result.other'), 'home'));
+        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length || ext.primary ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
+        locked ? null : LA.symLabel(h('button', { type: 'button', class: 'btn', onclick: () => shell.showHome() }), t('result.other'), 'home'),
+        ...ext.buttons);
       const node = h('section', { class: 'screen result' },
         h('div', { class: 'result-card' }, h('h2', { text: t('result.title') }), stars, h('p', { class: 'result-count', text: count }), advice.childNodes.length ? advice : null, buttons),
         coach.el);
-      shell.setScreen('result', node, locked && shell.fixedProfile ? {} : { back: () => shell.showHome() });
+      const back = ext.back || (locked && shell.fixedProfile ? null : () => shell.showHome());
+      shell.setScreen('result', node, back ? { back } : {});
       coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: shell.autoSpeak() });
       if (sum.stars >= 2) LA.feedback.tone();
     },
