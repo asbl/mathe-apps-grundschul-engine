@@ -427,3 +427,5 @@ body.embed .top-title{ font-size:1rem; }
 @keyframes rec-pulse{ 50%{ box-shadow:0 0 0 .4rem rgba(192,57,43,.25); } }
 @media (prefers-reduced-motion: reduce){ .rec-btn.is-rec{ animation:none; } }
 .t-rec-item audio{ height:2.2rem; }
+.btn-next{ display:inline-flex; flex-direction:column; align-items:center; gap:.05rem; }
+.btn-next .next-title{ font-weight:400; font-size:.85rem; opacity:.9; max-width:18rem; }

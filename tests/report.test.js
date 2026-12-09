@@ -241,6 +241,22 @@ test('report: ohne aktiven Code ist markDone ein No-Op', () => {
   teardown();
 });
 
+test('report: next() liefert die nächste noch nicht erledigte Übung der Warteschlange', () => {
+  const teardown = setupEnv({ hash: '#code=abcd-efgh', search: '?set=s2&stunde=2026-12-09' });
+  LA.report.init();
+  globalThis.localStorage.setItem('om-weiter:v1', JSON.stringify({ v: 1, liste: [
+    { set: 's1', url: '/k/apps/a.html?set=s1', titel: 'Eins' }, { set: 's2', url: '/k/apps/a.html?set=s2', titel: 'Zwei' },
+    { set: 's3', url: '/k/apps/a.html?set=s3', titel: 'Drei' }, { set: 's4', url: '/k/apps/a.html?set=s4', titel: 'Vier' },
+    { set: 's5', url: '//evil.example/x', titel: 'Fremd' }] }));
+  globalThis.localStorage.setItem('om-done:v1', JSON.stringify({ s3: { stars: 2, correct: 5, total: 6 } }));
+  assert.deepStrictEqual(LA.report.next(), { url: '/k/apps/a.html?set=s4', titel: 'Vier' });   // s3 ist schon erledigt
+  globalThis.localStorage.setItem('om-done:v1', JSON.stringify({ s3: {}, s4: {} }));
+  assert.strictEqual(LA.report.next(), null);                                               // fremde Adresse wird nie angeboten
+  globalThis.localStorage.removeItem('om-weiter:v1');
+  assert.strictEqual(LA.report.next(), null);
+  teardown();
+});
+
 (async () => {
   let n = 0;
   for (const [name, fn] of tests) {

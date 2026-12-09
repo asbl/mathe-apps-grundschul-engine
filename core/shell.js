@@ -422,7 +422,7 @@
       shell.markEntry(task);
       if (task.answerType === 'number') {
         shell.numpad = new LA.Numpad(shell.entry, {});
-        shell.numpad.text = String(task.solution);
+        shell.numpad.text = String(task.solution).replace('.', ',');
         shell.numpad.off();
       }
     },
@@ -593,10 +593,13 @@
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.down.yes'), onclick: () => shell.startRound(r.modeId, adv.down) }));
       }
       const toMaterial = !!(LA.report.active && LA.report.code);   // online mit Code: zurück zur Einstiegsseite
+      const next = locked && toMaterial ? LA.report.next() : null;  // nächste offene Übung der Einstiegsseite
       const buttons = h('div', { class: 'result-actions' },
-        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
+        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length || next ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
         locked
-          ? (toMaterial ? LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary', onclick: () => shell.leaveToMaterial() }), t('result.back'), 'back') : null)
+          ? [next ? h('button', { type: 'button', class: 'btn btn-primary btn-next', onclick: () => shell.goNext(next) },
+                h('span', { text: t('result.next') }), h('small', { class: 'next-title', text: next.titel })) : null,
+             toMaterial ? LA.symLabel(h('button', { type: 'button', class: 'btn ' + (next ? '' : 'btn-primary'), onclick: () => shell.leaveToMaterial() }), t('result.back'), 'back') : null]
           : LA.symLabel(h('button', { type: 'button', class: 'btn', onclick: () => shell.showHome() }), t('result.other'), 'home'));
       const node = h('section', { class: 'screen result' },
         h('div', { class: 'result-card' }, h('h2', { text: t('result.title') }), stars, h('p', { class: 'result-count', text: count }), advice.childNodes.length ? advice : null, buttons),
@@ -607,6 +610,12 @@
       shell.setScreen('result', node, back ? { back } : {});
       coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: shell.autoSpeak() });
       if (sum.stars >= 2) LA.feedback.tone();
+    },
+
+    /** Nächste Übung der Einstiegsseite öffnen (Code im Fragment, wie beim Zeitstrahl). */
+    goNext(next) {
+      const r = LA.report;
+      if (next && r && r.code && g.location) g.location.href = g.location.origin + next.url.replace(/#.*$/, '') + '#code=' + encodeURIComponent(r.code);
     },
 
     /** Zurück zur Einstiegsseite des Online-Materials (Code im Fragment, wird sofort wieder

@@ -67,6 +67,7 @@
   "result.0": "Das war schwer. Wir üben es in Ruhe noch einmal.",
   "result.again": "Noch eine Runde",
   "result.other": "Andere Übung",
+  "result.next": {"text": "Nächste Übung", "spoken": "Nächste Übung."},
   "result.back": {"text": "Zurück zu meinen Übungen", "spoken": "Zurück zu meinen Übungen. Dort siehst du gleich, was du schon geschafft hast."},
   "result.up": "Du bist hier sicher. Möchtest du Stufe {n} probieren?",
   "result.up.yes": "Stufe {n} probieren",

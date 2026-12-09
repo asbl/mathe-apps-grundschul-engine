@@ -1,0 +1,6 @@
+/* C14 Teiler, Vielfache und Teilbarkeit – Layout „side“ */
+.td-mat{ width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.9rem; padding:.4rem; }
+.td-term{ padding:.5rem 1.3rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:2rem; font-weight:700; text-align:center; }
+.td-step{ padding:.3rem 1rem; border:.14rem dashed var(--hint); border-radius:.7rem; background:var(--hintbg); font-size:1.35rem; font-weight:700; text-align:center; }
+.stage{ overflow:auto; justify-content:safe center; }
+@media (max-width: 600px){ .td-term{ font-size:1.55rem; } }

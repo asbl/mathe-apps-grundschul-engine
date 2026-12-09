@@ -1,0 +1,43 @@
+{
+  "id": "c14",
+  "file": "c14_teilbarkeit.html",
+  "title": "Teiler, Vielfache und Teilbarkeit",
+  "subtitle": "Teilbarkeit erkennen, Teiler zählen, Vielfache finden, Teilbarkeitsregeln anwenden, Primzahlen erkennen",
+  "klassen": [5, 6],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": [],
+  "related": ["c4", "c7"],
+  "modes": [
+    {"id": "teilt", "title": "Teiler oder nicht?", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "teilerzahl", "title": "Alle Teiler finden", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "vielfache", "title": "Vielfache", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "regeln", "title": "Teilbarkeitsregeln", "phase": 2, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "prim", "title": "Primzahl oder nicht?", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Zahlen bis 60, Regeln für 2, 5 und 10", "zr": 1000},
+    {"id": 2, "title": "Zahlen bis 200, Regeln für 3, 4, 6 und 9", "zr": 1000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "REST_UEBERSEHEN": "Rest übersehen: für einen Teiler gehalten, obwohl bei der Division ein Rest bleibt",
+    "TEILER_VERKANNT": "echten Teiler nicht erkannt (die Division geht ohne Rest auf)",
+    "NUR_PAARE_GEZAEHLT": "Teilerpaare gezählt statt aller Teiler",
+    "EINS_ODER_ZAHL_VERGESSEN": "die 1 oder die Zahl selbst als Teiler vergessen",
+    "TEILER_VERGESSEN": "nicht alle Teiler gefunden",
+    "VIELFACHES_DAVOR": "das Vielfache davor genommen statt das nächste",
+    "VIELFACHES_ZAHL_SELBST": "die Zahl selbst oder die Grenze genommen statt des nächsten Vielfachen",
+    "ENDZIFFER_STATT_QUERSUMME": "bei 3 oder 9 auf die Endziffer geschaut statt auf die Quersumme",
+    "QUERSUMME_REGEL_VERWECHSELT": "Quersumme für 3 und 9 verwechselt",
+    "ENDZIFFERN_REGEL_FALSCH": "Endzifferregel falsch angewendet (2, 4, 5, 10)",
+    "UNGERADE_FUER_PRIM": "ungerade Zahl für eine Primzahl gehalten",
+    "EINS_IST_PRIM": "die 1 für eine Primzahl gehalten",
+    "PRIM_VERKANNT": "Primzahl nicht erkannt"
+  },
+  "competences": [
+    {"id": "teiler", "title": "Teiler erkennen und alle Teiler einer Zahl finden", "modes": ["teilt", "teilerzahl"], "hefte": {"standard": [], "F": []}},
+    {"id": "vielfache", "title": "Vielfache einer Zahl bestimmen", "modes": ["vielfache"], "hefte": {"standard": [], "F": []}},
+    {"id": "regeln_prim", "title": "Teilbarkeitsregeln anwenden und Primzahlen erkennen", "modes": ["regeln", "prim"], "hefte": {"standard": [], "F": []}}
+  ]
+}

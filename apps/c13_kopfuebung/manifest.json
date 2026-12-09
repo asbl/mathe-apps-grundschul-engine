@@ -1,0 +1,39 @@
+{
+  "id": "c13",
+  "file": "c13_kopfuebung.html",
+  "title": "Kopfübung: Funktionen und Potenzen",
+  "subtitle": "Funktionswerte, Umkehraufgaben, Zehnerpotenzen und Potenzen im Kopf",
+  "klassen": [9, 10],
+  "leitidee": "Zahlen und Operationen",
+  "layout": "side",
+  "components": [],
+  "related": ["c11", "c12"],
+  "modes": [
+    {"id": "funktion", "title": "Funktionswerte", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "umkehren", "title": "Umkehraufgaben", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "zehnerpotenz", "title": "Zehnerpotenzen", "phase": 1, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "kopfpotenz", "title": "Potenzen im Kopf", "phase": 2, "ab": "I", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]},
+    {"id": "mix", "title": "Kopfübung gemischt", "phase": 3, "ab": "II", "levels": [1, 2], "profiles": ["F", "S", "Fuchs"]}
+  ],
+  "levels": [
+    {"id": 1, "title": "Einfache Terme, ganze Zahlen", "zr": 1000},
+    {"id": 2, "title": "Potenzen, Dezimalzahlen, größere Zehnerpotenzen", "zr": 1000000}
+  ],
+  "settings": {},
+  "errorCodes": {
+    "OPERATION_VERWECHSELT": "andere Rechenart als im Term (f(x) = 4x als 4 + x gerechnet)",
+    "QUADRAT_VERDOPPELT": "beim Quadrieren verdoppelt (x² als 2x)",
+    "KUBIK_DREIFACH": "bei der dritten Potenz verdreifacht (x³ als 3x)",
+    "BASIS_MAL_EXPONENT": "Basis mal Exponent gerechnet (2⁵ = 10)",
+    "EXPONENT_FALSCH": "einen Faktor zu viel oder zu wenig gerechnet",
+    "UMKEHR_FALSCH": "bei der Umkehraufgabe dieselbe Rechenart noch einmal angewendet",
+    "NULLEN_FALSCH": "bei Zehnerpotenzen die Zahl der Nullen verfehlt",
+    "ZAHL_STATT_EXPONENT": "die Zahl statt des Exponenten angegeben",
+    "KOMMA_FALSCH": "Komma um eine Stelle falsch gesetzt"
+  },
+  "competences": [
+    {"id": "funktionswert", "title": "Funktionswerte im Kopf berechnen und umkehren", "modes": ["funktion", "umkehren"], "hefte": {"standard": [], "F": []}},
+    {"id": "potenz_kopf", "title": "Potenzen und Zehnerpotenzen im Kopf", "modes": ["zehnerpotenz", "kopfpotenz"], "hefte": {"standard": [], "F": []}},
+    {"id": "gemischt", "title": "Gemischte Kopfübung", "modes": ["mix"], "hefte": {"standard": [], "F": []}}
+  ]
+}

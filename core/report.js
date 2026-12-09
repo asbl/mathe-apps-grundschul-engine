@@ -22,6 +22,7 @@
   const LA = g.LA = g.LA || {};
   const CODE_RE = /^[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;   // Crockford Base32 ohne I L O U
   const QUEUE_KEY = 'om-report-queue';
+  const WEITER_KEY = 'om-weiter:v1';      // Warteschlange der Einstiegsseite: {v:1, liste:[{set,url,titel}]} in empfohlener Reihenfolge
   const DONE_KEY = 'om-done:v1';          // Häkchen je Übungsset: {setId: {stars, correct, total, ts}}
   const MAX_QUEUE = 5000, BATCH = 200, FLUSH_MS = 2000;
 
@@ -94,6 +95,26 @@
     params() {
       const q = new URLSearchParams(g.location ? g.location.search : '');
       return { set: q.get('set'), stunde: q.get('stunde') };
+    },
+
+    /** Nächste noch nicht erledigte Übung nach der aktuellen (Warteschlange der Einstiegsseite):
+        { url, titel } oder null. Nur Adressen auf demselben Server (beginnen mit „/“, nicht „//“). */
+    next() {
+      const cur = report.params().set;
+      if (!cur) return null;
+      let q = null;
+      try { q = JSON.parse(storageGet(WEITER_KEY) || 'null'); } catch (e) { q = null; }
+      const liste = q && Array.isArray(q.liste) ? q.liste : [];
+      const i = liste.findIndex(e => e && e.set === cur);
+      if (i < 0) return null;
+      const done = report.done();
+      for (let j = i + 1; j < liste.length; j++) {
+        const e = liste[j];
+        if (!e || typeof e.url !== 'string' || !/^\/(?!\/)/.test(e.url)) continue;
+        if (e.set && done[e.set] && typeof done[e.set] === 'object') continue;
+        return { url: e.url, titel: String(e.titel || '') };
+      }
+      return null;
     },
 
     task(entry) { report._enqueue('task', entry); },
