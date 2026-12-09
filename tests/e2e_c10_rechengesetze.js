@@ -32,6 +32,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'nachbar_dazu');
   await type(page, d.p + 1);
   eq(await errs(page), ['NUR_EINS'], 'nur 1 addiert');
+  ok((await bubble(page)).includes('mit je'), 'konkrete Rückmeldung nennt den Streifen und seine Punkte');
   await type(page, d.q);
   ok((await bubble(page)).startsWith('Richtig.'), 'richtig');
   t = await seek(page, '?embed=1&profil=S&modus=nachbar&stufe=1', x => x.data.delta < 0);
@@ -78,6 +79,14 @@ async function run(browser, name) {
   await type(page, d.p);
   ok((await bubble(page)).startsWith('Richtig.'), 'richtig');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Anfänger: Beispiel „So geht es“ und Handy');
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto(URL0 + '?modus=nachbar&stufe=1&lock=1&embed=1&profil=F&beispiel=1&leise=1&seed=3');
+  eq(await page.locator('.stage.is-example').count(), 1, 'Beispiel vor der ersten Aufgabe');
+  ok(/Punkte (dazu|weg)/.test(await page.locator('.bubble-text').textContent()), 'Beispiel erklärt, wie viele Punkte dazukommen oder wegfallen');
+  await page.locator('.bubble-actions .btn').click();
+  eq(await page.evaluate(() => { const f = document.querySelector('.rg-field').getBoundingClientRect(); return f.width > 250 && f.height > 100; }), true, 'Handy: Feld gut sichtbar');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 }

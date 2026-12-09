@@ -17,3 +17,15 @@
 .c9-card{ min-width:3rem; padding:.3rem .6rem; border:.14rem solid #2f3437; border-radius:.5rem; background:#fff3c4; font-size:1.8rem; font-weight:700; text-align:center; }
 .c9-op{ font-size:1.6rem; font-weight:700; }
 .c9-brace{ align-self:stretch; border-top:.2rem solid #3f72af; border-radius:0 0 .6rem .6rem; padding-top:.2rem; text-align:center; font-weight:700; color:#3f72af; }
+
+/* Handy hochkant: Quadrat und Faktorkarten dürfen die Breite nutzen */
+@media (max-width: 600px){
+  .c9-square{ width:100%; max-height:none; }
+  .c9-term{ font-size:2rem; }
+}
+
+.c9-capbox{ display:flex; flex-direction:column; align-items:center; gap:.1rem; }
+.c9-cap{ font-size:1rem; font-weight:700; color:#4a525c; }
+
+.c9-filled{ display:grid; place-items:center; min-width:4rem; height:3rem; padding:0 .5rem; border:.16rem solid var(--ok); border-radius:.5rem; background:var(--okbg); font-size:1.8rem; font-weight:700; }
+.c9-exp .c9-filled{ min-width:3rem; height:2.4rem; font-size:1.3rem; }

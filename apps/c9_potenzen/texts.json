@@ -4,7 +4,7 @@
   "c9.exp": "Exponent",
   "c9.true": "richtig",
   "c9.false": "falsch",
-  "qu.p.rechne": "Wie viele Punkte hat das Quadrat? Rechne {n}².",
+  "qu.p.rechne": "Wie viele Punkte? Rechne {n}².",
   "qu.p.basis": "Welche Zahl hoch 2 ergibt {q}?",
   "qu.h1.rechne": "{n}² heißt {n} · {n}: {n} Reihen mit je {n} Punkten.",
   "qu.h1.basis": "Probiere: Welche Zahl mal sich selbst ergibt {q}? {lo}² = {qlo} ist zu klein.",
@@ -30,5 +30,17 @@
   "res.schreiben.3": "Stark! Du schreibst Potenzen sicher.",
   "res.berechnen.3": "Stark! Du rechnest Potenzen sicher aus.",
   "res.vergleichen.3": "Stark! Du vergleichst Potenzen geschickt.",
-  "res.richtig.3": "Stark! Dich legt keine Potenz herein."
+  "res.richtig.3": "Stark! Dich legt keine Potenz herein.",
+  "c9.tip.QUADRAT_VERDOPPELT": "Quadrat heißt mal sich selbst: {n} · {n} – nicht {n} + {n}.",
+  "c9.tip.QUADRAT": "{n}² heißt {n} · {n}. Rechne noch einmal.",
+  "c9.tip.VERTAUSCHT": "Die Basis ist die Zahl, die malgenommen wird. Der Exponent zählt die Faktoren.",
+  "c9.tip.EXPONENT_FALSCH": "Zähle die Faktoren noch einmal.",
+  "c9.tip.SCHREIBEN": "Basis: welche Zahl steht da? Exponent: wie oft steht sie da?",
+  "c9.tip.B_BASIS_MAL_EXPONENT": "{pot} heißt nicht {a} · {k}. Die Basis {a} wird {k}-mal malgenommen.",
+  "c9.tip.B_VERTAUSCHT": "Die Basis {a} wird {k}-mal malgenommen – nicht umgekehrt.",
+  "c9.tip.B_EXPONENT_FALSCH": "Zähle die Faktoren: {k} Stück.",
+  "c9.tip.B_NULLEN_FALSCH": "10 mit Exponent {k} ist eine 1 mit {k} Nullen.",
+  "c9.tip.BERECHNEN": "Rechne Schritt für Schritt: {a} · {a} …, {k} Faktoren.",
+  "c9.tip.VERGLEICHEN": "Rechne beide Potenzen aus, bevor du vergleichst.",
+  "c9.tip.RICHTIG": "Rechne nach. {tipp}"
 }

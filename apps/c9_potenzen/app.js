@@ -11,6 +11,8 @@
   const sv = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs || {}) el.setAttribute(k, attrs[k]); return el; };
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
+  /** Fehlschlag mit kurzer, konkreter Rückmeldung schon beim ersten Mal (check.tip) */
+  const fail = (code, key, v, extra) => res(false, code || undefined, Object.assign({ tip: T(key, v) }, extra));
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
 
   /* ---------- Zahlen ---------- */
@@ -84,9 +86,8 @@
     check(task, ans) {
       const d = task.data, x = Number(ans);
       if (x === task.solution) return res(true);
-      if (!d.basis && x === 2 * d.n) return res(false, 'QUADRAT_VERDOPPELT');
-      if (d.basis && x * 2 === d.q) return res(false, 'QUADRAT_VERDOPPELT');
-      return res(false);
+      if ((!d.basis && x === 2 * d.n) || (d.basis && x * 2 === d.q)) return fail('QUADRAT_VERDOPPELT', 'c9.tip.QUADRAT_VERDOPPELT', { n: d.basis ? x : d.n });
+      return fail(null, 'c9.tip.QUADRAT', { n: d.n });
     },
     label: task => (task.data.basis ? '?² = ' + task.data.q : task.data.n + '²'),
     praise: task => T('qu.ok', task.data),
@@ -112,9 +113,9 @@
     check(task, ans) {
       const d = task.data, [a, k] = ans || [];
       if (a === d.a && k === d.k) return res(true);
-      if (a === d.k && k === d.a) return res(false, 'VERTAUSCHT');
-      if (a === d.a && Math.abs(k - d.k) === 1) return res(false, 'EXPONENT_FALSCH');
-      return res(false);
+      if (a === d.k && k === d.a) return fail('VERTAUSCHT', 'c9.tip.VERTAUSCHT');
+      if (a === d.a && Math.abs(k - d.k) === 1) return fail('EXPONENT_FALSCH', 'c9.tip.EXPONENT_FALSCH');
+      return fail(null, 'c9.tip.SCHREIBEN');
     },
     brief: ans => (Array.isArray(ans) ? ans[0] + '^' + ans[1] : String(ans)),
     solve: task => task.solution,
@@ -124,7 +125,8 @@
       mount(stage);
       const d = task.data;
       cur.targets = [h('span', { class: 'c9-base' }), h('span', { class: 'c9-exp' })];
-      const potbox = h('div', { class: 'c9-potbox' }, h('span', { class: 'c9-eq', text: '=' }), cur.targets[0], cur.targets[1]);
+      const cap = (target, text) => h('span', { class: 'c9-capbox' }, target, h('span', { class: 'c9-cap', text }));
+      const potbox = h('div', { class: 'c9-potbox' }, h('span', { class: 'c9-eq', text: '=' }), cap(cur.targets[0], T('c9.basis')), cap(cur.targets[1], T('c9.exp')));
       cur.draw = count => { cur.wrap.replaceChildren(cards(d.a, d.k, count), potbox); };
       cur.draw(false);
     },
@@ -136,7 +138,12 @@
       api.mark = k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); };
       return api;
     },
-    applyHint(hi) { if ((hi.action || {}).count) cur.draw(true); },
+    applyHint(hi, task) {
+      if (!(hi.action || {}).count) return;
+      cur.draw(true);
+      // Im Beispiel („So geht es“) gibt es keine Eingabe: die Lösung steht in den Feldern
+      cur.targets.forEach((el, i) => { if (!el.firstChild && task) el.append(h('span', { class: 'c9-filled', text: String(task.solution[i]) })); });
+    },
     resultText: resultText('schreiben')
   };
   // Lösung in den Lücken anzeigen: slots erwartet Zeilen
@@ -154,7 +161,12 @@
         maxLen: String(pow(a, k)).length + 1,
         hints: [hint(1, 'be.h1', v, { cards: true }), hint(2, 'be.h2', v, { cards: true })], meta: { ab: 'I', competence: 'potenz' } };
     },
-    check(task, ans) { const d = task.data, x = Number(LA.unfmt(ans)); return x === d.val ? res(true) : res(false, potCode(d.a, d.k, x)); },
+    check(task, ans) {
+      const d = task.data, x = Number(LA.unfmt(ans));
+      if (x === d.val) return res(true);
+      const code = potCode(d.a, d.k, x), v = { a: d.a, k: d.k, pot: d.pot };
+      return code ? fail(code, 'c9.tip.B_' + code, v) : fail(null, 'c9.tip.BERECHNEN', v);
+    },
     label: task => task.data.pot,
     praise: task => T('be.ok', task.data),
     render(stage, task) {
@@ -189,7 +201,7 @@
       if (ans === task.solution) return res(true);
       const naive = d.L[0] * d.L[1] - d.R[0] * d.R[1];                     // mit Basis mal Exponent verglichen
       const nv = naive < 0 ? '<' : naive > 0 ? '>' : '=';
-      return res(false, nv === ans ? 'BASIS_MAL_EXPONENT' : undefined);
+      return fail(nv === ans ? 'BASIS_MAL_EXPONENT' : null, 'c9.tip.VERGLEICHEN');
     },
     label: task => task.data.l + ' ? ' + task.data.r,
     praise: task => T('ve.ok', task.data),
@@ -224,7 +236,7 @@
     },
     check(task, ans) {
       if (ans === task.solution) return res(true);
-      return res(false, ans === true && !task.data.ok ? task.data.fehler : undefined);
+      return res(false, ans === true && !task.data.ok ? task.data.fehler : undefined, { tip: T('c9.tip.RICHTIG', { tipp: task.data.tipp }) });
     },
     label: task => task.data.text,
     praise: task => T('ri.ok', { erkl: task.data.erkl }),

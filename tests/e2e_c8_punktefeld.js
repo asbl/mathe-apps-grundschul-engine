@@ -56,6 +56,7 @@ async function run(browser, name) {
   eq((await field(page)).cut, 10, 'Pfeiltaste nach rechts');
   await fill(page, [d.a * 10, d.n - 10, d.a * 10 + d.n - 10]);
   eq([await errs(page)], [['TEILPRODUKT_FEHLT']], 'Einer nicht multipliziert → TEILPRODUKT_FEHLT');
+  ok((await bubble(page)).startsWith('Rechne beide Teile mal'), 'schon beim ersten Fehler eine konkrete Rückmeldung statt „Schau noch einmal“');
   await fill(page, [d.a * 10, d.n - 10, d.a * 10 + d.n - 10]);
   eq([await bubble(page), (await field(page)).cut], [t.hints[0], d.t], 'Hilfe 1 nennt die Zerlegung und stellt die Linie');
   await fill(page, [d.pt, d.pe, d.p]);
@@ -74,6 +75,7 @@ async function run(browser, name) {
   if (full) await shotAll(page, 'ergaenzen');
   await fill(page, [d.pm, 2, d.pm - 2]);
   eq(await errs(page), ['NUR_SPALTEN_ABGEZOGEN'], 'nur 2 abgezogen → NUR_SPALTEN_ABGEZOGEN (Diagnosebogen 2 d)');
+  ok((await bubble(page)).includes('Spalten mit je'), 'Rückmeldung nennt, was zu viel ist (Spalten mit je … Punkten)');
   await fill(page, [d.pm, d.pk, d.pm + d.pk]);
   eq((await errs(page)).slice(-1), ['PLUS_STATT_MINUS'], 'addiert statt abgezogen');
   await fill(page, [d.pm, d.pk, d.p]);
@@ -94,6 +96,16 @@ async function run(browser, name) {
   eq(await page.evaluate(() => LA.shell.round.entries.slice(-1)[0].obs), ['WEG_ERGAENZT'], 'Weg im Protokoll');
   if (full) await shotAll(page, 'waehlen');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Anfänger: Beispiel „So geht es“ und Handy');
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto(URL0 + '?modus=zerlegen&stufe=1&lock=1&embed=1&profil=F&beispiel=1&leise=1&seed=3');
+  eq(await page.locator('.stage.is-example').count(), 1, 'Beispiel vor der ersten Aufgabe');
+  eq(await page.locator('.pf-filled').allTextContents().then(a => a.length), 3, 'Beispiel zeigt die Lösung in den drei Feldern');
+  await page.locator('.bubble-actions .btn').click();
+  eq(await page.locator('.stage.is-example').count(), 0, '„Jetzt du“ startet die erste Aufgabe');
+  eq(await page.evaluate(() => { const o = document.querySelector('.np-ok').getBoundingClientRect(); return o.bottom <= innerHeight && o.width > 0; }), true, 'Handy: OK-Taste im Bild');
+  eq(await page.evaluate(() => LA.shell.autoSpeak()), false, 'leise=1: keine automatische Sprachausgabe');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 }

@@ -12,6 +12,8 @@
   const sv = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs || {}) if (attrs[k] != null) el.setAttribute(k, attrs[k]); return el; };
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
+  /** Fehlschlag mit kurzer, konkreter Rückmeldung schon beim ersten Mal (check.tip): key oder 'c8.tip.<code>' */
+  const fail = (code, v, key, extra) => res(false, code || undefined, Object.assign({ tip: T(key || 'c8.tip.' + code, v) }, extra));
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
 
   /* ---------- Aufgaben ---------- */
@@ -155,7 +157,14 @@
     return api;
   }
   const lock = () => { cur.locked = true; cur.bar.hidden = true; cur.draw(); };
-  function show(a) { if (a.cut != null) { cur.locked = false; cur.setCut(a.cut); } if (a.ext != null) { cur.locked = false; cur.setExt(a.ext); } if (a.show) lock(); }
+  function show(a, task) {
+    if (a.cut != null) { cur.locked = false; cur.setCut(a.cut); }
+    if (a.ext != null) { cur.locked = false; cur.setExt(a.ext); }
+    if (a.show) lock();
+    // Im Beispiel („So geht es“) gibt es keine Eingabe: die Lösung steht in den Feldern der Rechnung
+    const v = task && task.solution && task.solution.v;
+    if (a.show && v) cur.targets.forEach((el, i) => { if (!el.firstChild && v[i] != null) el.append(h('span', { class: 'pf-filled', text: String(v[i]) })); });
+  }
 
   /* =====================================================================================================
      1  Zerlegen (AB I): Linie ziehen, beide Teile multiplizieren, zusammenzählen
@@ -171,8 +180,9 @@
       if (!(x > 0 && x < d.n)) return res(false);
       const y = d.n - x, okP = p1 === d.a * x && p2 === d.a * y;
       if (okP && sum === d.p) return { ok: true, praise: T(x % 10 === 0 ? 'ze.ok.zehn' : 'ze.ok', { a: d.a, n: d.n, x, y, px: p1, py: p2, p: d.p }) };
-      if (sum === d.a * x + y || sum === x + d.a * y || p1 === x || p2 === y) return res(false, 'TEILPRODUKT_FEHLT');
-      return res(false, okP ? undefined : 'TEILPRODUKT_FALSCH');
+      const v = { a: d.a, x, y, p1, p2 };
+      if (sum === d.a * x + y || sum === x + d.a * y || p1 === x || p2 === y) return fail('TEILPRODUKT_FEHLT', v);
+      return okP ? fail(null, v, 'c8.tip.SUMME') : fail('TEILPRODUKT_FALSCH', v);
     },
     brief: ans => (ans && ans.v ? 'Linie ' + ans.x + ': ' + ans.v[0] + ' + ' + ans.v[1] + ' = ' + ans.v[2] : String(ans)),
     solve: task => task.solution,
@@ -185,7 +195,7 @@
         submit({ v: vals, x: cur.st.cut });
       });
     },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('zerlegen')
   };
@@ -204,9 +214,10 @@
       if (!(e > 0)) return res(false);
       const m = d.n + e, okP = pm === d.a * m && pk === d.a * e;
       if (okP && r === d.p) return { ok: true, praise: T('er.ok', { a: d.a, n: d.n, m, k: e, pm, pk, p: d.p }) };
-      if (r === d.a * m - e || pk === e) return res(false, 'NUR_SPALTEN_ABGEZOGEN');
-      if (r === d.a * m + d.a * e) return res(false, 'PLUS_STATT_MINUS');
-      return res(false, okP ? undefined : 'TEILPRODUKT_FALSCH');
+      const v = { a: d.a, m, k: e, pm, pk };
+      if (r === d.a * m - e || pk === e) return fail('NUR_SPALTEN_ABGEZOGEN', v);
+      if (r === d.a * m + d.a * e) return fail('PLUS_STATT_MINUS', v);
+      return okP ? fail(null, v, 'c8.tip.SUMME_E') : fail('TEILPRODUKT_FALSCH', v, 'c8.tip.TEILE_E');
     },
     brief: ans => (ans && ans.v ? '+' + ans.e + ' Spalten: ' + ans.v[0] + ' − ' + ans.v[1] + ' = ' + ans.v[2] : String(ans)),
     solve: task => task.solution,
@@ -219,7 +230,7 @@
         submit({ v: vals, e: cur.st.ext });
       });
     },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('ergaenzen')
   };
@@ -241,9 +252,9 @@
       const d = task.data, a = typeof ans === 'object' ? ans : { n: Number(ans), cut: 0, ext: 0 }, way = WAY(a);
       const obs = [{ zerlegen: 'WEG_ZERLEGT', ergaenzen: 'WEG_ERGAENZT', kopf: 'WEG_OHNE_FELD' }[way]];
       if (a.n === d.p) return { ok: true, obs, praise: T('wa.ok.' + way, d) };
-      if (a.n === d.pm - d.k) return res(false, 'NUR_SPALTEN_ABGEZOGEN', { obs });
-      if (a.n === d.pm + d.pk) return res(false, 'PLUS_STATT_MINUS', { obs });
-      if (a.n === d.pt + d.e) return res(false, 'TEILPRODUKT_FEHLT', { obs });
+      if (a.n === d.pm - d.k) return fail('NUR_SPALTEN_ABGEZOGEN', d, null, { obs });
+      if (a.n === d.pm + d.pk) return fail('PLUS_STATT_MINUS', d, null, { obs });
+      if (a.n === d.pt + d.e) return fail('TEILPRODUKT_FEHLT', d, null, { obs });
       return res(false, undefined, { obs });
     },
     brief: ans => (ans && typeof ans === 'object' ? ans.n + ' (' + (ans.cut ? 'zerlegt bei ' + ans.cut : ans.ext ? 'ergänzt um ' + ans.ext : 'ohne Feld') + ')' : String(ans)),
@@ -251,7 +262,7 @@
     label: task => task.data.a + ' · ' + task.data.n + ' frei',
     praise: task => T('wa.ok.' + task.data.best, task.data),
     render(stage, task) { mount(stage, task, { cut: true, ext: true, calc: false }); },
-    applyHint(hi) { show(hi.action || {}); },
+    applyHint(hi, task) { show(hi.action || {}, task); },
     afterOk: lock,
     resultText: resultText('waehlen')
   };

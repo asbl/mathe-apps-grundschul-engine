@@ -13,6 +13,8 @@
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = id => sum => (sum.stars === 3 ? T('res.' + id + '.3') : null);
   const fmt = n => LA.fmt(n);
+  /** Fehlschlag mit kurzer, konkreter Rückmeldung schon beim ersten Mal (check.tip) */
+  const fail = (code, key, v, extra) => res(false, code || undefined, Object.assign({ tip: T(key, v) }, extra));
   const MINUS = '−';
 
   let cur = null;
@@ -54,14 +56,15 @@
       const streifen = T('na.h1.' + (d.reihe ? 'reihe' : 'spalte') + (d.k > 1 ? 'n' : '')), v = Object.assign({ was: T(d.delta > 0 ? 'na.h1.add' : 'na.h1.sub'), streifen, p: fmt(d.p), q: fmt(d.q) }, d);
       v.p = fmt(d.p);
       return { key: 'na' + d.a + 'x' + d.b + (d.reihe ? 'r' : 's') + d.delta, prompt: T('na.p', v), data: d, answerType: 'number', solution: d.q, maxLen: 4,
-        hints: [hint(1, 'na.h1', v), hint(2, 'na.h2', v)], meta: { ab: 'I', competence: 'nachbar' } };
+        hints: [hint(1, 'na.h1', v), hint(2, d.delta > 0 ? 'na.h2.add' : 'na.h2.sub', v)], meta: { ab: 'I', competence: 'nachbar' } };
     },
     check(task, ans) {
       const d = task.data, x = Number(ans);
       if (x === d.q) return res(true);
-      if (x === d.p + d.delta) return res(false, 'NUR_EINS');
-      if (x === d.p + d.delta * d.other) return res(false, 'FALSCHER_STREIFEN');
-      return res(false);
+      const streifen = T('na.h1.' + (d.reihe ? 'reihe' : 'spalte') + (d.k > 1 ? 'n' : '')), v = { k: d.k, len: d.len, streifen, verb: T('c10.verb.' + (d.delta > 0 ? 'dazu' : 'weg') + (d.k > 1 ? '.n' : '')) };
+      if (x === d.p + d.delta) return fail('NUR_EINS', 'c10.tip.NUR_EINS', v);
+      if (x === d.p + d.delta * d.other) return fail('FALSCHER_STREIFEN', 'c10.tip.FALSCHER_STREIFEN', v);
+      return fail(null, 'c10.tip.NACHBAR', v);
     },
     label: task => { const d = task.data; return d.a + ' · ' + d.b + ' → ' + d.a2 + ' · ' + d.b2; },
     praise: task => T('na.ok', Object.assign({}, task.data, { p: fmt(task.data.p), q: fmt(task.data.q) })),
@@ -90,7 +93,11 @@
       return { key: 'pa' + a + ':' + z, prompt: T('pa.p', v), data: { a, b, z }, answerType: 'number', solution: b, maxLen: 4,
         hints: [hint(1, 'pa.h1', v), hint(2, 'pa.h2', v)], meta: { ab: 'I', competence: 'partner' } };
     },
-    check(task, ans) { const d = task.data, x = Number(ans); return x === d.b ? res(true) : res(false, x === d.z - d.a ? 'PLUS_STATT_MAL' : undefined); },
+    check(task, ans) {
+      const d = task.data, x = Number(ans);
+      if (x === d.b) return res(true);
+      return x === d.z - d.a ? fail('PLUS_STATT_MAL', 'c10.tip.PLUS_STATT_MAL', { a: d.a }) : fail(null, 'c10.tip.PARTNER', { a: d.a, z: fmt(d.z) });
+    },
     label: task => task.data.a + ' · ? = ' + task.data.z,
     praise: task => T('pa.ok', Object.assign({}, task.data, { z: fmt(task.data.z) })),
     render(stage, task) { mount(stage); cur.wrap.append(big(task.data.a + ' · ? = ' + fmt(task.data.z))); },
@@ -118,8 +125,8 @@
     check(task, ans) {
       const d = task.data, a = typeof ans === 'object' ? ans : { n: Number(ans), found: false }, obs = a.found ? ['PAAR_GEFUNDEN'] : [];
       if (a.n === d.p) return { ok: true, obs, praise: T('ge.ok', { x: d.x, y: d.y, z: fmt(d.z), r: d.r, p: fmt(d.p) }) };
-      if ([d.z, d.x * d.r, d.y * d.r].includes(a.n)) return res(false, 'FAKTOR_VERGESSEN', { obs });
-      return res(false, undefined, { obs });
+      if ([d.z, d.x * d.r, d.y * d.r].includes(a.n)) return fail('FAKTOR_VERGESSEN', 'c10.tip.FAKTOR_VERGESSEN', { r: d.r, z: fmt(d.z) }, { obs });
+      return fail(null, 'c10.tip.GESCHICKT', { z: fmt(d.z), r: d.r }, { obs });
     },
     brief: ans => (ans && typeof ans === 'object' ? ans.n + (ans.found ? ' (Paar gefunden)' : '') : String(ans)),
     solve: task => ({ n: task.solution, found: true }),
@@ -195,8 +202,8 @@
     check(task, ans) {
       const d = task.data, x = Number(LA.unfmt(ans));
       if (x === d.p) return res(true);
-      if (x === d.s || x === d.a + d.s) return res(false, 'SUMME_GENOMMEN');
-      return res(false);
+      if (x === d.s || x === d.a + d.s) return fail('SUMME_GENOMMEN', 'c10.tip.SUMME_GENOMMEN', { a: d.a, s: d.s });
+      return fail(null, 'c10.tip.ZUSAMMEN', { a: d.a, s: d.s });
     },
     label: task => task.data.term,
     praise: task => T('zu.ok', Object.assign({}, task.data, { p: fmt(task.data.p) })),

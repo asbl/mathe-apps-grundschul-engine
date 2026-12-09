@@ -44,6 +44,7 @@ async function run(browser, name) {
   eq(await page.locator('.c9-brace').count(), 0, 'Klammer erst mit Hilfe');
   await fill(page, [d.k, d.a]);
   eq(await errs(page), ['VERTAUSCHT'], 'Basis und Exponent vertauscht');
+  ok((await bubble(page)).startsWith('Die Basis ist die Zahl'), 'konkrete Rückmeldung schon beim ersten Fehler');
   await fill(page, [d.k, d.a]);
   eq([await bubble(page), await page.locator('.c9-brace').textContent()], [t.hints[0], d.k + ' Faktoren'], 'Hilfe 1 zeigt „k Faktoren“');
   if (full) await shotAll(page, 'schreiben_hilfe');
@@ -76,6 +77,17 @@ async function run(browser, name) {
   ok((await bubble(page)).startsWith('Richtig erkannt.'), 'richtig erkannt');
   if (full) await shotAll(page, 'richtig');
   eq(page.errors, [], 'keine Fehler in der Konsole');
+
+  section('Anfänger: Beispiel „So geht es“ und Handy');
+  await page.setViewportSize({ width: 390, height: 780 });
+  await page.goto(URL0 + '?modus=schreiben&stufe=1&lock=1&embed=1&profil=F&beispiel=1&leise=1&seed=3');
+  eq(await page.locator('.stage.is-example').count(), 1, 'Beispiel vor der ersten Aufgabe');
+  eq(await page.locator('.c9-filled').count(), 2, 'Beispiel zeigt Basis und Exponent');
+  ok((await page.locator('.c9-cap').allTextContents()).join(',') === 'Basis,Exponent', 'Felder sind beschriftet');
+  await page.locator('.bubble-actions .btn').click();
+  eq(await page.evaluate(() => { const o = document.querySelector('.np-ok').getBoundingClientRect(); return o.bottom <= innerHeight && o.width > 0; }), true, 'Handy: OK-Taste im Bild');
+  await page.goto(URL0 + '?modus=quadrat&stufe=2&lock=1&embed=1&seed=4');
+  eq(await page.evaluate(() => { const s = document.querySelector('.c9-square').getBoundingClientRect(); return s.width > 250 && s.height > 150; }), true, 'Handy: Quadrat gut sichtbar');
   eq(ctx.network, [], 'keine Netzwerkanfragen');
   await ctx.close();
 }

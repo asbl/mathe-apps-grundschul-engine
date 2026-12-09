@@ -26,3 +26,19 @@
 .pf-slot .slot{ min-width:4.6rem; height:3rem; font-size:1.5rem; }
 .pf-note{ min-height:1.2em; margin:0; font-weight:700; color:var(--hint, #b35c00); text-align:center; }
 .pf-note:empty{ display:none; }
+
+/* Handy hochkant: Feld über die ganze Breite, darunter Knöpfe und Rechnung */
+@media (max-width: 600px){
+  .pf-mat{ flex-wrap:wrap; gap:.6rem; }
+  .pf-left{ flex:1 1 100%; }
+  .pf-field{ width:100%; max-height:24vh; }
+  .pf-group{ flex-wrap:nowrap; gap:.3rem; }
+  .pf-glabel{ display:none; }
+  .pf-btn{ min-width:3.3rem; padding:0 .3rem; }
+  .pf-calc{ flex:1 1 100%; justify-items:end; font-size:1.2rem; gap:.25rem; }
+  .pf-row{ justify-content:center; }
+  .pf-slot .slot{ height:2.4rem; min-width:4rem; }
+  .pf-total{ padding-top:.25rem; }
+}
+
+.pf-filled{ display:grid; place-items:center; min-width:4rem; height:2.6rem; padding:0 .5rem; border:.16rem solid var(--ok); border-radius:.4rem; background:var(--okbg); font-size:1.5rem; font-weight:700; }
