@@ -138,7 +138,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
     secs = dict(sections(src))
     for need in ("Kern", "Unterricht"):
         if need not in secs:
-            raise SystemExit(f"{src.relative_to(B.ROOT)}: Abschnitt „## {need}“ fehlt")
+            raise SystemExit(f"{B.rel(src)}: Abschnitt „## {need}“ fehlt")
     stem = Path(m["file"]).stem
     modes, missing = [], []
     for mo in m["modes"]:
@@ -151,7 +151,7 @@ def app_data(adir: Path, m: dict | None = None) -> dict | None:
                       "img": f"handbuch/bilder/{img.name}" if img.exists() else None, "_path": img})
     extra = [k[7:] for k in secs if k.startswith("Übung: ") and k[7:] not in {mo["id"] for mo in m["modes"]}]
     if missing or extra:
-        raise SystemExit(f"{src.relative_to(B.ROOT)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
+        raise SystemExit(f"{B.rel(src)}: Übungsformen ohne Text: {missing or '–'}; Text ohne Übungsform: {extra or '–'}")
     info = m.get("settingsInfo") or {}
     return {
         "code": m["id"].upper(), "title": m["title"], "subtitle": m.get("subtitle", ""), "klassen": klassen(m["klassen"]),
@@ -169,7 +169,7 @@ def all_apps() -> list[dict]:
     order = {title: i for i, (_, title) in enumerate(B.AREAS)}
     aid = {title: a for a, title in B.AREAS}
     apps = []
-    for adir in sorted(p for p in B.APPS.iterdir() if (p / "manifest.json").exists()):
+    for adir in B.all_app_dirs():
         m = json.loads(B.read(adir / "manifest.json"))
         if m.get("index") is False:
             continue
@@ -468,12 +468,12 @@ def build_handbook() -> None:
             to_pdf(src, pdf)
         shutil.move(pdf, OUT / PDF_NAME)
         SEITEN.write_text(json.dumps(pages or {}, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{(OUT / PDF_NAME).relative_to(B.ROOT)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
+        print(f"{B.rel(OUT / PDF_NAME)}  {(OUT / PDF_NAME).stat().st_size / 1024 / 1024:.1f} MB  ({pdf_pages(OUT / PDF_NAME)} Seiten)")
         dsrc = tmp / "lehrerhandbuch_docx.html"
         dsrc.write_text(docx_html(apps, chapters), encoding="utf-8")
         to_docx(dsrc, OUT / DOCX_NAME)
         if (OUT / DOCX_NAME).exists():
-            print(f"{(OUT / DOCX_NAME).relative_to(B.ROOT)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
+            print(f"{B.rel(OUT / DOCX_NAME)}  {(OUT / DOCX_NAME).stat().st_size / 1024 / 1024:.1f} MB")
 
 
 def pdf_pages(pdf: Path) -> str:

@@ -64,6 +64,7 @@ Für die Browser-Tests (nur Entwicklung) werden Node.js und Playwright gebraucht
 | Kernlogik | `node tests/core.test.js` | Zahlwörter, Zufall, Speicher/Migration/Fallback, Profile, Export/Import, Rundenablauf, Stufenlogik, Phasenlogik, Leitner, Protokoll/Einstufung, SCORM-Stand |
 | Aufgaben | `node apps/<app>/tasks.test.js` | 10 000 Aufgaben je Modus × Stufe × Profil, Prüffunktion mit Fehlercodes |
 | Auslieferung | `python3 tests/check_dist.py` | Dateigröße, keine Netzwerkzugriffe im Quelltext |
+| App-Pakete | `python3 tests/paket_test.py` | Bauen eines Beispielpakets (eigene Apps, Komponenten, Erweiterung, Texte), Netzprüfung, doppelte Kennungen |
 | Browser | `node tests/e2e_<app>.js [--shots] [--webkit]` | Durchspielen per `file://` mit blockiertem Netz, Layout in 4 Formaten (Helfer in `tests/e2e_lib.js`) |
 
 ## Aufbau
@@ -97,6 +98,16 @@ node tests/e2e_regal.js [--webkit]   # Kinderansicht, Zugang, Tabelle, Heftsuche
 - Die Vorlage steht in `core/index_template.html`. Apps mit `"index": false` im Manifest (Demo) erscheinen nicht.
 - Das Vorschaubild zeigt die erste Übungsform; im Manifest lässt es sich festlegen: `"vorschau": {"modus": "…", "stufe": 2, "seed": 3}`.
 - Per Doppelklick geöffnet (`file://`) öffnet der Browser die HTML-Datei, statt sie herunterzuladen; über eine Web-Adresse lädt er sie herunter.
+
+### App-Pakete (`--paket`)
+Apps, die nicht in diesem Repository liegen sollen (eigene Schule, andere Klassenstufen), kommen in ein eigenes Repository mit `paket.json` und bauen gegen diesen Kern – am einfachsten mit diesem Repository als Git-Submodule:
+
+```bash
+python3 engine/build.py --paket . --all --scorm    # im Paket: dist/ des Pakets
+python3 engine/tests/check_dist.py --paket .
+```
+
+`paket.json` nennt Name, erwartete Version (`engine`), App-Ordner (`apps`), ob die Apps dieses Repositorys mitgebaut werden (`engineApps`, Standard ja), eigene Komponenten (`components/`, vor denen des Kerns gesucht), Erweiterungen (`module`, siehe unten), zusätzliche Gestaltung (`css`) und Kindertexte (`texts`), die Adresse für Links und QR-Codes (`web`), den Ausgabeordner (`dist`) und Module mit erlaubtem Netzzugriff (`netz`, nur für `check_dist.py`). Einzelheiten stehen bei `load_paket` in `build.py`. Gleiche Ordnernamen, Kennungen oder Dateinamen in Paket und Kern brechen den Build ab – Paket-Apps brauchen deshalb eigene Kennungen. Ohne `--paket` ändert sich nichts.
 
 ### Erweiterungen (`core/ext.js`)
 Eine Erweiterung ergänzt den Ablauf, ohne den Kern zu ändern: `LA.ext.register({ name, start(shell), task(entry, shell), round(summary, shell), resultActions(ctx) })`, alle Haken optional. `resultActions` liefert `{ buttons, primary, back }` für die Ergebnisseite (zusätzliche Knöpfe nach „Noch eine Runde“, Ziel des Zurück-Pfeils). Erweiterungen kommen aus einem App-Paket (siehe „App-Pakete“); ohne sie ändert sich nichts. Ein Fehler in einer Erweiterung wird nur protokolliert.
