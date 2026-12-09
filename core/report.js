@@ -10,6 +10,10 @@
    URL-Query oder Logs: fetch schickt ihn als Header X-Code, der pagehide-Beacon im JSON-Body
    (sendBeacon erlaubt keine Header); der Server liest beides und loggt keine Bodies.
 
+   Häkchen je Übungsset (markDone, key 'done'): immer im localStorage des Geräts; bei
+   Schülercodes (kind='einzeln' aus /api/whoami) zusätzlich als PUT /api/userstorage an den
+   Server. Bei Klassencodes antwortet der Server dort mit 403 — der Stand bleibt gerätelokal.
+
    Queue in localStorage (max. 5000, älteste werden verworfen), Batchversand alle 2 s,
    Nachsenden bei „online" und als Beacon bei pagehide. Der Server dedupliziert über die
    Event-IDs (id), weil ein Beacon nicht bestätigt wird. */
@@ -18,6 +22,7 @@
   const LA = g.LA = g.LA || {};
   const CODE_RE = /^[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;   // Crockford Base32 ohne I L O U
   const QUEUE_KEY = 'om-report-queue';
+  const DONE_KEY = 'om-done:v1';          // Häkchen je Übungsset: {setId: {stars, correct, total, ts}}
   const MAX_QUEUE = 5000, BATCH = 200, FLUSH_MS = 2000;
 
   function storageGet(k) { try { return g.localStorage ? g.localStorage.getItem(k) : null; } catch (e) { return null; } }
@@ -28,6 +33,7 @@
     endpoint: null,
     queue: null,
     sending: false,
+    kind: null,               // 'klasse' | 'einzeln' — kommt von /api/whoami (async, daher erst später da)
     _timer: null,
 
     init() {
@@ -58,6 +64,22 @@
         g.addEventListener('online', () => report.flush());
       }
       report.flush();
+      report._loadKind();
+    },
+
+    /** Codetyp vom Server holen (wer bestimmt, wo die Häkchen landen: Klasse -> lokal, einzeln -> UserStorage). */
+    async _loadKind() {
+      if (!report.active || !g.fetch) return;
+      try {
+        const res = await g.fetch(report.endpoint.replace(/\/api\/events\/?$/, '/api/whoami'),
+          { headers: { 'X-Code': report.code } });
+        if (!res || !res.ok) return;
+        const who = await res.json();
+        if (who && (who.kind === 'klasse' || who.kind === 'einzeln')) {
+          report.kind = who.kind;
+          if (who.kind === 'einzeln') report._syncDone();   // lokal gemerkte Häkchen einmalig hochladen
+        }
+      } catch (e) { /* offline: kind bleibt null, Häkchen bleiben lokal */ }
     },
 
     /** Nur https (lokal http://localhost für Entwicklung) und nie im SCORM-Paket. */
@@ -77,6 +99,37 @@
     task(entry) { report._enqueue('task', entry); },
     round(summary) { report._enqueue('round', summary); },
     session(kind) { report._enqueue('session', { kind }); },
+
+    /* ---------- Häkchen je Übungsset (done) ----------
+       Klassencode: Stand liegt im localStorage des Geräts (Einstiegsseite liest ihn von dort).
+       Schülercode (kind='einzeln'): zusätzlich ins UserStorage des Servers (PUT /api/userstorage).
+       Der beste Stand je Set gewinnt (meiste Sterne). */
+    done() {
+      let d = null;
+      try { d = JSON.parse(storageGet(DONE_KEY) || '{}'); } catch (e) { d = null; }
+      return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+    },
+    markDone(setId, summary) {
+      if (!report.active || !setId) return;
+      const d = report.done(), prev = d[setId] && typeof d[setId] === 'object' ? d[setId] : {};
+      const stars = typeof summary.stars === 'number' ? summary.stars : 0;
+      if (stars < (prev.stars || 0)) return;          // schlechtere Runde verdrängt den besseren Stand nicht
+      d[setId] = { stars, correct: summary.correct, total: summary.total, ts: Math.floor(Date.now() / 1000) };
+      storageSet(DONE_KEY, JSON.stringify(d));
+      if (report.kind === 'einzeln') report._putDone(d);
+    },
+    _syncDone() {
+      const d = report.done();
+      if (Object.keys(d).length) report._putDone(d);
+    },
+    async _putDone(d) {
+      if (!report.active || !g.fetch) return;
+      try {
+        await g.fetch(report.endpoint.replace(/\/api\/events\/?$/, '/api/userstorage'), {
+          method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Code': report.code },
+          body: JSON.stringify({ key: 'done', value: d }) });
+      } catch (e) { /* offline: lokaler Stand bleibt, nächster Sync holt es nach */ }
+    },
 
     _enqueue(type, data) {
       if (!report.active || !report.queue) return;

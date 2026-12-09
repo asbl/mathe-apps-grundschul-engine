@@ -35,6 +35,7 @@ function setupEnv({ hash = '', search = '?set=s1&stunde=2026-12-03', protocol = 
   globalThis.addEventListener = (ev, fn) => { (globalThis.__listeners[ev] = globalThis.__listeners[ev] || []).push(fn); };
   globalThis.__listeners = {};
   LA.report.code = null; LA.report.endpoint = null; LA.report.queue = null; LA.report.sending = false;
+  LA.report.kind = null;
   if (LA.report._timer) { clearTimeout(LA.report._timer); }
   LA.report._timer = null;
   return () => {
@@ -109,7 +110,10 @@ test('report: ohne Code bleibt alles lokal (No-Op)', () => {
 
 test('report: task/round legen Events mit set/stunde in die Queue, flush schickt X-Code und räumt auf', async () => {
   const posts = [];
-  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => { posts.push({ url, opts }); return { ok: true }; } });
+  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => {
+    if (url.indexOf('/api/events') >= 0) posts.push({ url, opts });   // whoami-Aufruf nicht mitzählen
+    return { ok: true };
+  } });
   LA.report.init();
   LA.report.task({ t: 1, ok: true, hint: 0, ms: 1200 });
   LA.report.round({ correct: 1, total: 1, pct: 1 });
@@ -134,7 +138,10 @@ test('report: task/round legen Events mit set/stunde in die Queue, flush schickt
 test('report: fehlgeschlagenes flush behält die Queue, nächster Aufruf sendet erneut', async () => {
   let fail = true;
   const posts = [];
-  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => { posts.push(opts); return { ok: !fail }; } });
+  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => {
+    if (url.indexOf('/api/events') >= 0) posts.push(opts);
+    return { ok: !fail };
+  } });
   LA.report.init();
   LA.report.task({ t: 2 });
   await LA.report.flush();
@@ -167,6 +174,70 @@ test('report: Queue überlebt Neustart über localStorage und ist gedeckelt', ()
   LA.report.queue = Array.from({ length: 6000 }, (_, i) => ({ v: 1, id: 'x' + i, type: 'task', data: {} }));
   LA.report.task({ t: 4 });
   assert.strictEqual(LA.report.queue.length, 5000);
+  teardown();
+});
+
+test('report: markDone schreibt Häkchen ins localStorage, bester Sternestand gewinnt', async () => {
+  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async () => ({ ok: true, json: async () => ({ kind: 'klasse' }) }) });
+  LA.report.init();
+  await new Promise(r => setTimeout(r, 0));   // _loadKind
+  assert.strictEqual(LA.report.kind, 'klasse');
+  LA.report.markDone('s1', { stars: 1, correct: 5, total: 8 });
+  LA.report.markDone('s1', { stars: 3, correct: 8, total: 8 });
+  LA.report.markDone('s1', { stars: 0, correct: 1, total: 8 });   // schlechter -> bleibt 3
+  LA.report.markDone(null, { stars: 3 });                          // ohne Set: No-Op
+  const done = JSON.parse(globalThis.localStorage.getItem('om-done:v1'));
+  assert.deepStrictEqual(Object.keys(done), ['s1']);
+  assert.strictEqual(done.s1.stars, 3);
+  assert.strictEqual(done.s1.correct, 8);
+  assert.strictEqual(done.s1.total, 8);
+  assert.ok(done.s1.ts > 0);
+  teardown();
+});
+
+test('report: Schülercode (kind=einzeln) schickt Häkchen zusätzlich als PUT /api/userstorage', async () => {
+  const puts = [];
+  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => {
+    if (url.indexOf('/api/whoami') >= 0) return { ok: true, json: async () => ({ kind: 'einzeln' }) };
+    if (url.indexOf('/api/userstorage') >= 0) { puts.push({ url, opts }); return { ok: true, json: async () => ({ ok: true }) }; }
+    return { ok: true };
+  } });
+  LA.report.init();
+  await new Promise(r => setTimeout(r, 0));
+  assert.strictEqual(LA.report.kind, 'einzeln');
+  LA.report.markDone('s1', { stars: 2, correct: 7, total: 8 });
+  await new Promise(r => setTimeout(r, 0));
+  assert.strictEqual(puts.length, 1);
+  assert.strictEqual(puts[0].opts.method, 'PUT');
+  assert.strictEqual(puts[0].opts.headers['X-Code'], 'ABCD-EFGH');
+  const body = JSON.parse(puts[0].opts.body);
+  assert.strictEqual(body.key, 'done');
+  assert.strictEqual(body.value.s1.stars, 2);
+  assert.ok(!puts[0].url.includes('ABCD'), 'Code nie in der URL');
+  teardown();
+});
+
+test('report: Klassencode (kind=klasse) schickt kein PUT ans UserStorage', async () => {
+  const puts = [];
+  const teardown = setupEnv({ hash: '#code=ABCD-EFGH', fetchImpl: async (url, opts) => {
+    if (url.indexOf('/api/whoami') >= 0) return { ok: true, json: async () => ({ kind: 'klasse' }) };
+    if (url.indexOf('/api/userstorage') >= 0) puts.push(opts);
+    return { ok: true };
+  } });
+  LA.report.init();
+  await new Promise(r => setTimeout(r, 0));
+  LA.report.markDone('s1', { stars: 2, correct: 7, total: 8 });
+  await new Promise(r => setTimeout(r, 0));
+  assert.strictEqual(puts.length, 0);
+  assert.ok(globalThis.localStorage.getItem('om-done:v1'));   // lokal liegt es trotzdem
+  teardown();
+});
+
+test('report: ohne aktiven Code ist markDone ein No-Op', () => {
+  const teardown = setupEnv({ hash: '' });
+  LA.report.init();
+  LA.report.markDone('s1', { stars: 3, correct: 8, total: 8 });
+  assert.strictEqual(globalThis.localStorage.getItem('om-done:v1'), null);
   teardown();
 });
 
