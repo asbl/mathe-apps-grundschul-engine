@@ -1,10 +1,10 @@
-> **mathe-apps-grundschul-engine** – die Engine der [Mathe-Lernapps von Bingenberger](https://github.com/Bingenberger/mathe_lernapps)
+> **mathe-apps-grundschule** – die Engine der [Mathe-Lernapps von Bingenberger](https://github.com/Bingenberger/mathe_lernapps)
 > (Kern, Komponenten, Build, Lernapp-Regal, Kursbaukasten, Lehrerhandbuch, SCORM, LearningView), **ohne die Apps**.
 > Die Apps liegen in der App-Sammlung [asbl/mathe-apps-apps](https://github.com/asbl/mathe-apps-apps) (`grundschule/apps/`),
 > eingebunden über den Container [asbl/mathe-apps-container](https://github.com/asbl/mathe-apps-container), und werden mit `--apps` gebaut. Einzige Abweichung vom Original: einstellbarer Apps-Ordner (Commit „Build: Apps-Ordner
 > einstellbar“, als PR für das Original gedacht) und das Herauslösen von `apps/`, den App-Tests und `dist/`.
 > Das Original wird wöchentlich per pin-basiertem Dreiwege-Patch übernommen (`.github/workflows/original.yml`, `tools/original_mergen.py`, Stand in `ORIGINAL`).
-> Hier werden keine eigenen Funktionen entwickelt – die gehören in [asbl/mathe-apps-sek-engine](https://github.com/asbl/mathe-apps-sek-engine)
+> Hier werden keine eigenen Funktionen entwickelt – die gehören in [asbl/mathe-apps-sek](https://github.com/asbl/mathe-apps-sek)
 > oder als PR ins Original. `apps/z0_demo` bleibt als Test-App des Kerns.
 >
 > ```bash
@@ -153,9 +153,11 @@ Das Handbuch stellt jede App mit didaktischem Kern, Hinweisen für den Unterrich
 
 ## Veröffentlichen über GitHub Pages
 
-Der Ordner `dist/` liegt im Repository. `.github/workflows/pages.yml` veröffentlicht ihn bei jedem Push auf `main`, der `dist/` ändert.
-Einmalig einschalten: Repository → Settings → Pages → Source „GitHub Actions“. Die Seite steht dann unter `https://<konto>.github.io/mathe_lernapps/`.
-Nach Änderungen an einer App: bauen (`python3 build.py --all --scorm`), testen, `dist/` mit committen und pushen.
+Veröffentlicht wird aus diesem Repository: `.github/workflows/pages.yml` baut die Seite mit dieser Engine und den Grundschul-Apps der Sammlung
+(Checkout von `asbl/mathe-apps-container` samt `apps`-Submodul) und stellt sie unter <https://asbl.github.io/mathe-apps-grundschule/> bereit –
+bei jedem Push auf `main`, wöchentlich nach dem Submodul-Abgleich im Container und manuell (Actions → „Seite veröffentlichen“ → Run workflow,
+z. B. nach einem gemergten Apps-PR). Direktlinks und QR-Codes zeigen auf diese Adresse (`--web`).
+Einmalig eingeschaltet: Repository → Settings → Pages → Source „GitHub Actions“.
 
 
 ## So meldet sich eine App beim Kern
